@@ -4816,8 +4816,8 @@
     {
      "date": "2026-12-23",
      "result": "Pass",
-     "by": "Claude",
-     "note": "41 of 50 opened from Claude's environment; the other 9 (AAFP, GPnotebook, CCJM, PubMed, NHS Highland, NICE, KDIGO) are on sites that environment can't reach, so GitHub's run checks them."
+     "by": "GitHub",
+     "note": "All 50 links open (run on GitHub, where every site is reachable; PubMed answers with code 203, which is a success)."
     }
    ]
   }

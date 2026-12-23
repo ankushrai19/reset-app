@@ -32,7 +32,7 @@ def check(item):
 
 with concurrent.futures.ThreadPoolExecutor(8) as ex:
     res = list(ex.map(check, links))
-ok = [r for r in res if r[2] == 200]
+ok = [r for r in res if isinstance(r[2], int) and 200 <= r[2] < 300]
 blocked = [r for r in res if r[2] in (401, 403, 429)]
 bad = [r for r in res if r not in ok and r not in blocked]
 print(f"{len(res)} links: {len(ok)} open, {len(blocked)} refuse automated visits, {len(bad)} failed")
