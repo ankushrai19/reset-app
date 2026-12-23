@@ -2,6 +2,17 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.11 · 23 Dec 2026
+Fixes from a QA pass on Doctor visit:
+- A visit keeps what it prescribed even after the doctor changes it later: "(Changed on …)" or "(Stopped on …)".
+- Editing an item whose visit was removed no longer moves it to another visit.
+- Trends shows a medicine's earlier dose as "(Until …)" instead of two rows with the same name.
+- Calendar reminders handle a backslash in your own text.
+- Sync keeps doctor data from newer app versions.
+- Save and Cancel stay visible at the bottom of long forms.
+
+Also new: every change is tested automatically on GitHub, and the test register (all test cases and their status) is at /reset-app/tests.html.
+
 ## 3.10 · 23 Dec 2026
 - Doctor visit: every medicine, piece of advice and test has an **Edit** button. The form opens filled in.
 - Changing what you take or do (dose, timing, food, number of days, reminder time) counts from today. Past days and your streak keep the old version. A medicine keeps its start date and course length, and today's tick moves to the edited medicine.
