@@ -201,6 +201,42 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => state.plan.doctor.visits);
   check("editing it turns it into a visit record", r && r.length === 1 && r[0].doctor === "Sample doctor" && r[0].note === "Sample note", r);
 
+  // ---- 3.10: edit a medicine, advice or test ----
+  await reset();
+  await p.evaluate(() => { const y = add(TODAY, -10);
+    state.plan.doctor = { visits: [{ id: "va", date: y, reports: [] }, { id: "vb", date: add(TODAY, -100), reports: [] }],
+      meds: [{ id: "m1", name: "Sampletab", str: "500 mg", pat: "101", food: "after", wd: null, from: y, days: 30, added: y, visit: "va" }],
+      advice: [{ id: "a1", kind: "custom", text: "Sample stretch", at: "7:00", days: 20, added: y }],
+      tests: [{ id: "t1", key: "vitd", name: "", due: add(TODAY, 20), added: y }] };
+    state.days[TODAY] = ["dr-m1-m"]; persist(); ResetDoctor.open(); });
+  await p.click('[data-dr-ed="meds:m1"]');
+  r = await p.evaluate(() => ({ t: document.getElementById("drTitle").textContent, n: drName.value, s: drStr.value, pat: drPat.value, from: drFrom.value, days: drDays.value, vis: drFromVis.value }));
+  check("Edit opens the medicine form filled in", r.t === "Edit medicine" && r.n === "Sampletab" && r.s === "500 mg" && r.pat === "101" && r.days === "30" && r.vis === "va", r);
+  await p.selectOption("#drPat", "100"); await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  r = await p.evaluate(() => { const ms = state.plan.doctor.meds, o = ms.find(m => m.id === "m1"), n = ms.find(m => m.id !== "m1");
+    return { o, n, past: habits(add(TODAY, -1)).list.filter(h => h.dr === "med").map(h => h.id.split("-").pop()).join(), now: habits(TODAY).list.filter(h => h.dr === "med").map(h => h.id.split("-").pop()).join(), ticks: state.days[TODAY], nid: n && n.id }; });
+  check("dose change: old one ends yesterday, new one from today, same course end and visit", r.o.removed === await p.evaluate(() => TODAY) && r.n && r.n.pat === "100" && r.n.from === r.o.from && r.n.days === 30 && r.n.visit === "va", r);
+  check("past days keep 1-0-1, today follows 1-0-0", r.past === "m,n" && r.now === "m", r);
+  check("today's tick moves to the edited medicine", r.ticks.join() === "dr-" + r.nid + "-m", r.ticks);
+  // name or visit only: corrected in place
+  await p.evaluate(nid => document.querySelector(`[data-dr-ed="meds:${nid}"]`).click(), r.nid);
+  await p.fill("#drName", "Sampletab XR"); await p.selectOption("#drFromVis", "vb"); await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  r = await p.evaluate(() => state.plan.doctor.meds.filter(m => !m.removed));
+  check("medicine name or visit fixed in place (added today: no new item)", r.length === 1 && r[0].name === "Sampletab XR" && r[0].visit === "vb", r);
+  // advice: time change keeps the original end date
+  await p.click('[data-dr-ed="advice:a1"]');
+  r = await p.evaluate(() => ({ text: drText.value, at: drAt.value, days: drAdvDays.value, kind: document.querySelector("input[name=drAdv]:checked").value, custom: !drCustomBox.hidden }));
+  check("Edit opens the advice form filled in", r.text === "Sample stretch" && r.at === "07:00" && r.days === "20" && r.kind === "custom" && r.custom, r);
+  await p.fill("#drAt", "18:30"); await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  r = await p.evaluate(() => { const a = state.plan.doctor.advice, n = a.find(x => !x.removed);
+    return { n, old: a.find(x => x.id === "a1"), at: habits(TODAY).list.find(h => h.t === "Sample stretch").at, past: habits(add(TODAY, -1)).list.find(h => h.t === "Sample stretch").at, last: habits(add(TODAY, 9)).list.some(h => h.t === "Sample stretch"), over: habits(add(TODAY, 10)).list.some(h => h.t === "Sample stretch") }; });
+  check("advice time change: today 18:30, past days 7:00, still ends on day 20", r.old.removed && r.n.at === "18:30" && r.at === "18:30" && r.past === "7:00" && r.last && !r.over, r);
+  // test: due date changed in place
+  await p.click('[data-dr-ed="tests:t1"]');
+  await p.fill("#drDue", await p.evaluate(() => add(TODAY, 40))); await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  r = await p.evaluate(() => state.plan.doctor.tests);
+  check("test due date changed in place", r.length === 1 && r[0].id === "t1" && r[0].due === await p.evaluate(() => add(TODAY, 40)), r);
+
   // ---- sync merge (two phones) ----
   const src = require("fs").readFileSync(__dirname + "/../sync.js", "utf8");
   const fn = src.match(/function merge\(local, cloud\) \{[\s\S]*?\n\}/);

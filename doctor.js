@@ -104,7 +104,7 @@
   const advLabel = a => a.kind === "walk" ? T(`Walk ${a.n} minutes a day`) : a.kind === "custom" ? a.text
     : a.kind === "avoid" ? T("Avoid:") + " " + a.text : a.kind === "eat" ? T("Eat:") + " " + a.text : T(ADVNAME[a.kind]);
   // advice runs from the day it was added, for a number of days if the doctor gave one
-  const advLast = a => (a.days ? add(a.added, a.days - 1) : null);
+  const advLast = a => (a.days ? add(a.from || a.added, a.days - 1) : null); // from: kept when advice is edited (3.10)
   const advOn = (a, d) => on(a, d) && (!a.days || d <= advLast(a));
   const advOver = (a, from, to) => (a.added || "") <= to && (!a.days || advLast(a) >= from) && (!a.removed || a.removed > from);
   // The doctor's advice changes the day's habits. Runs after the report rules and before the weekday filter.
@@ -178,7 +178,7 @@
   let confirm = null;
   const rowBtns = (k, id) => confirm === k + id
     ? `<button class="btn" type="button" data-dr-keep>Keep</button><button class="btn danger" type="button" data-dr-del="${k}:${id}">Remove</button>`
-    : `<button class="btn" type="button" data-dr-ask="${k}:${id}">Remove</button>`;
+    : `<button class="btn" type="button" data-dr-ed="${k}:${id}">Edit</button><button class="btn" type="button" data-dr-ask="${k}:${id}">Remove</button>`;
   function medLine(m) {
     const parts = [T(PATNAME[m.pat]) + (m.pat === "week" ? " (" + wdName(m.wd) + ")" : "")];
     if (m.pat !== "sos" && m.pat !== "hs") parts.push(T(FOOD.find(f => f[0] === m.food)[1]));
@@ -263,8 +263,9 @@
   document.body.appendChild(sheet);
   const opt = (v, label, sel) => `<option value="${v}"${sel ? " selected" : ""}>${esc(T(label))}</option>`;
   // which visit a medicine, advice or test came from (the latest visit up to today is picked if it was in the last 60 days)
-  function visitPick() {
-    const vs = visits().filter(v => v.date <= today()), lp = lastPast(), pick = lp && diff(lp.date, today()) <= 60 ? lp.id : "";
+  function visitPick(cur) {
+    const lp = lastPast(), pick = cur !== undefined ? cur || "" : lp && diff(lp.date, today()) <= 60 ? lp.id : "";
+    const vs = visits().filter(v => v.date <= today() || v.id === pick);
     return `<label class="f" for="drFromVis">From which visit<select id="drFromVis">${vs.map(v => `<option value="${esc(v.id)}"${v.id === pick ? " selected" : ""}>${esc(visitName(v))}</option>`).join("")}<option value=""${pick ? "" : " selected"}>${esc(T("No visit recorded"))}</option></select></label>`;
   }
   function repTicks(ids) {
@@ -274,7 +275,7 @@
   }
   let forceRep = null; // a report the visit form must keep ticked (after an upload)
   function form(kind, opts) {
-    const d = today(), wd = parse(d).getDay();
+    const d = today(), wd = parse(d).getDay(), ed = opts && opts.item, vp = () => visitPick(ed ? ed.visit || "" : undefined);
     let title = "", body = "";
     if (kind === "visit") {
       const v = opts && opts.id ? visitById(opts.id) : null;
@@ -289,8 +290,8 @@
         <fieldset class="drreps"><legend>Reports the doctor looked at</legend><div id="drVReps">${repTicks(ticks)}</div></fieldset>
         <p class="note">After saving, add what the doctor said: medicines, advice and tests. They are linked to this visit.</p>`;
     } else if (kind === "med") {
-      title = "Add a medicine";
-      body = `${visitPick()}<p class="note">Copy it exactly as written on your prescription. If anything is unclear, ask your doctor or pharmacist.</p>
+      title = ed ? "Edit medicine" : "Add a medicine";
+      body = `${vp()}<p class="note">Copy it exactly as written on your prescription. If anything is unclear, ask your doctor or pharmacist.</p>
         <label class="f" for="drName">Medicine name<input type="text" id="drName" maxlength="60" required autocomplete="off"></label>
         <label class="f" for="drStr">Strength (optional)<input type="text" id="drStr" maxlength="30" placeholder="500 mg, 60,000 IU" autocomplete="off"></label>
         <label class="f" for="drPat">How often<select id="drPat">${PAT.map((p, i) => opt(p[0], p[1], i === 0)).join("")}</select></label>
@@ -300,8 +301,8 @@
         <label class="f" for="drDays">For how many days<input type="number" inputmode="numeric" id="drDays" min="1" max="365" placeholder="${esc(T("Until stopped"))}"></label></div>
         <p class="note">Leave days empty if your doctor said to keep taking it.</p>`;
     } else if (kind === "adv") {
-      title = "Add advice";
-      body = `${visitPick()}<div class="drpick" role="radiogroup" aria-label="${esc(T("Advice"))}">${ADV.map((a, i) => `<label class="drrad"><input type="radio" name="drAdv" value="${a[0]}"${i === 0 ? " checked" : ""}><span>${esc(T(a[1]))}</span></label>`).join("")}</div>
+      title = ed ? "Edit advice" : "Add advice";
+      body = `${vp()}<div class="drpick" role="radiogroup" aria-label="${esc(T("Advice"))}">${ADV.map((a, i) => `<label class="drrad"><input type="radio" name="drAdv" value="${a[0]}"${i === 0 ? " checked" : ""}><span>${esc(T(a[1]))}</span></label>`).join("")}</div>
         <label class="f" for="drMin" id="drMinBox" hidden>Minutes a day<input type="number" inputmode="numeric" id="drMin" min="5" max="120" value="30"></label>
         <div id="drCustomBox" hidden class="drcol"><label class="f" for="drText">What your doctor said<input type="text" id="drText" maxlength="70" autocomplete="off"></label>
         <label class="f" for="drAt">Time to remind you<input type="time" id="drAt" value="09:00"></label>
@@ -310,17 +311,45 @@
         <label class="f" for="drAdvDays">For how many days<input type="number" inputmode="numeric" id="drAdvDays" min="1" max="365" placeholder="${esc(T("Until your doctor says"))}"></label>
         <p class="note">Your doctor's advice replaces the app's own habit where they overlap.</p>`;
     } else {
-      title = "Add a test";
+      title = ed ? "Edit test" : "Add a test";
       const R = window.ResetRules, keys = R ? Object.keys(R.CATALOG).sort((a, b) => T(R.CATALOG[a].name).localeCompare(T(R.CATALOG[b].name))) : [];
-      body = `${visitPick()}<label class="f" for="drTest">Test<select id="drTest">${keys.map(k => `<option value="${k}">${esc(T(R.CATALOG[k].name))}</option>`).join("")}<option value="">${esc(T("Another test"))}</option></select></label>
+      body = `${vp()}<label class="f" for="drTest">Test<select id="drTest">${keys.map(k => `<option value="${k}">${esc(T(R.CATALOG[k].name))}</option>`).join("")}<option value="">${esc(T("Another test"))}</option></select></label>
         <label class="f" for="drTestName" id="drTestNameBox" hidden>Test name<input type="text" id="drTestName" maxlength="50" autocomplete="off"></label>
         <label class="f" for="drDue">Due by<input type="date" id="drDue" value="${add(d, 28)}" min="${d}"></label>`;
     }
     sheet.innerHTML = `<div class="backdrop" data-dr="close"></div><form class="addpanel drform" data-kind="${kind}" role="dialog" aria-modal="true" aria-labelledby="drTitle">
       <div class="top"><h2 id="drTitle">${esc(T(title))}</h2><button class="iconbtn" type="button" data-dr="close" aria-label="${esc(T("Close"))}">×</button></div>
-      ${body}<div class="row"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-dr="close">Cancel</button></div></form>`;
+      ${ed ? `<input type="hidden" id="drEditId" value="${esc(ed.id)}">` : ""}${body}${ed && kind !== "test" ? `<p class="note">${esc(T("A change counts from today. Past days keep what you had."))}</p>` : ""}<div class="row"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-dr="close">Cancel</button></div></form>`;
     sheet.hidden = false;
+    if (ed) fill(kind, ed);
     const first = sheet.querySelector("input:not([type=radio]),select"); if (first) first.focus();
+  }
+  // an edit form starts with the item as it is
+  function fill(kind, x) {
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) { el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })); } };
+    const hm = t => (t || "9:00").padStart(5, "0");
+    if (kind === "med") { set("drName", x.name); set("drStr", x.str || ""); set("drPat", x.pat); set("drWd", x.wd); set("drFood", x.food); set("drFrom", x.from); set("drDays", x.days || ""); }
+    else if (kind === "adv") {
+      const rb = sheet.querySelector(`input[name=drAdv][value="${x.kind}"]`); if (rb) { rb.checked = true; rb.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (x.kind === "walk") set("drMin", x.n);
+      if (x.kind === "custom") { set("drText", x.text); set("drAt", hm(x.at)); sheet.querySelectorAll("input[name=drWds]").forEach(c => { c.checked = !x.wds || x.wds.includes(Number(c.value)); }); }
+      if (x.kind === "avoid" || x.kind === "eat") set("drFoods", x.text);
+      set("drAdvDays", x.days || "");
+    } else { set("drTest", x.key || ""); set("drTestName", x.name || ""); set("drDue", x.due); const due = document.getElementById("drDue"); if (due && x.due < due.min) due.min = x.due; }
+  }
+  // Saving an edit. A change to what is taken or done ends the old item yesterday and starts the new one today,
+  // so past days keep what they had. Only the visit link, the name or a test's details: corrected in place.
+  const SAME = { meds: ["str", "pat", "food", "wd", "from", "days"], advice: ["kind", "n", "text", "at", "wds", "days"], tests: [] };
+  function saveEdit(k, old, nu) {
+    const d = today(), eq = f => JSON.stringify(old[f] ?? null) === JSON.stringify(nu[f] ?? null);
+    if (old.added >= d || SAME[k].every(eq)) { upsert(k, { ...old, ...nu, id: old.id, added: old.added }); return; }
+    const id = newId(), item = { ...nu, id, added: d, ...(k === "advice" ? { from: old.from || old.added } : {}) };
+    // today's ticks move to the new item's habits
+    const st = app.getState(), done = st.days[d];
+    const moved = done && done.some(h => h.startsWith("dr-" + old.id));
+    if (moved) st.days[d] = done.map(h => h.startsWith("dr-" + old.id) ? "dr-" + id + h.slice(3 + old.id.length) : h);
+    remove(k, old.id); upsert(k, item);
+    if (moved) app.save({ day: d });
   }
   const close = () => { sheet.hidden = true; sheet.innerHTML = ""; };
   sheet.addEventListener("change", e => {
@@ -339,6 +368,8 @@
     e.preventDefault();
     const f = e.target, kind = f.dataset.kind, val = id => document.getElementById(id).value.trim(), d = today();
     const vis = document.getElementById("drFromVis") ? val("drFromVis") || null : null;
+    const eid = document.getElementById("drEditId") ? val("drEditId") : "", key3 = { med: "meds", adv: "advice", test: "tests" }[kind];
+    const old = eid ? (D()[key3] || []).find(x => x.id === eid) : null;
     if (kind === "visit") {
       const date = val("drVDate"); if (!date) { app.toast(T("Add the date")); return; }
       const id = val("drVId") || newId(), old = visitById(id) || {};
@@ -348,8 +379,9 @@
       const name = val("drName"), days = val("drDays"), from = val("drFrom") || d, pat = val("drPat");
       if (!name) { app.toast(T("Add the medicine name")); return; }
       if (days && !(Number(days) >= 1 && Number(days) <= 365)) { app.toast(T("Days: 1 to 365, or leave it empty")); return; }
-      upsert("meds", { id: newId(), name, str: val("drStr"), pat, food: val("drFood"), wd: pat === "week" ? Number(val("drWd")) : null, from, days: days ? Number(days) : null, added: d, visit: vis });
-      app.toast(T("Medicine added. It shows on Today."));
+      const m = { name, str: val("drStr"), pat, food: val("drFood"), wd: pat === "week" ? Number(val("drWd")) : null, from, days: days ? Number(days) : null, visit: vis };
+      if (old) { saveEdit("meds", old, m); app.toast(T("Saved")); }
+      else { upsert("meds", { ...m, id: newId(), added: d }); app.toast(T("Medicine added. It shows on Today.")); }
     } else if (kind === "adv") {
       const k = f.querySelector("input[name=drAdv]:checked").value, item = { id: newId(), kind: k, added: d, visit: vis };
       if (k === "walk") { const n = Number(val("drMin")); if (!(n >= 5 && n <= 120)) { app.toast(T("Minutes: 5 to 120")); return; } item.n = Math.round(n); }
@@ -364,27 +396,33 @@
       if (ad && !(Number(ad) >= 1 && Number(ad) <= 365)) { app.toast(T("Days: 1 to 365, or leave it empty")); return; }
       if (ad) item.days = Number(ad);
       // one of each kind: a new one replaces the old
-      (D().advice || []).filter(a => k !== "custom" && a.kind === k && advOn(a, d)).forEach(a => remove("advice", a.id));
-      upsert("advice", item);
-      app.toast(T("Advice added. Your plan follows it from today."));
+      (D().advice || []).filter(a => k !== "custom" && a.kind === k && advOn(a, d) && (!old || a.id !== old.id)).forEach(a => remove("advice", a.id));
+      if (old) { const { id, added, ...nu } = item; saveEdit("advice", old, nu); app.toast(T("Saved")); }
+      else { upsert("advice", item); app.toast(T("Advice added. Your plan follows it from today.")); }
     } else {
       const key = val("drTest"), name = val("drTestName"), due = val("drDue");
       if (!key && !name) { app.toast(T("Add the test name")); return; }
       if (!due) { app.toast(T("Add the date")); return; }
-      upsert("tests", { id: newId(), key: key || null, name: key ? "" : name, due, added: d, visit: vis });
-      app.toast(T("Test added"));
+      const t = { key: key || null, name: key ? "" : name, due, visit: vis };
+      if (old) { saveEdit("tests", old, t); app.toast(T("Saved")); }
+      else { upsert("tests", { ...t, id: newId(), added: d }); app.toast(T("Test added")); }
     }
     close();
   });
 
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-dr],[data-dr-ask],[data-dr-del],[data-dr-keep],[data-dr-done],[data-dr-open],[data-dr-asked],[data-dr-edit],[data-dr-sum]");
+    const b = e.target.closest("[data-dr],[data-dr-ask],[data-dr-del],[data-dr-keep],[data-dr-done],[data-dr-open],[data-dr-asked],[data-dr-edit],[data-dr-sum],[data-dr-ed]");
     if (!b || b.closest("#drSheet")) return;
     if (b.dataset.drOpen !== undefined) { open(); return; }
     if (b.dataset.drAsked) { // "Did a doctor ask for these tests?" after an upload
       const [ans, id] = b.dataset.drAsked.split(":");
       put("asked", [...new Set([...(D().asked || []), id])]);
       if (ans === "yes") { open(); form("visit", { report: id }); }
+      return;
+    }
+    if (b.dataset.drEd) {
+      const [k, id] = b.dataset.drEd.split(":"), x = (D()[k] || []).find(x => x.id === id);
+      if (x) form({ meds: "med", advice: "adv", tests: "test" }[k], { item: x });
       return;
     }
     if (b.dataset.drEdit) { form("visit", { id: b.dataset.drEdit }); return; }

@@ -818,5 +818,11 @@ I18N.load({
   "Reports the doctor looked at": "डॉक्टर ने कौन सी रिपोर्ट देखीं",
   "Check-up, sugar, thyroid": "जैसे चेक-अप, शुगर, थायरॉइड",
   "No reports uploaded yet.": "अभी कोई रिपोर्ट अपलोड नहीं हुई।",
-  "Visit saved. It shows on Today 3 days before.": "विज़िट सेव हो गई। यह 3 दिन पहले से आज की स्क्रीन पर दिखेगी।"
+  "Visit saved. It shows on Today 3 days before.": "विज़िट सेव हो गई। यह 3 दिन पहले से आज की स्क्रीन पर दिखेगी।",
+  // 3.10: edit medicines, advice and tests
+  "Edit medicine": "दवा बदलें",
+  "Edit advice": "सलाह बदलें",
+  "Edit test": "टेस्ट बदलें",
+  "Saved": "सेव हो गया",
+  "A change counts from today. Past days keep what you had.": "बदलाव आज से लागू होगा। पिछले दिन जैसे थे वैसे ही रहेंगे।"
 });

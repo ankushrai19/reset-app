@@ -90,6 +90,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); }); await grab("doctor: results overview");
   await p.evaluate(() => { const d = document.createElement("div"); d.innerHTML = ResetDoctor.askHTML("sample-id"); document.getElementById("hBody").prepend(d); }); await grab("doctor: asked after upload");
   await p.evaluate(() => ResetDoctor.open()); await grab("doctor: screen");
+  for (const k of ["meds", "advice", "tests"]) { await p.evaluate(k => document.querySelector(`[data-dr-ed^="${k}:"]`).click(), k); await grab("doctor: edit " + k); await p.evaluate(() => document.querySelector('#drSheet [data-dr="close"]').click()); }
   await p.evaluate(() => document.querySelector('[data-dr="addvisit"]').click()); await grab("doctor: visit form");
   await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); document.querySelector("[data-dr-edit]").click(); }); await grab("doctor: edit visit");
   await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); document.querySelector('[data-dr-ask^="visits:"]').click(); }); await grab("doctor: remove visit");
