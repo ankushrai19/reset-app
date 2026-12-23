@@ -1,0 +1,38 @@
+# Runs every test suite on each push and pull request, with made-up sample data.
+# A failing case turns the check red and GitHub emails the owner. The test register from this run
+# (tests.html, tests/register.xlsx) is attached to the run as "test-register".
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and openpyxl
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          pip install openpyxl
+      - name: Run all tests and build the register
+        run: node tests/run-all.js
+      - name: Keep the register from this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-register
+          path: |
+            tests.html
+            tests/register.xlsx
+            tests/results.json

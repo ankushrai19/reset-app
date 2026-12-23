@@ -1,0 +1,2224 @@
+{
+ "cases": [
+  {
+   "id": "ASK-001",
+   "suite": "search-check",
+   "name": "\"what is my vitamin results\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-002",
+   "suite": "search-check",
+   "name": "\"vitamin d\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-003",
+   "suite": "search-check",
+   "name": "\"what is my b12\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-004",
+   "suite": "search-check",
+   "name": "\"what is Heamoglobin range\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-005",
+   "suite": "search-check",
+   "name": "\"hemoglobin\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-006",
+   "suite": "search-check",
+   "name": "\"do i have Thyroid\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-007",
+   "suite": "search-check",
+   "name": "\"do i have thyriod problem\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-008",
+   "suite": "search-check",
+   "name": "\"am I diabetic\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-009",
+   "suite": "search-check",
+   "name": "\"my suger level\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-010",
+   "suite": "search-check",
+   "name": "\"cholestrol\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-011",
+   "suite": "search-check",
+   "name": "\"how is my liver\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-012",
+   "suite": "search-check",
+   "name": "\"kidny\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-013",
+   "suite": "search-check",
+   "name": "\"do i have anemia\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-014",
+   "suite": "search-check",
+   "name": "\"bones\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-015",
+   "suite": "search-check",
+   "name": "\"sgpt\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-016",
+   "suite": "search-check",
+   "name": "\"good cholesterol\"",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-017",
+   "suite": "search-check",
+   "name": "\"क्या मुझे थायरॉइड की समस्या है?\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-018",
+   "suite": "search-check",
+   "name": "\"मेरे विटामिन के नतीजे?\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-019",
+   "suite": "search-check",
+   "name": "\"हीमोग्लोबिन की सीमा\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-020",
+   "suite": "search-check",
+   "name": "\"विटामिन डी की कमी\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-021",
+   "suite": "search-check",
+   "name": "\"vitamin ki kami hai kya\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-022",
+   "suite": "search-check",
+   "name": "\"thyroid hai kya\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-023",
+   "suite": "search-check",
+   "name": "\"sugar kitni hai\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-024",
+   "suite": "search-check",
+   "name": "\"khoon ki kami\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-025",
+   "suite": "search-check",
+   "name": "\"कोलेस्ट्रॉल\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-026",
+   "suite": "search-check",
+   "name": "\"लिवर कैसा है\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-027",
+   "suite": "search-check",
+   "name": "\"किडनी\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-028",
+   "suite": "search-check",
+   "name": "\"haddi\"",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-029",
+   "suite": "search-check",
+   "name": "thyroid not tested: suggests a TSH test",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-030",
+   "suite": "search-check",
+   "name": "'do i have' adds the can't-diagnose note",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-031",
+   "suite": "search-check",
+   "name": "lipid tests grouped into one 'Lipid profile'",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-032",
+   "suite": "search-check",
+   "name": "vitamin D low says below the healthy range",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-033",
+   "suite": "search-check",
+   "name": "HbA1c 5.9 says prediabetes range",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-034",
+   "suite": "search-check",
+   "name": "no reports: vitamin D suggests a test",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-035",
+   "suite": "search-check",
+   "name": "'what does my report say' gives an overview",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-036",
+   "suite": "search-check",
+   "name": "'which tests' lists tests not done",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-037",
+   "suite": "search-check",
+   "name": "untracked test is answered honestly",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-038",
+   "suite": "search-check",
+   "name": "Free T4 also shows the thyroid answer",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-039",
+   "suite": "search-check",
+   "name": "medicine question gets the doctor note",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-040",
+   "suite": "search-check",
+   "name": "nonsense gets the try-these message",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-041",
+   "suite": "search-check",
+   "name": "Hindi 'do I have' adds the can't-diagnose note",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-042",
+   "suite": "search-check",
+   "name": "Hinglish 'kami hai kya' adds the note",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-043",
+   "suite": "search-check",
+   "name": "Hindi medicine question gets the doctor note",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-044",
+   "suite": "search-check",
+   "name": "Hindi 'what does my report say' gives an overview",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-045",
+   "suite": "search-check",
+   "name": "Hindi 'which tests' lists tests not done",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "ASK-046",
+   "suite": "search-check",
+   "name": "ordinary words are not corrected",
+   "added": "2.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-001",
+   "suite": "doctor-check",
+   "name": "+ opens the Doctor visit screen",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-002",
+   "suite": "doctor-check",
+   "name": "1-0-1 after food: after breakfast and after dinner",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-003",
+   "suite": "doctor-check",
+   "name": "medicines are always focus habits",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-004",
+   "suite": "doctor-check",
+   "name": "prescribed medicine replaces 'Supplements as prescribed'",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-005",
+   "suite": "doctor-check",
+   "name": "listed with how often and end date",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-006",
+   "suite": "doctor-check",
+   "name": "5-day course ends after day 5",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-007",
+   "suite": "doctor-check",
+   "name": "past days keep their plan (no medicine yesterday)",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-008",
+   "suite": "doctor-check",
+   "name": "weekly medicine only on its day (Sunday)",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-009",
+   "suite": "doctor-check",
+   "name": "SOS medicine is not a daily habit",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-010",
+   "suite": "doctor-check",
+   "name": "10-day course: in phase 1 and 2 (days 1 to 13), not 3 and 4",
+   "added": "3.7",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-011",
+   "suite": "doctor-check",
+   "name": "ongoing medicine: in every phase",
+   "added": "3.7",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-012",
+   "suite": "doctor-check",
+   "name": "Plan hides 'Supplements as prescribed' while medicines run",
+   "added": "3.7",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-013",
+   "suite": "doctor-check",
+   "name": "phase line shows meal times and end date",
+   "added": "3.7",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-014",
+   "suite": "doctor-check",
+   "name": "calendar file: course doses until its last day",
+   "added": "3.7",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-015",
+   "suite": "doctor-check",
+   "name": "calendar file: weekly medicine on its weekday",
+   "added": "3.7",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-016",
+   "suite": "doctor-check",
+   "name": "walk advice sets the walk minutes",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-017",
+   "suite": "doctor-check",
+   "name": "Plan shows the doctor card and the changed walk",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-018",
+   "suite": "doctor-check",
+   "name": "'No exercise for now' removes walk and strength",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-019",
+   "suite": "doctor-check",
+   "name": "... from today only",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-020",
+   "suite": "doctor-check",
+   "name": "salt, protein and own advice show as habits",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-021",
+   "suite": "doctor-check",
+   "name": "removed advice ends (walk back)",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-022",
+   "suite": "doctor-check",
+   "name": "Trends name for a doctor habit",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-023",
+   "suite": "doctor-check",
+   "name": "'No exercise' for 3 days: no walk today and day 3, walk back on day 4",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-024",
+   "suite": "doctor-check",
+   "name": "advice shows its end date",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-025",
+   "suite": "doctor-check",
+   "name": "own advice only on the chosen days (Mon, Wed, Fri)",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-026",
+   "suite": "doctor-check",
+   "name": "food advice replaces the app's own habit (oil, alcohol, vegetables)",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-027",
+   "suite": "doctor-check",
+   "name": "foods to avoid and to eat show as habits",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-028",
+   "suite": "doctor-check",
+   "name": "Results shows 'Your doctor says' with the food advice",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-029",
+   "suite": "doctor-check",
+   "name": "Plan: 'No exercise for now' with its end date in this phase",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-030",
+   "suite": "doctor-check",
+   "name": "calendar file: own advice on its days, food advice included",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-031",
+   "suite": "doctor-check",
+   "name": "Today shows a test due within a week",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-032",
+   "suite": "doctor-check",
+   "name": "uploading a report with the test ticks it off",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-033",
+   "suite": "doctor-check",
+   "name": "Plan: each test in the phase its due date falls in",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-034",
+   "suite": "doctor-check",
+   "name": "calendar file: tests on their due date with alarms; walk at the doctor's minutes",
+   "added": "3.8",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-035",
+   "suite": "doctor-check",
+   "name": "after an upload the app asks if a doctor asked for the tests",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-036",
+   "suite": "doctor-check",
+   "name": "'Yes' opens the visit form with the new report ticked; asked once",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-037",
+   "suite": "doctor-check",
+   "name": "new visit ticks the reports since the visit before it",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-038",
+   "suite": "doctor-check",
+   "name": "a new medicine is linked to the latest visit by default",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-039",
+   "suite": "doctor-check",
+   "name": "visit card: reports looked at, prescribed, tests asked",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-040",
+   "suite": "doctor-check",
+   "name": "the earlier visit keeps its own report",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-041",
+   "suite": "doctor-check",
+   "name": "visit shows the test done in the follow-up report",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-042",
+   "suite": "doctor-check",
+   "name": "report links: 'Seen at the visit' and 'Follow-up to the visit'",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-043",
+   "suite": "doctor-check",
+   "name": "report summary shows which visit it follows up",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-044",
+   "suite": "doctor-check",
+   "name": "Results → Tests: each report shows its visit",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-045",
+   "suite": "doctor-check",
+   "name": "visit in 2 days shows on Today with the reports to take",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-046",
+   "suite": "doctor-check",
+   "name": "older saved next visit still shows",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-047",
+   "suite": "doctor-check",
+   "name": "editing it turns it into a visit record",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-048",
+   "suite": "doctor-check",
+   "name": "Edit opens the medicine form filled in",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-049",
+   "suite": "doctor-check",
+   "name": "dose change: old one ends yesterday, new one from today, same course end and visit",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-050",
+   "suite": "doctor-check",
+   "name": "past days keep 1-0-1, today follows 1-0-0",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-051",
+   "suite": "doctor-check",
+   "name": "today's tick moves to the edited medicine",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-052",
+   "suite": "doctor-check",
+   "name": "medicine name or visit fixed in place (added today: no new item)",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-053",
+   "suite": "doctor-check",
+   "name": "Edit opens the advice form filled in",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-054",
+   "suite": "doctor-check",
+   "name": "advice time change: today 18:30, past days 7:00, still ends on day 20",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-055",
+   "suite": "doctor-check",
+   "name": "test due date changed in place",
+   "added": "3.10",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-056",
+   "suite": "doctor-check",
+   "name": "sync: medicines from both phones, newer edit wins",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-057",
+   "suite": "doctor-check",
+   "name": "sync: newer visit wins; asked from both",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-058",
+   "suite": "doctor-check",
+   "name": "sync: visit records from both phones, newer edit wins",
+   "added": "3.9",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "DOC-059",
+   "suite": "doctor-check",
+   "name": "no page errors",
+   "added": "3.6",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "HIN-001",
+   "suite": "i18n-check",
+   "name": "every English phrase has one Hindi meaning",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "HIN-002",
+   "suite": "i18n-check",
+   "name": "no English left on any screen",
+   "added": "3.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "HIN-003",
+   "suite": "i18n-check",
+   "name": "switching back to English restores everything",
+   "added": "3.1",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "HIN-004",
+   "suite": "i18n-check",
+   "name": "no page errors",
+   "added": "3.1",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-001",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: none",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-002",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: manyProblems",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-003",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: onlyLowVitD",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-004",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: onlyHighSugar",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-005",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: allNormal",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-006",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: anaemia",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-007",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: history",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-008",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: addedMidway",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "PLN-009",
+   "suite": "plan-sync-check",
+   "name": "no page errors",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-001",
+   "suite": "rules-check",
+   "name": "name: Haemoglobin",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-002",
+   "suite": "rules-check",
+   "name": "name: Hemoglobin (Hb)",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-003",
+   "suite": "rules-check",
+   "name": "name: Mean Corpuscular Hemoglobin (MCH)",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-004",
+   "suite": "rules-check",
+   "name": "name: MCHC",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-005",
+   "suite": "rules-check",
+   "name": "name: HbA1c",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-006",
+   "suite": "rules-check",
+   "name": "name: Hb A1c",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-007",
+   "suite": "rules-check",
+   "name": "name: Glycated Hemoglobin",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-008",
+   "suite": "rules-check",
+   "name": "name: Fasting Blood Sugar",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-009",
+   "suite": "rules-check",
+   "name": "name: Glucose, Fasting",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-010",
+   "suite": "rules-check",
+   "name": "name: Glucose (Random)",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-011",
+   "suite": "rules-check",
+   "name": "name: HDL Cholesterol",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-012",
+   "suite": "rules-check",
+   "name": "name: Non-HDL Cholesterol",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-013",
+   "suite": "rules-check",
+   "name": "name: VLDL Cholesterol",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-014",
+   "suite": "rules-check",
+   "name": "name: LDL Cholesterol Direct",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-015",
+   "suite": "rules-check",
+   "name": "name: Cholesterol, Total",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-016",
+   "suite": "rules-check",
+   "name": "name: HDL/LDL ratio",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-017",
+   "suite": "rules-check",
+   "name": "name: Iron, Serum",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-018",
+   "suite": "rules-check",
+   "name": "name: Total Iron Binding Capacity (TIBC)",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-019",
+   "suite": "rules-check",
+   "name": "name: Transferrin Saturation",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-020",
+   "suite": "rules-check",
+   "name": "name: Serum Ferritin",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-021",
+   "suite": "rules-check",
+   "name": "name: Calcium, Total",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-022",
+   "suite": "rules-check",
+   "name": "name: Ionized Calcium",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-023",
+   "suite": "rules-check",
+   "name": "name: Creatinine, Serum",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-024",
+   "suite": "rules-check",
+   "name": "name: Urine Creatinine",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-025",
+   "suite": "rules-check",
+   "name": "name: Creatinine clearance",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-026",
+   "suite": "rules-check",
+   "name": "name: Microalbumin/Creatinine",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-027",
+   "suite": "rules-check",
+   "name": "name: 25-OH Vitamin D (Total)",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-028",
+   "suite": "rules-check",
+   "name": "name: 1,25-Dihydroxy Vitamin D",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-029",
+   "suite": "rules-check",
+   "name": "name: Vitamin B12",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-030",
+   "suite": "rules-check",
+   "name": "name: Holo-transcobalamin",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-031",
+   "suite": "rules-check",
+   "name": "name: SGPT/ALT",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-032",
+   "suite": "rules-check",
+   "name": "name: ALT (SGPT)",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-033",
+   "suite": "rules-check",
+   "name": "name: SGOT/SGPT",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-034",
+   "suite": "rules-check",
+   "name": "name: AST/ALT Ratio",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-035",
+   "suite": "rules-check",
+   "name": "name: hs-CRP",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-036",
+   "suite": "rules-check",
+   "name": "name: TSH - Ultrasensitive",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-037",
+   "suite": "rules-check",
+   "name": "name: Free T4",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-038",
+   "suite": "rules-check",
+   "name": "name: eGFR",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-039",
+   "suite": "rules-check",
+   "name": "duplicate test in one report",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-040",
+   "suite": "rules-check",
+   "name": "high sugar, day 2",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-041",
+   "suite": "rules-check",
+   "name": "high sugar, day 5",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-042",
+   "suite": "rules-check",
+   "name": "high sugar, day 7",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-043",
+   "suite": "rules-check",
+   "name": "sugar normal, day 7",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-044",
+   "suite": "rules-check",
+   "name": "HDL 45, woman, no lab range: low",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-045",
+   "suite": "rules-check",
+   "name": "HDL 45, man, no lab range: ok",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-046",
+   "suite": "rules-check",
+   "name": "HDL 45, sex not set: ok",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-047",
+   "suite": "rules-check",
+   "name": "Haemoglobin 12.5, woman: ok",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-048",
+   "suite": "rules-check",
+   "name": "Haemoglobin 12.5, man: low",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "RUL-049",
+   "suite": "rules-check",
+   "name": "Haemoglobin 12.5, woman, lab range 13: low (lab wins)",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-001",
+   "suite": "safety-check",
+   "name": "no report, day 1: focus is walk, water, sleep",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-002",
+   "suite": "safety-check",
+   "name": "ring counts focus habits (0/3)",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-003",
+   "suite": "safety-check",
+   "name": "other habits are listed as optional",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-004",
+   "suite": "safety-check",
+   "name": "2 of 3 focus habits = 67% (optional ones don't count)",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-005",
+   "suite": "safety-check",
+   "name": "all 3 focus habits = 100%",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-006",
+   "suite": "safety-check",
+   "name": "days before focus scoring keep the old rule (all habits)",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-007",
+   "suite": "safety-check",
+   "name": "with report problems: 3 to 5 focus habits, report-linked first",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-008",
+   "suite": "safety-check",
+   "name": "pregnancy: only gentle basics (water, walk, sleep)",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-009",
+   "suite": "safety-check",
+   "name": "pregnancy: note on Today, Results and Plan",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-010",
+   "suite": "safety-check",
+   "name": "pregnancy answer is ignored unless sex is female",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-011",
+   "suite": "safety-check",
+   "name": "diabetes medicines: doctor note with low-sugar signs",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-012",
+   "suite": "safety-check",
+   "name": "'I've talked to my doctor' hides the note",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-013",
+   "suite": "safety-check",
+   "name": "HbA1c 7.1 without medicines: 'see your doctor' note",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-014",
+   "suite": "safety-check",
+   "name": "HbA1c 6.0 (prediabetes): no diabetes note",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-015",
+   "suite": "safety-check",
+   "name": "age 16: 'made for adults' note",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-016",
+   "suite": "safety-check",
+   "name": "low eGFR: protein habit becomes 'as your doctor advises'",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-017",
+   "suite": "safety-check",
+   "name": "low eGFR: Plan shows the same",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-018",
+   "suite": "safety-check",
+   "name": "normal eGFR: protein habit unchanged",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-019",
+   "suite": "safety-check",
+   "name": "week 1 under 60%: offer to repeat it on day 2 of week 2",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-020",
+   "suite": "safety-check",
+   "name": "after repeat: today is plan day 2 again",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-021",
+   "suite": "safety-check",
+   "name": "after repeat: past days keep their numbers (1, 4, 7)",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-022",
+   "suite": "safety-check",
+   "name": "after repeat: plan is one week longer (91 days)",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-023",
+   "suite": "safety-check",
+   "name": "after repeat: offer is gone",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-024",
+   "suite": "safety-check",
+   "name": "good week: no offer",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-025",
+   "suite": "safety-check",
+   "name": "no offer after the first 3 days of a week",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-026",
+   "suite": "safety-check",
+   "name": "weight and waist saved, profile weight updated",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-027",
+   "suite": "safety-check",
+   "name": "Trends: weight and waist graph with change and target",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-028",
+   "suite": "safety-check",
+   "name": "impossible weight is rejected",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-029",
+   "suite": "safety-check",
+   "name": "ticking the weekly weigh-in asks for the numbers",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-030",
+   "suite": "safety-check",
+   "name": "calendar file: one event with a reminder per habit",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-031",
+   "suite": "safety-check",
+   "name": "calendar file: weekday habits weekly, ends with the phase",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-032",
+   "suite": "safety-check",
+   "name": "every habit has a source (supplements: your prescription)",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-033",
+   "suite": "safety-check",
+   "name": "every test has a source page, all links https",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-034",
+   "suite": "safety-check",
+   "name": "Plan shows a source line under every habit",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-035",
+   "suite": "safety-check",
+   "name": "result panel shows its sources (haemoglobin: MedlinePlus + WHO)",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-036",
+   "suite": "safety-check",
+   "name": "Settings lists all sources and the disclaimer",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-037",
+   "suite": "safety-check",
+   "name": "body map: 7 organ pins, illustration note, colours follow results",
+   "added": "3.5",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-038",
+   "suite": "safety-check",
+   "name": "body map tour: stops, doctor questions, no medicine advice",
+   "added": "3.5",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-039",
+   "suite": "safety-check",
+   "name": "first open: notice is shown, Continue waits for the tick",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-040",
+   "suite": "safety-check",
+   "name": "after agreeing: notice closes and is remembered",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-041",
+   "suite": "safety-check",
+   "name": "next open: notice not shown again",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-042",
+   "suite": "safety-check",
+   "name": "Settings can show the notice again",
+   "added": "3.4",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-043",
+   "suite": "safety-check",
+   "name": "3D body: loads, 7 labels, credit and illustration note",
+   "added": "3.5",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-044",
+   "suite": "safety-check",
+   "name": "3D body: label colours follow results (high, low, ok, not tested)",
+   "added": "3.5",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-045",
+   "suite": "safety-check",
+   "name": "3D body: tapping a label shows that system's results",
+   "added": "3.5",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-046",
+   "suite": "safety-check",
+   "name": "3D body: shown in the tour, back on the card after closing",
+   "added": "3.5",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-047",
+   "suite": "safety-check",
+   "name": "no WebGL: the drawing is shown instead (7 pins)",
+   "added": "3.5",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "SAF-048",
+   "suite": "safety-check",
+   "name": "no page errors",
+   "added": "3.3",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "STP-001",
+   "suite": "steps-check",
+   "name": "walking 2 steps/s",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "STP-002",
+   "suite": "steps-check",
+   "name": "brisk 2.4 steps/s",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "STP-003",
+   "suite": "steps-check",
+   "name": "slow 1.5 steps/s",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "STP-004",
+   "suite": "steps-check",
+   "name": "sitting",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  },
+  {
+   "id": "STP-005",
+   "suite": "steps-check",
+   "name": "single bump",
+   "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.10"
+  }
+ ],
+ "history": [
+  {
+   "version": "3.10",
+   "date": "2026-12-23",
+   "commit": "8828514",
+   "pass": 220,
+   "fail": 0,
+   "added": [
+    "DOC-048",
+    "DOC-049",
+    "DOC-050",
+    "DOC-051",
+    "DOC-052",
+    "DOC-053",
+    "DOC-054",
+    "DOC-055"
+   ],
+   "removed": []
+  }
+ ]
+}

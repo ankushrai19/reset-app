@@ -13,6 +13,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
 { const src = fs.readFileSync(path.join(__dirname, "..", "i18n-hi.js"), "utf8"), seen = {};
   for (const m of src.matchAll(/"((?:[^"\\]|\\.)*)":\s*"((?:[^"\\]|\\.)*)"/g)) (seen[m[1]] = seen[m[1]] || new Set()).add(m[2]);
   const clash = Object.entries(seen).filter(([, s]) => s.size > 1);
+  require("./log")(!clash.length, "every English phrase has one Hindi meaning", clash.slice(0, 5).map(c => c[0]).join("; "));
   console.log(clash.length ? "FAIL same English, different Hindi: " + clash.map(([e, s]) => e + " → " + [...s].join(" | ")).join("; ") : "PASS every English phrase has one Hindi meaning");
   if (clash.length) process.exitCode = 1; }
 (async () => {
@@ -138,10 +139,12 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   content.forEach(s => left.set(s, "health content"));
   let fail = 0;
   for (const [s, where] of left) { fail++; console.log("FAIL untranslated (" + where + "): " + s); }
+  require("./log")(!left.size, "no English left on any screen", [...left].slice(0, 5).map(([s, w]) => w + ": " + s).join("; "));
   if (!left.size) console.log("PASS no English left on any screen");
   await p.evaluate(() => I18N.setLang("en")); await p.waitForTimeout(100);
   const hiLeft = await p.evaluate(() => { const o = []; for (const v of ["today", "health", "progress", "trends", "plan", "settings"]) { show(v); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/[ऀ-ॿ]/.test(n.nodeValue) && !n.parentElement.closest("[translate='no'],script")) o.push(n.nodeValue.trim()); } return [...new Set(o)]; });
+  require("./log")(!hiLeft.length, "switching back to English restores everything", hiLeft.slice(0, 5).join("; "));
   if (hiLeft.length) { fail++; console.log("FAIL Hindi left after switching back:", hiLeft.slice(0, 10)); } else console.log("PASS switching back to English restores everything");
-  console.log("page errors:", errs.length ? errs : "none");
+  require("./log")(!errs.length, "no page errors", JSON.stringify(errs)); console.log("page errors:", errs.length ? errs : "none");
   await b.close(); process.exit(fail || errs.length || process.exitCode ? 1 : 0);
 })();

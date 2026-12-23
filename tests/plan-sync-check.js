@@ -41,8 +41,8 @@ const URL = process.env.URL || "http://localhost:8790/";
       }
       state.start = start0; view = TODAY; render(); return { plan, screen, past };
     }, rows);
-    const ok = !r.plan && !r.screen && !r.past; if (!ok) fail++;
+    const ok = !r.plan && !r.screen && !r.past; if (!ok) fail++; require("./log")(ok, "Plan, Today and past days agree: " + name, JSON.stringify(r));
     console.log((ok ? "PASS " : "FAIL ") + name.padEnd(14), "plan≠today days:", r.plan, "screen≠today days:", r.screen, "past days changed:", r.past);
   }
-  console.log("page errors:", errs.length ? errs : "none"); await b.close(); process.exit(fail || errs.length ? 1 : 0);
+  require("./log")(!errs.length, "no page errors", JSON.stringify(errs)); console.log("page errors:", errs.length ? errs : "none"); await b.close(); process.exit(fail || errs.length ? 1 : 0);
 })();

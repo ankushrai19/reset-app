@@ -10,7 +10,7 @@ const URL = process.env.URL || "http://localhost:8790/";
   await p.goto(URL); await p.waitForTimeout(400);
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
   let fail = 0;
-  const check = (label, ok, info) => { if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + label.padEnd(62), ok ? "" : JSON.stringify(info)); };
+  const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label, JSON.stringify(info)); console.log((ok ? "PASS " : "FAIL ") + label.padEnd(62), ok ? "" : JSON.stringify(info)); };
   const reset = (o = {}) => p.evaluate(o => {
     state = shape({ start: add(TODAY, o.start || -30), reports: o.reports || [], profile: {}, plan: { focusFrom: add(TODAY, -100), doctor: o.doctor } });
     view = TODAY; persist(); render(); show("today");

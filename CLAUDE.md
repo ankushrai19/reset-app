@@ -15,6 +15,8 @@ A habit app that turns a blood report into a 12-week daily routine that starts e
 
 ## Checks to run before every release
 
+`node tests/run-all.js` runs all of them (starts the server itself) and builds the test register. GitHub Actions (`.github/workflows/tests.yml`) runs the same on every push; the run must be green before a release. The suites one by one:
+
 ```
 node tests/rules-check.js                         # report name matching, chai taper
 node tests/search-check.js                        # Health tab search: everyday questions, misspellings, missing tests
@@ -25,21 +27,22 @@ node tests/safety-check.js                        # safety notes, focus habits, 
 node tests/doctor-check.js                        # Doctor visit: medicines, advice, tests asked for, visit, sync merge
 node tests/i18n-check.js                          # Hindi (also: one Hindi meaning per English phrase): no English left on any screen (incl. panels, summary, upload, Ask, Trends); switching back is clean
 ```
-All use made-up data and must print only PASS. Also take light and dark screenshots of anything you changed.
+All use made-up data and must print only PASS. A new check goes through the suite's `check()` (which calls `tests/log.js`) so it appears in the register; write its label as a plain sentence the owner can read. Also take light and dark screenshots of anything you changed.
 
 ## Releasing (do all of these every time)
 
 1. Bump `APP_VERSION` in `index.html` (Plan → Settings shows it).
 2. Bump `CACHE` in `sw.js` (`reset-vNN`), and add any new file to its `FILES` list.
-3. Add the version to `RELEASES.md` (newest first, plain language, a few lines). Keep screenshots out of the repo.
-4. Commit and push to `main`. Commit trailer:
+3. Run `node tests/run-all.js --release` (after the version bump): records the run in the test register (`tests/cases.json`, `tests.html`, `tests/register.xlsx`; new cases get this version, missing ones are marked removed). Commit those three files.
+4. Add the version to `RELEASES.md` (newest first, plain language, a few lines). Keep screenshots out of the repo.
+5. Commit and push to `main`. Commit trailer:
    ```
    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
    ```
-5. Confirm GitHub Pages published **this** commit:
+6. Confirm GitHub Pages published **this** commit:
    `gh api "repos/ankushrai19/reset-app/actions/runs?per_page=3"`, then find the run whose `head_sha` matches HEAD with `conclusion: success`.
    **Known quirk:** Pages sometimes skips a push (the newest run shows the previous sha). If so, push an empty commit (`git commit --allow-empty -m "Trigger Pages rebuild for version X"`) and check again.
-6. The service worker fetches app files with `cache: "no-cache"` and reloads once when a new version takes over, so users get updates on next open.
+7. The service worker fetches app files with `cache: "no-cache"` and reloads once when a new version takes over, so users get updates on next open.
 
 The GitHub API through this environment can't create repos or change Pages settings; the owner does those in the browser.
 
@@ -63,6 +66,7 @@ The GitHub API through this environment can't create repos or change Pages setti
 | `pdftext.js` | Reads PDF text on the device with pdf.js and keeps only pages with results (cuts AI tokens). |
 | `firebase.js` | Bundled Firebase SDK (app, auth, firestore) built with esbuild from `firebase@11`. Rebuild only if needed. |
 | `vendor/` | pdf.js 4.10.38 (`pdf.min.mjs`, `pdf.worker.min.mjs`); `fonts/` Inter and Space Grotesk (Latin) and Noto Sans Devanagari (Hindi), variable, OFL, self-hosted so the app works offline and makes no Google font requests. `three/`: Three.js 0.170.0 (MIT) with OrbitControls, GLTFLoader, BufferGeometryUtils, meshopt decoder (imports rewritten to relative paths). `anatomy/body.glb`: BodyParts3D (CC BY-SA 2.1 JP, credit required, see `LICENSE.txt`), about 450 KB, rebuilt with `tools/build-anatomy.py`. |
+| `tests.html`, `tests/register.xlsx`, `tests/cases.json` | Test register: every test case with an ID, area, version added / removed and last status. Page at `/reset-app/tests.html` (not cached by the service worker). Built by `tools/test-register.py`, called from `tests/run-all.js`. |
 | `RELEASES.md` | Release notes for every version, newest first. |
 | `sw.js` | Service worker: offline cache, network-first for app files. |
 

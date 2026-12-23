@@ -3,7 +3,8 @@ global.window = {};
 require("../rules.js");
 const R = window.ResetRules;
 let fail = 0;
-const check = (label, got, want) => { const ok = got === want; if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + label.padEnd(40), ok ? "" : `got ${got}, want ${want}`); };
+const log = require("./log");
+const check = (label, got, want) => { const ok = got === want; if (!ok) fail++; log(ok, label, `got ${got}, want ${want}`); console.log((ok ? "PASS " : "FAIL ") + label.padEnd(40), ok ? "" : `got ${got}, want ${want}`); };
 
 // names on real lab reports -> tracked marker (null = a different test we don't track)
 const NAMES = {

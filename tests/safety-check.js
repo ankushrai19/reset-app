@@ -8,7 +8,7 @@ const URL = process.env.URL || "http://localhost:8790/";
   await p.goto(URL); await p.waitForTimeout(400);
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
   let fail = 0;
-  const check = (label, ok, info) => { if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + label.padEnd(60), ok ? "" : JSON.stringify(info)); };
+  const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label, JSON.stringify(info)); console.log((ok ? "PASS " : "FAIL ") + label.padEnd(60), ok ? "" : JSON.stringify(info)); };
   // fresh start each scenario: day 1 = start, no reports, no profile
   const reset = (o = {}) => p.evaluate(o => {
     state = shape({ start: o.start ? add(TODAY, o.start) : TODAY, reports: o.reports || [], profile: o.profile || {}, plan: { focusFrom: o.focusFrom ? add(TODAY, o.focusFrom) : add(TODAY, -100) } });
@@ -199,6 +199,6 @@ const URL = process.env.URL || "http://localhost:8790/";
     await b3.close();
   }
 
-  console.log("page errors:", errs.length ? errs : "none");
+  require("./log")(!errs.length, "no page errors", JSON.stringify(errs)); console.log("page errors:", errs.length ? errs : "none");
   await b.close(); process.exit(fail || errs.length ? 1 : 0);
 })();

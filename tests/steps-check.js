@@ -5,7 +5,7 @@ require("../steps.js"); const S = window.ResetSteps;
 async function sim(label, fn, expect, secs = 10, hz = 60) {
   await S.start(0);
   for (let i = 0; i < secs * hz; i++) { const t = (i * 1000) / hz; listeners.devicemotion({ timeStamp: t, accelerationIncludingGravity: { x: 0.3, y: fn(t / 1000), z: 1.2 } }); }
-  const n = S.stop(), ok = Math.abs(n - expect) <= 2; console.log((ok ? "PASS " : "FAIL ") + label.padEnd(30), "steps", n, "expected ~" + expect); return ok;
+  const n = S.stop(), ok = Math.abs(n - expect) <= 2; require("./log")(ok, label, `steps ${n}, expected about ${expect}`); console.log((ok ? "PASS " : "FAIL ") + label.padEnd(30), "steps", n, "expected ~" + expect); return ok;
 }
 (async () => {
   const noise = () => (Math.random() - 0.5) * 0.6; let ok = true;

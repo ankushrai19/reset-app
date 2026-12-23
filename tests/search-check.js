@@ -4,7 +4,8 @@ require("../rules.js");
 require("../search.js");
 const R = window.ResetRules, S = window.ResetSearch;
 let fail = 0;
-const check = (label, ok, info) => { if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + label.padEnd(52), ok ? "" : JSON.stringify(info)); };
+const log = require("./log");
+const check = (label, ok, info) => { if (!ok) fail++; log(ok, label, JSON.stringify(info)); console.log((ok ? "PASS " : "FAIL ") + label.padEnd(52), ok ? "" : JSON.stringify(info)); };
 const rep = (date, rows) => ({ id: date, date, lab: "T", tests: rows.map(([n, v, lo, hi]) => ({ key: R.keyFor(n), name: n, value: v, low: lo, high: hi })) });
 const reports = [
   rep("2026-08-01", [["Vitamin D", 11, 30, 100], ["HbA1c", 6.2, null, 5.7], ["Haemoglobin", 14.1, 13, 17]]),
