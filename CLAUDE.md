@@ -13,6 +13,16 @@ A habit app that turns a blood report into a 12-week daily routine that starts e
 - Never put the owner's real health results in the repo. The repo is public. Use made-up sample values in code and tests.
 - Explain changes to the owner in plain language, step by step. He prefers brief questions and thorough answers, and wants to approve direction before big changes.
 
+## Work as QA (owner's standing rule, Dec 2026)
+
+Always act as the app's tester, not only its builder:
+- **Before building:** list the test cases for the change, including edge cases (past days, a change made today, two phones, Hindi, narrow screens, empty data, removed items) and what must not change. For a big change, show the owner this list with the plan.
+- **While building:** write the checks with the code, as plain sentences the owner can read; each goes into the register.
+- **After every change, not just at release:** run `node tests/run-all.js`, check light and dark, Pixel 7 and Galaxy S8, English and Hindi, no page errors, no sideways scroll, and look at the screenshots.
+- **Look for regressions:** re-test the features the change touches, not only the new one.
+- **Report honestly:** say what was tested and what wasn't, and name any bug found, including old ones and my own mistakes. Never call something done or ask for a release while a case fails.
+- **Not covered by automated tests** (check by hand or say so): real Google sign-in and Firestore sync between two phones (only the merge is tested), the service worker update on a real phone, calendar files opening in Samsung Calendar, the 3D body on a real phone's GPU, motion sensors on a real walk, sharing and read aloud.
+
 ## Checks to run before every release
 
 `node tests/run-all.js` runs all of them (starts the server itself) and builds the test register. GitHub Actions (`.github/workflows/tests.yml`) runs the same on every push; the run must be green before a release. The suites one by one:
