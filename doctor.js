@@ -1,0 +1,314 @@
+// ResetDoctor (3.6): what your doctor said. Medicines, advice, tests the doctor asked for, next visit.
+// Saved in state.plan.doctor = { meds:[], advice:[], tests:[], visit:{date, note, upd}, asked:[report ids] }.
+// Nothing is ever deleted: "removed" (a date) ends an item from that day on, so past days keep the plan they had
+// and two phones can merge by id (sync.js). An item counts from the day it was added, never earlier.
+// The doctor's word wins over the app's own plan. The app never suggests or changes a medicine or dose.
+(function () {
+  const app = window.resetApp;
+  const T = s => (window.I18N ? I18N.t(s) : s);
+  const today = () => TODAY;
+  const loc = () => (window.I18N && I18N.loc) || undefined;
+  const fmtD = (d, year) => parse(d).toLocaleDateString(loc(), year ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" });
+  const wdName = i => new Date(2026, 0, 4 + i).toLocaleDateString(loc(), { weekday: "long" });
+  const hhmm = t => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const D = () => app.getState().plan.doctor || {};
+  const on = (x, d) => (x.added || "") <= d && (!x.removed || x.removed > d);
+
+  // ---------- medicines ----------
+  // How often, with the shorthand written on Indian prescriptions. Slots: m breakfast, a lunch, n dinner, hs bedtime.
+  const PAT = [
+    ["100", "Once a day, morning (1-0-0, OD)", ["m"]],
+    ["001", "Once a day, night (0-0-1)", ["n"]],
+    ["010", "Once a day, afternoon (0-1-0)", ["a"]],
+    ["101", "Twice a day (1-0-1, BD)", ["m", "n"]],
+    ["110", "Morning and afternoon (1-1-0)", ["m", "a"]],
+    ["011", "Afternoon and night (0-1-1)", ["a", "n"]],
+    ["111", "Three times a day (1-1-1, TDS)", ["m", "a", "n"]],
+    ["hs", "At bedtime (HS)", ["hs"]],
+    ["week", "Once a week", ["m"]],
+    ["sos", "Only when needed (SOS)", []]];
+  const SLOTS = Object.fromEntries(PAT.map(p => [p[0], p[2]]));
+  const PATNAME = Object.fromEntries(PAT.map(p => [p[0], p[1]]));
+  const MEAL = { m: ["breakfast", "8:15"], a: ["lunch", "13:00"], n: ["dinner", "20:30"] };
+  const FOOD = [["after", "After food"], ["before", "Before food"], ["any", "With food or as written"]];
+  function slotAt(s, food) { if (s === "hs") return "22:30"; return hhmm(mins(MEAL[s][1]) + (food === "before" ? -30 : food === "after" ? 15 : 0)); }
+  function slotText(s, food) {
+    if (s === "hs") return "At bedtime";
+    const meal = MEAL[s][0];
+    return (food === "before" ? "Before " : food === "after" ? "After " : "With ") + meal;
+  }
+  const medEnd = m => (m.days ? add(m.from, m.days) : null); // first day it is no longer taken
+  // a course runs from its start (or the day it was added, if later) until it ends or is stopped
+  const medRuns = (m, d) => on(m, d) && m.from <= d && (!medEnd(m) || d < medEnd(m));
+  const medToday = (m, d) => medRuns(m, d) && m.pat !== "sos" && (m.pat !== "week" || parse(d).getDay() === m.wd);
+  const medLabel = m => m.name + (m.str ? " " + m.str : "");
+  function medHabits(d) {
+    return (D().meds || []).filter(m => medToday(m, d)).flatMap(m => SLOTS[m.pat].map(s => ({
+      id: "dr-" + m.id + "-" + s, at: slotAt(s, m.food), t: medLabel(m), w: slotText(s, m.food), dr: "med", med: m.id })));
+  }
+
+  // ---------- advice ----------
+  const ADV = [
+    ["salt", "Less salt"],
+    ["sugar", "No added sugar"],
+    ["protein", "Protein only as much as your doctor says"],
+    ["walk", "Walk a set number of minutes a day"],
+    ["rest", "No exercise for now"],
+    ["custom", "Something else"]];
+  const ADVNAME = Object.fromEntries(ADV);
+  const advLabel = a => a.kind === "walk" ? T(`Walk ${a.n} minutes a day`) : a.kind === "custom" ? a.text : T(ADVNAME[a.kind]);
+  // The doctor's advice changes the day's habits. Runs after the report rules and before the weekday filter.
+  function advice(list, d) {
+    let out = [...list];
+    const adv = (D().advice || []).filter(a => on(a, d)), has = k => adv.find(a => a.kind === k);
+    if (has("rest")) out = out.filter(h => h.id !== "walk" && h.id !== "strength");
+    else if (has("walk")) {
+      const n = has("walk").n, i = out.findIndex(h => h.id === "walk");
+      const h = { ...(i >= 0 ? out[i] : { id: "walk", at: "18:00" }), min: n, t: `${n}-min walk, as your doctor advised`, w: "", dr: "adv" };
+      if (i >= 0) out[i] = h; else out.push(h);
+    }
+    if (has("protein")) out = out.map(h => h.id === "protein" ? { ...h, t: "Protein as your doctor advises", w: "", dr: "adv" } : h);
+    if (has("sugar")) {
+      out = out.map(h => h.id === "chai" ? { ...h, t: "Chai without sugar", w: "", dr: "adv" } : h);
+      out.push({ id: "dr-sugar", at: "13:00", t: "No added sugar, as your doctor advised", w: "", dr: "adv" });
+    }
+    if (has("salt")) out.push({ id: "dr-salt", at: "13:00", t: "Less salt, as your doctor advised", w: "", dr: "adv" });
+    adv.filter(a => a.kind === "custom").forEach(a => out.push({ id: "dr-" + a.id, at: a.at || "9:00", t: a.text, w: "", dr: "adv" }));
+    return out;
+  }
+  function apply(list, d) {
+    let out = advice(list, d);
+    // prescribed medicines take the place of the general "Supplements as prescribed"
+    if ((D().meds || []).some(m => medRuns(m, d))) out = out.filter(h => h.id !== "meds");
+    return out.concat(medHabits(d));
+  }
+
+  // ---------- tests the doctor asked for ----------
+  // done when a report saved on or after the day it was added has that test (or ticked by hand for other tests)
+  function testDone(t) {
+    if (t.done) return t.done;
+    if (!t.key) return null;
+    const r = (app.getState().reports || []).filter(r => (r.added || r.date) >= t.added && r.tests.some(x => x.key === t.key))
+      .sort((a, b) => (a.added || a.date) < (b.added || b.date) ? -1 : 1)[0];
+    return r ? (r.added || r.date) : null;
+  }
+  const testName = t => (t.key && window.ResetRules ? T(ResetRules.CATALOG[t.key].name) : t.name);
+  const openTests = () => (D().tests || []).filter(t => on(t, today()) && !testDone(t));
+
+  // ---------- saving ----------
+  function put(k, v) {
+    const st = app.getState();
+    st.plan = { ...st.plan, doctor: { ...(st.plan.doctor || {}), [k]: v } };
+    app.save({ plan: true }); app.render(); render();
+  }
+  const upsert = (k, item) => put(k, [...(D()[k] || []).filter(x => x.id !== item.id), { ...item, upd: Date.now() }]);
+  function remove(k, id) {
+    const x = (D()[k] || []).find(x => x.id === id); if (!x) return;
+    // kept with an end date (not deleted), so past days keep it and another phone's copy can't bring it back
+    upsert(k, { ...x, removed: today() });
+  }
+
+  // ---------- the Doctor visit screen ----------
+  let confirm = null;
+  const rowBtns = (k, id) => confirm === k + id
+    ? `<button class="btn" type="button" data-dr-keep>Keep</button><button class="btn danger" type="button" data-dr-del="${k}:${id}">Remove</button>`
+    : `<button class="btn" type="button" data-dr-ask="${k}:${id}">Remove</button>`;
+  function medLine(m) {
+    const parts = [T(PATNAME[m.pat]) + (m.pat === "week" ? " (" + wdName(m.wd) + ")" : "")];
+    if (m.pat !== "sos" && m.pat !== "hs") parts.push(T(FOOD.find(f => f[0] === m.food)[1]));
+    const end = medEnd(m);
+    parts.push(end ? T(`Until ${fmtD(add(end, -1))}`) : T("Until your doctor stops it"));
+    if (m.from > today()) parts.push(T(`Starts ${fmtD(m.from)}`));
+    return parts.join(" · ");
+  }
+  function render() {
+    const el = document.getElementById("drBody"); if (!el) return;
+    const d = today(), dd = D();
+    const meds = (dd.meds || []).filter(m => on(m, d) && (!medEnd(m) || d < medEnd(m)));
+    const done = (dd.meds || []).filter(m => on(m, d) && medEnd(m) && d >= medEnd(m) && diff(medEnd(m), d) <= 30);
+    const adv = (dd.advice || []).filter(a => on(a, d));
+    const tests = (dd.tests || []).filter(t => on(t, d)).sort((a, b) => a.due < b.due ? -1 : 1);
+    const v = dd.visit && dd.visit.date ? dd.visit : null;
+    el.innerHTML = `
+      <p class="note">Add what your doctor told you. Your plan follows your doctor's advice over the app's own. The app never suggests or changes medicines or doses.</p>
+      <div class="card drcard"><h3>Next visit</h3>
+        <div class="fields"><label class="f" for="drVisit">Date<input type="date" id="drVisit" value="${v ? v.date : ""}"></label>
+        <label class="f" for="drVisitNote">Note (optional)<input type="text" id="drVisitNote" maxlength="80" value="${v && v.note ? esc(v.note) : ""}"></label></div>
+        <div class="row"><button class="btn" type="button" data-dr="visit">Save</button>${v ? `<button class="btn" type="button" data-dr="novisit">Clear</button>` : ""}</div>
+        ${v && v.date >= d ? `<p class="note"><b>${esc(visitWhen(v.date))}.</b> <span>${esc(T("Take your latest results and your questions."))}</span></p>` : ""}</div>
+      <div class="card drcard"><h3>Medicines</h3>
+        ${meds.length ? meds.map(m => `<div class="rep"><div><b>${esc(medLabel(m))}</b><div class="note">${esc(medLine(m))}</div></div><div class="row">${rowBtns("meds", m.id)}</div></div>`).join("") : `<p class="note">No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.</p>`}
+        ${done.length ? `<p class="note"><b>${esc(T("Finished:"))}</b> <span translate="no">${done.map(m => esc(medLabel(m))).join(", ")}</span></p>` : ""}
+        <button class="btn primary" type="button" data-dr="addmed">Add a medicine</button></div>
+      <div class="card drcard"><h3>Your doctor's advice</h3>
+        ${adv.length ? adv.map(a => `<div class="rep"><div><b>${esc(advLabel(a))}</b>${a.kind === "custom" && a.at ? `<div class="note">${esc(fmt(a.at))}</div>` : ""}</div><div class="row">${rowBtns("advice", a.id)}</div></div>`).join("") : `<p class="note">No advice added. Advice changes your daily habits, for example less salt, or no exercise for now.</p>`}
+        <button class="btn primary" type="button" data-dr="addadv">Add advice</button></div>
+      <div class="card drcard"><h3>Tests your doctor asked for</h3>
+        ${tests.length ? tests.map(t => `<div class="rep"><div><b>${esc(testName(t))}</b><div class="note">${esc(testState(t))}</div></div><div class="row">${!t.key && !testDone(t) ? `<button class="btn" type="button" data-dr-done="${t.id}">Done</button>` : ""}${rowBtns("tests", t.id)}</div></div>`).join("") : `<p class="note">No tests added. When you upload a report with these tests, they are ticked off by themselves.</p>`}
+        <button class="btn primary" type="button" data-dr="addtest">Add a test</button></div>`;
+  }
+  function visitWhen(date) {
+    const n = diff(today(), date);
+    return n === 0 ? T("Doctor visit today") : n === 1 ? T("Doctor visit tomorrow") : T(`Doctor visit in ${n} days`);
+  }
+  function testState(t) {
+    const dn = testDone(t);
+    if (dn) return T(`Done on ${fmtD(dn)}`);
+    return t.due < today() ? T(`Was due ${fmtD(t.due)}`) : T(`Due by ${fmtD(t.due)}`);
+  }
+
+  // ---------- forms (one slide-up sheet) ----------
+  const sheet = document.createElement("div");
+  sheet.className = "addsheet"; sheet.id = "drSheet"; sheet.hidden = true;
+  document.body.appendChild(sheet);
+  const opt = (v, label, sel) => `<option value="${v}"${sel ? " selected" : ""}>${esc(T(label))}</option>`;
+  function form(kind) {
+    const d = today(), wd = parse(d).getDay();
+    let title = "", body = "";
+    if (kind === "med") {
+      title = "Add a medicine";
+      body = `<p class="note">Copy it exactly as written on your prescription. If anything is unclear, ask your doctor or pharmacist.</p>
+        <label class="f" for="drName">Medicine name<input type="text" id="drName" maxlength="60" required autocomplete="off"></label>
+        <label class="f" for="drStr">Strength (optional)<input type="text" id="drStr" maxlength="30" placeholder="500 mg, 60,000 IU" autocomplete="off"></label>
+        <label class="f" for="drPat">How often<select id="drPat">${PAT.map((p, i) => opt(p[0], p[1], i === 0)).join("")}</select></label>
+        <label class="f" for="drWd" id="drWdBox" hidden>Day of the week<select id="drWd">${[0, 1, 2, 3, 4, 5, 6].map(i => `<option value="${i}"${i === wd ? " selected" : ""}>${esc(wdName(i))}</option>`).join("")}</select></label>
+        <label class="f" for="drFood" id="drFoodBox">Food<select id="drFood">${FOOD.map((f, i) => opt(f[0], f[1], i === 0)).join("")}</select></label>
+        <div class="fields"><label class="f" for="drFrom">Start date<input type="date" id="drFrom" value="${d}"></label>
+        <label class="f" for="drDays">For how many days<input type="number" inputmode="numeric" id="drDays" min="1" max="365" placeholder="${esc(T("Until stopped"))}"></label></div>
+        <p class="note">Leave days empty if your doctor said to keep taking it.</p>`;
+    } else if (kind === "adv") {
+      title = "Add advice";
+      body = `<div class="drpick" role="radiogroup" aria-label="${esc(T("Advice"))}">${ADV.map((a, i) => `<label class="drrad"><input type="radio" name="drAdv" value="${a[0]}"${i === 0 ? " checked" : ""}><span>${esc(T(a[1]))}</span></label>`).join("")}</div>
+        <label class="f" for="drMin" id="drMinBox" hidden>Minutes a day<input type="number" inputmode="numeric" id="drMin" min="5" max="120" value="30"></label>
+        <div id="drCustomBox" hidden class="drcol"><label class="f" for="drText">What your doctor said<input type="text" id="drText" maxlength="70" autocomplete="off"></label>
+        <label class="f" for="drAt">Time to remind you<input type="time" id="drAt" value="09:00"></label></div>
+        <p class="note">Your doctor's advice replaces the app's own habit where they overlap.</p>`;
+    } else {
+      title = "Add a test";
+      const R = window.ResetRules, keys = R ? Object.keys(R.CATALOG).sort((a, b) => T(R.CATALOG[a].name).localeCompare(T(R.CATALOG[b].name))) : [];
+      body = `<label class="f" for="drTest">Test<select id="drTest">${keys.map(k => `<option value="${k}">${esc(T(R.CATALOG[k].name))}</option>`).join("")}<option value="">${esc(T("Another test"))}</option></select></label>
+        <label class="f" for="drTestName" id="drTestNameBox" hidden>Test name<input type="text" id="drTestName" maxlength="50" autocomplete="off"></label>
+        <label class="f" for="drDue">Due by<input type="date" id="drDue" value="${add(d, 28)}" min="${d}"></label>`;
+    }
+    sheet.innerHTML = `<div class="backdrop" data-dr="close"></div><form class="addpanel drform" data-kind="${kind}" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+      <div class="top"><h2 id="drTitle">${esc(T(title))}</h2><button class="iconbtn" type="button" data-dr="close" aria-label="${esc(T("Close"))}">×</button></div>
+      ${body}<div class="row"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-dr="close">Cancel</button></div></form>`;
+    sheet.hidden = false;
+    const first = sheet.querySelector("input:not([type=radio]),select"); if (first) first.focus();
+  }
+  const close = () => { sheet.hidden = true; sheet.innerHTML = ""; };
+  sheet.addEventListener("change", e => {
+    if (e.target.id === "drPat") { const p = e.target.value; document.getElementById("drWdBox").hidden = p !== "week"; document.getElementById("drFoodBox").hidden = p === "sos" || p === "hs"; }
+    if (e.target.name === "drAdv") { const k = e.target.value; document.getElementById("drMinBox").hidden = k !== "walk"; document.getElementById("drCustomBox").hidden = k !== "custom"; }
+    if (e.target.id === "drTest") document.getElementById("drTestNameBox").hidden = e.target.value !== "";
+  });
+  sheet.addEventListener("click", e => { if (e.target.closest("[data-dr='close']")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) close(); });
+  sheet.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, kind = f.dataset.kind, val = id => document.getElementById(id).value.trim(), d = today();
+    if (kind === "med") {
+      const name = val("drName"), days = val("drDays"), from = val("drFrom") || d, pat = val("drPat");
+      if (!name) { app.toast(T("Add the medicine name")); return; }
+      if (days && !(Number(days) >= 1 && Number(days) <= 365)) { app.toast(T("Days: 1 to 365, or leave it empty")); return; }
+      upsert("meds", { id: newId(), name, str: val("drStr"), pat, food: val("drFood"), wd: pat === "week" ? Number(val("drWd")) : null, from, days: days ? Number(days) : null, added: d });
+      app.toast(T("Medicine added. It shows on Today."));
+    } else if (kind === "adv") {
+      const k = f.querySelector("input[name=drAdv]:checked").value, item = { id: newId(), kind: k, added: d };
+      if (k === "walk") { const n = Number(val("drMin")); if (!(n >= 5 && n <= 120)) { app.toast(T("Minutes: 5 to 120")); return; } item.n = Math.round(n); }
+      if (k === "custom") { item.text = val("drText"); item.at = val("drAt").replace(/^0(\d)/, "$1") || "9:00"; if (!item.text) { app.toast(T("Write what your doctor said")); return; } }
+      // one of each kind: a new one replaces the old
+      (D().advice || []).filter(a => k !== "custom" && a.kind === k && on(a, d)).forEach(a => remove("advice", a.id));
+      upsert("advice", item);
+      app.toast(T("Advice added. Your plan follows it from today."));
+    } else {
+      const key = val("drTest"), name = val("drTestName"), due = val("drDue");
+      if (!key && !name) { app.toast(T("Add the test name")); return; }
+      if (!due) { app.toast(T("Add the date")); return; }
+      upsert("tests", { id: newId(), key: key || null, name: key ? "" : name, due, added: d });
+      app.toast(T("Test added"));
+    }
+    close();
+  });
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-dr],[data-dr-ask],[data-dr-del],[data-dr-keep],[data-dr-done],[data-dr-open],[data-dr-asked]");
+    if (!b || b.closest("#drSheet")) return;
+    if (b.dataset.drOpen !== undefined) { open(); return; }
+    if (b.dataset.drAsked) { // "Did a doctor ask for these tests?" after an upload
+      const [ans, id] = b.dataset.drAsked.split(":");
+      put("asked", [...new Set([...(D().asked || []), id])]);
+      if (ans === "yes") open();
+      return;
+    }
+    if (b.dataset.drAsk) { confirm = b.dataset.drAsk.replace(":", ""); render(); return; }
+    if (b.dataset.drKeep !== undefined) { confirm = null; render(); return; }
+    if (b.dataset.drDel) { const [k, id] = b.dataset.drDel.split(":"); confirm = null; remove(k, id); return; }
+    if (b.dataset.drDone) { const t = (D().tests || []).find(x => x.id === b.dataset.drDone); if (t) upsert("tests", { ...t, done: today() }); return; }
+    const a = b.dataset.dr;
+    if (a === "addmed") form("med");
+    else if (a === "addadv") form("adv");
+    else if (a === "addtest") form("test");
+    else if (a === "visit") {
+      const date = document.getElementById("drVisit").value, note = document.getElementById("drVisitNote").value.trim();
+      if (!date) { app.toast(T("Add the date")); return; }
+      put("visit", { date, note, upd: Date.now() }); app.toast(T("Visit saved"));
+    } else if (a === "novisit") put("visit", { date: "", note: "", upd: Date.now() });
+  });
+
+  function open() { confirm = null; render(); app.show("doctor"); }
+
+  // ---------- cards used on other screens ----------
+  // Today: the visit in the next 3 days, and tests the doctor asked for that are due within a week
+  function todayHTML() {
+    const d = today(), v = D().visit, parts = [];
+    const soon = v && v.date && v.date >= d && diff(d, v.date) <= 3;
+    if (soon) parts.push(`<h3>${esc(visitWhen(v.date))}</h3>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}`);
+    const due = openTests().filter(t => diff(d, t.due) <= 7);
+    if (due.length) parts.push(`<p><span class="note">${esc(T("Tests your doctor asked for"))}:</span><br>${due.map(t => `<b>${esc(testName(t))}</b> <span class="note">${esc(testState(t))}</span>`).join("<br>")}</p>`);
+    if (!parts.length) return "";
+    const q = soon && window.BodyMap && (app.getState().reports || []).length;
+    return `<div class="card drtoday"><span class="eyebrow">${esc(T("Your doctor"))}</span>${parts.join("")}
+      <div class="row">${q ? `<button class="btn" type="button" data-dr-q>${esc(T("Questions for your doctor"))}</button>` : ""}<button class="btn" type="button" data-dr-open>${esc(T("Doctor visit"))}</button></div></div>`;
+  }
+  // Results → Tests: the doctor's list comes before the app's own schedule
+  function testsHTML() {
+    const t = (D().tests || []).filter(x => on(x, today())).sort((a, b) => a.due < b.due ? -1 : 1);
+    if (!t.length) return `<button type="button" class="planline" data-dr-open>${esc(T("Did your doctor ask for tests? Add them in Doctor visit."))}</button>`;
+    return `<div class="sect"><h2 class="h3">${esc(T("Tests your doctor asked for"))}</h2><div class="card" style="padding:2px 14px">
+      ${t.map(x => `<div class="rep"><div><b>${esc(testName(x))}</b><div class="note">${esc(testState(x))}</div></div></div>`).join("")}
+      <p class="note" style="padding:8px 0">${esc(T("Your doctor's dates come first. The dates below are general guidance."))}</p></div></div>`;
+  }
+  // Results, right after an upload
+  function askHTML(reportId) {
+    if (!reportId || (D().asked || []).includes(reportId)) return "";
+    return `<div class="card drask"><b>${esc(T("Did a doctor ask for these tests?"))}</b><span class="note">${esc(T("Add what your doctor said: medicines, advice and the next tests. Your plan follows it."))}</span>
+      <div class="row"><button class="btn primary" type="button" data-dr-asked="yes:${esc(reportId)}">${esc(T("Yes, add it"))}</button><button class="btn" type="button" data-dr-asked="no:${esc(reportId)}">${esc(T("No, my own tests"))}</button></div></div>`;
+  }
+  // Plan: what the doctor said, above the phases
+  function planHTML() {
+    const d = today(), dd = D();
+    const meds = (dd.meds || []).filter(m => on(m, d) && (!medEnd(m) || d < medEnd(m))), adv = (dd.advice || []).filter(a => on(a, d));
+    if (!meds.length && !adv.length) return "";
+    return `<div class="card ph"><span class="eyebrow">${esc(T("From your doctor"))}</span><h3>${esc(T("Your doctor's advice comes first"))}</h3>
+      ${meds.length ? `<p class="note"><b>${esc(T("Medicines:"))}</b> ${meds.map(m => esc(medLabel(m)) + " (" + esc(medLine(m)) + ")").join("; ")}.</p>` : ""}
+      ${adv.length ? `<p class="note"><b>${esc(T("Advice:"))}</b> ${adv.map(a => esc(advLabel(a))).join("; ")}.</p>` : ""}
+      <button type="button" class="linkbtn" data-dr-open>${esc(T("Open Doctor visit"))}</button></div>`;
+  }
+  document.addEventListener("click", e => { if (e.target.closest("[data-dr-q]") && window.BodyMap) BodyMap.open(true); });
+
+  // a name for a doctor habit id, for Trends
+  function name(id) {
+    if (id === "dr-salt") return T("Less salt");
+    if (id === "dr-sugar") return T("No added sugar");
+    const dd = D(), m = (dd.meds || []).find(m => id.startsWith("dr-" + m.id + "-"));
+    if (m) return medLabel(m);
+    const a = (dd.advice || []).find(a => id === "dr-" + a.id);
+    return a ? a.text : "";
+  }
+
+  window.addEventListener("langchange", () => { render(); if (!sheet.hidden) close(); });
+
+  window.ResetDoctor = { name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
+})();

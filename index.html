@@ -531,6 +531,20 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .list.opt .item .t{font-weight:500}
 .addgrid button:last-child:nth-child(odd){grid-column:1/-1;min-height:84px}
 .mk.focus{background:var(--acc-soft);color:var(--acc-fg)}
+.mk.dr{background:var(--sun-soft);color:var(--ink);margin-left:4px}
+.drcard{display:flex;flex-direction:column;gap:10px}
+.drcard .rep:first-of-type{border-top:0}
+.drcard .btn.primary{align-self:flex-start}
+.drcard input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit}
+.drform{max-height:calc(100dvh - 20px - env(safe-area-inset-bottom,0px));overflow-y:auto}
+.drform input[type=text],.drform input[type=number],.drform input[type=date],.drform input[type=time]{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;min-height:42px}
+.drform select{min-height:42px;color:var(--ink);font:inherit}
+.drcol{display:flex;flex-direction:column;gap:10px}
+.drpick{display:flex;flex-direction:column;gap:6px}
+.drrad{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+.drrad:has(input:checked){border-color:var(--ink);font-weight:700}
+.drtoday{display:flex;flex-direction:column;gap:6px}
+.drask{display:flex;flex-direction:column;gap:8px;border-color:var(--sky)}
 .upcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:20px;border:1.5px dashed var(--acc-fg);background:var(--acc-soft);color:var(--ink)}
 .upcard:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .sfoot{display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px}
@@ -652,6 +666,12 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
         </tbody>
       </table>
     </div>
+  </section>
+
+  <!-- DOCTOR VISIT (doctor.js; opened from +, Results, Plan, Today) -->
+  <section class="view" id="v-doctor" hidden>
+    <div class="top"><button class="iconbtn" id="drBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 style="flex:1">Doctor visit</h1></div>
+    <div id="drBody" class="view" style="gap:12px"></div>
   </section>
 
   <!-- SETTINGS (opened from the profile button) -->
@@ -781,6 +801,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
       <button type="button" data-add="steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="4"/><path d="M9 2h6M9 22h6M12 9v3l2 1"/></svg><b>Watch steps</b><span>Enter today's total</span></button>
       <button type="button" data-add="water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.5 17a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M7.5 9h9"/></svg><b>Glass of water</b><span id="addWater">Add one</span></button>
       <button type="button" data-add="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9.5a4 4 0 0 1 6 0l-2 2.5"/></svg><b>Weight and waist</b><span>Log today's numbers</span></button>
+      <button type="button" data-add="doctor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg><b>Doctor visit</b><span>Medicines, advice, tests</span></button>
       <button type="button" data-add="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><b>Ask</b><span>About your results</span></button>
     </div>
   </div>
@@ -910,8 +931,12 @@ function habits(date){const n=dayN(date),p=phaseOf(n),wd=parse(date).getDay();
   let list=p.habits;
   if(paused())list=list.filter(h=>GENTLE.includes(h.id));
   else if(window.ResetRules)list=ResetRules.apply(list,n,wd,repsOn(date));
+  // what the doctor said (doctor.js) wins over the app's own plan: advice changes habits, medicines are added
+  if(window.ResetDoctor)list=ResetDoctor.apply(list,date);
   list=list.filter(h=>!h.days||h.days.includes(wd)).sort((a,b)=>mins(a.at)-mins(b.at));
-  return{n,p,list,focus:focusIds(list)}}
+  // prescribed medicines always count; the 3 to 5 focus habits are picked from the rest
+  const focus=focusIds(list.filter(h=>!h.med));list.forEach(h=>{if(h.med)focus.add(h.id)});
+  return{n,p,list,focus}}
 // the habits a day is scored on: focus habits from focusFrom on, every habit before that
 function scored(date){const{list,focus}=habits(date);return date>=(state.plan.focusFrom||"9999")?list.filter(h=>focus.has(h.id)):list}
 function score(date){const l=scored(date),d=new Set(state.days[date]||[]);return l.length?l.filter(h=>d.has(h.id)).length/l.length:0}
@@ -924,7 +949,7 @@ function rel(at){const d=mins(at)-nowMin();if(d>=-30&&d<=0)return"now";if(d>0){c
 function greeting(){const h=new Date().getHours();return(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(userName?", "+userName:"")}
 function itemHTML(h,done,isNew,locked,showWhy){const late=!done&&view===TODAY&&mins(h.at)<nowMin()-30;
   return `<li class="item${done?" on":""}${locked?" locked":""}" data-id="${h.id}" role="checkbox" aria-checked="${done}" tabindex="0">
-  <span class="time${late?" late":""}">${fmt(h.at)}</span><span><span class="t">${esc(h.t)}${isNew?'<span class="new">new</span>':""}</span>${showWhy&&h.w?`<span class="w">${esc(h.w)}</span>`:""}${h.pk&&!done?`<span class="mk">${esc(mkName(h.pk))}</span>`:""}${h.maint&&!done?`<span class="mk lite">${h.lite?"lighter for now":"until confirmed"}</span>`:""}</span><span class="box"></span></li>`}
+  <span class="time${late?" late":""}">${fmt(h.at)}</span><span><span class="t">${esc(h.t)}${isNew?'<span class="new">new</span>':""}</span>${showWhy&&h.w?`<span class="w">${esc(h.w)}</span>`:""}${h.pk&&!done?`<span class="mk">${esc(mkName(h.pk))}</span>`:""}${h.dr&&!done?`<span class="mk dr">${h.med?"medicine":"from your doctor"}</span>`:""}${h.maint&&!done?`<span class="mk lite">${h.lite?"lighter for now":"until confirmed"}</span>`:""}</span><span class="box"></span></li>`}
 const mkName=k=>({vitd:"Vitamin D",b12:"B12",hba1c:"Sugar",glucose:"Sugar",hdl:"HDL",tg:"Triglycerides",ldl:"LDL",chol:"Cholesterol",alt:"Liver",ggt:"Liver",ast:"Liver",calcium:"Calcium",phosphorus:"Calcium",hb:"Iron",iron:"Iron",ferritin:"Iron",uric:"Uric acid",egfr:"Kidney",creatinine:"Kidney"})[k]||"Your report";
 function renderToday(){
   const{n,p,list,focus}=habits(view),done=new Set(state.days[view]||[]),future=view>TODAY,isToday=view===TODAY,sc=scored(view);
@@ -943,7 +968,7 @@ function renderToday(){
   document.getElementById("arc").style.opacity=c?1:0;
   document.getElementById("ringTxt").textContent=c+"/"+sc.length;
   document.getElementById("safety").innerHTML=safetyHTML(true);
-  document.getElementById("offer").innerHTML=isToday?offerHTML():"";
+  document.getElementById("offer").innerHTML=isToday?offerHTML()+(window.ResetDoctor?ResetDoctor.todayHTML():""):"";
 
   // Next up (today only)
   const card=document.getElementById("nextCard");
@@ -1019,7 +1044,7 @@ document.getElementById("week").addEventListener("click",e=>{const b=e.target.cl
 // translate text the app builds itself (see i18n.js)
 const T=s=>window.I18N?I18N.t(s):s;
 const SHORT={water:"water",meds:"supplements",sun:"sun",walk:"walk",chai:"chai",sleep:"sleep",protein:"protein",nuts:"nuts",dinner:"early dinner",strength:"strength",plate:"veg plate",nofried:"no fried food",screens:"screens off",weigh:"weigh-in",millet:"millets",b12food:"B12 food",noalcohol:"no alcohol",calcium:"calcium food",ironfood:"iron food"};
-window.resetHabitName=id=>window.I18N?I18N.t(SHORT[id]||id):SHORT[id]||id;
+window.resetHabitName=id=>{const d=id.startsWith("dr-")&&window.ResetDoctor&&ResetDoctor.name(id);if(d)return d;return window.I18N?I18N.t(SHORT[id]||id):SHORT[id]||id};
 const shortName=h=>window.I18N?I18N.t(SHORT[h.id]||h.t):SHORT[h.id]||h.t;
 function streakNow(){const last=Math.min(diff(state.start,TODAY),calLen()-1);let s=0;
   for(let i=last;i>=0;i--){if(score(add(state.start,i))>=.7)s++;else if(i===last)continue;else break}return last<0?0:s}
@@ -1059,6 +1084,7 @@ document.getElementById("retestCard").onclick=()=>{show("health");if(window.Heal
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 document.getElementById("avatarBtn").onclick=()=>show("settings");
 document.getElementById("setBack").onclick=()=>show(lastTab);
+document.getElementById("drBack").onclick=()=>show(lastTab);
 document.getElementById("doneBar").onclick=()=>{showDone=!showDone;renderToday()};
 // daily steps: a total entered from the watch wins; otherwise the sum of walks counted by the app
 function daySteps(d){const man=state.steps&&state.steps[d];const walked=(state.walks||[]).filter(w=>w.date===d).reduce((a,w)=>a+w.steps,0);
@@ -1137,10 +1163,12 @@ function renderPlan(){
     intro=`<div class="card"><h3>This is the general plan</h3><p class="note">Upload a blood report on the Results tab and the plan adapts to your results: habits for problems you have get added and explained, and ones you don't need are left out.</p></div>`;
   }
   if(paused())intro=`<div class="card"><h3>This is the general plan</h3><p class="note">Upload a blood report on the Results tab and the plan adapts to your results: habits for problems you have get added and explained, and ones you don't need are left out.</p></div>`;
-  document.getElementById("phases").innerHTML=safetyHTML(false)+intro+PHASES.map(p=>{
-    const pp=personal?R.phasePlan(p,reps):{list:paused()?p.habits.filter(h=>GENTLE.includes(h.id)):p.habits,removed:[]},fo=focusIds(pp.list);
+  document.getElementById("phases").innerHTML=safetyHTML(false)+(window.ResetDoctor?ResetDoctor.planHTML():"")+intro+PHASES.map(p=>{
+    const pp=personal?R.phasePlan(p,reps):{list:paused()?p.habits.filter(h=>GENTLE.includes(h.id)):p.habits,removed:[]};
+    if(window.ResetDoctor&&p.to>=dayN(TODAY))pp.list=ResetDoctor.advice(pp.list,TODAY);
+    const fo=focusIds(pp.list);
     return `<div class="card ph${p.n===cur?" cur":""}"><span class="eyebrow">Days ${p.from}–${p.to} · ${f(datesOfDay(p.from)[0])} – ${f(datesOfDay(p.to)[1])}${p.n===cur?" · now":""}</span><h3>Phase ${p.n}: ${p.name}</h3><p class="note">${p.goal} <b>Daily step goal: ${p.steps.toLocaleString()}.</b></p>
-    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${srcHTML(x.id)}</li>`).join("")}</ul>
+    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}</ul>
     ${pp.removed.length?`<p class="note">Not needed for you: ${pp.removed.map(h=>esc(window.resetHabitName(h.id))).join(", ")}</p>`:""}</div>`}).join("");
   document.getElementById("start").value=state.start;
   const pf=state.profile||{};PF.forEach(([id,k])=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=pf[k]??""});
@@ -1227,9 +1255,9 @@ document.getElementById("start").addEventListener("change",e=>{if(e.target.value
 
 // Trends lives under the Progress tab; Settings opens from the profile button and goes back to where you were.
 const TAB_OF={today:"today",health:"health",progress:"progress",trends:"progress",plan:"plan"};let lastTab="today";
-function show(v){["today","health","progress","trends","plan","settings"].forEach(x=>{document.getElementById("v-"+x).hidden=x!==v});
+function show(v){["today","health","progress","trends","plan","settings","doctor"].forEach(x=>{document.getElementById("v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs [data-v]").forEach(b=>b.dataset.v===TAB_OF[v]?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  if(v!=="settings")lastTab=v;
+  if(v!=="settings"&&v!=="doctor")lastTab=v;
   if(v==="settings"){document.getElementById("backup").value=JSON.stringify(state);renderTheme();renderCal();renderSources()}window.scrollTo(0,0)}
 document.querySelectorAll("nav.tabs [data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
 
@@ -1242,6 +1270,7 @@ addSheet.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(
   if(a==="upload"){document.getElementById("hUpload").click()}
   else if(a==="ask"){if(window.ResetSearch&&ResetSearch.open)ResetSearch.open()}
   else if(a==="body"){openBody(TODAY)}
+  else if(a==="doctor"){if(window.ResetDoctor)ResetDoctor.open()}
   else if(a==="water"){if(view!==TODAY)view=TODAY;setWater(1);toast(`Water: ${state.water[TODAY]} of ${WATER_GOAL} glasses`)}
   else if(a==="steps"){view=TODAY;show("today");render();const f=document.getElementById("stepsForm");if(f.hidden)document.getElementById("stepsEdit").click()}
   else if(a==="walk"){view=TODAY;show("today");const w=habits(TODAY).list.find(h=>h.id==="walk");
@@ -1294,6 +1323,7 @@ document.getElementById("appVer").textContent="App version "+APP_VERSION;
 <script src="charts.js"></script>
 <script src="summary.js"></script>
 <script src="bodymap.js"></script>
+<script src="doctor.js"></script>
 <script src="health.js"></script>
 <script src="search.js"></script>
 </body>

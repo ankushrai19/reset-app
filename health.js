@@ -171,7 +171,7 @@
     if (draft.sample) report.sample = true;
     const st = app.getState(), before = [...(st.reports || [])];
     st.reports = [...before, report];
-    banner = { date: report.date, ...changesSince(before, st.reports) }; pane = "ov";
+    banner = { date: report.date, id: report.sample ? null : report.id, ...changesSince(before, st.reports) }; pane = "ov";
     app.save({ reports: true }); closeSheet(); app.show("health"); app.render(); window.scrollTo(0, 0);
   }
 
@@ -302,7 +302,7 @@
     const group = (title, ks, openIt) => ks.length ? `<details class="rgroup"${openIt ? " open" : ""}><summary><span class="eyebrow">${title}</span><span class="note">${ks.length}</span></summary><div class="card rlist">${ks.map(k => row(k, L[k])).join("")}</div></details>` : "";
     const rtFull = window.ReportSummary.retestHTML(rt, today, "");
     const ov = `
-      ${bannerHTML()}
+      ${bannerHTML()}${banner && window.ResetDoctor ? ResetDoctor.askHTML(banner.id) : ""}
       <div class="glance">
         <div class="stat"><b class="c-bad">${active.length}</b><span>need attention</span></div>
         <div class="stat"><b class="c-good">${maint.length}</b><span>back in range</span></div>
@@ -317,7 +317,7 @@
       ${planLine}`;
     const all = `<p class="note">Tap a result for what it means, why it happens and what helps.</p>
       ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}`;
-    const tests = `<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
+    const tests = `${window.ResetDoctor ? ResetDoctor.testsHTML() : ""}<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
       <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2><div class="card" style="padding:2px 14px">

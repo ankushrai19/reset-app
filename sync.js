@@ -66,6 +66,13 @@ function merge(local, cloud) {
   const lp = local.plan || {}, cp = cloud.plan || {}, ff = [lp.focusFrom, cp.focusFrom].filter(Boolean).sort()[0];
   const plan = { ...cp, ...lp, repeats: [...new Set([...(cp.repeats || []), ...(lp.repeats || [])])].sort(), asked: [...new Set([...(cp.asked || []), ...(lp.asked || [])])].sort(), ack: { ...(cp.ack || {}), ...(lp.ack || {}) } };
   if (ff) plan.focusFrom = ff;
+  // doctor: medicines, advice and tests merge by id (the newer edit wins); the newer visit wins; reports already asked about from both
+  const ld = lp.doctor, cd = cp.doctor;
+  if (ld || cd) {
+    const a = ld || {}, b = cd || {}, byId = k => { const m = new Map(); for (const x of [...(b[k] || []), ...(a[k] || [])]) { const o = m.get(x.id); if (!o || (x.upd || 0) >= (o.upd || 0)) m.set(x.id, x); } return [...m.values()]; };
+    plan.doctor = { meds: byId("meds"), advice: byId("advice"), tests: byId("tests"), asked: [...new Set([...(b.asked || []), ...(a.asked || [])])],
+      visit: ((a.visit || {}).upd || 0) >= ((b.visit || {}).upd || 0) ? (a.visit || b.visit || null) : b.visit };
+  }
   const body = { ...(cloud.body || {}), ...(local.body || {}) };
   const cloudHasData = Object.values(cloud.days || {}).some(a => a.length);
   return { start: cloudHasData ? cloud.start : (local.start || cloud.start), days, water, reports, steps, walks, profile, plan, body };
