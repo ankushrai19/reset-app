@@ -461,6 +461,306 @@
    "ver": "3.11"
   },
   {
+   "id": "ASK-047",
+   "suite": "search-check",
+   "name": "long question with five topics finds them all",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-048",
+   "suite": "search-check",
+   "name": "Hindi spelling 'ख़ून की कमी' is understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-049",
+   "suite": "search-check",
+   "name": "Hindi spelling 'खून की कमी' is understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-050",
+   "suite": "search-check",
+   "name": "Hindi spelling 'शूगर' is understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-051",
+   "suite": "search-check",
+   "name": "Hindi spelling 'थाइराइड' is understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-052",
+   "suite": "search-check",
+   "name": "Hindi spelling 'कोलेस्ट्राल' is understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-053",
+   "suite": "search-check",
+   "name": "Hindi spelling 'गुर्दा' is understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-054",
+   "suite": "search-check",
+   "name": "Hindi spelling 'जिगर' is understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-055",
+   "suite": "search-check",
+   "name": "dose question gets the doctor note: 'how much d3 should i take'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-056",
+   "suite": "search-check",
+   "name": "dose question gets the doctor note: 'how many units of insulin'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-057",
+   "suite": "search-check",
+   "name": "dose question gets the doctor note: 'can i stop metformin'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-058",
+   "suite": "search-check",
+   "name": "dose question gets the doctor note: 'vitamin d kitni goli lu'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-059",
+   "suite": "search-check",
+   "name": "dose question gets the doctor note: 'dawa band kar du'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-060",
+   "suite": "search-check",
+   "name": "dose question gets the doctor note: 'मेटफॉर्मिन बंद कर दूं'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-061",
+   "suite": "search-check",
+   "name": "not a dose question: 'which tests should i take'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-062",
+   "suite": "search-check",
+   "name": "not a dose question: 'should i take a vitamin d test'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-063",
+   "suite": "search-check",
+   "name": "not a dose question: 'what is my vitamin d'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-064",
+   "suite": "ask-screen-check",
+   "name": "the Results search bar opens Ask with the cursor in the box and example questions",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-065",
+   "suite": "ask-screen-check",
+   "name": "typing 'vitamin d' shows your value 18 and 'Below the healthy range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-066",
+   "suite": "ask-screen-check",
+   "name": "tapping the result opens its details panel",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-067",
+   "suite": "ask-screen-check",
+   "name": "Clear empties the box and the answer",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-068",
+   "suite": "ask-screen-check",
+   "name": "tapping an example question asks it",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-069",
+   "suite": "ask-screen-check",
+   "name": "Back closes Ask and the page scrolls again",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-070",
+   "suite": "ask-screen-check",
+   "name": "the Results search bar opens Ask with the cursor in the box and example questions (Galaxy S8)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-071",
+   "suite": "ask-screen-check",
+   "name": "typing 'vitamin d' shows your value 18 and 'Below the healthy range' (Galaxy S8)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-072",
+   "suite": "ask-screen-check",
+   "name": "tapping the result opens its details panel (Galaxy S8)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-073",
+   "suite": "ask-screen-check",
+   "name": "Clear empties the box and the answer (Galaxy S8)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-074",
+   "suite": "ask-screen-check",
+   "name": "tapping an example question asks it (Galaxy S8)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-075",
+   "suite": "ask-screen-check",
+   "name": "Back closes Ask and the page scrolls again (Galaxy S8)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "ASK-076",
+   "suite": "ask-screen-check",
+   "name": "no page errors",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
    "id": "DOC-001",
    "suite": "doctor-check",
    "name": "+ opens the Doctor visit screen",
@@ -1131,6 +1431,96 @@
    "ver": "3.11"
   },
   {
+   "id": "DOC-068",
+   "suite": "doctor-check",
+   "name": "the new version remembers which one it replaced (so two phones can't both add one)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-069",
+   "suite": "doctor-check",
+   "name": "medicine starting in 3 days: none before, both doses for its 5 days, none after",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-070",
+   "suite": "doctor-check",
+   "name": "medicine starting later: the list shows when it starts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-071",
+   "suite": "doctor-check",
+   "name": "a test not in the app's list has a Done button; ticking it marks it done today",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-072",
+   "suite": "doctor-check",
+   "name": "... and it leaves Today",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-073",
+   "suite": "doctor-check",
+   "name": "'No, my own tests': not asked again, no visit added, no form opened",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-074",
+   "suite": "doctor-check",
+   "name": "deleting a report a visit looked at: the visit stays, with no broken report line",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-075",
+   "suite": "doctor-check",
+   "name": "sync: one medicine changed on two phones the same day: only the newer change counts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "DOC-076",
+   "suite": "doctor-check",
+   "name": "sync: one medicine changed on two phones the same day: only the newer change counts (either phone first)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
    "id": "HIN-001",
    "suite": "i18n-check",
    "name": "every English phrase has one Hindi meaning",
@@ -1255,6 +1645,36 @@
    "suite": "plan-sync-check",
    "name": "no page errors",
    "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "PLN-010",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: twoAddedSameDay",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "PLN-011",
+   "suite": "plan-sync-check",
+   "name": "Plan, Today and past days agree: reportDeleted",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "PLN-012",
+   "suite": "plan-sync-check",
+   "name": "after day 84: Lifestyle habits continue and Today says the plan is complete",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-23",
@@ -1751,6 +2171,96 @@
    "ver": "3.11"
   },
   {
+   "id": "RUL-050",
+   "suite": "rules-check",
+   "name": "name: \"HAEMOGLOBIN  \"",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-051",
+   "suite": "rules-check",
+   "name": "name: \"  vitamin   b12 \"",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-052",
+   "suite": "rules-check",
+   "name": "name: \"S.G.P.T\"",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-053",
+   "suite": "rules-check",
+   "name": "name: \"S.G.O.T.\"",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-054",
+   "suite": "rules-check",
+   "name": "same date: the report saved later counts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-055",
+   "suite": "rules-check",
+   "name": "same date, stored the other way round: same answer",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-056",
+   "suite": "rules-check",
+   "name": "high fasting glucose, day 2",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-057",
+   "suite": "rules-check",
+   "name": "high fasting glucose, day 5",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-058",
+   "suite": "rules-check",
+   "name": "high fasting glucose, day 7",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
    "id": "SAF-001",
    "suite": "safety-check",
    "name": "no report, day 1: focus is walk, water, sleep",
@@ -2231,6 +2741,126 @@
    "ver": "3.11"
   },
   {
+   "id": "SAF-049",
+   "suite": "safety-check",
+   "name": "pregnancy answer turned off: the full plan and report habits come back",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-050",
+   "suite": "safety-check",
+   "name": "fasting glucose 130 without medicines: 'see your doctor' note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-051",
+   "suite": "safety-check",
+   "name": "fasting glucose 118 (prediabetes): no diabetes note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-052",
+   "suite": "safety-check",
+   "name": "age exactly 18: no 'made for adults' note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-053",
+   "suite": "safety-check",
+   "name": "high creatinine with normal eGFR: protein 'as your doctor advises'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-054",
+   "suite": "safety-check",
+   "name": "after 4 repeats no fifth repeat is offered",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-055",
+   "suite": "safety-check",
+   "name": "'Keep going': offer closes, isn't asked again that week, plan unchanged",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-056",
+   "suite": "safety-check",
+   "name": "... and stays closed after the screen redraws",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-057",
+   "suite": "safety-check",
+   "name": "Trends: waist target for women is under 80 cm",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-058",
+   "suite": "safety-check",
+   "name": "'Add to Google Calendar': a link per habit with time, repeat and end date",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-059",
+   "suite": "safety-check",
+   "name": "reduced motion: the body drawing's heartbeat and scan line stop",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "SAF-060",
+   "suite": "safety-check",
+   "name": "reduced motion: the 3D body stands still (it turns without the setting)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
    "id": "STP-001",
    "suite": "steps-check",
    "name": "walking 2 steps/s",
@@ -2275,6 +2905,46 @@
    "suite": "steps-check",
    "name": "single bump",
    "added": "2.2",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "STP-006",
+   "suite": "steps-check",
+   "name": "pocket, 2 steps/s",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "STP-007",
+   "suite": "steps-check",
+   "name": "pocket, slow 1.6 steps/s",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "STP-008",
+   "suite": "steps-check",
+   "name": "car: slow sway and engine buzz",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "STP-009",
+   "suite": "steps-check",
+   "name": "car: a speed bump every 3 s",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-23",

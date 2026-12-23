@@ -27,6 +27,9 @@ jobs:
           pip install openpyxl
       - name: Run all tests and build the register
         run: node tests/run-all.js
+      - name: Check that every source link still opens (a report; websites can be down, so it doesn't fail the run)
+        continue-on-error: true
+        run: python3 tools/check-links.py
       - name: Keep the register from this run
         if: always()
         uses: actions/upload-artifact@v4

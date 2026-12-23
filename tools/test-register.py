@@ -21,6 +21,7 @@ AREAS = {  # suite: (ID prefix, area, what it covers)
     "plan-sync-check": ("PLN", "Plan and Today", "Plan and Today show the same habits; past days keep their plan"),
     "safety-check": ("SAF", "Safety, habits and body map", "Safety notes, focus habits, repeat week, weight, calendar, sources, notice, body map"),
     "doctor-check": ("DOC", "Doctor visit", "Medicines, advice, tests, visits, editing, sync"),
+    "ask-screen-check": ("ASK", "Ask (search)", "The Ask screen: open, type, tap a result, close"),
     "i18n-check": ("HIN", "Hindi", "No English left on any screen; switching back is clean"),
 }
 
@@ -67,6 +68,10 @@ for c in reg["cases"]:
             c["removed"] = ver if RELEASE else "next"
             c["status"] = "Removed"
 reg["cases"] = [c for c in reg["cases"] if not c.get("drop")]
+if RELEASE:  # cases removed since the last release are recorded as removed in this one
+    for c in reg["cases"]:
+        if c.get("removed") == "next":
+            c["removed"] = ver
 reg["cases"].sort(key=lambda c: c["id"])
 
 live = [c for c in reg["cases"] if not c.get("removed")]
@@ -79,7 +84,8 @@ if RELEASE:
         "added": [c["id"] for c in reg["cases"] if c.get("added") == ver],
         "removed": [c["id"] for c in reg["cases"] if c.get("removed") == ver]}]
     reg["history"].sort(key=lambda h: vkey(h["version"]))
-    json.dump(reg, open(reg_path, "w", encoding="utf8"), indent=1, ensure_ascii=False)
+# written on every run, so a new case keeps its ID (its details in tests/details.json are keyed by it)
+json.dump(reg, open(reg_path, "w", encoding="utf8"), indent=1, ensure_ascii=False)
 
 def area(c):
     return AREAS.get(c["suite"], ("", "Other", ""))[1]

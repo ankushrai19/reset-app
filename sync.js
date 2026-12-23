@@ -69,7 +69,10 @@ function merge(local, cloud) {
   // doctor: medicines, advice and tests merge by id (the newer edit wins); the newer visit wins; reports already asked about from both
   const ld = lp.doctor, cd = cp.doctor;
   if (ld || cd) {
-    const a = ld || {}, b = cd || {}, byId = k => { const m = new Map(); for (const x of [...(b[k] || []), ...(a[k] || [])]) { const o = m.get(x.id); if (!o || (x.upd || 0) >= (o.upd || 0)) m.set(x.id, x); } return [...m.values()]; };
+    const a = ld || {}, b = cd || {}, byId = k => { const m = new Map(); for (const x of [...(b[k] || []), ...(a[k] || [])]) { const o = m.get(x.id); if (!o || (x.upd || 0) >= (o.upd || 0)) m.set(x.id, x); } return one([...m.values()]); };
+    // Two phones changed the same item on the same day: the old item's newer copy names the change that counts.
+    // The other change ends the day it began, so it is never shown (and the medicine isn't listed twice).
+    function one(list) { const by = new Map(list.map(x => [x.id, x])); return list.map(x => { const o = x.replaces && by.get(x.replaces); return o && o.replacedBy && o.replacedBy !== x.id && x.removed !== x.added ? { ...x, removed: x.added } : x; }); }
     // fields this version doesn't know (added by a newer version) are kept
     plan.doctor = { ...b, ...a, ...(a.visits || b.visits ? { visits: byId("visits") } : {}), meds: byId("meds"), advice: byId("advice"), tests: byId("tests"), asked: [...new Set([...(b.asked || []), ...(a.asked || [])])],
       visit: ((a.visit || {}).upd || 0) >= ((b.visit || {}).upd || 0) ? (a.visit || b.visit || null) : b.visit };

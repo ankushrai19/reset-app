@@ -44,4 +44,16 @@ check("HDL 45, sex not set: ok", st("hdl", 45, null), "ok");
 check("Haemoglobin 12.5, woman: ok", st("hb", 12.5, "f"), "ok");
 check("Haemoglobin 12.5, man: low", st("hb", 12.5, "m"), "low");
 check("Haemoglobin 12.5, woman, lab range 13: low (lab wins)", st("hb", 12.5, "f", 13), "low");
+// ---- gaps closed (Dec 2026) ----
+// names in capitals, extra spaces, or letters with dots
+for (const [n, k] of Object.entries({ "HAEMOGLOBIN  ": "hb", "  vitamin   b12 ": "b12", "S.G.P.T": "alt", "S.G.O.T.": "ast" })) check(`name: ${JSON.stringify(n)}`, R.keyFor(n), k);
+// two reports with the same test date: the one saved later counts, whatever order they are stored in
+const sameDay = (order) => R.latest(order.map(([id, added, v]) => ({ id, date: "2026-10-01", added, tests: [{ key: "vitd", value: v, low: 30, high: 100 }] }))).vitd.value;
+check("same date: the report saved later counts", sameDay([["b", "2026-10-03", 40], ["a", "2026-10-02", 12]]), 40);
+check("same date, stored the other way round: same answer", sameDay([["a", "2026-10-02", 12], ["b", "2026-10-03", 40]]), 40);
+// chai taper when only fasting glucose is high (HbA1c normal)
+const glu = [{ id: "g", date: "2026-01-01", tests: [{ key: "glucose", value: 130, low: 70, high: 100 }, { key: "hba1c", value: 5.2, low: null, high: 5.7 }] }];
+check("high fasting glucose, day 2", chai(2, glu), "Chai with half the usual sugar");
+check("high fasting glucose, day 5", chai(5, glu), "Chai with a quarter of the usual sugar");
+check("high fasting glucose, day 7", chai(7, glu), "Chai without sugar");
 process.exit(fail ? 1 : 0);

@@ -128,6 +128,9 @@
       keys, topics, others,
       condition: has(/ (have|got|am i|do i|is it|suffer|suffering|problem|problems|disease|issue|issues|deficient|deficiency|diabetic|anaemic|anemic|hai kya|kya mujhe|samasya|bimari|bimaari|kami|है क्या|हैं क्या|क्या मुझे|समस्या|बीमारी|कमी|रोग|तकलीफ) /) || topics.some(t => t.cond && / (diabetes|anaemia|anemia|hypothyroid|hyperthyroid|hypothyroidism|hyperthyroidism) /.test(raw)),
       meds: has(/ (medicine|medicines|medication|tablet|tablets|capsule|capsules|dose|dosage|supplement|supplements|injection|pill|pills|dawa|dawai|davai|goli|दवा|दवाई|गोली|इंजेक्शन|सप्लीमेंट|खुराक|डोज) /),
+      // dose and stop/start questions, even without the word "medicine" ("how much d3 should i take", "can i stop metformin")
+      dose: has(/ how (much|many) .*(take|units?|iu|mg|mcg|drops?|sachets?) | (should|can|shall|do) i (take|stop|start|skip|continue|increase|reduce|double|change)\b(?!.*\b(tests?|checks?|walk|walks|sun|rest|water)\b)| (stop|start) taking | (insulin|metformin|statin|statins|thyroxine|levothyroxine|eltroxin|thyronorm|d3|sachet|sachets|iu|mg|mcg) | kitni (le|leni|lun|loon|khani|khaun) | (band|bandh) kar | कितनी (लूँ|लूं|लेनी|खानी|खाऊं|खाऊँ) | बंद कर | लेनी चाहिए | इंसुलिन | मेटफॉर्मिन /),
+      testWord: has(/ (test|tests|check|checks|checkup|टेस्ट|जांच|जाँच) /),
       overview: has(/ (report|reports|result|results|summary|overall|everything|natije|रिपोर्ट|नतीजे|सारांश) /),
       tests: has(/ (which|what) (tests?|checks?) | should i (do|get|take|test) | (missing|pending) | tests? (to do|should) | kaun ?se test | kaun ?sa test | kaunse test | कौन ?से टेस्ट | कौन ?सा टेस्ट | कौन ?सी जांच | कौन ?से जांच /)
     };
@@ -156,9 +159,10 @@
     const miss = u.keys.filter(k => !L[k]);
     const ask = [...new Set(miss.map(k => TEST_NAME[k]))].map(name => ({ name, keys: miss.filter(k => TEST_NAME[k] === name) }));
     const out = { kind: "answer", understood: u, found, missing: ask, others: u.others, hasReports: has };
-    if (u.meds) out.meds = true;
+    const dose = u.dose && !u.testWord;  // "which tests should i take" is about tests, not doses
+    if (u.meds || dose) out.meds = true;
     if (u.keys.length) return out;
-    if (u.others.length || u.meds) return { ...out, kind: "other" };
+    if (u.others.length || u.meds || dose) return { ...out, kind: "other" };
     if (u.tests) {
       const todo = [...new Set(BASIC.filter(k => !L[k]).map(k => TEST_NAME[k]))];
       return { ...out, kind: "tests", todo };

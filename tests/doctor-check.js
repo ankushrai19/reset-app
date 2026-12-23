@@ -55,7 +55,7 @@ const URL = process.env.URL || "http://localhost:8790/";
   check("ongoing medicine: in every phase", r.every(x => x[1]), r);
   r = await p.evaluate(() => /Supplements as prescribed/.test(document.getElementById("phases").textContent));
   check("Plan hides 'Supplements as prescribed' while medicines run", !r, r);
-  r = await p.evaluate(() => document.querySelector("#phases .card.ph:not(.cur) ~ .card, #phases").textContent);
+  r = await p.evaluate(() => { const c = [...document.querySelectorAll("#phases .card.ph")].find(c => /Phase/.test(c.textContent) && /Course sample/.test(c.textContent)); const li = c && [...c.querySelectorAll("li")]; return li ? li.filter(l => /Course sample|Weekly sample/.test(l.textContent)).map(l => l.textContent).join(" | ") : ""; });
   check("phase line shows meal times and end date", /After breakfast, After dinner/.test(r) && /Until/.test(r) && /Every Wednesday/.test(r), r.slice(0, 200));
   r = await p.evaluate(() => icsFile());
   const until = await p.evaluate(() => icsDate(add(TODAY, 7), "2359"));
@@ -216,6 +216,7 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => { const ms = state.plan.doctor.meds, o = ms.find(m => m.id === "m1"), n = ms.find(m => m.id !== "m1");
     return { o, n, past: habits(add(TODAY, -1)).list.filter(h => h.dr === "med").map(h => h.id.split("-").pop()).join(), now: habits(TODAY).list.filter(h => h.dr === "med").map(h => h.id.split("-").pop()).join(), ticks: state.days[TODAY], nid: n && n.id }; });
   check("dose change: old one ends yesterday, new one from today, same course end and visit", r.o.removed === await p.evaluate(() => TODAY) && r.n && r.n.pat === "100" && r.n.from === r.o.from && r.n.days === 30 && r.n.visit === "va", r);
+  check("the new version remembers which one it replaced (so two phones can't both add one)", r.n && r.n.replaces === "m1" && r.o.replacedBy === r.n.id, { replaces: r.n && r.n.replaces, replacedBy: r.o.replacedBy });
   check("past days keep 1-0-1, today follows 1-0-0", r.past === "m,n" && r.now === "m", r);
   check("today's tick moves to the edited medicine", r.ticks.join() === "dr-" + r.nid + "-m", r.ticks);
   // name or visit only: corrected in place
@@ -270,6 +271,33 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => icsFile().split(/\r?\n/).find(l => l.startsWith("SUMMARY:Stretch")));
   check("calendar file escapes commas, semicolons and backslashes in your text", r === "SUMMARY:Stretch\\, rest\\; back\\\\slash", r);
 
+  // ---- gaps closed (Dec 2026) ----
+  await reset({ doctor: { meds: [{ id: "f", name: "Future sample", str: "", pat: "101", food: "after", wd: null, from: "2000-01-01", days: 5, added: "2000-01-01" }] } });
+  r = await p.evaluate(() => { const m = state.plan.doctor.meds[0]; m.from = add(TODAY, 3); m.added = TODAY; persist(); render(); ResetDoctor.open();
+    return { days: [0, 2, 3, 7, 8].map(i => habits(add(TODAY, i)).list.filter(h => h.med).length), list: document.getElementById("drBody").textContent }; });
+  check("medicine starting in 3 days: none before, both doses for its 5 days, none after", r.days.join() === "0,0,2,2,0", r.days);
+  check("medicine starting later: the list shows when it starts", /Future sample[\s\S]*Starts /.test(r.list), r.list.slice(0, 300));
+  await reset({ doctor: { tests: [{ id: "q", key: null, name: "Sample scan", due: "2000-01-01", added: "2000-01-01" }] } });
+  r = await p.evaluate(() => { const t = state.plan.doctor.tests[0]; t.due = add(TODAY, 3); t.added = TODAY; persist(); render(); show("today"); render();
+    const before = /Sample scan/.test(document.getElementById("offer").textContent); ResetDoctor.open(); const btn = !!document.querySelector('[data-dr-done="q"]');
+    document.querySelector('[data-dr-done="q"]').click(); show("today"); render();
+    return { before, btn, done: state.plan.doctor.tests[0].done, after: /Sample scan/.test(document.getElementById("offer").textContent), again: !!document.querySelector('[data-dr-done="q"]') }; });
+  check("a test not in the app's list has a Done button; ticking it marks it done today", r.btn && r.done === (await p.evaluate(() => TODAY)) && !r.again, r);
+  check("... and it leaves Today", r.before && !r.after, r);
+  await reset();
+  r = await p.evaluate(() => { state.reports = [{ id: "up2", date: TODAY, added: TODAY, lab: "T", tests: [{ key: "hb", name: "Hb", value: 11, unit: "g/dL", low: 13, high: 17 }] }]; persist(); render(); show("health"); HealthUI.render();
+    const box = document.createElement("div"); box.innerHTML = ResetDoctor.askHTML("up2"); document.body.appendChild(box); box.querySelector('[data-dr-asked="no:up2"]').click(); box.remove();
+    const D = state.plan.doctor || {}; return { asked: D.asked || [], again: ResetDoctor.askHTML("up2"), visits: (D.visits || []).length, form: !document.getElementById("drSheet").hidden }; });
+  check("'No, my own tests': not asked again, no visit added, no form opened", r.asked.includes("up2") && !r.again && !r.visits && !r.form, r);
+  await reset({ reports: [{ id: "r1", date: "2000-01-01", added: "2000-01-01", lab: "T", tests: [{ key: "hb", name: "Hb", value: 11, unit: "g/dL", low: 13, high: 17 }] }],
+    doctor: { visits: [{ id: "v1", date: "2000-01-02", doctor: "Sample doctor", why: "", note: "", reports: ["r1"], added: "2000-01-02", upd: 1 }] } });
+  r = await p.evaluate(() => { const v = state.plan.doctor.visits[0], rp = state.reports[0]; rp.date = rp.added = add(TODAY, -10); v.date = v.added = add(TODAY, -5);
+    persist(); render(); show("health"); HealthUI.render();
+    document.querySelector('#hBody [data-del="r1"]').click(); document.querySelector('#hBody [data-del-yes="r1"]').click();
+    ResetDoctor.open(); const t = document.getElementById("drBody").textContent;
+    return { reports: state.reports.length, visit: /Sample doctor/.test(t), broken: /undefined|null|NaN|Invalid Date/.test(t), repLine: /Report of/.test(t) }; });
+  check("deleting a report a visit looked at: the visit stays, with no broken report line", r.reports === 0 && r.visit && !r.broken && !r.repLine, r);
+
   // ---- sync merge (two phones) ----
   const src = require("fs").readFileSync(__dirname + "/../sync.js", "utf8");
   const fn = src.match(/function merge\(local, cloud\) \{[\s\S]*?\n\}/);
@@ -283,6 +311,14 @@ const URL = process.env.URL || "http://localhost:8790/";
     a.plan.doctor.visits = [{ id: "v1", upd: 2, date: "2026-03-01" }]; c.plan.doctor.visits = [{ id: "v2", upd: 1, date: "2026-02-01" }, { id: "v1", upd: 1, date: "2026-02-28" }];
     const v = merge(a, c).plan.doctor.visits;
     check("sync: visit records from both phones, newer edit wins", v.length === 2 && v.find(x => x.id === "v1").date === "2026-03-01", v);
+    // the same medicine changed on two phones on the same day, before they synced
+    const d = "2026-12-23";
+    const p1 = { start: "2026-01-01", days: {}, plan: { doctor: { meds: [{ id: "m1", pat: "101", added: "2026-12-01", removed: d, replacedBy: "m2", upd: 10 }, { id: "m2", pat: "100", added: d, replaces: "m1", upd: 10 }] } } };
+    const p2 = { start: "2026-01-01", days: {}, plan: { doctor: { meds: [{ id: "m1", pat: "101", added: "2026-12-01", removed: d, replacedBy: "m3", upd: 12 }, { id: "m3", pat: "001", added: d, replaces: "m1", upd: 12 }] } } };
+    for (const [x, y] of [[p1, p2], [p2, p1]]) {
+      const ms = merge(x, y).plan.doctor.meds, live = ms.filter(m => !m.removed || m.removed > d);
+      check("sync: one medicine changed on two phones the same day: only the newer change counts" + (x === p2 ? " (either phone first)" : ""), live.length === 1 && live[0].id === "m3" && ms.find(m => m.id === "m2").removed === "2026-12-23", ms);
+    }
     a.plan.doctor.future = { x: 1 };
     check("sync keeps doctor data from a newer app version it doesn't know", JSON.stringify(merge(a, c).plan.doctor.future) === '{"x":1}', merge(a, c).plan.doctor);
   } else check("sync merge function found", false);

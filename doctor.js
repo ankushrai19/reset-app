@@ -345,7 +345,7 @@
   function saveEdit(k, old, nu) {
     const d = today(), eq = f => JSON.stringify(old[f] ?? null) === JSON.stringify(nu[f] ?? null);
     if (old.added >= d || SAME[k].every(eq)) { upsert(k, { ...old, ...nu, id: old.id, added: old.added }); return; }
-    const id = newId(), item = { ...nu, id, added: d, ...(k === "advice" ? { from: old.from || old.added } : {}) };
+    const id = newId(), item = { ...nu, id, added: d, replaces: old.id, ...(k === "advice" ? { from: old.from || old.added } : {}) };
     // today's ticks move to the new item's habits
     const st = app.getState(), done = st.days[d];
     const moved = done && done.some(h => h.startsWith("dr-" + old.id));

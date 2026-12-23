@@ -124,8 +124,8 @@ const URL = process.env.URL || "http://localhost:8790/";
   check("every habit has a source (supplements: your prescription)", !r.missing.length, r.missing);
   check("every test has a source page, all links https", !r.noTest.length && !r.badUrl, r);
   check("Plan shows a source line under every habit", r.li > 0 && r.li === r.withSrc, r);
-  r = await p.evaluate(() => { HealthUI.openPanel && HealthUI.openPanel("hb"); const el = document.querySelector("#panelIn .srcs"); return el ? el.textContent : document.body.innerText.includes("WHO guideline on haemoglobin") ? "found" : ""; });
-  check("result panel shows its sources (haemoglobin: MedlinePlus + WHO)", /WHO/.test(r) && /MedlinePlus/.test(r) || r === "found", r);
+  r = await p.evaluate(() => { HealthUI.openPanel("hb"); const el = document.querySelector("#panelIn .srcs"); return el ? el.textContent : ""; });
+  check("result panel shows its sources (haemoglobin: MedlinePlus + WHO)", /WHO/.test(r) && /MedlinePlus/.test(r), r);
   await p.evaluate(() => { document.querySelector(".pclose") && document.querySelector("[data-x=pclose]").click(); show("settings"); });
   r = await p.evaluate(() => ({ n: document.querySelectorAll("#srcList a").length, sum: document.getElementById("srcSum").textContent, disc: document.getElementById("aboutCard").textContent }));
   check("Settings lists all sources and the disclaimer", r.n >= 25 && /All sources \(\d+\)/.test(r.sum) && /not .*replace your doctor|does not replace your doctor/.test(r.disc), r);
@@ -141,6 +141,40 @@ const URL = process.env.URL || "http://localhost:8790/";
   check("body map: 7 organ pins, illustration note, colours follow results", r.card && r.pins === 7 && r.note && r.heartPin.includes("s-" + (r.heart === "maint" ? "ok" : r.heart)), r);
   r = await p.evaluate(() => { document.querySelector('#bmCard [data-bm="tour"]').click(); const n = document.querySelectorAll("#bmTour .bmprog span").length; BodyMap.close(); BodyMap.open(true); const t = document.getElementById("bmTour").innerText, q = [...document.querySelectorAll("#bmTour .bmqs li")].map(x => x.textContent).join(" | "); BodyMap.close(); return { n, t, q, closed: document.getElementById("bmTour").hidden }; });
   check("body map tour: stops, doctor questions, no medicine advice", r.n >= 2 && /Questions for your doctor/.test(r.t) && /only your doctor can advise on medicines/.test(r.t) && r.q.length > 0 && !/\b(take|start|stop|dose|tablet|medicine|supplement|injection)/i.test(r.q) && r.closed, r);
+
+  // ---- gaps closed (Dec 2026) ----
+  await reset({ reports: rep([["vitd", 12, 30, 100]]), profile: { sex: "f", preg: "yes" }, start: -30 });
+  r = await p.evaluate(() => { const before = habits(TODAY).list.length; state.profile.preg = ""; persist(); render(); return { before, after: habits(TODAY).list.length, ids: habits(TODAY).list.map(h => h.id), note: document.getElementById("safety").textContent }; });
+  check("pregnancy answer turned off: the full plan and report habits come back", r.before === 3 && r.after > 3 && r.ids.includes("sun") && !/pregnancy/i.test(r.note), r);
+  await reset({ reports: rep([["glucose", 130, 70, 100]]) });
+  r = await p.evaluate(() => document.getElementById("safety").textContent);
+  check("fasting glucose 130 without medicines: 'see your doctor' note", /diabetes range/.test(r), r);
+  await reset({ reports: rep([["glucose", 118, 70, 100]]) });
+  r = await p.evaluate(() => document.getElementById("safety").textContent);
+  check("fasting glucose 118 (prediabetes): no diabetes note", !/diabetes range/.test(r), r);
+  await reset({ profile: { age: 18 } });
+  r = await p.evaluate(() => document.getElementById("safety").textContent);
+  check("age exactly 18: no 'made for adults' note", !/adults/.test(r), r);
+  await reset({ reports: rep([["creatinine", 1.6, 0.7, 1.2], ["egfr", 95, 90, null]]), start: -12 });
+  r = await p.evaluate(() => (habits(TODAY).list.find(h => h.id === "protein") || {}).t);
+  check("high creatinine with normal eGFR: protein 'as your doctor advises'", r === "Protein as your doctor advises", r);
+  await reset({ start: -36 });
+  r = await p.evaluate(() => { state.plan.repeats = [7, 14, 21, 28].map(i => add(state.start, i)); persist(); render(); return { offer: document.getElementById("offer").textContent, len: calLen() }; });
+  check("after 4 repeats no fifth repeat is offered", !r.offer && r.len === 84 + 28, r);
+  await reset({ start: -8 });
+  await p.click('#offer [data-week="keep"]'); await p.waitForTimeout(80);
+  r = await p.evaluate(() => ({ offer: document.getElementById("offer").textContent, asked: state.plan.asked || [], reps: state.plan.repeats || [], n: dayN(TODAY) }));
+  check("'Keep going': offer closes, isn't asked again that week, plan unchanged", !r.offer && r.asked.length === 1 && !r.reps.length && r.n === 9, r);
+  await p.evaluate(() => { render(); });
+  r = await p.evaluate(() => document.getElementById("offer").textContent);
+  check("... and stays closed after the screen redraws", !r, r);
+  await reset({ profile: { sex: "f" } });
+  r = await p.evaluate(() => { state.body = { [TODAY]: { w: 60, waist: 84 }, [add(TODAY, -7)]: { w: 61, waist: 85 } }; persist(); render(); show("trends"); return document.getElementById("charts").textContent; });
+  check("Trends: waist target for women is under 80 cm", /Target under 80 cm/.test(r) && !/Target under 90 cm/.test(r), (r.match(/Target[^.]{0,30}/) || [""])[0]);
+  await reset({ start: -50 });
+  r = await p.evaluate(() => { show("settings"); renderCal(); const links = [...document.querySelectorAll("#calList a")].map(a => a.href), n = calHabits().length;
+    return { n, links: links.length, ok: links.filter(u => /^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE&text=[^&]+&dates=\d{8}T\d{6}\/\d{8}T\d{6}&recur=RRULE%3AFREQ%3D(DAILY|WEEKLY)/.test(u) && /UNTIL%3D\d{8}/.test(u)).length, first: links[0] }; });
+  check("'Add to Google Calendar': a link per habit with time, repeat and end date", r.n >= 8 && r.links >= r.n && r.ok >= r.n, r);
 
   // ---- first-time notice (fresh phone, no agreement yet) ----
   {
@@ -196,6 +230,25 @@ const URL = process.env.URL || "http://localhost:8790/";
     await q4.goto(URL); await q4.waitForTimeout(400); await q4.evaluate(sample); await q4.waitForTimeout(800);
     s = await q4.evaluate(() => ({ is3d: !!document.querySelector("#bmCard .is3d"), pins: document.querySelectorAll("#bmCard .bmpin").length, shown: getComputedStyle(document.querySelector("#bmCard .bmfig")).display !== "none" }));
     check("no WebGL: the drawing is shown instead (7 pins)", !s.is3d && s.pins === 7 && s.shown, s);
+    // reduced motion (Dec 2026): the drawing's heartbeat and scan line stop
+    const c5 = await b3.newContext({ ...devices["Pixel 7"], reducedMotion: "reduce" });
+    await c5.addInitScript(() => { localStorage.setItem("reset84agree", "{\"v\":1}"); const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+    const q5 = await c5.newPage(); q5.on("pageerror", e => errs.push(e.message));
+    await q5.goto(URL); await q5.waitForTimeout(400); await q5.evaluate(sample); await q5.waitForTimeout(600);
+    s = await q5.evaluate(() => { const a = [...document.querySelectorAll("#bmCard .heart, #bmCard .bmscan")]; return { n: a.length, moving: a.filter(e => getComputedStyle(e).animationName !== "none" && getComputedStyle(e).display !== "none").length }; });
+    check("reduced motion: the body drawing's heartbeat and scan line stop", s.n > 0 && s.moving === 0, s);
+    await c5.close();
+    // ... and the 3D body stands still (two pictures half a second apart are the same); without the setting it turns
+    const still = async (rm) => {
+      const cx = await b3.newContext({ ...devices["Pixel 7"], reducedMotion: rm }); await cx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}"));
+      const qx = await cx.newPage(); qx.on("pageerror", e => errs.push(e.message));
+      await qx.goto(URL); await qx.waitForTimeout(400); await qx.evaluate(sample);
+      await qx.waitForFunction(() => document.querySelector("#bmCard .bmstage.is3d canvas"), null, { timeout: 20000 }).catch(() => {});
+      await qx.waitForTimeout(1500); const el = await qx.$("#bmCard .bmstage.is3d canvas"); if (!el) { await cx.close(); return null; }
+      const a = await el.screenshot(); await qx.waitForTimeout(600); const bb = await el.screenshot(); await cx.close(); return a.equals(bb);
+    };
+    const [sReduce, sNormal] = [await still("reduce"), await still("no-preference")];
+    check("reduced motion: the 3D body stands still (it turns without the setting)", sReduce === true && sNormal === false, { sReduce, sNormal });
     await b3.close();
   }
 

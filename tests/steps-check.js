@@ -14,5 +14,11 @@ async function sim(label, fn, expect, secs = 10, hz = 60) {
   ok &= await sim("slow 1.5 steps/s", s => 9.81 + 2.2 * Math.sin(2 * Math.PI * 1.5 * s) + noise(), 15);
   ok &= await sim("sitting", s => 9.81 + noise(), 0);
   ok &= await sim("single bump", s => 9.81 + (s > 3 && s < 3.2 ? 4 : 0) + noise(), 0);
+  // gaps closed (Dec 2026): weaker, noisier movement like a phone in a pocket; vehicles
+  const pocket = () => (Math.random() - 0.5) * 1.2;
+  ok &= await sim("pocket, 2 steps/s", s => 9.81 + 1.6 * Math.sin(2 * Math.PI * 2 * s) + pocket(), 20);
+  ok &= await sim("pocket, slow 1.6 steps/s", s => 9.81 + 1.4 * Math.sin(2 * Math.PI * 1.6 * s) + pocket(), 16);
+  ok &= await sim("car: slow sway and engine buzz", s => 9.81 + 1.5 * Math.sin(2 * Math.PI * 0.4 * s) + 0.4 * Math.sin(2 * Math.PI * 14 * s) + noise(), 0);
+  ok &= await sim("car: a speed bump every 3 s", s => 9.81 + ((s % 3) < 0.25 ? 4 : 0) + noise(), 0);
   process.exit(ok ? 0 : 1);
 })();

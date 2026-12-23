@@ -78,4 +78,14 @@ check("Hindi medicine question gets the doctor note", S.answer("विटाम�
 check("Hindi 'what does my report say' gives an overview", S.answer("मेरी रिपोर्ट क्या कहती है?", reports).kind === "overview");
 check("Hindi 'which tests' lists tests not done", S.answer("कौन से टेस्ट नहीं हुए?", reports).kind === "tests");
 check("ordinary words are not corrected", ["level", "range", "what", "have", "tired"].every(w => S.correct(w) === w));
+// ---- gaps closed (Dec 2026) ----
+const long = keys("is my vitamin d and b12 and sugar and cholesterol ok and should i worry about my liver");
+check("long question with five topics finds them all", ["b12", "hba1c", "hdl", "vitd"].every(k => long.found.split(",").includes(k)) && ["alt", "chol"].every(k => long.missing.split(",").includes(k)), long);
+for (const [q, want] of [["ख़ून की कमी", "hb"], ["खून की कमी", "hb"], ["शूगर", "hba1c"], ["थाइराइड", "tsh"], ["कोलेस्ट्राल", "hdl"], ["गुर्दा", "egfr"], ["जिगर", "alt"]]) {
+  const r = keys(q); check(`Hindi spelling '${q}' is understood`, (r.found + "," + r.missing).split(",").includes(want), r);
+}
+for (const q of ["how much d3 should i take", "how many units of insulin", "can i stop metformin", "vitamin d kitni goli lu", "dawa band kar du", "मेटफॉर्मिन बंद कर दूं"])
+  check(`dose question gets the doctor note: '${q}'`, S.answer(q, reports).meds === true, S.answer(q, reports).kind);
+for (const q of ["which tests should i take", "should i take a vitamin d test", "what is my vitamin d"])
+  check(`not a dose question: '${q}'`, !S.answer(q, reports).meds, S.answer(q, reports).kind);
 process.exit(fail ? 1 : 0);

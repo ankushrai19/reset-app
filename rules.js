@@ -90,7 +90,8 @@
     return null;
   }
   function keyFor(name) {
-    const raw = String(name || ""), n = clean(raw);
+    // "S.G.P.T" and "S.G.O.T." are SGPT and SGOT: join single letters written with dots
+    const raw = String(name || "").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1"), n = clean(raw);
     if (!n || NOT_TRACKED.test(n)) return null;
     // "SGPT/ALT" is one test; "AST/ALT" or "Microalbumin/Creatinine" compares two tests
     if (raw.includes("/")) {
@@ -120,7 +121,9 @@
   //   phase "never"    = never out of range in any report
   function latest(reports) {
     const out = {};
-    const sorted = [...(reports || [])].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    // by test date; two reports with the same date: the one saved later counts as newer
+    const cmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+    const sorted = [...(reports || [])].sort((a, b) => cmp(a.date, b.date) || cmp(a.added || a.date, b.added || b.date));
     for (const r of sorted) { const seen = new Set(); for (const t of r.tests || []) {
       // one value per test per report: if a report lists a test twice, the first one counts
       if (!t.key || seen.has(t.key)) continue;

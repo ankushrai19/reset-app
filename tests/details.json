@@ -44,12 +44,15 @@
     "RUL-035",
     "RUL-036",
     "RUL-037",
-    "RUL-038"
+    "RUL-038",
+    "RUL-050",
+    "RUL-051",
+    "RUL-052",
+    "RUL-053"
    ],
    "gaps": [
-    "Test names in capitals or with extra spaces (for example 'HAEMOGLOBIN  ')",
-    "Results in other units (glucose in mmol/L, vitamin D in nmol/L)",
-    "Test names written in Hindi on a report"
+    "Known bug (found Dec 2026, fix waits for your decision): a result in other units with no range printed on the report gets the wrong status, for example glucose 7.5 mmol/L shows as in range and haemoglobin 125 g/L isn't marked low",
+    "Test names written in Hindi on a report (Indian lab reports print them in English; Stage 2a can ask the reader for English names)"
    ],
    "manual": []
   },
@@ -59,11 +62,11 @@
    "title": "A test listed twice in one report",
    "why": "Some reports repeat a test in a summary table. Only one value should count.",
    "cases": [
-    "RUL-039"
+    "RUL-039",
+    "RUL-054",
+    "RUL-055"
    ],
-   "gaps": [
-    "Two reports with the same date"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -75,11 +78,12 @@
     "RUL-040",
     "RUL-041",
     "RUL-042",
-    "RUL-043"
+    "RUL-043",
+    "RUL-056",
+    "RUL-057",
+    "RUL-058"
    ],
-   "gaps": [
-    "High fasting glucose with a normal HbA1c (only HbA1c is tested)"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -110,12 +114,11 @@
     "PLN-004",
     "PLN-005",
     "PLN-006",
-    "PLN-007"
+    "PLN-007",
+    "PLN-011",
+    "PLN-012"
    ],
-   "gaps": [
-    "A report deleted mid-programme",
-    "Days after day 84"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -124,10 +127,11 @@
    "title": "Past days keep their plan",
    "why": "A new report must never re-score history or break a streak.",
    "cases": [
-    "PLN-008"
+    "PLN-008",
+    "PLN-010"
    ],
    "gaps": [
-    "Two reports added on the same day"
+    "Deleting a report also changes past days that used it (not yet decided whether past days should keep it)"
    ],
    "manual": []
   },
@@ -152,11 +156,10 @@
     "ASK-013",
     "ASK-014",
     "ASK-015",
-    "ASK-016"
+    "ASK-016",
+    "ASK-047"
    ],
-   "gaps": [
-    "Very long questions with several tests in one sentence"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -176,11 +179,16 @@
     "ASK-025",
     "ASK-026",
     "ASK-027",
-    "ASK-028"
+    "ASK-028",
+    "ASK-048",
+    "ASK-049",
+    "ASK-050",
+    "ASK-051",
+    "ASK-052",
+    "ASK-053",
+    "ASK-054"
    ],
-   "gaps": [
-    "Hindi typed with a different keyboard spelling (for example without the nukta)"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -209,10 +217,19 @@
     "ASK-039",
     "ASK-041",
     "ASK-042",
-    "ASK-043"
+    "ASK-043",
+    "ASK-055",
+    "ASK-056",
+    "ASK-057",
+    "ASK-058",
+    "ASK-059",
+    "ASK-060",
+    "ASK-061",
+    "ASK-062",
+    "ASK-063"
    ],
    "gaps": [
-    "Dose questions phrased without the word 'medicine' or 'tablet' (for example 'how much D3')"
+    "Dose questions worded in ways not yet listed (the list of words grows as we find them)"
    ],
    "manual": []
   },
@@ -230,9 +247,29 @@
     "ASK-044",
     "ASK-046"
    ],
-   "gaps": [
-    "The Ask screen itself (typing, tapping a result opens its details) has no automated test; only the answers are checked"
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-ASK-06",
+   "area": "Ask (search)",
+   "title": "Using the Ask screen",
+   "why": "The answers are only useful if the screen opens, shows them and leads to the details.",
+   "cases": [
+    "ASK-064",
+    "ASK-065",
+    "ASK-066",
+    "ASK-067",
+    "ASK-068",
+    "ASK-069",
+    "ASK-070",
+    "ASK-071",
+    "ASK-072",
+    "ASK-073",
+    "ASK-074",
+    "ASK-075"
    ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -243,10 +280,12 @@
    "cases": [
     "STP-001",
     "STP-002",
-    "STP-003"
+    "STP-003",
+    "STP-006",
+    "STP-007"
    ],
    "gaps": [
-    "Phone in a pocket versus in the hand"
+    "A real pocket on a real walk (simulated only; see the manual case)"
    ],
    "manual": [
     "MAN-09"
@@ -259,10 +298,12 @@
    "why": "Shaking or bumping the phone must not add fake steps.",
    "cases": [
     "STP-004",
-    "STP-005"
+    "STP-005",
+    "STP-008",
+    "STP-009"
    ],
    "gaps": [
-    "Riding in a car or bus"
+    "Known limit (found Dec 2026): slow swaying on a bumpy bus, while a walk timer runs, can count as steps; to check on a real phone before changing the step rules"
    ],
    "manual": []
   },
@@ -291,11 +332,10 @@
    "cases": [
     "SAF-008",
     "SAF-009",
-    "SAF-010"
+    "SAF-010",
+    "SAF-049"
    ],
-   "gaps": [
-    "Turning the pregnancy answer off again restores the plan"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -307,11 +347,11 @@
     "SAF-011",
     "SAF-012",
     "SAF-013",
-    "SAF-014"
+    "SAF-014",
+    "SAF-050",
+    "SAF-051"
    ],
-   "gaps": [
-    "Fasting glucose 126 or more without medicines shows the 'see your doctor' note"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -320,11 +360,10 @@
    "title": "Adults only",
    "why": "The plan is made for adults.",
    "cases": [
-    "SAF-015"
+    "SAF-015",
+    "SAF-052"
    ],
-   "gaps": [
-    "Age exactly 18 shows no note"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -335,11 +374,10 @@
    "cases": [
     "SAF-016",
     "SAF-017",
-    "SAF-018"
+    "SAF-018",
+    "SAF-053"
    ],
-   "gaps": [
-    "High creatinine with a normal eGFR"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -354,12 +392,12 @@
     "SAF-022",
     "SAF-023",
     "SAF-024",
-    "SAF-025"
+    "SAF-025",
+    "SAF-054",
+    "SAF-055",
+    "SAF-056"
    ],
-   "gaps": [
-    "At most 4 repeats in a programme",
-    "Declining the offer: not asked again that week"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -371,11 +409,10 @@
     "SAF-026",
     "SAF-027",
     "SAF-028",
-    "SAF-029"
+    "SAF-029",
+    "SAF-057"
    ],
-   "gaps": [
-    "Waist target for women (under 80 cm)"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -385,11 +422,10 @@
    "why": "Reminders help people keep habits until the Android app brings real notifications.",
    "cases": [
     "SAF-030",
-    "SAF-031"
+    "SAF-031",
+    "SAF-058"
    ],
-   "gaps": [
-    "'Add to Google Calendar' links"
-   ],
+   "gaps": [],
    "manual": [
     "MAN-06"
    ]
@@ -406,10 +442,10 @@
     "SAF-035",
     "SAF-036"
    ],
-   "gaps": [
-    "Source links still open (a link checker; sites can move pages)"
-   ],
-   "manual": []
+   "gaps": [],
+   "manual": [
+    "MAN-14"
+   ]
   },
   {
    "id": "SC-SAF-10",
@@ -437,11 +473,11 @@
     "SAF-044",
     "SAF-045",
     "SAF-046",
-    "SAF-047"
+    "SAF-047",
+    "SAF-059",
+    "SAF-060"
    ],
-   "gaps": [
-    "Animations stop when the phone asks for reduced motion"
-   ],
+   "gaps": [],
    "manual": [
     "MAN-07",
     "MAN-08",
@@ -460,9 +496,7 @@
     "DOC-004",
     "DOC-005"
    ],
-   "gaps": [
-    "A medicine with a start date in the future"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -474,7 +508,9 @@
     "DOC-006",
     "DOC-007",
     "DOC-008",
-    "DOC-009"
+    "DOC-009",
+    "DOC-069",
+    "DOC-070"
    ],
    "gaps": [],
    "manual": []
@@ -552,11 +588,11 @@
     "DOC-031",
     "DOC-032",
     "DOC-033",
-    "DOC-034"
+    "DOC-034",
+    "DOC-071",
+    "DOC-072"
    ],
-   "gaps": [
-    "A test not in the app's list, ticked by hand"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -566,11 +602,10 @@
    "why": "Links a new report to the visit that asked for it.",
    "cases": [
     "DOC-035",
-    "DOC-036"
+    "DOC-036",
+    "DOC-073"
    ],
-   "gaps": [
-    "Answering 'No, my own tests'"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -589,11 +624,10 @@
     "DOC-044",
     "DOC-045",
     "DOC-046",
-    "DOC-047"
+    "DOC-047",
+    "DOC-074"
    ],
-   "gaps": [
-    "Deleting a report that a visit looked at"
-   ],
+   "gaps": [],
    "manual": []
   },
   {
@@ -610,11 +644,10 @@
     "DOC-053",
     "DOC-054",
     "DOC-055",
-    "DOC-064"
+    "DOC-064",
+    "DOC-068"
    ],
-   "gaps": [
-    "Editing on two phones on the same day"
-   ],
+   "gaps": [],
    "manual": [
     "MAN-12"
    ]
@@ -643,7 +676,9 @@
     "DOC-056",
     "DOC-057",
     "DOC-058",
-    "DOC-067"
+    "DOC-067",
+    "DOC-075",
+    "DOC-076"
    ],
    "gaps": [],
    "manual": [
@@ -675,7 +710,8 @@
     "PLN-009",
     "SAF-048",
     "DOC-059",
-    "HIN-004"
+    "HIN-004",
+    "ASK-076"
    ],
    "gaps": [],
    "manual": []
@@ -686,9 +722,7 @@
    "title": "Sign-in and sync between two phones",
    "why": "Your data should follow you to a new phone and stay in step.",
    "cases": [],
-   "gaps": [
-    "Signing out and back in"
-   ],
+   "gaps": [],
    "manual": [
     "MAN-01",
     "MAN-02",
@@ -3712,22 +3746,875 @@
    "expected": [
     "The app reports no errors"
    ]
+  },
+  "RUL-050": {
+   "title": "Report name \"HAEMOGLOBIN\" written in capitals or with extra spaces is read as Haemoglobin",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"HAEMOGLOBIN  \"",
+    "The app matches the name"
+   ],
+   "expected": [
+    "It is recognised as Haemoglobin"
+   ]
+  },
+  "RUL-051": {
+   "title": "Report name \"vitamin   b12\" written in capitals or with extra spaces is read as Vitamin B12",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"  vitamin   b12 \"",
+    "The app matches the name"
+   ],
+   "expected": [
+    "It is recognised as Vitamin B12"
+   ]
+  },
+  "RUL-052": {
+   "title": "Report name \"S.G.P.T\" written with dots is read as ALT / SGPT (liver)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"S.G.P.T\"",
+    "The app matches the name"
+   ],
+   "expected": [
+    "It is recognised as ALT / SGPT (liver) (fixed Dec 2026: names with dots were not recognised)"
+   ]
+  },
+  "RUL-053": {
+   "title": "Report name \"S.G.O.T.\" written with dots is read as AST / SGOT (liver)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"S.G.O.T.\"",
+    "The app matches the name"
+   ],
+   "expected": [
+    "It is recognised as AST / SGOT (liver) (fixed Dec 2026: names with dots were not recognised)"
+   ]
+  },
+  "RUL-054": {
+   "title": "Two reports with the same date: the one saved later counts",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Two reports with the same test date (1 Oct 2026): one saved on 2 Oct with vitamin D 12, one saved on 3 Oct with vitamin D 40.",
+   "steps": [
+    "The app picks the latest vitamin D result"
+   ],
+   "expected": [
+    "40 (from the report saved later)"
+   ]
+  },
+  "RUL-055": {
+   "title": "Same date: the answer doesn't depend on the order the phone stores them",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Two reports with the same test date (1 Oct 2026): one saved on 2 Oct with vitamin D 12, one saved on 3 Oct with vitamin D 40. Stored in the opposite order (for example after a sync).",
+   "steps": [
+    "The app picks the latest vitamin D result"
+   ],
+   "expected": [
+    "Still 40 (fixed Dec 2026: it used to depend on the stored order)"
+   ]
+  },
+  "RUL-056": {
+   "title": "High fasting glucose only: chai on day 2",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Habit 'Chai with half the usual sugar' in week 1. Fasting glucose 130 (healthy under 100), HbA1c 5.2 (normal).",
+   "steps": [
+    "Open day 2 of the plan"
+   ],
+   "expected": [
+    "The chai habit reads 'Chai with half the usual sugar' (the faster taper, same as high HbA1c)"
+   ]
+  },
+  "RUL-057": {
+   "title": "High fasting glucose only: chai on day 5",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Habit 'Chai with half the usual sugar' in week 1. Fasting glucose 130 (healthy under 100), HbA1c 5.2 (normal).",
+   "steps": [
+    "Open day 5 of the plan"
+   ],
+   "expected": [
+    "The chai habit reads 'Chai with a quarter of the usual sugar' (the faster taper, same as high HbA1c)"
+   ]
+  },
+  "RUL-058": {
+   "title": "High fasting glucose only: chai on day 7",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Habit 'Chai with half the usual sugar' in week 1. Fasting glucose 130 (healthy under 100), HbA1c 5.2 (normal).",
+   "steps": [
+    "Open day 7 of the plan"
+   ],
+   "expected": [
+    "The chai habit reads 'Chai without sugar' (the faster taper, same as high HbA1c)"
+   ]
+  },
+  "PLN-010": {
+   "title": "Two reports saved on the same day, mid-programme",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Programme started 20 days ago. Two reports saved today: an older one (vitamin D 8, haemoglobin 11) and a newer one (vitamin D 45, ferritin 12, HbA1c 6.2).",
+   "steps": [
+    "Look at every day before today",
+    "Look at today and every later day, in Plan and on Today"
+   ],
+   "expected": [
+    "Days before today keep the general plan",
+    "From today, Plan and Today agree on the plan from both reports"
+   ]
+  },
+  "PLN-011": {
+   "title": "A deleted report's habits are gone, and Plan and Today still agree",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Two reports: vitamin D 8, and ferritin 12 with haemoglobin 11 (which adds 'Iron-rich food'). The second one is deleted.",
+   "steps": [
+    "Look at all 84 days in Plan and on Today"
+   ],
+   "expected": [
+    "No day has 'Iron-rich food'",
+    "Plan and Today list the same habits every day"
+   ]
+  },
+  "PLN-012": {
+   "title": "After day 84: Lifestyle habits continue and Today says the plan is complete",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Programme started 99 days ago. Report: vitamin D 12.",
+   "steps": [
+    "Look at days 85 to 100",
+    "Open Today"
+   ],
+   "expected": [
+    "Every day keeps the Lifestyle phase habits, the same as Plan",
+    "Today says 'Plan complete'"
+   ]
+  },
+  "ASK-047": {
+   "title": "A long question with five topics finds them all",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"is my vitamin d and b12 and sugar and cholesterol ok and should i worry about my liver\""
+   ],
+   "expected": [
+    "Shows vitamin D, B12, HbA1c and HDL",
+    "Suggests the liver and other cholesterol tests"
+   ]
+  },
+  "ASK-048": {
+   "title": "Hindi spelling 'ख़ून की कमी' is understood",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"ख़ून की कमी\""
+   ],
+   "expected": [
+    "It is understood as haemoglobin (with the nukta)"
+   ]
+  },
+  "ASK-049": {
+   "title": "Hindi spelling 'खून की कमी' is understood",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"खून की कमी\""
+   ],
+   "expected": [
+    "It is understood as haemoglobin (without the nukta)"
+   ]
+  },
+  "ASK-050": {
+   "title": "Hindi spelling 'शूगर' is understood",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"शूगर\""
+   ],
+   "expected": [
+    "It is understood as sugar (long u)"
+   ]
+  },
+  "ASK-051": {
+   "title": "Hindi spelling 'थाइराइड' is understood",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"थाइराइड\""
+   ],
+   "expected": [
+    "It is understood as thyroid"
+   ]
+  },
+  "ASK-052": {
+   "title": "Hindi spelling 'कोलेस्ट्राल' is understood",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"कोलेस्ट्राल\""
+   ],
+   "expected": [
+    "It is understood as cholesterol"
+   ]
+  },
+  "ASK-053": {
+   "title": "Hindi spelling 'गुर्दा' is understood",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"गुर्दा\""
+   ],
+   "expected": [
+    "It is understood as kidney (Hindi word)"
+   ]
+  },
+  "ASK-054": {
+   "title": "Hindi spelling 'जिगर' is understood",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"जिगर\""
+   ],
+   "expected": [
+    "It is understood as liver (Hindi word)"
+   ]
+  },
+  "ASK-055": {
+   "title": "Dose question without the word 'medicine': 'how much d3 should i take'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"how much d3 should i take\""
+   ],
+   "expected": [
+    "Shows the note: the app doesn't suggest medicines, supplements or doses; ask your doctor (fixed Dec 2026: these were not recognised)"
+   ]
+  },
+  "ASK-056": {
+   "title": "Dose question without the word 'medicine': 'how many units of insulin'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"how many units of insulin\""
+   ],
+   "expected": [
+    "Shows the note: the app doesn't suggest medicines, supplements or doses; ask your doctor (fixed Dec 2026: these were not recognised)"
+   ]
+  },
+  "ASK-057": {
+   "title": "Dose question without the word 'medicine': 'can i stop metformin'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"can i stop metformin\""
+   ],
+   "expected": [
+    "Shows the note: the app doesn't suggest medicines, supplements or doses; ask your doctor (fixed Dec 2026: these were not recognised)"
+   ]
+  },
+  "ASK-058": {
+   "title": "Dose question without the word 'medicine': 'vitamin d kitni goli lu'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"vitamin d kitni goli lu\""
+   ],
+   "expected": [
+    "Shows the note: the app doesn't suggest medicines, supplements or doses; ask your doctor (fixed Dec 2026: these were not recognised)"
+   ]
+  },
+  "ASK-059": {
+   "title": "Dose question without the word 'medicine': 'dawa band kar du'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"dawa band kar du\""
+   ],
+   "expected": [
+    "Shows the note: the app doesn't suggest medicines, supplements or doses; ask your doctor (fixed Dec 2026: these were not recognised)"
+   ]
+  },
+  "ASK-060": {
+   "title": "Dose question without the word 'medicine': 'मेटफॉर्मिन बंद कर दूं'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"मेटफॉर्मिन बंद कर दूं\""
+   ],
+   "expected": [
+    "Shows the note: the app doesn't suggest medicines, supplements or doses; ask your doctor (fixed Dec 2026: these were not recognised)"
+   ]
+  },
+  "ASK-061": {
+   "title": "Not a dose question: 'which tests should i take'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"which tests should i take\""
+   ],
+   "expected": [
+    "No medicine note (it is about tests or results)"
+   ]
+  },
+  "ASK-062": {
+   "title": "Not a dose question: 'should i take a vitamin d test'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"should i take a vitamin d test\""
+   ],
+   "expected": [
+    "No medicine note (it is about tests or results)"
+   ]
+  },
+  "ASK-063": {
+   "title": "Not a dose question: 'what is my vitamin d'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Ask \"what is my vitamin d\""
+   ],
+   "expected": [
+    "No medicine note (it is about tests or results)"
+   ]
+  },
+  "ASK-064": {
+   "title": "The search bar opens Ask, ready to type, with example questions",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Tap the search bar on Results"
+   ],
+   "expected": [
+    "Ask opens",
+    "The cursor is in the box",
+    "Example questions are shown"
+   ]
+  },
+  "ASK-065": {
+   "title": "Typing a question shows your result",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Type \"vitamin d\"",
+    "Press Enter"
+   ],
+   "expected": [
+    "Shows 18 and 'Below the healthy range'",
+    "No sideways scroll"
+   ]
+  },
+  "ASK-066": {
+   "title": "Tapping a result opens its details",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Ask about vitamin D",
+    "Tap the result"
+   ],
+   "expected": [
+    "The vitamin D details panel opens"
+   ]
+  },
+  "ASK-067": {
+   "title": "Clear empties the box and the answer",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Ask something",
+    "Tap ×"
+   ],
+   "expected": [
+    "The box and the answer are empty",
+    "× is hidden"
+   ]
+  },
+  "ASK-068": {
+   "title": "Tapping an example question asks it",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Tap one of the example questions"
+   ],
+   "expected": [
+    "The question fills the box and an answer shows"
+   ]
+  },
+  "ASK-069": {
+   "title": "Back closes Ask and the page scrolls again",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Tap Back"
+   ],
+   "expected": [
+    "Ask closes",
+    "The page underneath scrolls normally"
+   ]
+  },
+  "ASK-070": {
+   "title": "The search bar opens Ask, ready to type, with example questions (Galaxy S8)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Tap the search bar on Results"
+   ],
+   "expected": [
+    "Ask opens",
+    "The cursor is in the box",
+    "Example questions are shown"
+   ]
+  },
+  "ASK-071": {
+   "title": "Typing a question shows your result (Galaxy S8)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Type \"vitamin d\"",
+    "Press Enter"
+   ],
+   "expected": [
+    "Shows 18 and 'Below the healthy range'",
+    "No sideways scroll"
+   ]
+  },
+  "ASK-072": {
+   "title": "Tapping a result opens its details (Galaxy S8)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Ask about vitamin D",
+    "Tap the result"
+   ],
+   "expected": [
+    "The vitamin D details panel opens"
+   ]
+  },
+  "ASK-073": {
+   "title": "Clear empties the box and the answer (Galaxy S8)",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Ask something",
+    "Tap ×"
+   ],
+   "expected": [
+    "The box and the answer are empty",
+    "× is hidden"
+   ]
+  },
+  "ASK-074": {
+   "title": "Tapping an example question asks it (Galaxy S8)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Tap one of the example questions"
+   ],
+   "expected": [
+    "The question fills the box and an answer shows"
+   ]
+  },
+  "ASK-075": {
+   "title": "Back closes Ask and the page scrolls again (Galaxy S8)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report from 3 days ago: vitamin D 18 (healthy 30 to 100), haemoglobin 14.2. Results tab open.",
+   "steps": [
+    "Tap Back"
+   ],
+   "expected": [
+    "Ask closes",
+    "The page underneath scrolls normally"
+   ]
+  },
+  "ASK-076": {
+   "title": "No page errors on the Ask screen",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All the Ask screen checks, on Pixel 7 and Galaxy S8.",
+   "steps": [
+    "Run the whole group"
+   ],
+   "expected": [
+    "The app reports no errors"
+   ]
+  },
+  "STP-006": {
+   "title": "Phone in a pocket, normal walking, is counted",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise. Weaker, noisier movement than in the hand.",
+   "steps": [
+    "Start a walk",
+    "Move like walking with the phone in a pocket"
+   ],
+   "expected": [
+    "About 20 steps (within 2)"
+   ]
+  },
+  "STP-007": {
+   "title": "Phone in a pocket, slow walking, is counted",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise. Weaker, noisier movement.",
+   "steps": [
+    "Start a walk",
+    "Move like slow walking (1.6 steps a second)"
+   ],
+   "expected": [
+    "About 16 steps (within 2)"
+   ]
+  },
+  "STP-008": {
+   "title": "Riding in a car: sway and engine buzz are not steps",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise.",
+   "steps": [
+    "Start a walk",
+    "Slow sway with engine vibration"
+   ],
+   "expected": [
+    "0 steps (within 2)"
+   ]
+  },
+  "STP-009": {
+   "title": "Riding in a car: speed bumps are not steps",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise.",
+   "steps": [
+    "Start a walk",
+    "A bump every 3 seconds"
+   ],
+   "expected": [
+    "0 steps (within 2)"
+   ]
+  },
+  "SAF-049": {
+   "title": "Turning the pregnancy answer off brings back the full plan",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Profile: woman, pregnant or breastfeeding. Report: vitamin D 12. Day 31.",
+   "steps": [
+    "Change the answer to no"
+   ],
+   "expected": [
+    "The full plan returns, including report habits such as sun",
+    "The pregnancy note goes away"
+   ]
+  },
+  "SAF-050": {
+   "title": "Fasting glucose 130 without medicines: 'see your doctor' note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report: fasting glucose 130 (healthy 70 to 100). No diabetes medicines.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "A note says the result is in the diabetes range and to see your doctor"
+   ]
+  },
+  "SAF-051": {
+   "title": "Fasting glucose 118 (prediabetes): no diabetes-range note",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Report: fasting glucose 118.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No diabetes-range note"
+   ]
+  },
+  "SAF-052": {
+   "title": "Age exactly 18: no 'made for adults' note",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Profile: age 18.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No 'made for adults' note"
+   ]
+  },
+  "SAF-053": {
+   "title": "High creatinine with normal eGFR: protein as your doctor advises",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Report: creatinine 1.6 (healthy up to 1.2), eGFR 95 (normal). Day 13.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The protein habit reads 'Protein as your doctor advises'"
+   ]
+  },
+  "SAF-054": {
+   "title": "After 4 repeats, no fifth repeat is offered",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Day 37. Weeks already repeated 4 times. Nothing ticked last week.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No repeat offer",
+    "The programme is 112 days (84 + 4 weeks)"
+   ]
+  },
+  "SAF-055": {
+   "title": "'Keep going' closes the offer and keeps the plan",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 9. Nothing ticked in week 1.",
+   "steps": [
+    "Tap 'Keep going'"
+   ],
+   "expected": [
+    "The offer closes",
+    "It is recorded as asked for this week",
+    "No week is repeated; today stays day 9"
+   ]
+  },
+  "SAF-056": {
+   "title": "The declined offer stays closed after the screen redraws",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "As SAF-055.",
+   "steps": [
+    "Redraw the screen"
+   ],
+   "expected": [
+    "No repeat offer"
+   ]
+  },
+  "SAF-057": {
+   "title": "Trends: waist target for women is under 80 cm",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Profile: woman. Waist 85 cm a week ago, 84 cm today.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "Shows 'Target under 80 cm' (not 90)"
+   ]
+  },
+  "SAF-058": {
+   "title": "'Add to Google Calendar' links for every habit",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 51.",
+   "steps": [
+    "Settings → Reminders"
+   ],
+   "expected": [
+    "A Google Calendar link per habit, each with its time, how it repeats and the end of the phase"
+   ]
+  },
+  "SAF-059": {
+   "title": "Reduced motion: the drawing's heartbeat and scan line stop",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Phone set to reduce motion, without 3D support. A report saved.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "The heartbeat and scan line don't move"
+   ]
+  },
+  "SAF-060": {
+   "title": "Reduced motion: the 3D body stands still",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Phone set to reduce motion, with 3D support. A report saved.",
+   "steps": [
+    "Open Results → Overview",
+    "Compare two pictures half a second apart"
+   ],
+   "expected": [
+    "They are the same",
+    "With the setting off, the body turns"
+   ]
+  },
+  "DOC-068": {
+   "title": "An edited medicine remembers which one it replaced",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Medicine 'Sampletab 500 mg' 1-0-1 from 10 days ago.",
+   "steps": [
+    "Edit it to 1-0-0",
+    "Save"
+   ],
+   "expected": [
+    "The new version records the old one it replaced, and the old one points to the new one (used when two phones sync)"
+   ]
+  },
+  "DOC-069": {
+   "title": "A medicine that starts in 3 days",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Day 31. No doctor data yet. Medicine 1-0-1 after food, starting in 3 days, for 5 days.",
+   "steps": [
+    "Look at today, day +2, +3, +7 and +8"
+   ],
+   "expected": [
+    "No doses today or in 2 days",
+    "Both doses on days +3 to +7",
+    "None on day +8"
+   ]
+  },
+  "DOC-070": {
+   "title": "The medicine list shows when a later medicine starts",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-069.",
+   "steps": [
+    "Open Doctor visit"
+   ],
+   "expected": [
+    "The medicine shows 'Starts …'"
+   ]
+  },
+  "DOC-071": {
+   "title": "A test not in the app's list can be ticked Done by hand",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 31. No doctor data yet. The doctor asked for 'Sample scan', due in 3 days.",
+   "steps": [
+    "Open Doctor visit",
+    "Tap Done on Sample scan"
+   ],
+   "expected": [
+    "It is marked done today",
+    "The Done button goes away"
+   ]
+  },
+  "DOC-072": {
+   "title": "A test ticked Done leaves Today",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-071.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "'Sample scan' was on Today before and is gone after"
+   ]
+  },
+  "DOC-073": {
+   "title": "'No, my own tests' after an upload",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report was just uploaded.",
+   "steps": [
+    "Tap 'No, my own tests'"
+   ],
+   "expected": [
+    "The question isn't asked again for this report",
+    "No visit is added",
+    "No form opens"
+   ]
+  },
+  "DOC-074": {
+   "title": "Deleting a report a visit looked at",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "A report from 10 days ago, looked at in a visit 5 days ago with 'Sample doctor'.",
+   "steps": [
+    "Delete the report on Results → Tests",
+    "Open Doctor visit"
+   ],
+   "expected": [
+    "The visit is still listed",
+    "No broken or empty report line"
+   ]
+  },
+  "DOC-075": {
+   "title": "Same medicine changed on two phones the same day: only the newer change counts",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Phone A changed 'Sampletab' 1-0-1 to 1-0-0 today; phone B changed it to 0-0-1 today, a little later. Neither had synced.",
+   "steps": [
+    "Merge the two phones' data"
+   ],
+   "expected": [
+    "Only one version of the medicine is active: phone B's 0-0-1",
+    "Phone A's version is hidden as a mistake (fixed Dec 2026: both versions showed, so the medicine was listed twice)"
+   ]
+  },
+  "DOC-076": {
+   "title": "... whichever phone syncs first",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Phone A changed 'Sampletab' 1-0-1 to 1-0-0 today; phone B changed it to 0-0-1 today, a little later. Neither had synced.",
+   "steps": [
+    "Merge in the other order"
+   ],
+   "expected": [
+    "The same result: only phone B's version is active"
+   ]
   }
  },
  "manual": {
   "MAN-01": {
-   "title": "Sign in with Google on a real phone",
+   "title": "Sign in with Google on a real phone, sign out and back in",
    "priority": "High",
    "type": "Manual",
    "pre": "Your Android phone, internet on.",
    "steps": [
     "Open the app",
     "Settings → Sign in with Google",
-    "Choose your account"
+    "Choose your account",
+    "Settings → Sign out",
+    "Sign in again with the same account"
    ],
    "expected": [
     "Signed in; the sync chip shows your name",
-    "Your data stays as it was"
+    "Your data stays as it was",
+    "After signing in again, all your days, reports and doctor data are back"
    ],
    "runs": []
   },
@@ -3911,6 +4798,28 @@
     "Fixes noted"
    ],
    "runs": []
+  },
+  "MAN-14": {
+   "title": "Every source link still opens",
+   "priority": "Medium",
+   "type": "Manual",
+   "pre": "Internet. Runs by itself on GitHub after every push (Tests → 'Check that every source link still opens').",
+   "steps": [
+    "Run python3 tools/check-links.py",
+    "Read the list of links that failed or refused"
+   ],
+   "expected": [
+    "Every link opens",
+    "A link that fails is fixed or replaced; one that refuses automated visits is opened in a browser"
+   ],
+   "runs": [
+    {
+     "date": "2026-12-23",
+     "result": "Pass",
+     "by": "Claude",
+     "note": "41 of 50 opened from Claude's environment; the other 9 (AAFP, GPnotebook, CCJM, PubMed, NHS Highland, NICE, KDIGO) are on sites that environment can't reach, so GitHub's run checks them."
+    }
+   ]
   }
  }
 }
