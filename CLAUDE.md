@@ -3,7 +3,7 @@
 A habit app that turns a blood report into a 12-week daily routine that starts easy and builds up. Installable web app (PWA) for Android, hosted on GitHub Pages. Owner: Anki (GitHub `ankushrai19`).
 
 - Live: https://ankushrai19.github.io/reset-app/
-- Current version: 3.6 (23 Dec 2026), offline cache `reset-v23`
+- Current version: 3.7 (23 Dec 2026), offline cache `reset-v24`
 - Owner's phone: Android, Samsung Galaxy Watch
 
 ## How to work on this repo
@@ -168,7 +168,7 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 
 ## Status and next steps
 
-Done: Doctor visit: medicines, doctor's advice, tests the doctor asked for, next visit (3.6); 3D body map with guided tour and doctor questions (3.5); sources for every habit and test, medical disclaimer, first-time notice (3.4); safety notes, focus habits, repeat week, weight and waist, calendar reminders (3.3), Health tab search (2.3), Stage 1 report upload in test mode, summaries, personalised plan, maintenance step, retest schedule, Trends graphs, step counting during walks, daily steps from watch, profile, sync.
+Done: Doctor visit: medicines, doctor's advice, tests the doctor asked for, next visit (3.6), medicines in Plan and calendar reminders until their end date (3.7); 3D body map with guided tour and doctor questions (3.5); sources for every habit and test, medical disclaimer, first-time notice (3.4); safety notes, focus habits, repeat week, weight and waist, calendar reminders (3.3), Health tab search (2.3), Stage 1 report upload in test mode, summaries, personalised plan, maintenance step, retest schedule, Trends graphs, step counting during walks, daily steps from watch, profile, sync.
 
 **Before going public (owner asked to be reminded, Nov 2026):**
 - Privacy law: India's DPDP Act 2023 treats health data as sensitive personal data. Needs a clear consent step, a privacy policy, and an in-app "Delete my account and data" (Google Play requires account deletion too).
