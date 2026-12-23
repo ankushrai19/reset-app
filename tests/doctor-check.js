@@ -1,5 +1,5 @@
 // Serve the repo (python3 -m http.server 8790) then: node tests/doctor-check.js
-// Doctor visit (3.6): medicines, advice, tests the doctor asked for, next visit, sync merge. Made-up data only.
+// Doctor visit (3.6 to 3.9): medicines, advice, tests the doctor asked for, visit records and report links, sync merge. Made-up data only.
 const { chromium, devices } = require("playwright");
 const URL = process.env.URL || "http://localhost:8790/";
 (async () => {
@@ -150,16 +150,56 @@ const URL = process.env.URL || "http://localhost:8790/";
   check("after an upload the app asks if a doctor asked for the tests", /Did a doctor ask for these tests\?/.test(r), r);
   await p.evaluate(html => { const d = document.createElement("div"); d.id = "tmpAsk"; d.innerHTML = html; document.getElementById("hBody").prepend(d); }, r);
   await p.click('#tmpAsk [data-dr-asked^="yes"]'); await p.waitForTimeout(80);
-  r = await p.evaluate(() => ({ open: !document.getElementById("v-doctor").hidden, again: ResetDoctor.askHTML("up1") }));
-  check("'Yes' opens Doctor visit and the question isn't asked again", r.open && r.again === "", r);
+  r = await p.evaluate(() => ({ open: !document.getElementById("v-doctor").hidden, again: ResetDoctor.askHTML("up1"), form: !document.getElementById("drSheet").hidden && document.querySelector('#drSheet input[name=drVRep][value="up1"]').checked }));
+  check("'Yes' opens the visit form with the new report ticked; asked once", r.open && r.again === "" && r.form, r);
+  await p.evaluate(() => document.querySelector('#drSheet [data-dr="close"]').click());
 
-  // ---- next visit ----
-  await reset();
-  await p.evaluate(() => ResetDoctor.open());
-  await p.fill("#drVisit", await p.evaluate(() => add(TODAY, 2))); await p.click('[data-dr="visit"]'); await p.waitForTimeout(80);
+  // ---- 3.9: visit records link reports, what was prescribed, and the follow-up report ----
+  await reset({ reports: [
+    { id: "old", date: await p.evaluate(() => add(TODAY, -60)), added: await p.evaluate(() => add(TODAY, -60)), lab: "T", tests: [{ key: "hb", name: "Hb", value: 11, unit: "g/dL", low: 13, high: 17 }] },
+    { id: "new", date: await p.evaluate(() => add(TODAY, -5)), added: await p.evaluate(() => add(TODAY, -5)), lab: "T", tests: [{ key: "vitd", name: "Vitamin D", value: 12, unit: "ng/mL", low: 30, high: 100 }] }] });
+  await p.evaluate(() => { state.plan.doctor = { visits: [{ id: "first", date: add(TODAY, -50), doctor: "", reports: ["old"], added: add(TODAY, -50) }] }; persist(); ResetDoctor.open(); });
+  await p.click('[data-dr="addvisit"]');
+  await p.fill("#drVDate", await p.evaluate(() => add(TODAY, -2))); await p.dispatchEvent("#drVDate", "change");
+  r = await p.evaluate(() => [...document.querySelectorAll("input[name=drVRep]")].map(c => c.value + ":" + c.checked).join());
+  check("new visit ticks the reports since the visit before it", r === "new:true,old:false", r);
+  await p.fill("#drVDoc", "Sample doctor"); await p.fill("#drVWhy", "Sample reason");
+  await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  await p.click('[data-dr="addmed"]');
+  r = await p.evaluate(() => document.querySelector("#drFromVis option:checked").textContent);
+  check("a new medicine is linked to the latest visit by default", /Sample doctor/.test(r), r);
+  await p.fill("#drName", "Sample tablet"); await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(40);
+  await p.click('[data-dr="addtest"]'); await p.selectOption("#drTest", "vitd"); await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(40);
+  r = await p.evaluate(() => [...document.querySelectorAll("#drBody .drvisit")].map(c => c.textContent.replace(/\s+/g, " ")));
+  check("visit card: reports looked at, prescribed, tests asked", r.length >= 2 && /Sample doctor/.test(r[0]) && /Report of/.test(r[0]) && /Sample tablet/.test(r[0]) && /Vitamin D/.test(r[0]), r);
+  check("the earlier visit keeps its own report", /Report of/.test(r[1]) && !/Sample tablet/.test(r[1]), r[1]);
+  // the follow-up report arrives
+  await p.evaluate(() => { state.reports.push({ id: "fu", date: TODAY, added: TODAY, lab: "T", tests: [{ key: "vitd", name: "Vitamin D", value: 35, unit: "ng/mL", low: 30, high: 100 }] }); save({ reports: true }); render(); ResetDoctor.render(); });
+  r = await p.evaluate(() => ({ card: document.querySelector("#drBody .drvisit").textContent, seen: ResetDoctor.reportLinks("new"), fu: ResetDoctor.reportLinks("fu") }));
+  check("visit shows the test done in the follow-up report", /Done in the report of/.test(r.card), r.card);
+  check("report links: 'Seen at the visit' and 'Follow-up to the visit'", /^Seen at the visit on .*Sample doctor/.test(r.seen[0]) && /^Follow-up to the visit on .*: Vitamin D$/.test(r.fu[0]), r);
+  await p.evaluate(() => { show("health"); HealthUI.render(); HealthUI.showSummary("fu"); });
+  r = await p.evaluate(() => document.getElementById("sheetIn").textContent);
+  check("report summary shows which visit it follows up", /Follow-up to the visit on/.test(r), r.slice(0, 200));
+  await p.evaluate(() => document.querySelector('#sheet [data-x="close"]').click());
+  r = await p.evaluate(() => document.querySelector('#hBody [data-pane="tests"]').textContent);
+  check("Results → Tests: each report shows its visit", /Seen at the visit on/.test(r) && /Follow-up to the visit on/.test(r), r.slice(0, 300));
+  // upcoming visit: Today card with the reports to take
+  await p.evaluate(() => { ResetDoctor.open(); });
+  await p.click('[data-dr="addvisit"]'); await p.fill("#drVDate", await p.evaluate(() => add(TODAY, 2))); await p.dispatchEvent("#drVDate", "change");
+  await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
   await p.evaluate(() => { show("today"); render(); });
   r = await p.evaluate(() => document.getElementById("offer").textContent);
-  check("visit in 2 days shows on Today", /Doctor visit in 2 days/.test(r), r);
+  check("visit in 2 days shows on Today with the reports to take", /Doctor visit in 2 days/.test(r) && /Take these reports:/.test(r) && /Report of/.test(r), r);
+  // the earlier single "next visit" (3.6 to 3.8) still works and becomes a record when edited
+  await reset();
+  await p.evaluate(() => { state.plan.doctor = { visit: { date: add(TODAY, 1), note: "Sample note", upd: 1 } }; persist(); render(); });
+  r = await p.evaluate(() => document.getElementById("offer").textContent);
+  check("older saved next visit still shows", /Doctor visit tomorrow/.test(r), r);
+  await p.evaluate(() => { ResetDoctor.open(); document.querySelector("[data-dr-edit]").click(); });
+  await p.fill("#drVDoc", "Sample doctor"); await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  r = await p.evaluate(() => state.plan.doctor.visits);
+  check("editing it turns it into a visit record", r && r.length === 1 && r[0].doctor === "Sample doctor" && r[0].note === "Sample note", r);
 
   // ---- sync merge (two phones) ----
   const src = require("fs").readFileSync(__dirname + "/../sync.js", "utf8");
@@ -171,6 +211,9 @@ const URL = process.env.URL || "http://localhost:8790/";
     const out = merge(a, c).plan.doctor;
     check("sync: medicines from both phones, newer edit wins", out.meds.length === 3 && out.meds.find(x => x.id === "2").removed === "2026-02-01", out.meds);
     check("sync: newer visit wins; asked from both", out.visit.date === "2026-03-01" && out.asked.length === 2, out);
+    a.plan.doctor.visits = [{ id: "v1", upd: 2, date: "2026-03-01" }]; c.plan.doctor.visits = [{ id: "v2", upd: 1, date: "2026-02-01" }, { id: "v1", upd: 1, date: "2026-02-28" }];
+    const v = merge(a, c).plan.doctor.visits;
+    check("sync: visit records from both phones, newer edit wins", v.length === 2 && v.find(x => x.id === "v1").date === "2026-03-01", v);
   } else check("sync merge function found", false);
 
   check("no page errors", !errs.length, errs);

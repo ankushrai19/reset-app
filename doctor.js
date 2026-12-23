@@ -1,5 +1,8 @@
 // ResetDoctor (3.6): what your doctor said. Medicines, advice, tests the doctor asked for, next visit.
-// Saved in state.plan.doctor = { meds:[], advice:[], tests:[], visit:{date, note, upd}, asked:[report ids] }.
+// Saved in state.plan.doctor = { visits:[{id, date, doctor, why, note, reports:[ids looked at]}], meds:[], advice:[], tests:[],
+//   asked:[report ids], visit (3.6-3.8: one next-visit date, read as a visit when there is no visits list) }.
+// 3.9: each medicine, advice and test keeps the visit it came from (visit: id); a report links to a visit
+// when the doctor looked at it, and as a follow-up when it has a test that visit asked for.
 // Nothing is ever deleted: "removed" (a date) ends an item from that day on, so past days keep the plan they had
 // and two phones can merge by id (sync.js). An item counts from the day it was added, never earlier.
 // The doctor's word wins over the app's own plan. The app never suggests or changes a medicine or dose.
@@ -14,6 +17,25 @@
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const D = () => app.getState().plan.doctor || {};
   const on = (x, d) => (x.added || "") <= d && (!x.removed || x.removed > d);
+
+  // ---------- visits ----------
+  function visits() { // newest first
+    const dd = D();
+    let v = (dd.visits || []).filter(x => !x.removed);
+    if (!dd.visits && dd.visit && dd.visit.date) v = [{ id: "v0", date: dd.visit.date, note: dd.visit.note || "", reports: [] }];
+    return v.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  }
+  const visitById = id => visits().find(v => v.id === id) || null;
+  const upcoming = () => visits().filter(v => v.date >= today()).sort((a, b) => a.date < b.date ? -1 : 1)[0] || null;
+  const lastPast = () => visits().find(v => v.date <= today()) || null;
+  const visitName = v => fmtD(v.date, true) + (v.doctor ? " · " + v.doctor : "");
+  const reports = () => [...(app.getState().reports || [])].sort((a, b) => a.date < b.date ? 1 : -1);
+  const repById = id => (app.getState().reports || []).find(r => r.id === id);
+  // reports a new visit on this date probably looked at: those dated after the visit before it, up to this date
+  function likelyReports(date) {
+    const prev = visits().find(v => v.date < date);
+    return reports().filter(r => r.date <= date && (!prev || r.date > prev.date)).map(r => r.id);
+  }
 
   // ---------- medicines ----------
   // How often, with the shorthand written on Indian prescriptions. Slots: m breakfast, a lunch, n dinner, hs bedtime.
@@ -121,11 +143,14 @@
 
   // ---------- tests the doctor asked for ----------
   // done when a report saved on or after the day it was added has that test (or ticked by hand for other tests)
+  function testReport(t) {
+    if (!t.key || t.done) return null;
+    return (app.getState().reports || []).filter(r => (r.added || r.date) >= t.added && r.tests.some(x => x.key === t.key))
+      .sort((a, b) => (a.added || a.date) < (b.added || b.date) ? -1 : 1)[0] || null;
+  }
   function testDone(t) {
     if (t.done) return t.done;
-    if (!t.key) return null;
-    const r = (app.getState().reports || []).filter(r => (r.added || r.date) >= t.added && r.tests.some(x => x.key === t.key))
-      .sort((a, b) => (a.added || a.date) < (b.added || b.date) ? -1 : 1)[0];
+    const r = testReport(t);
     return r ? (r.added || r.date) : null;
   }
   const testName = t => (t.key && window.ResetRules ? T(ResetRules.CATALOG[t.key].name) : t.name);
@@ -138,7 +163,12 @@
     app.save({ plan: true }); app.render(); render();
   }
   const upsert = (k, item) => put(k, [...(D()[k] || []).filter(x => x.id !== item.id), { ...item, upd: Date.now() }]);
+  function saveVisit(v) {
+    const list = D().visits || visits().map(x => ({ ...x, added: x.added || today(), upd: Date.now() }));
+    put("visits", [...list.filter(x => x.id !== v.id), { ...v, upd: Date.now() }]);
+  }
   function remove(k, id) {
+    if (k === "visits") { const v = visitById(id); if (v) saveVisit({ ...v, removed: today() }); return; }
     const x = (D()[k] || []).find(x => x.id === id); if (!x) return;
     // kept with an end date (not deleted), so past days keep it and another phone's copy can't bring it back
     upsert(k, { ...x, removed: today() });
@@ -157,6 +187,9 @@
     if (m.from > today()) parts.push(T(`Starts ${fmtD(m.from)}`));
     return parts.join(" · ");
   }
+  const fromVisit = x => { const v = x.visit && visitById(x.visit); return v ? T(`From the visit on ${fmtD(v.date)}`) : ""; };
+  const sumBtn = id => `<button class="btn" type="button" data-dr-sum="${esc(id)}">${esc(T("Summary"))}</button>`;
+  const repName = r => T(`Report of ${fmtD(r.date, true)}`);
   function render() {
     const el = document.getElementById("drBody"); if (!el) return;
     const d = today(), dd = D();
@@ -164,24 +197,48 @@
     const done = (dd.meds || []).filter(m => on(m, d) && medEnd(m) && d >= medEnd(m) && diff(medEnd(m), d) <= 30);
     const adv = (dd.advice || []).filter(a => advOn(a, d));
     const tests = (dd.tests || []).filter(t => on(t, d)).sort((a, b) => a.due < b.due ? -1 : 1);
-    const v = dd.visit && dd.visit.date ? dd.visit : null;
+    const up = upcoming(), past = visits().filter(v => v.date < d || (v.date === d && v !== up));
+    const sub = (x, line) => esc([line, fromVisit(x)].filter(Boolean).join(" · "));
     el.innerHTML = `
       <p class="note">Add what your doctor told you. Your plan follows your doctor's advice over the app's own. The app never suggests or changes medicines or doses.</p>
-      <div class="card drcard"><h3>Next visit</h3>
-        <div class="fields"><label class="f" for="drVisit">Date<input type="date" id="drVisit" value="${v ? v.date : ""}"></label>
-        <label class="f" for="drVisitNote">Note (optional)<input type="text" id="drVisitNote" maxlength="80" value="${v && v.note ? esc(v.note) : ""}"></label></div>
-        <div class="row"><button class="btn" type="button" data-dr="visit">Save</button>${v ? `<button class="btn" type="button" data-dr="novisit">Clear</button>` : ""}</div>
-        ${v && v.date >= d ? `<p class="note"><b>${esc(visitWhen(v.date))}.</b> <span>${esc(T("Take your latest results and your questions."))}</span></p>` : ""}</div>
+      ${up ? upcomingCard(up) : ""}
+      <button class="btn primary drwide" type="button" data-dr="addvisit">Add a visit</button>
       <div class="card drcard"><h3>Medicines</h3>
-        ${meds.length ? meds.map(m => `<div class="rep"><div><b>${esc(medLabel(m))}</b><div class="note">${esc(medLine(m))}</div></div><div class="row">${rowBtns("meds", m.id)}</div></div>`).join("") : `<p class="note">No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.</p>`}
+        ${meds.length ? meds.map(m => `<div class="rep"><div><b>${esc(medLabel(m))}</b><div class="note">${sub(m, medLine(m))}</div></div><div class="row">${rowBtns("meds", m.id)}</div></div>`).join("") : `<p class="note">No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.</p>`}
         ${done.length ? `<p class="note"><b>${esc(T("Finished:"))}</b> <span translate="no">${done.map(m => esc(medLabel(m))).join(", ")}</span></p>` : ""}
         <button class="btn primary" type="button" data-dr="addmed">Add a medicine</button></div>
       <div class="card drcard"><h3>Your doctor's advice</h3>
-        ${adv.length ? adv.map(a => `<div class="rep"><div><b>${esc(advLabel(a))}</b><div class="note">${esc(advLine(a))}</div></div><div class="row">${rowBtns("advice", a.id)}</div></div>`).join("") : `<p class="note">No advice added. Advice changes your daily habits, for example less salt, or no exercise for now.</p>`}
+        ${adv.length ? adv.map(a => `<div class="rep"><div><b>${esc(advLabel(a))}</b><div class="note">${sub(a, advLine(a))}</div></div><div class="row">${rowBtns("advice", a.id)}</div></div>`).join("") : `<p class="note">No advice added. Advice changes your daily habits, for example less salt, or no exercise for now.</p>`}
         <button class="btn primary" type="button" data-dr="addadv">Add advice</button></div>
       <div class="card drcard"><h3>Tests your doctor asked for</h3>
-        ${tests.length ? tests.map(t => `<div class="rep"><div><b>${esc(testName(t))}</b><div class="note">${esc(testState(t))}</div></div><div class="row">${!t.key && !testDone(t) ? `<button class="btn" type="button" data-dr-done="${t.id}">Done</button>` : ""}${rowBtns("tests", t.id)}</div></div>`).join("") : `<p class="note">No tests added. When you upload a report with these tests, they are ticked off by themselves.</p>`}
-        <button class="btn primary" type="button" data-dr="addtest">Add a test</button></div>`;
+        ${tests.length ? tests.map(t => `<div class="rep"><div><b>${esc(testName(t))}</b><div class="note">${sub(t, testState(t))}</div></div><div class="row">${!t.key && !testDone(t) ? `<button class="btn" type="button" data-dr-done="${t.id}">Done</button>` : ""}${rowBtns("tests", t.id)}</div></div>`).join("") : `<p class="note">No tests added. When you upload a report with these tests, they are ticked off by themselves.</p>`}
+        <button class="btn primary" type="button" data-dr="addtest">Add a test</button></div>
+      ${past.length || loose().length ? `<h2 class="h3">${esc(T("Your visits"))}</h2>${past.map(visitCard).join("")}${loose().length ? visitCard(null) : ""}` : ""}`;
+  }
+  // items not linked to a recorded visit (added before 3.9, or with "No visit recorded")
+  const loose = () => ["meds", "advice", "tests"].flatMap(k => (D()[k] || []).filter(x => !x.removed && !(x.visit && visitById(x.visit))));
+  // what one visit holds: the reports it looked at, what was prescribed and advised, the tests asked and the report that answered them
+  function visitCard(v) {
+    const dd = D(), mine = k => (dd[k] || []).filter(x => !x.removed && (v ? x.visit === v.id : !(x.visit && visitById(x.visit))));
+    const reps = v ? (v.reports || []).map(repById).filter(Boolean) : [];
+    const meds = mine("meds"), adv = mine("advice"), tests = mine("tests");
+    const line = (label, body) => body ? `<div class="drline"><span class="note">${esc(T(label))}</span>${body}</div>` : "";
+    return `<div class="card drcard drvisit">${v ? `<h3>${esc(visitName(v))}</h3>${v.why ? `<p>${esc(v.why)}</p>` : ""}${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}` : `<h3>${esc(T("Earlier advice"))}</h3><p class="note">${esc(T("Added before visits were recorded, or without a visit."))}</p>`}
+      ${line("Looked at:", reps.map(r => `<div class="drrow"><span>${esc(repName(r))}</span>${sumBtn(r.id)}</div>`).join(""))}
+      ${line("Prescribed:", meds.length ? `<p translate="no">${meds.map(m => esc(medLabel(m))).join(", ")}</p>` : "")}
+      ${line("Advice:", adv.length ? `<p>${adv.map(a => esc(advLabel(a))).join("; ")}</p>` : "")}
+      ${line("Tests asked:", tests.map(t => { const rp = testReport(t); return `<div class="drrow"><span><b>${esc(testName(t))}</b> <span class="note">${esc(rp ? T(`Done in the report of ${fmtD(rp.date, true)}`) : testState(t))}</span></span>${rp ? sumBtn(rp.id) : ""}</div>`; }).join(""))}
+      ${v ? `<div class="row">${confirm === "visits" + v.id ? `<button class="btn" type="button" data-dr-keep>Keep</button><button class="btn danger" type="button" data-dr-del="visits:${v.id}">Remove</button>` : `<button class="btn" type="button" data-dr-edit="${v.id}">Edit</button><button class="btn" type="button" data-dr-ask="visits:${v.id}">Remove</button>`}</div>` : ""}</div>`;
+  }
+  // the coming visit: when, and what to take
+  function upcomingCard(v) {
+    const reps = (v.reports && v.reports.length ? v.reports : likelyReports(v.date)).map(repById).filter(Boolean);
+    const open = openTests();
+    return `<div class="card drcard drnext"><span class="eyebrow">${esc(T("Next visit"))}</span><h3>${esc(visitWhen(v.date))}</h3>
+      <p class="note">${esc(visitName(v))}${v.why ? " · " + esc(v.why) : ""}</p>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}
+      ${reps.length ? `<div class="drline"><span class="note">${esc(T("Take these reports:"))}</span>${reps.map(r => `<div class="drrow"><span>${esc(repName(r))}</span>${sumBtn(r.id)}</div>`).join("")}</div>` : ""}
+      ${open.length ? `<div class="drline"><span class="note">${esc(T("Tests not done yet:"))}</span><p>${open.map(t => esc(testName(t))).join(", ")}</p></div>` : ""}
+      <div class="row"><button class="btn" type="button" data-dr-edit="${v.id}">Edit</button></div></div>`;
   }
   const wdShort = i => new Date(2026, 0, 4 + i).toLocaleDateString(loc(), { weekday: "short" });
   function advLine(a) {
@@ -205,12 +262,35 @@
   sheet.className = "addsheet"; sheet.id = "drSheet"; sheet.hidden = true;
   document.body.appendChild(sheet);
   const opt = (v, label, sel) => `<option value="${v}"${sel ? " selected" : ""}>${esc(T(label))}</option>`;
-  function form(kind) {
+  // which visit a medicine, advice or test came from (the latest visit up to today is picked if it was in the last 60 days)
+  function visitPick() {
+    const vs = visits().filter(v => v.date <= today()), lp = lastPast(), pick = lp && diff(lp.date, today()) <= 60 ? lp.id : "";
+    return `<label class="f" for="drFromVis">From which visit<select id="drFromVis">${vs.map(v => `<option value="${esc(v.id)}"${v.id === pick ? " selected" : ""}>${esc(visitName(v))}</option>`).join("")}<option value=""${pick ? "" : " selected"}>${esc(T("No visit recorded"))}</option></select></label>`;
+  }
+  function repTicks(ids) {
+    const rs = reports();
+    if (!rs.length) return `<p class="note">${esc(T("No reports uploaded yet."))}</p>`;
+    return rs.map(r => `<label><input type="checkbox" name="drVRep" value="${esc(r.id)}"${ids.includes(r.id) ? " checked" : ""}><span>${esc(repName(r))}${r.lab ? ` <span class="note" translate="no">${esc(r.lab)}</span>` : ""}</span></label>`).join("");
+  }
+  let forceRep = null; // a report the visit form must keep ticked (after an upload)
+  function form(kind, opts) {
     const d = today(), wd = parse(d).getDay();
     let title = "", body = "";
-    if (kind === "med") {
+    if (kind === "visit") {
+      const v = opts && opts.id ? visitById(opts.id) : null;
+      forceRep = opts && opts.report || null;
+      const date = v ? v.date : d, ticks = v ? (v.reports || []) : [...new Set([...likelyReports(date), ...(forceRep ? [forceRep] : [])])];
+      title = v ? "Edit visit" : "Add a visit";
+      body = `<input type="hidden" id="drVId" value="${v ? esc(v.id) : ""}">
+        <label class="f" for="drVDate">Date<input type="date" id="drVDate" value="${date}"></label>
+        <label class="f" for="drVDoc">Doctor's name (optional)<input type="text" id="drVDoc" maxlength="40" autocomplete="off" value="${v && v.doctor ? esc(v.doctor) : ""}"></label>
+        <label class="f" for="drVWhy">Reason (optional)<input type="text" id="drVWhy" maxlength="60" autocomplete="off" placeholder="${esc(T("Check-up, sugar, thyroid"))}" value="${v && v.why ? esc(v.why) : ""}"></label>
+        <label class="f" for="drVNote">Note (optional)<input type="text" id="drVNote" maxlength="80" autocomplete="off" value="${v && v.note ? esc(v.note) : ""}"></label>
+        <fieldset class="drreps"><legend>Reports the doctor looked at</legend><div id="drVReps">${repTicks(ticks)}</div></fieldset>
+        <p class="note">After saving, add what the doctor said: medicines, advice and tests. They are linked to this visit.</p>`;
+    } else if (kind === "med") {
       title = "Add a medicine";
-      body = `<p class="note">Copy it exactly as written on your prescription. If anything is unclear, ask your doctor or pharmacist.</p>
+      body = `${visitPick()}<p class="note">Copy it exactly as written on your prescription. If anything is unclear, ask your doctor or pharmacist.</p>
         <label class="f" for="drName">Medicine name<input type="text" id="drName" maxlength="60" required autocomplete="off"></label>
         <label class="f" for="drStr">Strength (optional)<input type="text" id="drStr" maxlength="30" placeholder="500 mg, 60,000 IU" autocomplete="off"></label>
         <label class="f" for="drPat">How often<select id="drPat">${PAT.map((p, i) => opt(p[0], p[1], i === 0)).join("")}</select></label>
@@ -221,7 +301,7 @@
         <p class="note">Leave days empty if your doctor said to keep taking it.</p>`;
     } else if (kind === "adv") {
       title = "Add advice";
-      body = `<div class="drpick" role="radiogroup" aria-label="${esc(T("Advice"))}">${ADV.map((a, i) => `<label class="drrad"><input type="radio" name="drAdv" value="${a[0]}"${i === 0 ? " checked" : ""}><span>${esc(T(a[1]))}</span></label>`).join("")}</div>
+      body = `${visitPick()}<div class="drpick" role="radiogroup" aria-label="${esc(T("Advice"))}">${ADV.map((a, i) => `<label class="drrad"><input type="radio" name="drAdv" value="${a[0]}"${i === 0 ? " checked" : ""}><span>${esc(T(a[1]))}</span></label>`).join("")}</div>
         <label class="f" for="drMin" id="drMinBox" hidden>Minutes a day<input type="number" inputmode="numeric" id="drMin" min="5" max="120" value="30"></label>
         <div id="drCustomBox" hidden class="drcol"><label class="f" for="drText">What your doctor said<input type="text" id="drText" maxlength="70" autocomplete="off"></label>
         <label class="f" for="drAt">Time to remind you<input type="time" id="drAt" value="09:00"></label>
@@ -232,7 +312,7 @@
     } else {
       title = "Add a test";
       const R = window.ResetRules, keys = R ? Object.keys(R.CATALOG).sort((a, b) => T(R.CATALOG[a].name).localeCompare(T(R.CATALOG[b].name))) : [];
-      body = `<label class="f" for="drTest">Test<select id="drTest">${keys.map(k => `<option value="${k}">${esc(T(R.CATALOG[k].name))}</option>`).join("")}<option value="">${esc(T("Another test"))}</option></select></label>
+      body = `${visitPick()}<label class="f" for="drTest">Test<select id="drTest">${keys.map(k => `<option value="${k}">${esc(T(R.CATALOG[k].name))}</option>`).join("")}<option value="">${esc(T("Another test"))}</option></select></label>
         <label class="f" for="drTestName" id="drTestNameBox" hidden>Test name<input type="text" id="drTestName" maxlength="50" autocomplete="off"></label>
         <label class="f" for="drDue">Due by<input type="date" id="drDue" value="${add(d, 28)}" min="${d}"></label>`;
     }
@@ -247,20 +327,31 @@
     if (e.target.id === "drPat") { const p = e.target.value; document.getElementById("drWdBox").hidden = p !== "week"; document.getElementById("drFoodBox").hidden = p === "sos" || p === "hs"; }
     if (e.target.name === "drAdv") { const k = e.target.value; document.getElementById("drMinBox").hidden = k !== "walk"; document.getElementById("drCustomBox").hidden = k !== "custom"; document.getElementById("drFoodsBox").hidden = k !== "avoid" && k !== "eat"; }
     if (e.target.id === "drTest") document.getElementById("drTestNameBox").hidden = e.target.value !== "";
+    // a new visit's date picks the reports since the visit before it
+    if (e.target.id === "drVDate" && !document.getElementById("drVId").value && e.target.value) {
+      const ids = new Set([...likelyReports(e.target.value), ...(forceRep ? [forceRep] : [])]);
+      document.querySelectorAll("input[name=drVRep]").forEach(c => { c.checked = ids.has(c.value); });
+    }
   });
   sheet.addEventListener("click", e => { if (e.target.closest("[data-dr='close']")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) close(); });
   sheet.addEventListener("submit", e => {
     e.preventDefault();
     const f = e.target, kind = f.dataset.kind, val = id => document.getElementById(id).value.trim(), d = today();
-    if (kind === "med") {
+    const vis = document.getElementById("drFromVis") ? val("drFromVis") || null : null;
+    if (kind === "visit") {
+      const date = val("drVDate"); if (!date) { app.toast(T("Add the date")); return; }
+      const id = val("drVId") || newId(), old = visitById(id) || {};
+      saveVisit({ ...old, id, date, doctor: val("drVDoc"), why: val("drVWhy"), note: val("drVNote"), reports: [...f.querySelectorAll("input[name=drVRep]:checked")].map(c => c.value), added: old.added || d });
+      app.toast(T(date > d ? "Visit saved. It shows on Today 3 days before." : "Visit saved"));
+    } else if (kind === "med") {
       const name = val("drName"), days = val("drDays"), from = val("drFrom") || d, pat = val("drPat");
       if (!name) { app.toast(T("Add the medicine name")); return; }
       if (days && !(Number(days) >= 1 && Number(days) <= 365)) { app.toast(T("Days: 1 to 365, or leave it empty")); return; }
-      upsert("meds", { id: newId(), name, str: val("drStr"), pat, food: val("drFood"), wd: pat === "week" ? Number(val("drWd")) : null, from, days: days ? Number(days) : null, added: d });
+      upsert("meds", { id: newId(), name, str: val("drStr"), pat, food: val("drFood"), wd: pat === "week" ? Number(val("drWd")) : null, from, days: days ? Number(days) : null, added: d, visit: vis });
       app.toast(T("Medicine added. It shows on Today."));
     } else if (kind === "adv") {
-      const k = f.querySelector("input[name=drAdv]:checked").value, item = { id: newId(), kind: k, added: d };
+      const k = f.querySelector("input[name=drAdv]:checked").value, item = { id: newId(), kind: k, added: d, visit: vis };
       if (k === "walk") { const n = Number(val("drMin")); if (!(n >= 5 && n <= 120)) { app.toast(T("Minutes: 5 to 120")); return; } item.n = Math.round(n); }
       if (k === "custom") {
         item.text = val("drText"); item.at = val("drAt").replace(/^0(\d)/, "$1") || "9:00"; if (!item.text) { app.toast(T("Write what your doctor said")); return; }
@@ -280,22 +371,24 @@
       const key = val("drTest"), name = val("drTestName"), due = val("drDue");
       if (!key && !name) { app.toast(T("Add the test name")); return; }
       if (!due) { app.toast(T("Add the date")); return; }
-      upsert("tests", { id: newId(), key: key || null, name: key ? "" : name, due, added: d });
+      upsert("tests", { id: newId(), key: key || null, name: key ? "" : name, due, added: d, visit: vis });
       app.toast(T("Test added"));
     }
     close();
   });
 
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-dr],[data-dr-ask],[data-dr-del],[data-dr-keep],[data-dr-done],[data-dr-open],[data-dr-asked]");
+    const b = e.target.closest("[data-dr],[data-dr-ask],[data-dr-del],[data-dr-keep],[data-dr-done],[data-dr-open],[data-dr-asked],[data-dr-edit],[data-dr-sum]");
     if (!b || b.closest("#drSheet")) return;
     if (b.dataset.drOpen !== undefined) { open(); return; }
     if (b.dataset.drAsked) { // "Did a doctor ask for these tests?" after an upload
       const [ans, id] = b.dataset.drAsked.split(":");
       put("asked", [...new Set([...(D().asked || []), id])]);
-      if (ans === "yes") open();
+      if (ans === "yes") { open(); form("visit", { report: id }); }
       return;
     }
+    if (b.dataset.drEdit) { form("visit", { id: b.dataset.drEdit }); return; }
+    if (b.dataset.drSum) { if (window.HealthUI && HealthUI.showSummary) HealthUI.showSummary(b.dataset.drSum); return; }
     if (b.dataset.drAsk) { confirm = b.dataset.drAsk.replace(":", ""); render(); return; }
     if (b.dataset.drKeep !== undefined) { confirm = null; render(); return; }
     if (b.dataset.drDel) { const [k, id] = b.dataset.drDel.split(":"); confirm = null; remove(k, id); return; }
@@ -304,11 +397,7 @@
     if (a === "addmed") form("med");
     else if (a === "addadv") form("adv");
     else if (a === "addtest") form("test");
-    else if (a === "visit") {
-      const date = document.getElementById("drVisit").value, note = document.getElementById("drVisitNote").value.trim();
-      if (!date) { app.toast(T("Add the date")); return; }
-      put("visit", { date, note, upd: Date.now() }); app.toast(T("Visit saved"));
-    } else if (a === "novisit") put("visit", { date: "", note: "", upd: Date.now() });
+    else if (a === "addvisit") form("visit");
   });
 
   function open() { confirm = null; render(); app.show("doctor"); }
@@ -316,9 +405,13 @@
   // ---------- cards used on other screens ----------
   // Today: the visit in the next 3 days, and tests the doctor asked for that are due within a week
   function todayHTML() {
-    const d = today(), v = D().visit, parts = [];
-    const soon = v && v.date && v.date >= d && diff(d, v.date) <= 3;
-    if (soon) parts.push(`<h3>${esc(visitWhen(v.date))}</h3>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}`);
+    const d = today(), v = upcoming(), parts = [];
+    const soon = v && diff(d, v.date) <= 3;
+    if (soon) {
+      const reps = (v.reports && v.reports.length ? v.reports : likelyReports(v.date)).map(repById).filter(Boolean);
+      parts.push(`<h3>${esc(visitWhen(v.date))}</h3>${v.doctor || v.why ? `<p class="note">${esc([v.doctor, v.why].filter(Boolean).join(" · "))}</p>` : ""}${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}
+        ${reps.length ? `<p><span class="note">${esc(T("Take these reports:"))}</span> ${reps.map(r => esc(repName(r))).join(", ")}</p>` : ""}`);
+    }
     const due = openTests().filter(t => diff(d, t.due) <= 7);
     if (due.length) parts.push(`<p><span class="note">${esc(T("Tests your doctor asked for"))}:</span><br>${due.map(t => `<b>${esc(testName(t))}</b> <span class="note">${esc(testState(t))}</span>`).join("<br>")}</p>`);
     if (!parts.length) return "";
@@ -373,6 +466,18 @@
     return `<div class="card drcard"><span class="eyebrow">${esc(T("Your doctor says"))}</span>${adv.map(a => `<p>${esc(advLabel(a))} <span class="note">(${esc(advLine(a))})</span></p>`).join("")}
       <p class="note">${esc(T("Your doctor's advice comes first. The lists below are general guidance."))}</p></div>`;
   }
+  // A report's link to visits: looked at in a visit, and a follow-up to the visits whose tests it has
+  function reportLinks(id) {
+    const out = visits().filter(v => (v.reports || []).includes(id)).map(v => T(`Seen at the visit on ${visitName(v)}`));
+    const by = new Map();
+    (D().tests || []).filter(t => !t.removed && t.visit && visitById(t.visit)).forEach(t => {
+      const rp = testReport(t); if (!rp || rp.id !== id) return;
+      const e = by.get(t.visit) || []; e.push(testName(t)); by.set(t.visit, e);
+    });
+    by.forEach((names, vid) => out.push(T(`Follow-up to the visit on ${visitName(visitById(vid))}`) + ": " + names.join(", ")));
+    return out;
+  }
+  const reportLinksHTML = id => { const l = reportLinks(id); return l.length ? `<div class="drlinks">${l.map(x => `<p class="note">${esc(x)}</p>`).join("")}</div>` : ""; };
   // a name for a doctor habit id, for Trends
   function name(id) {
     if (id === "dr-salt") return T("Less salt");
@@ -390,5 +495,5 @@
 
   window.addEventListener("langchange", () => { render(); if (!sheet.hidden) close(); });
 
-  window.ResetDoctor = { phaseExtras, calTests, foodHTML, courses, courseLi, medLabel, name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
+  window.ResetDoctor = { visits, reportLinks, reportLinksHTML, phaseExtras, calTests, foodHTML, courses, courseLi, medLabel, name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
 })();

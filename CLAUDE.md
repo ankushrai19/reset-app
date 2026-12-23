@@ -79,9 +79,10 @@ One object in `localStorage` (`reset84`) and, when signed in, one Firestore doc 
   walks:  [{ id, date, start, end, steps, km, kcal }],
   profile:{ weight, height, age, sex, diab: "yes"|"no", preg: "yes" },
   plan:   { focusFrom: date, repeats: [week start dates], asked: [week start dates], ack: { diab, sugar: date },
-            doctor: { meds:[{ id, name, str, pat, food, wd, from, days, added, removed?, upd }],
-                      advice:[{ id, kind: salt|sugar|protein|walk|rest|custom, n?, text?, at?, added, removed?, upd }],
-                      tests:[{ id, key|null, name, due, added, done?, removed?, upd }], visit:{ date, note, upd }, asked:[report ids] } },
+            doctor: { visits:[{ id, date, doctor, why, note, reports:[report ids], added, removed?, upd }],
+                      meds:[{ id, name, str, pat, food, wd, from, days, added, visit?, removed?, upd }],
+                      advice:[{ id, kind: salt|sugar|oil|alcohol|veg|avoid|eat|protein|walk|rest|custom, n?, text?, at?, wds?, days?, added, visit?, removed?, upd }],
+                      tests:[{ id, key|null, name, due, added, visit?, done?, removed?, upd }], visit:{ date, note, upd } (3.6–3.8, read as a visit while there is no visits list), asked:[report ids] } },
   body:   { date: { w: kg, waist: cm } } }
 ```
 
@@ -153,7 +154,8 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 - 3.8: advice can last a number of days (`days`, from its `added` day; else "Until your doctor says"); own advice can be on chosen weekdays (`wds`). Food advice: less oil and fried food (replaces `nofried`), no alcohol (replaces `noalcohol`), more vegetables and fibre (replaces `plate`), foods to avoid / to eat (typed lists, habits at lunch / breakfast). Results → Overview shows "Your doctor says" above the app's eat / avoid. Plan applies advice as it stands on each phase's first coming day, marks changed habits "(Until …)" when the advice ends mid-phase, and lists "No exercise for now" and the doctor's tests in the phase their due date falls in (`phaseExtras`). Settings → Reminders follows the doctor's advice (ending with it) and adds each open test as an all-day event on its due date with alarms 3 days before and on the day (`calTests`).
 - Tests the doctor asked for: catalog test (ticked off by itself when a report saved later has it) or another test (ticked by hand), due date. Shown on Results → Tests above the app's own schedule, and on Today when due within a week.
 - Next visit: Today card in the 3 days before, with "Questions for your doctor" (body map) and the screen link.
-- After an upload: "Did a doctor ask for these tests?" Yes opens Doctor visit; asked once per report (`asked`).
+- After an upload: "Did a doctor ask for these tests?" Yes opens the Add a visit form with that report ticked; asked once per report (`asked`).
+- 3.9 visit records (`visits`): date, doctor's name, reason, note, and the reports the doctor looked at (a new visit ticks the reports dated after the visit before it). Medicines, advice and tests keep the visit they came from (`visit`; the form picks the latest visit in the last 60 days, or "No visit recorded"). Doctor visit shows the coming visit (reports to take, tests not done yet), then "Your visits" newest first: looked at, prescribed, advice, tests asked and the report that did each one (Summary buttons), plus "Earlier advice" for items without a visit. A report links back: "Seen at the visit on …" and "Follow-up to the visit on …: tests" in its Summary and on Results → Tests (`reportLinks`). The old single next-visit date still works and becomes a record when edited. Visits merge by id in sync.
 
 **Safety and tone:** general wellness, not diagnosis. Never suggest medicines or doses. Plain language, no emoji, keep "not medical advice" notes.
 

@@ -179,6 +179,9 @@
     const all = app.getState().reports || [], r = all.find(x => x.id === id);
     if (!r || !window.ReportSummary) { closeSheet(); return; }
     openSheet(window.ReportSummary.html(r, all, bar));
+    // 3.9: which doctor visit looked at this report, and which visit's tests it answers
+    const links = window.ResetDoctor ? ResetDoctor.reportLinksHTML(id) : "", head = $("sheetIn").querySelector(".shead");
+    if (links) head ? head.insertAdjacentHTML("afterend", links) : $("sheetIn").insertAdjacentHTML("afterbegin", links);
     $("sheet").scrollTop = 0;
   }
 
@@ -322,7 +325,7 @@
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
       <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2><div class="card" style="padding:2px 14px">
-        ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep"><div><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div></div>
+        ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep"><div><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div>`).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
       <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF or photo. You check every number before it's saved.</span></button>`;
@@ -370,6 +373,6 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 
   $("hSeg").addEventListener("click", e => { const b = e.target.closest("[data-pane]"); if (b) showPane(b.dataset.pane); });
-  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane };
+  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary };
   render();
 })();
