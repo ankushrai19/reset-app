@@ -130,6 +130,18 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => ({ n: document.querySelectorAll("#srcList a").length, sum: document.getElementById("srcSum").textContent, disc: document.getElementById("aboutCard").textContent }));
   check("Settings lists all sources and the disclaimer", r.n >= 25 && /All sources \(\d+\)/.test(r.sum) && /not .*replace your doctor|does not replace your doctor/.test(r.disc), r);
 
+  // ---- body map (3.5) ----
+  await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); });
+  r = await p.evaluate(() => {
+    const card = document.getElementById("bmCard"); if (!card) return { card: false };
+    const pins = [...card.querySelectorAll(".bmpin")].map(b => b.className), L = ResetRules.latest(state.reports);
+    const hdl = BodyMap.sysState(BodyMap.SYS.find(s => s.id === "heart"), L);
+    return { card: true, pins: pins.length, note: /not a scan/.test(card.textContent), heart: hdl.st, heartPin: card.querySelector('[data-bm="heart"]').className };
+  });
+  check("body map: 7 organ pins, illustration note, colours follow results", r.card && r.pins === 7 && r.note && r.heartPin.includes("s-" + (r.heart === "maint" ? "ok" : r.heart)), r);
+  r = await p.evaluate(() => { document.querySelector('#bmCard [data-bm="tour"]').click(); const n = document.querySelectorAll("#bmTour .bmprog span").length; BodyMap.close(); BodyMap.open(true); const t = document.getElementById("bmTour").innerText, q = [...document.querySelectorAll("#bmTour .bmqs li")].map(x => x.textContent).join(" | "); BodyMap.close(); return { n, t, q, closed: document.getElementById("bmTour").hidden }; });
+  check("body map tour: stops, doctor questions, no medicine advice", r.n >= 2 && /Questions for your doctor/.test(r.t) && /only your doctor can advise on medicines/.test(r.t) && r.q.length > 0 && !/\b(take|start|stop|dose|tablet|medicine|supplement|injection)/i.test(r.q) && r.closed, r);
+
   // ---- first-time notice (fresh phone, no agreement yet) ----
   {
     const c2 = await b.newContext({ ...devices["Pixel 7"] }), q = await c2.newPage();

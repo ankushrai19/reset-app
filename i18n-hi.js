@@ -636,3 +636,25 @@ I18N.load({
   "I have read this and understand that 12-Week Reset is not medical advice.": "मैंने यह पढ़ लिया है और समझता/समझती हूँ कि 12-Week Reset मेडिकल सलाह नहीं है।",
   "Continue": "आगे बढ़ें"
 });
+
+// 3.5: body map and guided tour
+I18N.load({
+  "Body map": "बॉडी मैप", "Your body at a glance": "एक नज़र में आपका शरीर",
+  "High": "ज़्यादा", "Low": "कम", "In range": "सामान्य सीमा में", "Not tested": "टेस्ट नहीं हुआ",
+  "Whole body": "पूरा शरीर", "Illustration, not a scan of you": "यह चित्र है, आपके शरीर का स्कैन नहीं", "Illustration": "चित्र",
+  "Thyroid": "थायरॉइड", "Heart and blood vessels": "दिल और रक्त वाहिकाएँ", "Blood sugar": "ब्लड शुगर", "Kidneys": "किडनी",
+  "Blood, iron and B12": "खून, आयरन और B12", "Bones and muscles": "हड्डियाँ और मांसपेशियाँ",
+  "Not tested yet": "अभी टेस्ट नहीं हुआ", "{n} to look at": "{n} पर ध्यान दें", "All in range": "सब सामान्य सीमा में",
+  "None of your reports has these tests: {list}. Ask your doctor whether you need them.": "आपकी किसी रिपोर्ट में ये टेस्ट नहीं हैं: {list}। डॉक्टर से पूछें कि क्या आपको इनकी ज़रूरत है।",
+  "Start guided tour": "गाइडेड टूर शुरू करें", "Questions for your doctor": "डॉक्टर से पूछने के सवाल",
+  "Guided tour of your results": "आपके नतीजों का गाइडेड टूर", "Close tour": "टूर बंद करें", "{n} of {m}": "{m} में से {n}",
+  "Read aloud": "पढ़कर सुनाएँ", "Last stop": "आख़िरी पड़ाव", "Tap a result for more.": "ज़्यादा जानने के लिए किसी नतीजे पर टैप करें।",
+  "My {name} result was {v}. What could be causing it and when should I test again?": "मेरा {name} का नतीजा {v} था। इसकी वजह क्या हो सकती है और मुझे दोबारा टेस्ट कब कराना चाहिए?",
+  "Do I need these tests too: {list}?": "क्या मुझे ये टेस्ट भी कराने चाहिए: {list}?",
+  "My {name} is back in range. When should I test it again?": "मेरा {name} फिर सामान्य सीमा में है। मुझे इसे दोबारा कब टेस्ट कराना चाहिए?",
+  "Your results are all in range. At your next check-up, ask when to test again.": "आपके सभी नतीजे सामान्य सीमा में हैं। अगले चेक-अप पर पूछें कि दोबारा टेस्ट कब कराना है।",
+  "Take these to your next appointment. One test can't confirm or rule out a condition, and only your doctor can advise on medicines.": "इन्हें अगली बार डॉक्टर के पास ले जाएँ। एक टेस्ट से किसी बीमारी की न पुष्टि होती है, न उसे नकारा जा सकता है, और दवाओं की सलाह सिर्फ़ आपका डॉक्टर दे सकता है।",
+  "Share list": "सूची शेयर करें", "Finish": "पूरा करें", "Next: {name}": "आगे: {name}",
+  "List copied": "सूची कॉपी हो गई", "Couldn't share. Try again.": "शेयर नहीं हो पाया। फिर कोशिश करें।",
+  "Next: Thyroid": "आगे: थायरॉइड", "Next: Heart and blood vessels": "आगे: दिल और रक्त वाहिकाएँ", "Next: Liver": "आगे: लिवर", "Next: Blood sugar": "आगे: ब्लड शुगर", "Next: Kidneys": "आगे: किडनी", "Next: Blood, iron and B12": "आगे: खून, आयरन और B12", "Next: Bones and muscles": "आगे: हड्डियाँ और मांसपेशियाँ", "Next: Whole body": "आगे: पूरा शरीर", "Next: Questions for your doctor": "आगे: डॉक्टर से पूछने के सवाल"
+});

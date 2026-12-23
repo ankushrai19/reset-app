@@ -58,6 +58,15 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.evaluate(() => { state.reports = []; state.start = add(TODAY, -20); for (let i = 0; i < 20; i++) state.days[add(TODAY, -20 + i)] = i % 3 ? ["water", "walk", "meds", "sun"] : ["water"]; state.water[add(TODAY, -2)] = 6; state.steps[add(TODAY, -1)] = 6400; persist(); render(); show("health"); });
   await p.click("#hSample"); await p.waitForTimeout(150);
   await views("samples");
+  // body map: each system on the card, every tour stop, the doctor questions
+  await p.evaluate(() => show("health"));
+  for (const id of ["thyroid", "kidney", "whole"]) { await p.evaluate(id => document.querySelector(`#bmCard [data-bm="${id}"]`).click(), id); await grab("body map: " + id); }
+  await p.evaluate(() => { state.reports = state.reports.map(r => ({ ...r, tests: r.tests.filter(t => !["tsh"].includes(t.key)) })); render(); show("health"); document.querySelector('#bmCard [data-bm="thyroid"]').click(); });
+  await grab("body map: not tested");
+  await p.evaluate(() => document.querySelector('#bmCard [data-bm="tour"]').click());
+  for (let i = 0; i < 12 && await p.$('#bmTour [data-bt="next"]'); i++) { await grab("tour stop " + (i + 1)); await p.click('#bmTour [data-bt="next"]'); }
+  await grab("tour: questions"); await p.evaluate(() => BodyMap.close());
+  await p.evaluate(() => { document.getElementById("hSample").click(); document.getElementById("hSample").click(); });
   for (const pane of ["ov", "all", "tests"]) { await p.evaluate(x => { show("health"); HealthUI.showPane(x); }, pane); await p.evaluate(() => document.querySelectorAll("#hBody details").forEach(d => d.open = true)); await grab("results:" + pane); }
   await p.evaluate(() => { const b = document.querySelector('#hBody [data-x="prio"]'); if (b) b.click(); }); await grab("results: all priorities");
   // the detail panel for every result in the samples

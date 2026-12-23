@@ -361,6 +361,63 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .consent .btn{min-height:50px}
 .consent .btn[disabled]{opacity:.45}
 .consent .lang{display:flex;justify-content:flex-end}
+/* body map (3.5) */
+.bmcard{display:flex;flex-direction:column;gap:12px}
+.bmkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.bmkey span{display:flex;align-items:center;gap:6px}
+.bmkey i{width:10px;height:10px;border-radius:50%;background:currentColor}
+.s-high{color:var(--bad)} .s-low{color:var(--sky)} .s-ok{color:var(--done)} .s-none{color:var(--muted)}
+.bmkey .s-none{opacity:.5}
+.bmstage{position:relative;height:470px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,var(--soft)}
+:root[data-theme="dark"] .bmstage{border-color:#1d2a3c;background:linear-gradient(rgba(60,90,130,.18) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(60,90,130,.18) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(120% 70% at 50% 35%,#13233a 0%,#0b0d12 70%)}
+.bmfig{position:absolute;left:50%;top:10px;width:200px;height:440px;transform:translateX(-50%)}
+.bmsvg{display:block;width:100%;height:100%;overflow:visible}
+.bmbody{fill:currentColor;fill-opacity:.07;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2;stroke-linejoin:round}
+.bmbody.s-none{color:var(--muted)}
+.org{fill:currentColor;fill-opacity:.45;stroke:currentColor;stroke-width:1;filter:drop-shadow(0 0 4px currentColor)}
+.org.s-none{fill-opacity:.12;stroke-opacity:.5;filter:none}
+.org.lungs{color:var(--muted);fill-opacity:.06;stroke-opacity:.3;filter:none}
+.org.vessels{fill:none;stroke-opacity:.55;stroke-width:1.2;stroke-linecap:round;filter:none}
+.org.dim{opacity:.18;filter:none}
+.heart{transform-box:fill-box;transform-origin:center;animation:bmbeat 1.1s ease-in-out infinite}
+@keyframes bmbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.bmscan{position:absolute;left:0;right:0;top:10px;height:2px;background:linear-gradient(90deg,transparent,var(--water),transparent);box-shadow:0 0 12px var(--water);opacity:.6;animation:bmscan 4.5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bmscan{from{transform:translateY(0)}to{transform:translateY(440px)}}
+@media (prefers-reduced-motion:reduce){.heart,.bmscan{animation:none}.bmscan{display:none}}
+.bmpin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
+.bmpin i{width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 20%,transparent),0 0 12px currentColor}
+.bmpin.s-none i{opacity:.55;box-shadow:none}
+.bmpin.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.bmwhole{position:absolute;left:10px;top:10px;z-index:1;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:.85rem;font-weight:600;cursor:pointer}
+.bmwhole i{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.bmwhole.s-high i{background:var(--bad)} .bmwhole.s-low i{background:var(--sky)} .bmwhole.s-ok i{background:var(--done)}
+.bmwhole.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.bmnote{position:absolute;left:12px;bottom:8px;font-size:.72rem;color:var(--muted)}
+.bmselh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bmsel .rlist .rrow:first-child{border-top:1px solid var(--line)}
+.bmsel{display:flex;flex-direction:column;gap:6px}
+.bmbtns{display:flex;gap:8px;flex-wrap:wrap}
+.bmbtns .btn{flex:1 1 150px;min-height:48px}
+.bmtour{position:fixed;inset:0;z-index:23;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.bmtour .in{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:14px}
+.bmthead{display:flex;align-items:center;gap:10px}
+.bmprog{flex:1;display:flex;gap:4px}
+.bmprog span{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.bmprog span.on{background:var(--acc)}
+:root:not([data-theme="dark"]) .bmprog span.on{background:var(--acc-fg)}
+.bmtbody{display:flex;flex-direction:column;gap:12px}
+.bmtbody .c-s-high{color:var(--bad)} .bmtbody .c-s-low{color:var(--sky)} .bmtbody .c-s-ok{color:var(--done)}
+.bmzoom{position:relative;height:200px;border-radius:18px;border:1px solid var(--line);background:var(--soft);overflow:hidden;padding:8px}
+:root[data-theme="dark"] .bmzoom{background:radial-gradient(90% 80% at 50% 45%,#16233a,#0b0d12)}
+.bmzoom.whole{height:260px}
+.bmzoom .bmsvg{overflow:hidden}
+.bmhelp{display:flex;flex-direction:column;gap:4px;padding:12px 14px}
+.c-acc{color:var(--acc-fg)}
+.bmqs{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+.bmtfoot{position:sticky;bottom:0;margin-top:auto;display:flex;gap:8px;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -12px 12px -6px var(--bg)}
+.bmtfoot .btn{min-height:50px}
+.bmtfoot .btn.primary{flex:1}
+.bmsay[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc-fg)}
 /* ask screen (search) */
 .askopen{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer;text-align:left;font-size:.95rem}
 .askopen svg{width:20px;height:20px;flex:none}
@@ -1193,7 +1250,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){applyThem
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;document.getElementById("install").hidden=false});
 document.getElementById("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;document.getElementById("install").hidden=true};
 window.addEventListener("appinstalled",()=>{document.getElementById("install").hidden=true;toast("Installed")});
-const APP_VERSION="3.4 (2026-12-23)";
+const APP_VERSION="3.5 (2026-12-23)";
 if("serviceWorker" in navigator){
   const hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
@@ -1207,6 +1264,7 @@ document.getElementById("appVer").textContent="App version "+APP_VERSION;
 </script>
 <script src="charts.js"></script>
 <script src="summary.js"></script>
+<script src="bodymap.js"></script>
 <script src="health.js"></script>
 <script src="search.js"></script>
 </body>

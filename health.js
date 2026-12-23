@@ -309,6 +309,7 @@
         <div class="stat"><b>${normal.length}</b><span>normal</span></div>
         ${chip}
       </div>
+      ${window.BodyMap ? window.BodyMap.card(L, row) : ""}
       ${S.prioHTML(active, showAllPrio)}
       ${p.notes.map(n => `<div class="notice"><span><b>${esc(R.CATALOG[n.key].name)}:</b> ${esc(n.text)}</span></div>`).join("")}
       ${S.bigPicture(active)}

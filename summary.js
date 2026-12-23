@@ -233,5 +233,5 @@
       ${histFn(t.key, reports)}`;
   }
 
-  window.ReportSummary = { html, build, retestHTML, bigPicture, prioHTML, eatAvoidHTML, detailHTML, sortBad, label, rangeText };
+  window.ReportSummary = { html, build, retestHTML, bigPicture, prioHTML, eatAvoidHTML, detailHTML, sortBad, label, rangeText, srcLine, info: k => INFO[k] || {} };
 })();
