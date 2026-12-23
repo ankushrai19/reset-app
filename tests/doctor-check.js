@@ -45,6 +45,23 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await ids();
   check("SOS medicine is not a daily habit", !r.some(i => i.startsWith("dr-s-")), r);
 
+  // ---- medicines in Plan's phases and in the calendar file, only for the prescribed days ----
+  await reset({ start: -3, doctor: { meds: [
+    { id: "c", name: "Course sample", str: "", pat: "101", food: "after", wd: null, from: "2000-01-01", days: null, added: "2000-01-01" },
+    { id: "w", name: "Weekly sample", str: "", pat: "week", food: "after", wd: 3, from: "2000-01-01", days: null, added: "2000-01-01" }] } });
+  await p.evaluate(() => { const st = state.plan.doctor.meds; st[0].from = add(TODAY, -2); st[0].days = 10; st[0].added = add(TODAY, -2); st[1].from = st[1].added = add(TODAY, -2); persist(); render(); show("plan"); });
+  r = await p.evaluate(() => [...document.querySelectorAll("#phases .card.ph")].filter(c => /Phase/.test(c.textContent)).map(c => [/Course sample/.test(c.textContent), /Weekly sample/.test(c.textContent)]));
+  check("10-day course: in phase 1 and 2 (days 1 to 13), not 3 and 4", JSON.stringify(r.map(x => x[0])) === "[true,true,false,false]", r);
+  check("ongoing medicine: in every phase", r.every(x => x[1]), r);
+  r = await p.evaluate(() => /Supplements as prescribed/.test(document.getElementById("phases").textContent));
+  check("Plan hides 'Supplements as prescribed' while medicines run", !r, r);
+  r = await p.evaluate(() => document.querySelector("#phases .card.ph:not(.cur) ~ .card, #phases").textContent);
+  check("phase line shows meal times and end date", /After breakfast, After dinner/.test(r) && /Until/.test(r) && /Every Wednesday/.test(r), r.slice(0, 200));
+  r = await p.evaluate(() => icsFile());
+  const until = await p.evaluate(() => icsDate(add(TODAY, 7), "2359"));
+  check("calendar file: course doses until its last day", (r.match(/SUMMARY:Course sample/g) || []).length === 2 && r.includes("UNTIL=" + until), r.slice(-600));
+  check("calendar file: weekly medicine on its weekday", /BYDAY=WE;UNTIL=[^\r]*\r\nSUMMARY:Weekly sample/.test(r), r.slice(-400));
+
   // ---- advice ----
   await reset({ start: -25 });
   await p.evaluate(() => ResetDoctor.open()); await p.click('[data-dr="addadv"]');

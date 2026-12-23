@@ -84,7 +84,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
       visit: { date: add(TODAY, 2), note: "Sample", upd: 1 }, asked: [] };
     persist(); render(); show("today"); });
   await grab("doctor: today");
-  for (const v of ["plan", "progress", "trends"]) { await p.evaluate(v => show(v), v); await grab("doctor: " + v); }
+  for (const v of ["plan", "progress", "trends", "settings"]) { await p.evaluate(v => show(v), v); await grab("doctor: " + v); }
   await p.evaluate(() => { show("health"); HealthUI.showPane("tests"); }); await grab("doctor: results tests");
   await p.evaluate(() => { const d = document.createElement("div"); d.innerHTML = ResetDoctor.askHTML("sample-id"); document.getElementById("hBody").prepend(d); }); await grab("doctor: asked after upload");
   await p.evaluate(() => ResetDoctor.open()); await grab("doctor: screen");

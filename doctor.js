@@ -43,6 +43,23 @@
   const medRuns = (m, d) => on(m, d) && m.from <= d && (!medEnd(m) || d < medEnd(m));
   const medToday = (m, d) => medRuns(m, d) && m.pat !== "sos" && (m.pat !== "week" || parse(d).getDay() === m.wd);
   const medLabel = m => m.name + (m.str ? " " + m.str : "");
+  // Medicines that run on at least one day from a to b (inclusive), with their first and last day (last null: until stopped).
+  // Used by Plan (each phase lists the courses it overlaps) and by the calendar reminders.
+  function courses(a, b) {
+    return (D().meds || []).filter(m => m.pat !== "sos").map(m => {
+      const s = m.from > (m.added || "") ? m.from : m.added, ends = [medEnd(m), m.removed].filter(Boolean).sort()[0];
+      return { m, s, e: ends ? add(ends, -1) : null };
+    }).filter(c => c.s <= b && (!c.e || c.e >= a) && (!c.e || c.e >= c.s))
+      .map(c => ({ ...c, slots: SLOTS[c.m.pat].map(sl => ({ id: "dr-" + c.m.id + "-" + sl, at: slotAt(sl, c.m.food), w: slotText(sl, c.m.food) })) }));
+  }
+  // one line in a Plan phase: "Vitamin D3 60,000 IU · medicine (After breakfast · Every Wednesday · Until 13 Feb)"
+  function courseLi(c, phaseStart) {
+    const parts = [c.slots.map(x => T(x.w)).join(", ")];
+    if (c.m.pat === "week") parts.push(T(`Every ${wdName(c.m.wd)}`));
+    if (c.s > phaseStart) parts.push(T(`Starts ${fmtD(c.s)}`));
+    parts.push(c.e ? T(`Until ${fmtD(c.e)}`) : T("Until your doctor stops it"));
+    return `<li><span translate="no">${esc(medLabel(c.m))}</span> <span class="mk dr">${esc(T("medicine"))}</span> <span class="note">(${esc(parts.join(" · "))})</span></li>`;
+  }
   function medHabits(d) {
     return (D().meds || []).filter(m => medToday(m, d)).flatMap(m => SLOTS[m.pat].map(s => ({
       id: "dr-" + m.id + "-" + s, at: slotAt(s, m.food), t: medLabel(m), w: slotText(s, m.food), dr: "med", med: m.id })));
@@ -310,5 +327,5 @@
 
   window.addEventListener("langchange", () => { render(); if (!sheet.hidden) close(); });
 
-  window.ResetDoctor = { name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
+  window.ResetDoctor = { courses, courseLi, medLabel, name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
 })();

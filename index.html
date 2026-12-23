@@ -1166,9 +1166,11 @@ function renderPlan(){
   document.getElementById("phases").innerHTML=safetyHTML(false)+(window.ResetDoctor?ResetDoctor.planHTML():"")+intro+PHASES.map(p=>{
     const pp=personal?R.phasePlan(p,reps):{list:paused()?p.habits.filter(h=>GENTLE.includes(h.id)):p.habits,removed:[]};
     if(window.ResetDoctor&&p.to>=dayN(TODAY))pp.list=ResetDoctor.advice(pp.list,TODAY);
+    // prescribed medicines in this phase take the place of "Supplements as prescribed", as on Today
+    const crs=window.ResetDoctor?ResetDoctor.courses(datesOfDay(p.from)[0],datesOfDay(p.to)[1]):[];if(crs.length)pp.list=pp.list.filter(h=>h.id!=="meds");
     const fo=focusIds(pp.list);
     return `<div class="card ph${p.n===cur?" cur":""}"><span class="eyebrow">Days ${p.from}–${p.to} · ${f(datesOfDay(p.from)[0])} – ${f(datesOfDay(p.to)[1])}${p.n===cur?" · now":""}</span><h3>Phase ${p.n}: ${p.name}</h3><p class="note">${p.goal} <b>Daily step goal: ${p.steps.toLocaleString()}.</b></p>
-    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}</ul>
+    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}${crs.map(c=>ResetDoctor.courseLi(c,datesOfDay(p.from)[0])).join("")}</ul>
     ${pp.removed.length?`<p class="note">Not needed for you: ${pp.removed.map(h=>esc(window.resetHabitName(h.id))).join(", ")}</p>`:""}</div>`}).join("");
   document.getElementById("start").value=state.start;
   const pf=state.profile||{};PF.forEach(([id,k])=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=pf[k]??""});
@@ -1226,13 +1228,18 @@ function calHabits(){const n=Math.max(1,dayN(TODAY)),p=phaseOf(n),R=window.Reset
   const pEnd=datesOfDay(p.to)[1];
   return list.map(h=>{const pad2=x=>String(x).padStart(2,"0"),[hh,mm]=h.at.split(":").map(Number),end=hh*60+mm+(h.min||10);
     return{h,t:T(h.t),start:pad2(hh)+":"+pad2(mm),end:pad2(Math.floor(end/60)%24)+":"+pad2(end%60),until:h.to?datesOfDay(h.to)[1]:pEnd,
-      rule:h.days?`FREQ=WEEKLY;BYDAY=${h.days.map(d=>BYDAY[d]).join(",")}`:"FREQ=DAILY"}})}
+      rule:h.days?`FREQ=WEEKLY;BYDAY=${h.days.map(d=>BYDAY[d]).join(",")}`:"FREQ=DAILY"}}).concat(calMeds())}
+// prescribed medicines: each dose at its meal, until the last prescribed day (ongoing ones until the 12 weeks end)
+function calMeds(){const D=window.ResetDoctor;if(!D)return[];const pad2=x=>String(x).padStart(2,"0");
+  return D.courses(TODAY,"9999-12-31").flatMap(c=>c.slots.map(sl=>{const[hh,mm]=sl.at.split(":").map(Number),end=hh*60+mm+5;
+    return{h:{id:sl.id},t:D.medLabel(c.m),from:c.s>TODAY?c.s:TODAY,start:pad2(hh)+":"+pad2(mm),end:pad2(Math.floor(end/60)%24)+":"+pad2(end%60),
+      until:c.e||(endDate()>TODAY?endDate():add(TODAY,84)),rule:c.m.pat==="week"?`FREQ=WEEKLY;BYDAY=${BYDAY[c.m.wd]}`:"FREQ=DAILY"}}))}
 function icsFile(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//12-Week Reset//EN","CALSCALE:GREGORIAN"];
-  for(const e of calHabits()){L.push("BEGIN:VEVENT",`UID:${e.h.id}-${icsDate(TODAY)}@12-week-reset`,`DTSTAMP:${icsDate(TODAY,"0000")}Z`,`DTSTART:${icsDate(TODAY,e.start)}`,`DTEND:${icsDate(TODAY,e.end)}`,
+  for(const e of calHabits()){L.push("BEGIN:VEVENT",`UID:${e.h.id}-${icsDate(TODAY)}@12-week-reset`,`DTSTAMP:${icsDate(TODAY,"0000")}Z`,`DTSTART:${icsDate(e.from||TODAY,e.start)}`,`DTEND:${icsDate(e.from||TODAY,e.end)}`,
     `RRULE:${e.rule};UNTIL=${icsDate(e.until,"2359")}`,`SUMMARY:${e.t.replace(/[,;]/g,"\\$&")}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${e.t.replace(/[,;]/g,"\\$&")}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT")}
   L.push("END:VCALENDAR");return L.join("\r\n")}
 function renderCal(){document.getElementById("calList").innerHTML=calHabits().map(e=>{const u="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.t)+
-  "&dates="+icsDate(TODAY,e.start)+"/"+icsDate(TODAY,e.end)+"&recur="+encodeURIComponent("RRULE:"+e.rule+";UNTIL="+icsDate(e.until,"2359"));
+  "&dates="+icsDate(e.from||TODAY,e.start)+"/"+icsDate(e.from||TODAY,e.end)+"&recur="+encodeURIComponent("RRULE:"+e.rule+";UNTIL="+icsDate(e.until,"2359"));
   return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.t)}</a> <span class="note">${esc(fmt(e.start))}</span></li>`}).join("")}
 document.getElementById("calAdd").onclick=async()=>{const f=new File([icsFile()],"12-week-reset-reminders.ics",{type:"text/calendar"});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"12-Week Reset reminders"});return}}catch(e){if(e&&e.name==="AbortError")return}

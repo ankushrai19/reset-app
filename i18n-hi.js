@@ -715,6 +715,7 @@ I18N.load({
   "Your doctor's advice comes first": "डॉक्टर की सलाह सबसे पहले",
   "Until your doctor stops it": "जब तक डॉक्टर बंद न करें",
   "Until {date}": "{date} तक",
+  "Every {day}": "हर {day}",
   "Starts {date}": "{date} से शुरू",
   "Done on {date}": "{date} को हो गया",
   "Your doctor's dates come first. The dates below are general guidance.": "डॉक्टर की बताई तारीख़ें पहले आती हैं। नीचे की तारीख़ें सामान्य जानकारी हैं।",
