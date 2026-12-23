@@ -3,7 +3,7 @@
 const { chromium, devices } = require("playwright");
 const URL = process.env.URL || "http://localhost:8790/";
 (async () => {
-  const b = await chromium.launch(), p = await (await b.newContext({ ...devices["Pixel 7"] })).newPage(), errs = [];
+  const b = await chromium.launch(), ctx = await b.newContext({ ...devices["Pixel 7"] }), _i = await ctx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}")), p = await ctx.newPage(), errs = [];
   p.on("pageerror", e => errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(400);
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
@@ -112,6 +112,42 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => { const f = icsFile(), n = habits(TODAY).list.length; return { ev: (f.match(/BEGIN:VEVENT/g) || []).length, alarm: (f.match(/TRIGGER:PT0M/g) || []).length, weekly: /RRULE:FREQ=WEEKLY;BYDAY=/.test(f), until: /UNTIL=\d{8}T235900/.test(f), crlf: f.includes("\r\n"), all: calHabits().length }; });
   check("calendar file: one event with a reminder per habit", r.ev === r.all && r.alarm === r.all && r.ev >= 8, r);
   check("calendar file: weekday habits weekly, ends with the phase", r.weekly && r.until && r.crlf, r);
+
+  // ---- sources ----
+  await reset({ reports: rep([["vitd", 12, 30, 100], ["hdl", 35, 40, 60], ["hb", 11, null, null]]), start: -30 });
+  r = await p.evaluate(() => { const R = ResetRules, ids = new Set(); PHASES.forEach(ph => ph.habits.forEach(h => ids.add(h.id))); Object.keys(R.EXTRA).forEach(i => ids.add(i));
+    const missing = [...ids].filter(i => i !== "meds" && !R.refsFor(i).length);
+    const badUrl = [...Object.values(R.REF), ...Object.keys(R.CATALOG).flatMap(k => R.testRefs(k))].filter(x => !/^https:\/\//.test(x.url));
+    const noTest = Object.keys(R.CATALOG).filter(k => !R.testRefs(k).length);
+    show("plan"); const li = document.querySelectorAll("#phases li"), withSrc = [...li].filter(l => l.querySelector(".srcs")).length;
+    return { missing, badUrl: badUrl.length, noTest, li: li.length, withSrc }; });
+  check("every habit has a source (supplements: your prescription)", !r.missing.length, r.missing);
+  check("every test has a source page, all links https", !r.noTest.length && !r.badUrl, r);
+  check("Plan shows a source line under every habit", r.li > 0 && r.li === r.withSrc, r);
+  r = await p.evaluate(() => { HealthUI.openPanel && HealthUI.openPanel("hb"); const el = document.querySelector("#panelIn .srcs"); return el ? el.textContent : document.body.innerText.includes("WHO guideline on haemoglobin") ? "found" : ""; });
+  check("result panel shows its sources (haemoglobin: MedlinePlus + WHO)", /WHO/.test(r) && /MedlinePlus/.test(r) || r === "found", r);
+  await p.evaluate(() => { document.querySelector(".pclose") && document.querySelector("[data-x=pclose]").click(); show("settings"); });
+  r = await p.evaluate(() => ({ n: document.querySelectorAll("#srcList a").length, sum: document.getElementById("srcSum").textContent, disc: document.getElementById("aboutCard").textContent }));
+  check("Settings lists all sources and the disclaimer", r.n >= 25 && /All sources \(\d+\)/.test(r.sum) && /not .*replace your doctor|does not replace your doctor/.test(r.disc), r);
+
+  // ---- first-time notice (fresh phone, no agreement yet) ----
+  {
+    const c2 = await b.newContext({ ...devices["Pixel 7"] }), q = await c2.newPage();
+    q.on("pageerror", e => errs.push(e.message));
+    await q.goto(URL); await q.waitForTimeout(400);
+    let s = await q.evaluate(() => ({ shown: !document.getElementById("consent").hidden, go: document.getElementById("consentGo").disabled }));
+    check("first open: notice is shown, Continue waits for the tick", s.shown && s.go, s);
+    await q.click("#consentChk"); await q.click("#consentGo"); await q.waitForTimeout(80);
+    s = await q.evaluate(() => ({ hidden: document.getElementById("consent").hidden, saved: !!localStorage.getItem("reset84agree") }));
+    check("after agreeing: notice closes and is remembered", s.hidden && s.saved, s);
+    await q.reload(); await q.waitForTimeout(400);
+    s = await q.evaluate(() => document.getElementById("consent").hidden);
+    check("next open: notice not shown again", s, s);
+    await q.evaluate(() => { show("settings"); document.getElementById("agreeShow").click(); });
+    s = await q.evaluate(() => !document.getElementById("consent").hidden);
+    check("Settings can show the notice again", s, s);
+    await c2.close();
+  }
 
   console.log("page errors:", errs.length ? errs : "none");
   await b.close(); process.exit(fail || errs.length ? 1 : 0);

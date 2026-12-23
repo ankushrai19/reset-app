@@ -142,7 +142,7 @@
         ${barFn(t)}
         <span class="note"><b>${esc(label(t))}</b>${t.prev ? " · " + esc(trendText(t)) : ""}</span>
         ${short ? `<p class="note">${esc(c.about)}</p>` : `<div class="sx">
-          <div><b>What it means</b><p>${esc(c.about)}</p></div>
+          <div><b>What it means</b><p>${esc(c.about)}</p>${srcLine(R.testRefs(t.key))}</div>
           <div><b>Why it happens</b><p>${esc(info.why || "")}</p></div>
           <div><b>What it can lead to</b><p>${esc(info.risk || "")}</p></div>
           <div><b>What helps</b><p>${esc(info.act || "")}</p></div></div>`}
@@ -207,6 +207,10 @@
     const sec = (title, cls, items, open) => items.length ? `<details class="card fold"${open ? " open" : ""}><summary><b class="${cls}">${title}</b><span class="note">${items.length} item${items.length > 1 ? "s" : ""}</span></summary><ul class="clean">${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
     return sec("Eat more", "c-good", eat) + sec("Cut down", "c-bad", avoid) + sec("Tests to ask your doctor about", "", tests);
   }
+  function srcLine(rs) {
+    if (!rs.length) return "";
+    return `<p class="srcs">${rs.length > 1 ? "Sources:" : "Source:"} ${rs.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" translate="no">${esc(r.name)}</a>`).join(", ")}</p>`;
+  }
   function detailHTML(t, barFn, trendFn, histFn, reports) {
     const c = R.CATALOG[t.key], info = INFO[t.key] || {}, maint = t.phase === "maintain";
     const st = maint ? "maint" : t.status;
@@ -220,7 +224,7 @@
       ${barFn(t)}${trendFn(t)}
       ${bad ? `<span class="note"><b>${esc(label(t))}</b></span>` : ""}</div>
       <div class="sx">
-        <div><b>What it means</b><p>${esc(c.about)}</p></div>
+        <div><b>What it means</b><p>${esc(c.about)}</p>${srcLine(R.testRefs(t.key))}</div>
         ${bad || maint ? `<div><b>Why it happens</b><p>${esc(info.why || "")}</p></div><div><b>What it can lead to</b><p>${esc(info.risk || "")}</p></div><div><b>What helps</b><p>${esc(info.act || "")}</p></div>` : ""}
       </div>
       ${ef.note && bad ? `<div class="notice"><span>${esc(ef.note)}</span></div>` : ""}

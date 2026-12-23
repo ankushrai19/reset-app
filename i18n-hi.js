@@ -64,17 +64,17 @@ I18N.load({
   "2 glasses of water after brushing": "ब्रश के बाद 2 गिलास पानी", "Replaces the morning sugar craving.": "सुबह की मीठे की तलब कम करता है।",
   "Supplements as prescribed": "डॉक्टर के बताए सप्लीमेंट", "Take vitamin D with a meal that has some fat.": "विटामिन D ऐसे खाने के साथ लें जिसमें थोड़ा फ़ैट हो।",
   "10 min of sun on bare arms": "खुली बाँहों पर 10 मिनट धूप", "Between 11 am and 1 pm.": "सुबह 11 से दोपहर 1 बजे के बीच।",
-  "10-min walk after lunch": "लंच के बाद 10 मिनट वॉक", "Blunts the after-meal sugar spike.": "खाने के बाद शुगर का उछाल कम करता है।",
+  "10-min walk after lunch": "लंच के बाद 10 मिनट वॉक",
   "Chai with half the usual sugar": "चाय में आधी चीनी", "First step toward no added sugar.": "बिना चीनी की ओर पहला कदम।",
   "Lights out by 11:30 pm": "रात 11:30 तक लाइट बंद",
-  "2 glasses on waking, 2.5 L in the day": "उठते ही 2 गिलास, दिन भर में 2.5 लीटर", "Finish a 1 L desk bottle twice.": "1 लीटर की बोतल दो बार खाली करें।",
+ "Finish a 1 L desk bottle twice.": "1 लीटर की बोतल दो बार खाली करें।",
   "Protein at breakfast": "नाश्ते में प्रोटीन", "Eggs, paneer, curd, besan chilla or sprouts.": "अंडे, पनीर, दही, बेसन चीला या अंकुरित अनाज।",
   "20 min of sun on arms and legs": "बाँहों और पैरों पर 20 मिनट धूप",
   "20-min walk after lunch or dinner": "लंच या डिनर के बाद 20 मिनट वॉक", "Two 10-min walks also count.": "10-10 मिनट की दो वॉक भी चलेंगी।",
   "Chai without sugar": "बिना चीनी की चाय",
   "Small handful of almonds or walnuts": "मुट्ठी भर बादाम या अखरोट", "Instead of biscuits.": "बिस्कुट की जगह।",
   "Dinner finished by 8:30 pm": "रात 8:30 तक डिनर खत्म", "Lights out by 11 pm": "रात 11 बजे तक लाइट बंद",
-  "2 glasses on waking, 2.5–3 L in the day": "उठते ही 2 गिलास, दिन भर में 2.5–3 लीटर",
+
   "30-min brisk walk": "30 मिनट तेज़ वॉक", "You can talk but not sing.": "इतना तेज़ कि बात कर सकें, गा न सकें।",
   "15-min strength: squats, wall push-ups, plank": "15 मिनट स्ट्रेंथ: स्क्वैट, दीवार पुश-अप, प्लैंक", "Tuesdays and Fridays.": "मंगलवार और शुक्रवार।",
   "Protein at every meal": "हर खाने में प्रोटीन", "20–30 min of sun": "20–30 मिनट धूप",
@@ -84,7 +84,7 @@ I18N.load({
   "7 hours of sleep": "7 घंटे की नींद",
   "40–45 min brisk walk": "40–45 मिनट तेज़ वॉक", "Sunday optional.": "रविवार ज़रूरी नहीं।",
   "20–30 min strength training": "20–30 मिनट स्ट्रेंथ ट्रेनिंग", "Mon, Wed, Fri.": "सोम, बुध, शुक्र।",
-  "Weigh yourself and measure your waist": "वज़न और कमर नापें", "Target waist under 90 cm.": "कमर का लक्ष्य 90 cm से कम।",
+  "Weigh yourself and measure your waist": "वज़न और कमर नापें",
   "Millet or whole-grain roti, small rice portion": "मिलेट या साबुत अनाज की रोटी, चावल थोड़ा",
   "No fried snacks, sweets or sugary drinks": "तले स्नैक्स, मिठाई और मीठे ड्रिंक नहीं", "One planned treat a week is fine.": "हफ़्ते में एक बार तय करके कुछ मीठा चल सकता है।",
   "7 hours of sleep, screens off before": "7 घंटे की नींद, उससे पहले स्क्रीन बंद",
@@ -102,20 +102,20 @@ I18N.load({
   "Vitamin D was {v} (healthy {lo}+). Midday sun helps your skin make it.": "विटामिन D {v} था (सामान्य {lo}+)। दोपहर की धूप से त्वचा इसे बनाती है।",
   "Vitamin D was {v}. Take it with a meal that has some fat.": "विटामिन D {v} था। इसे ऐसे खाने के साथ लें जिसमें थोड़ा फ़ैट हो।",
   "B12 was {v} (healthy {lo}+).": "B12 {v} था (सामान्य {lo}+)।",
-  "HbA1c was {v}% (healthy under {hi}). Walking after meals lowers it.": "HbA1c {v}% था (सामान्य {hi} से कम)। खाने के बाद वॉक से यह घटता है।",
-  "HbA1c was {v}%. Less sugar is the quickest win.": "HbA1c {v}% था। चीनी कम करना सबसे जल्दी असर करता है।",
-  "HbA1c was {v}%. Vegetables first slows the sugar rise.": "HbA1c {v}% था। पहले सब्ज़ी खाने से शुगर धीरे बढ़ती है।",
-  "HbA1c was {v}%. Millets raise sugar more slowly than maida or rice.": "HbA1c {v}% था। मिलेट से शुगर मैदा या चावल से धीरे बढ़ती है।",
+
+
+
+
   "HbA1c was {v}%.": "HbA1c {v}% था।",
   "Fasting sugar was {v} (healthy under {hi}).": "फ़ास्टिंग शुगर {v} थी (सामान्य {hi} से कम)।", "Fasting sugar was {v}.": "फ़ास्टिंग शुगर {v} थी।",
   "HDL was {v} (healthy {lo}+). Regular walking raises it.": "HDL {v} था (सामान्य {lo}+)। रोज़ वॉक से यह बढ़ता है।",
   "HDL was {v}. Nuts and good fats raise it.": "HDL {v} था। मेवे और अच्छे फ़ैट इसे बढ़ाते हैं।", "HDL was {v}. Exercise raises it.": "HDL {v} था। कसरत से यह बढ़ता है।",
   "Triglycerides were {v} (healthy under {hi}).": "ट्राइग्लिसराइड {v} थे (सामान्य {hi} से कम)।",
-  "Triglycerides were {v}. Sugar turns into this fat.": "ट्राइग्लिसराइड {v} थे। चीनी इसी फ़ैट में बदलती है।",
-  "Triglycerides were {v}. Late meals and alcohol raise them.": "ट्राइग्लिसराइड {v} थे। देर से खाना और शराब इन्हें बढ़ाते हैं।",
+
+
   "LDL was {v} (healthy under {hi}). Fried food raises it.": "LDL {v} था (सामान्य {hi} से कम)। तला खाना इसे बढ़ाता है।",
   "Total cholesterol was {v}.": "कुल कोलेस्ट्रॉल {v} था।",
-  "ALT (liver) was {v} (healthy under {hi}). An early dinner and no alcohol rest the liver.": "ALT (लिवर) {v} था (सामान्य {hi} से कम)। जल्दी डिनर और शराब से दूरी लिवर को आराम देती है।",
+
   "GGT (liver) was {v}.": "GGT (लिवर) {v} था।",
   "Calcium was {v} (healthy {lo}+). Vitamin D from sun helps you absorb it.": "कैल्शियम {v} था (सामान्य {lo}+)। धूप से मिला विटामिन D इसके अवशोषण में मदद करता है।",
   "Uric acid was {v}. Plenty of water helps clear it.": "यूरिक एसिड {v} था। ज़्यादा पानी इसे बाहर निकालने में मदद करता है।",
@@ -599,4 +599,40 @@ I18N.load({
   "On Samsung, open the file with Samsung Calendar.": "Samsung पर फ़ाइल को Samsung Calendar से खोलें।",
   "Or add one by one to Google Calendar": "या एक-एक करके Google Calendar में जोड़ें",
   "Calendar file saved. Open it with your calendar app.": "कैलेंडर फ़ाइल सेव हुई। इसे अपने कैलेंडर ऐप से खोलें।"
+});
+
+// 3.4: sources, disclaimer, first-time notice, wording aligned with sources
+I18N.load({
+  "2 glasses on waking, about 2 L in the day": "उठते ही 2 गिलास, दिन भर में लगभग 2 लीटर",
+  "More in hot weather or when you sweat.": "गर्मी में या पसीना आने पर ज़्यादा।",
+  "Regular walking helps lower blood sugar.": "नियमित वॉक से ब्लड शुगर कम होने में मदद मिलती है।",
+  "Target waist: men under 90 cm, women under 80 cm.": "कमर का लक्ष्य: पुरुष 90 cm से कम, महिलाएँ 80 cm से कम।",
+  "HbA1c was {v}% (healthy under {hi}). Regular walking helps lower it.": "HbA1c {v}% था (सामान्य {hi} से कम)। नियमित वॉक से इसे कम करने में मदद मिलती है।",
+  "HbA1c was {v}%. Cutting added sugar helps.": "HbA1c {v}% था। ऊपर से डाली गई चीनी कम करने से मदद मिलती है।",
+  "HbA1c was {v}%. Fibre from vegetables slows the sugar rise.": "HbA1c {v}% था। सब्ज़ियों का फ़ाइबर शुगर को धीरे बढ़ने देता है।",
+  "HbA1c was {v}%. Maida raises sugar fast; millets and whole grains have more fibre.": "HbA1c {v}% था। मैदा से शुगर जल्दी बढ़ती है; मिलेट और साबुत अनाज में फ़ाइबर ज़्यादा होता है।",
+  "Triglycerides were {v}. Too much sugar raises them.": "ट्राइग्लिसराइड {v} थे। ज़्यादा चीनी इन्हें बढ़ाती है।",
+  "Triglycerides were {v}. Alcohol raises them.": "ट्राइग्लिसराइड {v} थे। शराब इन्हें बढ़ाती है।",
+  "ALT (liver) was {v} (healthy under {hi}). Alcohol strains the liver.": "ALT (लिवर) {v} था (सामान्य {hi} से कम)। शराब लिवर पर ज़ोर डालती है।",
+  // sources
+  "Source:": "स्रोत:", "Sources:": "स्रोत:",
+  "Follow your doctor's prescription.": "अपने डॉक्टर के पर्चे के अनुसार लें।",
+  "All sources": "सभी स्रोत", "All sources ({n})": "सभी स्रोत ({n})",
+  "Daily habits": "रोज़ की आदतें", "Healthy ranges and what each test means": "सामान्य रेंज और हर टेस्ट का मतलब",
+  "Medical disclaimer and sources": "मेडिकल अस्वीकरण और स्रोत",
+  "12-Week Reset gives general wellness information. It does not diagnose or treat any condition and does not replace your doctor. Talk to your doctor before you change medicines, diet or exercise, and about any result that worries you. In an emergency, call 112.": "12-Week Reset सेहत से जुड़ी सामान्य जानकारी देता है। यह किसी बीमारी की जाँच या इलाज नहीं करता और आपके डॉक्टर की जगह नहीं लेता। दवा, खाना या व्यायाम बदलने से पहले, और किसी भी चिंता वाले नतीजे के बारे में, अपने डॉक्टर से बात करें। इमरजेंसी में 112 पर कॉल करें।",
+  "Habits, healthy ranges and test explanations follow the sources below. When your report shows the lab's own range, that range is used. Ranges can differ a little between labs.": "आदतें, सामान्य रेंज और टेस्ट की जानकारी नीचे दिए स्रोतों पर आधारित हैं। अगर आपकी रिपोर्ट में लैब की अपनी रेंज दी है, तो वही इस्तेमाल होती है। अलग-अलग लैब की रेंज थोड़ी अलग हो सकती है।",
+  "Read the first-time notice again": "पहली बार वाली सूचना फिर से पढ़ें",
+  // first-time notice
+  "Before you begin": "शुरू करने से पहले",
+  "12-Week Reset helps you build daily habits from your blood report. Please read this first.": "12-Week Reset आपकी ब्लड रिपोर्ट के आधार पर रोज़ की आदतें बनाने में मदद करता है। कृपया पहले इसे पढ़ें।",
+  "It gives general wellness information, not medical advice. It does not diagnose or treat any condition.": "यह सेहत से जुड़ी सामान्य जानकारी देता है, मेडिकल सलाह नहीं। यह किसी बीमारी की जाँच या इलाज नहीं करता।",
+  "It does not replace your doctor. Talk to your doctor before you change medicines, diet or exercise, and about any result that worries you.": "यह आपके डॉक्टर की जगह नहीं लेता। दवा, खाना या व्यायाम बदलने से पहले, और किसी भी चिंता वाले नतीजे के बारे में, अपने डॉक्टर से बात करें।",
+  "If you take medicines for diabetes, blood pressure or your heart, are pregnant, or have kidney, liver or heart disease, ask your doctor before you start.": "अगर आप डायबिटीज़, ब्लड प्रेशर या दिल की दवा लेते हैं, गर्भवती हैं, या आपको किडनी, लिवर या दिल की बीमारी है, तो शुरू करने से पहले अपने डॉक्टर से पूछें।",
+  "Habits and healthy ranges follow published guidance from ICMR–NIN, WHO, MedlinePlus and the MSD Manual. Every source is listed in Settings.": "आदतें और सामान्य रेंज ICMR–NIN, WHO, MedlinePlus और MSD Manual की प्रकाशित सलाह पर आधारित हैं। सभी स्रोत सेटिंग्स में दिए हैं।",
+  "Check each value you save from a report. A wrong number gives wrong advice.": "रिपोर्ट से सेव की गई हर वैल्यू जाँच लें। गलत नंबर से सलाह भी गलत होगी।",
+  "It is made for adults (18 and over).": "यह वयस्कों (18 साल और ऊपर) के लिए बना है।",
+  "In an emergency, call 112 or go to the nearest hospital.": "इमरजेंसी में 112 पर कॉल करें या नज़दीकी अस्पताल जाएँ।",
+  "I have read this and understand that 12-Week Reset is not medical advice.": "मैंने यह पढ़ लिया है और समझता/समझती हूँ कि 12-Week Reset मेडिकल सलाह नहीं है।",
+  "Continue": "आगे बढ़ें"
 });

@@ -3,7 +3,7 @@
 const { chromium, devices } = require("playwright");
 const URL = process.env.URL || "http://localhost:8790/";
 (async () => {
-  const b = await chromium.launch(), p = await (await b.newContext({ ...devices["Pixel 7"] })).newPage(), errs = [];
+  const b = await chromium.launch(), ctx = await b.newContext({ ...devices["Pixel 7"] }), _i = await ctx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}")), p = await ctx.newPage(), errs = [];
   p.on("pageerror", e => errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(800);
   const scen = {

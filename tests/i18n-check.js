@@ -6,7 +6,7 @@ const { chromium, devices } = require("playwright");
 const path = require("path"), fs = require("fs"), os = require("os");
 const URL = process.env.URL || "http://localhost:8790/";
 // Words that stay as they are in Hindi too: test codes, units, brands, the sample lab's name, week labels
-const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|English|am|pm|AM|PM|Sample|Lab|W\d+|report)$/;
+const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|W\d+|report)$/;
 // Not checked: source titles on links (citations stay in their original language), the file name, user-typed lab names
 const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.steps + p.note,#sheetIn > p.note:first-of-type";
 // one English phrase must have one Hindi meaning (a later entry would silently replace an earlier one)
@@ -16,7 +16,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   console.log(clash.length ? "FAIL same English, different Hindi: " + clash.map(([e, s]) => e + " → " + [...s].join(" | ")).join("; ") : "PASS every English phrase has one Hindi meaning");
   if (clash.length) process.exitCode = 1; }
 (async () => {
-  const b = await chromium.launch(), p = await (await b.newContext({ ...devices["Pixel 7"] })).newPage(), errs = [];
+  const b = await chromium.launch(), ctx = await b.newContext({ ...devices["Pixel 7"] }), _i = await ctx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}")), p = await ctx.newPage(), errs = [];
   p.on("pageerror", e => errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(400);
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
@@ -41,6 +41,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   const views = async tag => { for (const v of ["today", "health", "progress", "trends", "plan", "settings"]) { await p.evaluate(v => show(v), v); await grab(tag + ":" + v); } };
   const ask = async qs => { for (const q of qs) { await p.evaluate(q => ResetSearch.open(q), q); await grab("ask: " + q); } await p.evaluate(() => ResetSearch.close()); };
   await views("empty");
+  await p.evaluate(() => showConsent(true)); await grab("first-time notice"); await p.evaluate(() => { document.getElementById("consent").hidden = true; });
   await p.evaluate(() => { document.getElementById("addSheet").hidden = false; }); await grab("add"); await p.evaluate(() => { document.getElementById("addSheet").hidden = true; });
   await ask(["vitamin d", "thyroid", "what does my report say", "kidney"]);
   // upload a (made-up) photo: in test mode the app shows sample results to review

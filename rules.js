@@ -45,13 +45,13 @@
   const RULES = {
     vitd: { low: { tags: { sun: "Vitamin D was {v} (healthy {lo}+). Midday sun helps your skin make it.", meds: "Vitamin D was {v}. Take it with a meal that has some fat." } } },
     b12: { low: { tags: { meds: "B12 was {v} (healthy {lo}+)." }, add: ["b12food"] } },
-    hba1c: { high: { tags: { walk: "HbA1c was {v}% (healthy under {hi}). Walking after meals lowers it.", chai: "HbA1c was {v}%. Less sugar is the quickest win.", plate: "HbA1c was {v}%. Vegetables first slows the sugar rise.", millet: "HbA1c was {v}%. Millets raise sugar more slowly than maida or rice.", nofried: "HbA1c was {v}%." } } },
+    hba1c: { high: { tags: { walk: "HbA1c was {v}% (healthy under {hi}). Regular walking helps lower it.", chai: "HbA1c was {v}%. Cutting added sugar helps.", plate: "HbA1c was {v}%. Fibre from vegetables slows the sugar rise.", millet: "HbA1c was {v}%. Maida raises sugar fast; millets and whole grains have more fibre.", nofried: "HbA1c was {v}%." } } },
     glucose: { high: { tags: { walk: "Fasting sugar was {v} (healthy under {hi}).", chai: "Fasting sugar was {v}." } } },
     hdl: { low: { tags: { walk: "HDL was {v} (healthy {lo}+). Regular walking raises it.", nuts: "HDL was {v}. Nuts and good fats raise it.", strength: "HDL was {v}. Exercise raises it." } } },
-    tg: { high: { tags: { nofried: "Triglycerides were {v} (healthy under {hi}).", chai: "Triglycerides were {v}. Sugar turns into this fat.", dinner: "Triglycerides were {v}. Late meals and alcohol raise them." } } },
+    tg: { high: { tags: { nofried: "Triglycerides were {v} (healthy under {hi}).", chai: "Triglycerides were {v}. Too much sugar raises them.", dinner: "Triglycerides were {v}. Alcohol raises them." } } },
     ldl: { high: { tags: { nofried: "LDL was {v} (healthy under {hi}). Fried food raises it." } } },
     chol: { high: { tags: { nofried: "Total cholesterol was {v}." } } },
-    alt: { high: { tags: { dinner: "ALT (liver) was {v} (healthy under {hi}). An early dinner and no alcohol rest the liver." }, add: ["noalcohol"] } },
+    alt: { high: { tags: { dinner: "ALT (liver) was {v} (healthy under {hi}). Alcohol strains the liver." }, add: ["noalcohol"] } },
     ggt: { high: { tags: { dinner: "GGT (liver) was {v}." }, add: ["noalcohol"] } },
     ast: { high: { add: ["noalcohol"] } },
     calcium: { low: { tags: { sun: "Calcium was {v} (healthy {lo}+). Vitamin D from sun helps you absorb it." }, add: ["calcium"] } },
@@ -276,6 +276,57 @@
     nice: { name: "NICE guideline NG145: thyroid disease", url: "https://www.nice.org.uk/guidance/NG145/chapter/Recommendations" },
     kdigo: { name: "KDIGO 2024 CKD guideline", url: "https://kdigo.org/wp-content/uploads/2026/05/KDIGO-2024-CKD-Guideline-Summary-Recommendations-and-Practice-Points.pdf" }
   };
+  // ---------- Sources for habits, healthy ranges and test explanations ----------
+  // Each link was opened and checked on 23 Dec 2026 against the wording in the app. Titles stay in English.
+  const REF = {
+    nin: { name: "ICMR–NIN Dietary Guidelines for Indians, 2024", short: "ICMR–NIN", url: "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf" },
+    whopa: { name: "WHO: Physical activity (fact sheet)", short: "WHO", url: "https://www.who.int/news-room/fact-sheets/detail/physical-activity" },
+    whodiet: { name: "WHO: Healthy diet (fact sheet)", short: "WHO", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+    whoalc: { name: "WHO: Alcohol (fact sheet)", short: "WHO", url: "https://www.who.int/news-room/fact-sheets/detail/alcohol" },
+    whohb: { name: "WHO guideline on haemoglobin cutoffs to define anaemia, 2024", short: "WHO", url: "https://www.who.int/publications/i/item/9789240088542" },
+    mpsleep: { name: "MedlinePlus: Healthy sleep", short: "MedlinePlus", url: "https://medlineplus.gov/healthysleep.html" },
+    mpsleephab: { name: "MedlinePlus: Changing your sleep habits", short: "MedlinePlus", url: "https://medlineplus.gov/ency/patientinstructions/000757.htm" },
+    mpdiabex: { name: "MedlinePlus: Diabetes and exercise", short: "MedlinePlus", url: "https://medlineplus.gov/ency/patientinstructions/000083.htm" },
+    mpwater: { name: "MedlinePlus: Water in diet", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/002471.htm" },
+    mpprotein: { name: "MedlinePlus: Protein in diet", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/002467.htm" },
+    mpvitd: { name: "MedlinePlus: Vitamin D", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/002405.htm" },
+    mpb12: { name: "MedlinePlus: Vitamin B12", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/002403.htm" },
+    mpcalcium: { name: "MedlinePlus: Calcium in diet", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/002412.htm" },
+    mpiron: { name: "MedlinePlus: Iron in diet", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/002422.htm" },
+    mphdl: { name: "MedlinePlus: HDL, the good cholesterol", short: "MedlinePlus", url: "https://medlineplus.gov/hdlthegoodcholesterol.html" },
+    mpchol: { name: "MedlinePlus: How to lower cholesterol with diet", short: "MedlinePlus", url: "https://medlineplus.gov/howtolowercholesterolwithdiet.html" },
+    mptg: { name: "MedlinePlus: Triglycerides", short: "MedlinePlus", url: "https://medlineplus.gov/triglycerides.html" },
+    msdms: { name: "MSD Manual: Metabolic syndrome", short: "MSD Manual", url: "https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/obesity-and-the-metabolic-syndrome/metabolic-syndrome" },
+    msdlip: { name: "MSD Manual: Desirable lipid levels in adults", short: "MSD Manual", url: "https://www.msdmanuals.com/home/multimedia/table/desirable-lipid-levels-in-adults" },
+    mplab: { name: "MedlinePlus Lab Tests", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" },
+    msd: { name: "MSD Manual, Consumer Version", short: "MSD Manual", url: "https://www.msdmanuals.com/home" }
+  };
+  // Which sources back each habit. "meds" follows the user's own prescription, so it has none.
+  const HABIT_REF = {
+    water: ["nin", "mpwater"], sun: ["mpvitd", "nin"], walk: ["whopa", "mpdiabex"], chai: ["whodiet", "nin"],
+    sleep: ["mpsleep", "nin"], protein: ["nin", "mpprotein"], nuts: ["mphdl", "nin"], dinner: ["mpsleephab", "whoalc"],
+    strength: ["whopa", "nin"], plate: ["nin", "whodiet"], nofried: ["nin", "whodiet"], screens: ["mpsleephab", "nin"],
+    weigh: ["nin"], millet: ["nin"], b12food: ["mpb12"], noalcohol: ["whoalc"], calcium: ["mpcalcium", "nin"], ironfood: ["mpiron"]
+  };
+  const refsFor = id => (HABIT_REF[id] || []).map(k => REF[k]);
+  // MedlinePlus page for each test: what it is, why it is done, what results mean.
+  const LAB = {
+    vitd: "vitamin-d-test", b12: "vitamin-b-test", hba1c: "hemoglobin-a1c-hba1c-test", glucose: "blood-glucose-test",
+    chol: "cholesterol-levels", hdl: "cholesterol-levels", ldl: "cholesterol-levels", tg: "triglycerides-test",
+    alt: "alt-blood-test", ast: "ast-test", ggt: "gamma-glutamyl-transferase-ggt-test", crp: "c-reactive-protein-crp-test",
+    esr: "erythrocyte-sedimentation-rate-esr", calcium: "calcium-blood-test", phosphorus: "phosphate-in-blood-test",
+    tsh: "tsh-thyroid-stimulating-hormone-test", creatinine: "creatinine-test", egfr: "estimated-glomerular-filtration-rate-egfr-and-gfr-tests",
+    uric: "uric-acid-test", hb: "hemoglobin-test", iron: "iron-tests", ferritin: "ferritin-blood-test"
+  };
+  const testRefs = k => {
+    const out = [];
+    if (LAB[k]) out.push({ name: "MedlinePlus: " + CATALOG[k].name.replace(/ \(.*\)/, "") + " test", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" + LAB[k] + "/" });
+    if (k === "hb") out.push(REF.whohb);
+    if (k === "hdl") out.push(REF.msdms);
+    if (["chol", "ldl", "tg", "hdl"].includes(k)) out.push(REF.msdlip);
+    return out;
+  };
+
   const RETEST = {
     vitd: { weeks: 13, text: "Recheck after about 3 months to make sure treatment is working.", src: "fpin" },
     calcium: { weeks: 13, text: "Recheck with vitamin D after about 3 months.", src: "fpin" },
@@ -323,5 +374,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { setSex, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { setSex, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();

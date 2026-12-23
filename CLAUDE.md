@@ -3,7 +3,7 @@
 A habit app that turns a blood report into a 12-week daily routine that starts easy and builds up. Installable web app (PWA) for Android, hosted on GitHub Pages. Owner: Anki (GitHub `ankushrai19`).
 
 - Live: https://ankushrai19.github.io/reset-app/
-- Current version: 3.3 (14 Nov 2026), offline cache `reset-v20`
+- Current version: 3.4 (23 Dec 2026), offline cache `reset-v21`
 - Owner's phone: Android, Samsung Galaxy Watch
 
 ## How to work on this repo
@@ -21,7 +21,7 @@ node tests/search-check.js                        # Health tab search: everyday 
 node tests/steps-check.js                         # step detection on simulated movement
 python3 -m http.server 8790 &                     # then:
 node tests/plan-sync-check.js                     # Plan and Today match, past days keep their plan, 8 result sets
-node tests/safety-check.js                        # safety notes, focus habits, repeat week, weight and waist, calendar file
+node tests/safety-check.js                        # safety notes, focus habits, repeat week, weight and waist, calendar file, sources, first-time notice
 node tests/i18n-check.js                          # Hindi (also: one Hindi meaning per English phrase): no English left on any screen (incl. panels, summary, upload, Ask, Trends); switching back is clean
 ```
 All use made-up data and must print only PASS. Also take light and dark screenshots of anything you changed.
@@ -140,6 +140,8 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 
 **Safety and tone:** general wellness, not diagnosis. Never suggest medicines or doses. Plain language, no emoji, keep "not medical advice" notes.
 
+**Sources and disclaimer (3.4):** every habit (except supplements, which follow the user's prescription) and every test links to the guidance behind it: `REF`, `HABIT_REF`, `refsFor()`, `testRefs()` in `rules.js` (checked 23 Dec 2026). Main sources: ICMR–NIN Dietary Guidelines for Indians 2024 (plate half vegetables and fruit, protein, millets and whole grains, oil and fried food, sugar 20–25 g, about 2 L water, 6–8 h sleep, less screen time, waist over 90 cm men / 80 cm women, 30–60 min activity 5 days, strength 2+ days), WHO fact sheets (physical activity, healthy diet, alcohol) and the WHO 2024 haemoglobin cut-off guideline, MedlinePlus (lab test pages for all 22 tests; sleep, water, protein, vitamin D, B12, calcium, iron, HDL, triglycerides, cholesterol diet, diabetes and exercise), MSD Manual (metabolic syndrome HDL by sex, lipid levels). CDC and NIH ODS pages refuse automated access, so they are not linked. Plan shows "Source(s): …" under each habit; the result panel and report summary show the test's sources; Settings → "Medical disclaimer and sources" lists all of them (plus the retest `SRC`). Habit and reason wording was trimmed to what the sources say (water about 2 L, "regular walking helps lower blood sugar", no claims about late dinners). **Any new habit or health claim needs a checked source added to `REF`/`HABIT_REF`; `tests/safety-check.js` fails if a habit has none.** First-time notice (`#consent`): shown once per device until the user ticks "I have read this…" (`reset84agree` in localStorage, not synced); can be reread from Settings. It says: general wellness, not medical advice or diagnosis; doesn't replace your doctor; ask your doctor first if on diabetes/BP/heart medicines, pregnant, or with kidney/liver/heart disease; check values; adults only; emergency 112. Tests set `reset84agree` with `addInitScript`. Sources reduce risk but are not legal protection: before going public, have an Indian lawyer review the notice, a privacy policy, and whether medical-device software rules (CDSCO) apply.
+
 **Design (3.0, "Night" look chosen on the design canvas https://claude.ai/artifact/6FgSUqBEddMLxt3VSKKqfN):** dark graphite with a lime accent (`--acc #c6f24e`, text on it `--acc-ink`; accent as text uses `--acc-fg`: lime in dark, olive `#4a6600` in light), Space Grotesk headings, Inter body. A matching light version exists. Theme setting in Settings, kept per device in `localStorage` `reset84theme` (not synced): `auto` (match phone, default), `time` (light 6:30 am to 6:30 pm), `dark`, `light`; re-checked every minute and on return to the app. Navigation: floating bar Today · Results · **+** · Progress · Plan. **+** opens quick add (upload report, start walk, watch steps, add water, ask). Progress has Days / Trends switch (Trends is `v-trends`). Settings opens from the profile button on Today (and the sync chip), with a back button. Today: week strip of the current plan week (tap a day to open it), "Next up" card, rings for habits / steps / water (water has −/+), still to do as cards, streak card. Status colours: low blue `--sky`, high `--bad`, back in range / OK green `--done`, caution amber `--sun`. Chart colours validated for colour-blind readers: light `#3a5a9c` / `#c8740f` / `#2f8a5b`, dark `#5a82e0` / `#d07a22` / `#36a56b` (tokens `--ch1 --ch2 --chg`). Every chart has a tooltip, a key for orange, and a table view.
 
 ## Related documents (owner's private Claude artifacts; ask the owner if you can't open them)
@@ -150,7 +152,7 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 
 ## Status and next steps
 
-Done: safety notes, focus habits, repeat week, weight and waist, calendar reminders (3.3), Health tab search (2.3), Stage 1 report upload in test mode, summaries, personalised plan, maintenance step, retest schedule, Trends graphs, step counting during walks, daily steps from watch, profile, sync.
+Done: sources for every habit and test, medical disclaimer, first-time notice (3.4); safety notes, focus habits, repeat week, weight and waist, calendar reminders (3.3), Health tab search (2.3), Stage 1 report upload in test mode, summaries, personalised plan, maintenance step, retest schedule, Trends graphs, step counting during walks, daily steps from watch, profile, sync.
 
 **Before going public (owner asked to be reminded, Nov 2026):**
 - Privacy law: India's DPDP Act 2023 treats health data as sensitive personal data. Needs a clear consent step, a privacy policy, and an in-app "Delete my account and data" (Google Play requires account deletion too).
