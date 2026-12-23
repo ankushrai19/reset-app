@@ -101,8 +101,54 @@
     return match(n);
   }
 
+  // ---------- units ----------
+  // Some labs report in other units (SI). A result is turned into the app's unit before anything is judged,
+  // with the lab's range converted the same way; what the report said is kept in `orig`.
+  // Factors checked Dec 2026 against MedlinePlus (ency: blood sugar, triglycerides, calcium, creatinine, serum iron,
+  // 25-hydroxy vitamin D, haemoglobin, vitamin B12) and the MSD Manual (lipid levels, dyslipidemia, gout,
+  // hypophosphatemia, type 1 diabetes: "7% (53 mmol/mol)"). A unit the app doesn't know is never guessed.
+  const unitKey = u => String(u ?? "").toLowerCase().replace(/[µμ]/g, "u").replace(/micro ?mol/g, "umol").replace(/mcg/g, "ug").replace(/gms?\b/g, "g").replace(/\s+/g, "").replace(/\/1\.73m(2|²)$/, "").replace(/litre|liter/g, "l");
+  const same = x => x, by = f => x => x * f;
+  const CHOL = { "mmol/l": by(38.67) };
+  const UNITS = {
+    glucose: { "mg/dl": same, "mg%": same, "mmol/l": by(18) },
+    chol: { "mg/dl": same, ...CHOL }, hdl: { "mg/dl": same, ...CHOL }, ldl: { "mg/dl": same, ...CHOL },
+    tg: { "mg/dl": same, "mmol/l": by(88.57) },
+    hba1c: { "%": same, "mmol/mol": x => 0.09148 * x + 2.152 },
+    vitd: { "ng/ml": same, "ug/l": same, "nmol/l": x => x / 2.496 },
+    b12: { "pg/ml": same, "ng/l": same, "pmol/l": by(1.355) },
+    calcium: { "mg/dl": same, "mmol/l": by(4.008) },
+    phosphorus: { "mg/dl": same, "mmol/l": by(3.097) },
+    creatinine: { "mg/dl": same, "umol/l": x => x / 88.4 },
+    uric: { "mg/dl": same, "umol/l": x => x / 59.48, "mmol/l": x => x * 1000 / 59.48 },
+    hb: { "g/dl": same, "g%": same, "g/l": x => x / 10 },
+    iron: { "ug/dl": same, "umol/l": by(5.585) },
+    ferritin: { "ng/ml": same, "ug/l": same },
+    crp: { "mg/l": same, "mg/dl": by(10) },
+    esr: { "mm/hr": same, "mm/h": same, "mm/1sthr": same, "mm/1hr": same },
+    tsh: { "uiu/ml": same, "miu/l": same, "mu/l": same, "uu/ml": same, "uiu/l": x => x / 1000 },
+    egfr: { "ml/min": same, "ml/min/1.73m2": same },
+    alt: { "u/l": same, "iu/l": same }, ast: { "u/l": same, "iu/l": same }, ggt: { "u/l": same, "iu/l": same }
+  };
+  const DEC = { glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
+  // "known": the unit is the app's own or one it converts; "unknown": left as written (check it on the review screen)
+  function unitState(key, unit) {
+    if (!CATALOG[key] || unit == null || unit === "") return "known";
+    const k = unitKey(unit);
+    return UNITS[key] && UNITS[key][k] || k === unitKey(CATALOG[key].unit) ? "known" : "unknown";
+  }
+  // one result in the app's unit (unchanged when it already is, or when the unit is unknown)
+  function std(t) {
+    const c = CATALOG[t && t.key], f = c && UNITS[t.key] && UNITS[t.key][unitKey(t.unit)];
+    if (!c || !f || f === same || t.unit == null || t.unit === "") return t;
+    const d = DEC[t.key] ?? 1, r = x => x == null || x === "" || !isFinite(Number(x)) ? x : Math.round(f(Number(x)) * 10 ** d) / 10 ** d;
+    return { ...t, value: r(t.value), unit: c.unit, low: r(t.low), high: r(t.high), orig: t.orig || { value: t.value, unit: t.unit, low: t.low ?? null, high: t.high ?? null } };
+  }
+  const stdReport = r => r && Array.isArray(r.tests) && r.tests.some(t => std(t) !== t) ? { ...r, tests: r.tests.map(std) } : r;
+
   // status of one test row: uses the lab's own range when present, else the catalog's
   function status(t) {
+    t = std(t);
     const c = CATALOG[t.key] || {};
     const lo = t.low ?? c.low, hi = t.high ?? c.high, v = Number(t.value);
     if (!isFinite(v)) return "unknown";
@@ -124,7 +170,7 @@
     // by test date; two reports with the same date: the one saved later counts as newer
     const cmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
     const sorted = [...(reports || [])].sort((a, b) => cmp(a.date, b.date) || cmp(a.added || a.date, b.added || b.date));
-    for (const r of sorted) { const seen = new Set(); for (const t of r.tests || []) {
+    for (const r0 of sorted) { const r = stdReport(r0), seen = new Set(); for (const t of r.tests || []) {
       // one value per test per report: if a report lists a test twice, the first one counts
       if (!t.key || seen.has(t.key)) continue;
       seen.add(t.key);
@@ -377,5 +423,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { setSex, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { setSex, std, stdReport, unitState, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();

@@ -56,4 +56,28 @@ const glu = [{ id: "g", date: "2026-01-01", tests: [{ key: "glucose", value: 130
 check("high fasting glucose, day 2", chai(2, glu), "Chai with half the usual sugar");
 check("high fasting glucose, day 5", chai(5, glu), "Chai with a quarter of the usual sugar");
 check("high fasting glucose, day 7", chai(7, glu), "Chai without sugar");
+// ---- results in other units (3.12): converted to the app's unit, factors from MedlinePlus and the MSD Manual ----
+const U = (key, value, unit, low = null, high = null) => R.std({ key, value, unit, low, high });
+for (const [key, v, unit, want, st] of [
+  ["glucose", 7.5, "mmol/L", 135, "high"], ["glucose", 5.0, "mmol/l", 90, "ok"], ["chol", 5.2, "mmol/L", 201, "high"], ["hdl", 1.0, "mmol/L", 39, "low"],
+  ["ldl", 3.4, "mmol/L", 131, "high"], ["tg", 1.7, "mmol/L", 151, "high"], ["hba1c", 42, "mmol/mol", 6.0, "high"], ["hba1c", 53, "mmol/mol", 7.0, "high"],
+  ["vitd", 50, "nmol/L", 20, "low"], ["b12", 150, "pmol/L", 203, "ok"], ["calcium", 2.3, "mmol/L", 9.2, "ok"], ["phosphorus", 1.1, "mmol/L", 3.4, "ok"],
+  ["creatinine", 106, "µmol/L", 1.2, "ok"], ["creatinine", 106, "μmol/L", 1.2, "ok"], ["creatinine", 106, "umol/L", 1.2, "ok"], ["creatinine", 150, "micromol/L", 1.7, "high"],
+  ["uric", 500, "µmol/L", 8.4, "high"], ["hb", 125, "g/L", 12.5, "low"], ["iron", 15, "µmol/L", 84, "ok"], ["crp", 0.5, "mg/dL", 5, "high"]]) {
+  const t = U(key, v, unit), cat = R.CATALOG[key].unit;
+  check(`unit: ${key} ${v} ${unit} = ${want} ${cat} (${st})`, `${t.value} ${t.unit} ${R.status({ key, value: v, unit })}`, `${want} ${cat} ${st}`);
+}
+const lab = U("glucose", 5.0, "mmol/L", 3.9, 5.5);
+check("unit: the lab's range converts too (3.9 to 5.5 mmol/L = 70 to 99)", `${lab.low}-${lab.high}`, "70-99");
+check("unit: what the report said is kept", JSON.stringify(lab.orig), '{"value":5,"unit":"mmol/L","low":3.9,"high":5.5}');
+check("unit: HbA1c 48 mmol/mol is 6.5% (diabetes range)", U("hba1c", 48, "mmol/mol").value, 6.5);
+for (const [key, v, unit] of [["glucose", 110, "mg/dL"], ["glucose", 110, "mg/dl"], ["glucose", 110, "mg%"], ["hb", 14, "gm/dl"], ["egfr", 95, "mL/min/1.73m²"], ["tsh", 2, "mIU/L"], ["vitd", 25, ""]])
+  check(`unit: ${key} in ${unit || "no unit"} is used as it is`, U(key, v, unit).value === v && !U(key, v, unit).orig, true);
+check("unit: an unknown unit is not guessed (kept as written)", JSON.stringify(U("glucose", 110, "xyz")), JSON.stringify({ key: "glucose", value: 110, unit: "xyz", low: null, high: null }));
+check("unit: an unknown unit is flagged for checking", R.unitState("glucose", "xyz"), "unknown");
+check("unit: a known unit is not flagged", R.unitState("glucose", "mmol/L") + R.unitState("glucose", "mg/dL") + R.unitState("glucose", ""), "knownknownknown");
+const once = U("glucose", 7.5, "mmol/L");
+check("unit: converting twice gives the same result", JSON.stringify(R.std(once)), JSON.stringify(once));
+const Lm = R.latest([{ id: "a", date: "2026-01-01", tests: [{ key: "glucose", value: 7.5, unit: "mmol/L", low: 3.9, high: 5.5 }] }, { id: "b", date: "2026-03-01", tests: [{ key: "glucose", value: 110, unit: "mg/dL", low: 70, high: 100 }] }]);
+check("unit: a later report in mg/dL compares with an earlier one in mmol/L", `${Lm.glucose.value} prev ${Lm.glucose.prev.value}`, "110 prev 135");
 process.exit(fail ? 1 : 0);

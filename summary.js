@@ -221,6 +221,7 @@
     const bad = t.status === "low" || t.status === "high";
     return `<div class="mcard st-${st}" style="border:0;padding:0;background:none">
       <div class="mtop"><span class="nm" style="font-size:1.15rem">${esc(c.name)}<span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status}</span></span><span class="mval"><b>${t.value}</b> ${esc(t.unit || c.unit)}</span></div>
+      ${t.orig ? `<span class="note">${esc(T(`On your report: ${t.orig.value} ${t.orig.unit}`))}</span>` : ""}
       ${barFn(t)}${trendFn(t)}
       ${bad ? `<span class="note"><b>${esc(label(t))}</b></span>` : ""}</div>
       <div class="sx">

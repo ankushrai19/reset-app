@@ -51,7 +51,6 @@
     "RUL-053"
    ],
    "gaps": [
-    "Known bug (found Dec 2026, fix waits for your decision): a result in other units with no range printed on the report gets the wrong status, for example glucose 7.5 mmol/L shows as in range and haemoglobin 125 g/L isn't marked low",
     "Test names written in Hindi on a report (Indian lab reports print them in English; Stage 2a can ask the reader for English names)"
    ],
    "manual": []
@@ -100,6 +99,70 @@
     "RUL-049"
    ],
    "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-RUL-05",
+   "area": "Report reading and plan rules",
+   "title": "Results in other units",
+   "why": "Some labs report in mmol/L, g/L or µmol/L. Read as mg/dL, a high result can look normal and a normal one alarming.",
+   "cases": [
+    "RUL-059",
+    "RUL-060",
+    "RUL-061",
+    "RUL-062",
+    "RUL-063",
+    "RUL-064",
+    "RUL-065",
+    "RUL-066",
+    "RUL-067",
+    "RUL-068",
+    "RUL-069",
+    "RUL-070",
+    "RUL-071",
+    "RUL-072",
+    "RUL-073",
+    "RUL-074",
+    "RUL-075",
+    "RUL-076",
+    "RUL-077",
+    "RUL-078",
+    "RUL-079",
+    "RUL-080",
+    "RUL-081",
+    "RUL-082",
+    "RUL-083",
+    "RUL-084",
+    "RUL-085",
+    "RUL-086",
+    "RUL-087",
+    "RUL-088",
+    "RUL-089",
+    "RUL-090",
+    "RUL-091",
+    "RUL-092",
+    "RUL-093",
+    "RUL-094",
+    "RUL-095",
+    "RUL-096",
+    "RUL-097",
+    "RUL-098",
+    "RUL-099",
+    "RUL-100",
+    "RUL-101",
+    "RUL-102",
+    "RUL-103",
+    "RUL-104",
+    "RUL-105",
+    "RUL-106",
+    "RUL-107",
+    "RUL-108",
+    "RUL-109",
+    "RUL-110"
+   ],
+   "gaps": [
+    "Units the app hasn't seen yet are flagged for checking, not converted; add them when real reports show them"
+   ],
    "manual": []
   },
   {
@@ -4595,6 +4658,686 @@
    ],
    "expected": [
     "The same result: only phone B's version is active"
+   ]
+  },
+  "RUL-059": {
+   "title": "Fasting glucose 7.5 mmol/L is read as 135 mg/dL (high)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report gives Fasting glucose as 7.5 mmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 126 mg/dL = 7 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 135 mg/dL",
+    "Status: high"
+   ]
+  },
+  "RUL-060": {
+   "title": "Fasting glucose 5 mmol/l is read as 90 mg/dL (in range)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report gives Fasting glucose as 5 mmol/l, with no healthy range printed. Conversion checked against MedlinePlus: 126 mg/dL = 7 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 90 mg/dL",
+    "Status: in range"
+   ]
+  },
+  "RUL-061": {
+   "title": "Total cholesterol 5.2 mmol/L is read as 201 mg/dL (high)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Total cholesterol as 5.2 mmol/L, with no healthy range printed. Conversion checked against MSD Manual: 200 mg/dL = 5.2 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 201 mg/dL",
+    "Status: high"
+   ]
+  },
+  "RUL-062": {
+   "title": "HDL 1 mmol/L is read as 39 mg/dL (low)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives HDL as 1 mmol/L, with no healthy range printed. Conversion checked against MSD Manual: 40 mg/dL = 1.0 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 39 mg/dL",
+    "Status: low"
+   ]
+  },
+  "RUL-063": {
+   "title": "LDL 3.4 mmol/L is read as 131 mg/dL (high)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives LDL as 3.4 mmol/L, with no healthy range printed. Conversion checked against MSD Manual: 100 mg/dL = 2.6 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 131 mg/dL",
+    "Status: high"
+   ]
+  },
+  "RUL-064": {
+   "title": "Triglycerides 1.7 mmol/L is read as 151 mg/dL (high)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Triglycerides as 1.7 mmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 150 mg/dL = 1.69 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 151 mg/dL",
+    "Status: high"
+   ]
+  },
+  "RUL-065": {
+   "title": "HbA1c 42 mmol/mol is read as 6 % (high)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report gives HbA1c as 42 mmol/mol, with no healthy range printed. Conversion checked against MSD Manual: 7% = 53 mmol/mol.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 6 %",
+    "Status: high"
+   ]
+  },
+  "RUL-066": {
+   "title": "HbA1c 53 mmol/mol is read as 7 % (high)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report gives HbA1c as 53 mmol/mol, with no healthy range printed. Conversion checked against MSD Manual: 7% = 53 mmol/mol.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 7 %",
+    "Status: high"
+   ]
+  },
+  "RUL-067": {
+   "title": "Vitamin D 50 nmol/L is read as 20 ng/mL (low)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report gives Vitamin D as 50 nmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 30 ng/mL = 75 nmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 20 ng/mL",
+    "Status: low"
+   ]
+  },
+  "RUL-068": {
+   "title": "Vitamin B12 150 pmol/L is read as 203 pg/mL (in range)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Vitamin B12 as 150 pmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 299 pg/mL = 219 pmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 203 pg/mL",
+    "Status: in range"
+   ]
+  },
+  "RUL-069": {
+   "title": "Calcium 2.3 mmol/L is read as 9.2 mg/dL (in range)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Calcium as 2.3 mmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 8.8 mg/dL = 2.20 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 9.2 mg/dL",
+    "Status: in range"
+   ]
+  },
+  "RUL-070": {
+   "title": "Phosphorus 1.1 mmol/L is read as 3.4 mg/dL (in range)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Phosphorus as 1.1 mmol/L, with no healthy range printed. Conversion checked against MSD Manual: 2.5 mg/dL = 0.81 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 3.4 mg/dL",
+    "Status: in range"
+   ]
+  },
+  "RUL-071": {
+   "title": "Creatinine 106 µmol/L is read as 1.2 mg/dL (in range)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Creatinine as 106 µmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 1.3 mg/dL = 115 µmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 1.2 mg/dL",
+    "Status: in range"
+   ]
+  },
+  "RUL-072": {
+   "title": "Creatinine 106 μmol/L is read as 1.2 mg/dL (in range)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A report gives Creatinine as 106 μmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 1.3 mg/dL = 115 µmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 1.2 mg/dL",
+    "Status: in range"
+   ]
+  },
+  "RUL-073": {
+   "title": "Creatinine 106 umol/L is read as 1.2 mg/dL (in range)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A report gives Creatinine as 106 umol/L, with no healthy range printed. Conversion checked against MedlinePlus: 1.3 mg/dL = 115 µmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 1.2 mg/dL",
+    "Status: in range"
+   ]
+  },
+  "RUL-074": {
+   "title": "Creatinine 150 micromol/L is read as 1.7 mg/dL (high)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A report gives Creatinine as 150 micromol/L, with no healthy range printed. Conversion checked against MedlinePlus: 1.3 mg/dL = 115 µmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 1.7 mg/dL",
+    "Status: high"
+   ]
+  },
+  "RUL-075": {
+   "title": "Uric acid 500 µmol/L is read as 8.4 mg/dL (high)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Uric acid as 500 µmol/L, with no healthy range printed. Conversion checked against MSD Manual: 6.8 mg/dL = 0.4 mmol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 8.4 mg/dL",
+    "Status: high"
+   ]
+  },
+  "RUL-076": {
+   "title": "Haemoglobin 125 g/L is read as 12.5 g/dL (low)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report gives Haemoglobin as 125 g/L, with no healthy range printed. Conversion checked against MedlinePlus: 13.8 g/dL = 138 g/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 12.5 g/dL",
+    "Status: low"
+   ]
+  },
+  "RUL-077": {
+   "title": "Iron 15 µmol/L is read as 84 µg/dL (in range)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives Iron as 15 µmol/L, with no healthy range printed. Conversion checked against MedlinePlus: 59 mcg/dL = 10.6 micromol/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 84 µg/dL",
+    "Status: in range"
+   ]
+  },
+  "RUL-078": {
+   "title": "hs-CRP 0.5 mg/dL is read as 5 mg/L (high)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report gives hs-CRP as 0.5 mg/dL, with no healthy range printed. Conversion checked against 1 mg/dL = 10 mg/L.",
+   "steps": [
+    "Save the report",
+    "The app reads the result"
+   ],
+   "expected": [
+    "It is used as 5 mg/L",
+    "Status: high"
+   ]
+  },
+  "RUL-079": {
+   "title": "The lab's range converts too",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report gives fasting glucose 5.0 mmol/L with the lab's range 3.9 to 5.5 mmol/L.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "The range becomes 70 to 99 mg/dL"
+   ]
+  },
+  "RUL-080": {
+   "title": "What the report said is kept",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As RUL-079.",
+   "steps": [
+    "Look at the saved result"
+   ],
+   "expected": [
+    "The original 5.0 mmol/L and its range are kept with it"
+   ]
+  },
+  "RUL-081": {
+   "title": "HbA1c 48 mmol/mol is 6.5% (diabetes range)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Convert HbA1c 48 mmol/mol"
+   ],
+   "expected": [
+    "6.5%"
+   ]
+  },
+  "RUL-082": {
+   "title": "A result in the app's own unit is used as it is: glucose 110 mg/dL",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read glucose 110 mg/dL"
+   ],
+   "expected": [
+    "The value is not changed",
+    "Nothing extra is stored"
+   ]
+  },
+  "RUL-083": {
+   "title": "A result in the app's own unit is used as it is: glucose 110 mg/dl (small letters)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read glucose 110 mg/dl (small letters)"
+   ],
+   "expected": [
+    "The value is not changed",
+    "Nothing extra is stored"
+   ]
+  },
+  "RUL-084": {
+   "title": "A result in the app's own unit is used as it is: glucose 110 mg% (an older way to write mg/dL)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read glucose 110 mg% (an older way to write mg/dL)"
+   ],
+   "expected": [
+    "The value is not changed",
+    "Nothing extra is stored"
+   ]
+  },
+  "RUL-085": {
+   "title": "A result in the app's own unit is used as it is: haemoglobin 14 gm/dl",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read haemoglobin 14 gm/dl"
+   ],
+   "expected": [
+    "The value is not changed",
+    "Nothing extra is stored"
+   ]
+  },
+  "RUL-086": {
+   "title": "A result in the app's own unit is used as it is: eGFR 95 mL/min/1.73m²",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read eGFR 95 mL/min/1.73m²"
+   ],
+   "expected": [
+    "The value is not changed",
+    "Nothing extra is stored"
+   ]
+  },
+  "RUL-087": {
+   "title": "A result in the app's own unit is used as it is: TSH 2 mIU/L (the same as µIU/mL)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read TSH 2 mIU/L (the same as µIU/mL)"
+   ],
+   "expected": [
+    "The value is not changed",
+    "Nothing extra is stored"
+   ]
+  },
+  "RUL-088": {
+   "title": "A result in the app's own unit is used as it is: vitamin D 25 with no unit",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read vitamin D 25 with no unit"
+   ],
+   "expected": [
+    "The value is not changed",
+    "Nothing extra is stored"
+   ]
+  },
+  "RUL-089": {
+   "title": "An unknown unit is never guessed",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Read fasting glucose 110 in a unit the app doesn't know"
+   ],
+   "expected": [
+    "The value is kept exactly as written"
+   ]
+  },
+  "RUL-090": {
+   "title": "An unknown unit is flagged for checking",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Check fasting glucose in an unknown unit"
+   ],
+   "expected": [
+    "It is marked 'unknown', so the review screen asks you to check it"
+   ]
+  },
+  "RUL-091": {
+   "title": "Known units are not flagged",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Check glucose in mmol/L, in mg/dL, and with no unit"
+   ],
+   "expected": [
+    "None is flagged"
+   ]
+  },
+  "RUL-092": {
+   "title": "Converting twice gives the same result",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's unit rules directly.",
+   "steps": [
+    "Convert glucose 7.5 mmol/L",
+    "Convert the result again"
+   ],
+   "expected": [
+    "The same 135 mg/dL both times"
+   ]
+  },
+  "RUL-093": {
+   "title": "A later report in mg/dL compares with an earlier one in mmol/L",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Jan report: glucose 7.5 mmol/L. Mar report: glucose 110 mg/dL.",
+   "steps": [
+    "Look at the latest glucose and the one before it"
+   ],
+   "expected": [
+    "Latest 110, before it 135, both in mg/dL"
+   ]
+  },
+  "RUL-094": {
+   "title": "A report saved before this change is fixed when the app opens",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "A phone saved glucose 7.5 mmol/L (range 3.9 to 5.5) and haemoglobin 125 g/L (range 130 to 170) before 3.12.",
+   "steps": [
+    "Open the app"
+   ],
+   "expected": [
+    "Glucose is 135 mg/dL (range 70 to 99)",
+    "Haemoglobin is 12.5 g/dL (range 13 to 17)",
+    "The original values are kept"
+   ]
+  },
+  "RUL-095": {
+   "title": "Glucose 7.5 mmol/L shows the 'see your doctor' note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As RUL-094. No diabetes medicines.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The diabetes-range note shows (7.5 mmol/L is 135 mg/dL)"
+   ]
+  },
+  "RUL-096": {
+   "title": "HbA1c 48 mmol/mol shows the diabetes-range note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report: HbA1c 48 mmol/mol. No diabetes medicines.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The diabetes-range note shows (48 mmol/mol is 6.5%)"
+   ]
+  },
+  "RUL-097": {
+   "title": "HbA1c 42 mmol/mol doesn't show the diabetes-range note",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Report: HbA1c 42 mmol/mol (6.0%, prediabetes range).",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No diabetes-range note (before this change, 42 was read as 42% and the note showed wrongly)"
+   ]
+  },
+  "RUL-098": {
+   "title": "The same results in either unit give the same plan",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report A in SI units (vitamin D 30 nmol/L, HDL 0.9 mmol/L, triglycerides 2.0 mmol/L, HbA1c 44 mmol/mol, haemoglobin 110 g/L, creatinine 150 µmol/L). Report B: the same results in mg/dL and %.",
+   "steps": [
+    "Compare the habits on all 84 days"
+   ],
+   "expected": [
+    "Every day has exactly the same habits"
+   ]
+  },
+  "RUL-099": {
+   "title": "Review shows the report's own value, unit and range, and what the app will use",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report read with: fasting glucose 7.5 mmol/L (range 3.9 to 5.5), haemoglobin 14.1 g/dL, vitamin D 50 in an unknown unit.",
+   "steps": [
+    "Open the review screen"
+   ],
+   "expected": [
+    "Glucose shows 7.5, 'mmol/L · healthy under 5.5', 'The app uses 135 mg/dL' and High"
+   ]
+  },
+  "RUL-100": {
+   "title": "Review: a result already in the app's unit has no extra line",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "A report read with: fasting glucose 7.5 mmol/L (range 3.9 to 5.5), haemoglobin 14.1 g/dL, vitamin D 50 in an unknown unit.",
+   "steps": [
+    "Look at haemoglobin"
+   ],
+   "expected": [
+    "No 'The app uses' or unit warning line"
+   ]
+  },
+  "RUL-101": {
+   "title": "Review: an unknown unit asks you to check the value",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report read with: fasting glucose 7.5 mmol/L (range 3.9 to 5.5), haemoglobin 14.1 g/dL, vitamin D 50 in an unknown unit.",
+   "steps": [
+    "Look at vitamin D"
+   ],
+   "expected": [
+    "'Unit not recognised. Check that this value is in ng/mL.'"
+   ]
+  },
+  "RUL-102": {
+   "title": "Review: fixing the value updates the line and the status",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report read with: fasting glucose 7.5 mmol/L (range 3.9 to 5.5), haemoglobin 14.1 g/dL, vitamin D 50 in an unknown unit.",
+   "steps": [
+    "Change glucose to 5.0"
+   ],
+   "expected": [
+    "'The app uses 90 mg/dL' and OK"
+   ]
+  },
+  "RUL-103": {
+   "title": "Saved in the app's units, with what the report said",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A report read with: fasting glucose 7.5 mmol/L (range 3.9 to 5.5), haemoglobin 14.1 g/dL, vitamin D 50 in an unknown unit.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "Glucose saved as 135 mg/dL with 7.5 mmol/L kept",
+    "Haemoglobin as it was",
+    "Vitamin D kept as written"
+   ]
+  },
+  "RUL-104": {
+   "title": "Result panel shows the app's value and what the report said",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As RUL-103.",
+   "steps": [
+    "Open the glucose result"
+   ],
+   "expected": [
+    "135 mg/dL",
+    "'On your report: 7.5 mmol/L'"
+   ]
+  },
+  "RUL-105": {
+   "title": "The same mmol/L report uploaded again is caught as a duplicate",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "As RUL-103.",
+   "steps": [
+    "Upload the same report again",
+    "Save"
+   ],
+   "expected": [
+    "'Did you already upload this?'",
+    "Not saved twice"
+   ]
+  },
+  "RUL-106": {
+   "title": "Ask uses the converted value",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As RUL-103.",
+   "steps": [
+    "Ask 'sugar'"
+   ],
+   "expected": [
+    "Shows glucose 135"
+   ]
+  },
+  "RUL-107": {
+   "title": "Hindi: the unit lines on the review screen",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report read with: fasting glucose 7.5 mmol/L (range 3.9 to 5.5), haemoglobin 14.1 g/dL, vitamin D 50 in an unknown unit. Language: Hindi.",
+   "steps": [
+    "Open the review screen"
+   ],
+   "expected": [
+    "Both lines are in Hindi, with no English left"
+   ]
+  },
+  "RUL-108": {
+   "title": "Hindi: 'On your report' in the result panel",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "As RUL-104. Language: Hindi.",
+   "steps": [
+    "Open the glucose result"
+   ],
+   "expected": [
+    "'आपकी रिपोर्ट में: 7.5 mmol/L'"
+   ]
+  },
+  "RUL-109": {
+   "title": "Review with unit lines fits a narrow phone",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A report read with: fasting glucose 7.5 mmol/L (range 3.9 to 5.5), haemoglobin 14.1 g/dL, vitamin D 50 in an unknown unit. Galaxy S8.",
+   "steps": [
+    "Open the review screen"
+   ],
+   "expected": [
+    "No sideways scroll",
+    "No row runs over"
+   ]
+  },
+  "RUL-110": {
+   "title": "No page errors in the unit checks",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All the unit checks.",
+   "steps": [
+    "Run the whole group"
+   ],
+   "expected": [
+    "The app reports no errors"
    ]
   }
  },

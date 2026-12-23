@@ -2261,6 +2261,526 @@
    "ver": "3.11"
   },
   {
+   "id": "RUL-059",
+   "suite": "rules-check",
+   "name": "unit: glucose 7.5 mmol/L = 135 mg/dL (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-060",
+   "suite": "rules-check",
+   "name": "unit: glucose 5 mmol/l = 90 mg/dL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-061",
+   "suite": "rules-check",
+   "name": "unit: chol 5.2 mmol/L = 201 mg/dL (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-062",
+   "suite": "rules-check",
+   "name": "unit: hdl 1 mmol/L = 39 mg/dL (low)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-063",
+   "suite": "rules-check",
+   "name": "unit: ldl 3.4 mmol/L = 131 mg/dL (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-064",
+   "suite": "rules-check",
+   "name": "unit: tg 1.7 mmol/L = 151 mg/dL (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-065",
+   "suite": "rules-check",
+   "name": "unit: hba1c 42 mmol/mol = 6 % (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-066",
+   "suite": "rules-check",
+   "name": "unit: hba1c 53 mmol/mol = 7 % (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-067",
+   "suite": "rules-check",
+   "name": "unit: vitd 50 nmol/L = 20 ng/mL (low)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-068",
+   "suite": "rules-check",
+   "name": "unit: b12 150 pmol/L = 203 pg/mL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-069",
+   "suite": "rules-check",
+   "name": "unit: calcium 2.3 mmol/L = 9.2 mg/dL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-070",
+   "suite": "rules-check",
+   "name": "unit: phosphorus 1.1 mmol/L = 3.4 mg/dL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-071",
+   "suite": "rules-check",
+   "name": "unit: creatinine 106 µmol/L = 1.2 mg/dL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-072",
+   "suite": "rules-check",
+   "name": "unit: creatinine 106 μmol/L = 1.2 mg/dL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-073",
+   "suite": "rules-check",
+   "name": "unit: creatinine 106 umol/L = 1.2 mg/dL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-074",
+   "suite": "rules-check",
+   "name": "unit: creatinine 150 micromol/L = 1.7 mg/dL (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-075",
+   "suite": "rules-check",
+   "name": "unit: uric 500 µmol/L = 8.4 mg/dL (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-076",
+   "suite": "rules-check",
+   "name": "unit: hb 125 g/L = 12.5 g/dL (low)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-077",
+   "suite": "rules-check",
+   "name": "unit: iron 15 µmol/L = 84 µg/dL (ok)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-078",
+   "suite": "rules-check",
+   "name": "unit: crp 0.5 mg/dL = 5 mg/L (high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-079",
+   "suite": "rules-check",
+   "name": "unit: the lab's range converts too (3.9 to 5.5 mmol/L = 70 to 99)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-080",
+   "suite": "rules-check",
+   "name": "unit: what the report said is kept",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-081",
+   "suite": "rules-check",
+   "name": "unit: HbA1c 48 mmol/mol is 6.5% (diabetes range)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-082",
+   "suite": "rules-check",
+   "name": "unit: glucose in mg/dL is used as it is",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-083",
+   "suite": "rules-check",
+   "name": "unit: glucose in mg/dl is used as it is",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-084",
+   "suite": "rules-check",
+   "name": "unit: glucose in mg% is used as it is",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-085",
+   "suite": "rules-check",
+   "name": "unit: hb in gm/dl is used as it is",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-086",
+   "suite": "rules-check",
+   "name": "unit: egfr in mL/min/1.73m² is used as it is",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-087",
+   "suite": "rules-check",
+   "name": "unit: tsh in mIU/L is used as it is",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-088",
+   "suite": "rules-check",
+   "name": "unit: vitd in no unit is used as it is",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-089",
+   "suite": "rules-check",
+   "name": "unit: an unknown unit is not guessed (kept as written)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-090",
+   "suite": "rules-check",
+   "name": "unit: an unknown unit is flagged for checking",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-091",
+   "suite": "rules-check",
+   "name": "unit: a known unit is not flagged",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-092",
+   "suite": "rules-check",
+   "name": "unit: converting twice gives the same result",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-093",
+   "suite": "rules-check",
+   "name": "unit: a later report in mg/dL compares with an earlier one in mmol/L",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-094",
+   "suite": "units-check",
+   "name": "a report saved earlier in mmol/L is in mg/dL when the app opens, with the original kept",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-095",
+   "suite": "units-check",
+   "name": "glucose 7.5 mmol/L without medicines shows the 'see your doctor' note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-096",
+   "suite": "units-check",
+   "name": "HbA1c 48 mmol/mol shows the diabetes-range note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-097",
+   "suite": "units-check",
+   "name": "HbA1c 42 mmol/mol doesn't show the diabetes-range note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-098",
+   "suite": "units-check",
+   "name": "the same results in mmol/L and mg/dL give the same habits on all 84 days",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-099",
+   "suite": "units-check",
+   "name": "review shows the report's own value, unit and range, and what the app will use",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-100",
+   "suite": "units-check",
+   "name": "review: a result already in the app's unit has no extra line",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-101",
+   "suite": "units-check",
+   "name": "review: an unknown unit asks you to check the value",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-102",
+   "suite": "units-check",
+   "name": "review: fixing the value updates the line and the status",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-103",
+   "suite": "units-check",
+   "name": "saved in the app's units, with what the report said",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-104",
+   "suite": "units-check",
+   "name": "result panel: 135 mg/dL and 'On your report: 7.5 mmol/L'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-105",
+   "suite": "units-check",
+   "name": "uploading the same mmol/L report again is caught as a duplicate",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-106",
+   "suite": "units-check",
+   "name": "Ask uses the converted value (glucose 135)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-107",
+   "suite": "units-check",
+   "name": "Hindi: the unit lines are in Hindi",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-108",
+   "suite": "units-check",
+   "name": "Hindi: 'On your report' in the result panel",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-109",
+   "suite": "units-check",
+   "name": "review with unit lines fits on a Galaxy S8 (no sideways scroll)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
+   "id": "RUL-110",
+   "suite": "units-check",
+   "name": "no page errors",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-23",
+   "ver": "3.11"
+  },
+  {
    "id": "SAF-001",
    "suite": "safety-check",
    "name": "no report, day 1: focus is walk, water, sleep",

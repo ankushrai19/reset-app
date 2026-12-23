@@ -6,7 +6,7 @@ const { chromium, devices } = require("playwright");
 const path = require("path"), fs = require("fs"), os = require("os");
 const URL = process.env.URL || "http://localhost:8790/";
 // Words that stay as they are in Hindi too: test codes, units, brands, the sample lab's name, week labels
-const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report)$/;
+const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|mmol|µmol|umol|nmol|pmol|mol|mIU|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report)$/;
 // Not checked: source titles on links (citations stay in their original language), the file name, user-typed lab names
 const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.steps + p.note,#sheetIn > p.note:first-of-type";
 // one English phrase must have one Hindi meaning (a later entry would silently replace an earlier one)
@@ -54,6 +54,12 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(200); await grab("after save: banner");
   await p.evaluate(() => { document.getElementById("hFile").value = ""; });
   await p.setInputFiles("#hFile", img); await p.waitForTimeout(2300); await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(150); await grab("upload: duplicate");
+  await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); });
+  // 3.12: results in other units on the review screen (with and without the lab's range, and an unknown unit)
+  await p.evaluate(() => HealthUI.review({ date: TODAY, lab: "Sample Lab", tests: [
+    { key: "glucose", name: "Glucose", value: 7.5, unit: "mmol/L", low: 3.9, high: 5.5 }, { key: "hb", name: "Hb", value: 125, unit: "g/L", low: null, high: null },
+    { key: "vitd", name: "Vitamin D", value: 50, unit: "mg/L", low: null, high: null }] }));
+  await p.waitForTimeout(150); await grab("upload: review in other units");
   await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); });
   // sample reports, mid-plan, ticks on earlier days so Trends has data
   await p.evaluate(() => { state.reports = []; state.start = add(TODAY, -20); for (let i = 0; i < 20; i++) state.days[add(TODAY, -20 + i)] = i % 3 ? ["water", "walk", "meds", "sun"] : ["water"]; state.water[add(TODAY, -2)] = 6; state.steps[add(TODAY, -1)] = 6400; persist(); render(); show("health"); });

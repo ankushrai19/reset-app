@@ -22,6 +22,7 @@ AREAS = {  # suite: (ID prefix, area, what it covers)
     "safety-check": ("SAF", "Safety, habits and body map", "Safety notes, focus habits, repeat week, weight, calendar, sources, notice, body map"),
     "doctor-check": ("DOC", "Doctor visit", "Medicines, advice, tests, visits, editing, sync"),
     "ask-screen-check": ("ASK", "Ask (search)", "The Ask screen: open, type, tap a result, close"),
+    "units-check": ("RUL", "Report reading and plan rules", "Results in other units on screen: review, save, panel, notes"),
     "i18n-check": ("HIN", "Hindi", "No English left on any screen; switching back is clean"),
 }
 

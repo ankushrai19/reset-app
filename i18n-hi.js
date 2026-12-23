@@ -828,5 +828,9 @@ I18N.load({
   // 3.11: visit history marks
   "Changed on {date}": "{date} को बदला गया",
   "Stopped on {date}": "{date} को बंद किया गया",
-  "Removed on {date}": "{date} को हटाया गया"
+  "Removed on {date}": "{date} को हटाया गया",
+  // 3.12: results in other units
+  "Unit not recognised. Check that this value is in {unit}.": "यूनिट पहचानी नहीं गई। जाँच लें कि यह नंबर {unit} में है।",
+  "The app uses {value} {unit}": "ऐप {value} {unit} इस्तेमाल करेगा",
+  "On your report: {value}": "आपकी रिपोर्ट में: {value}"
 });

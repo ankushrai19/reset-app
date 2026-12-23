@@ -312,6 +312,7 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 .rv{display:grid;grid-template-columns:1fr 92px 30px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .rv:first-child{border-top:0}
 .rv>div{min-width:0}
+.rv .unitw{font-weight:700;color:var(--ink)}.rv .unitc{font-weight:600}
 .rv input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px;text-align:right;font-variant-numeric:tabular-nums}
 .rv .x{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--muted)}
 .rv .sm{font-size:.78rem;color:var(--muted)}
@@ -916,7 +917,9 @@ let state=load(); let view=TODAY; let userName=""; let showDone=false;
 // Focus scoring (70% of the focus habits) counts from the first day this version ran; earlier days keep their scores.
 if(!state.plan.focusFrom){state.plan={...state.plan,focusFrom:TODAY};try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 // Everything the app saves. plan: repeated weeks, when focus scoring began, safety notes read. body: weight and waist by date.
-function shape(s){const o={start:s.start};for(const[k,d]of Object.entries(SHAPE))o[k]=s[k]||(Array.isArray(d)?[]:{});return o}
+function shape(s){const o={start:s.start};for(const[k,d]of Object.entries(SHAPE))o[k]=s[k]||(Array.isArray(d)?[]:{});
+  // results in other units (mmol/L and so on) are kept in the app's units; what the report said stays in orig
+  if(window.ResetRules&&ResetRules.stdReport)o.reports=o.reports.map(ResetRules.stdReport);return o}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.start&&s.days)return shape(s)}catch(e){}return shape({start:TODAY})}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast("Couldn't save. Is storage full?")}}
 function save(change){persist();if(typeof window.onResetChange==="function")window.onResetChange(change,state)}

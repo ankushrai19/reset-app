@@ -11,7 +11,7 @@
   const fmtDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(window.I18N&&I18N.loc, { day: "numeric", month: "short", year: "numeric" }); };
   const shortDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(window.I18N&&I18N.loc, { day: "numeric", month: "short" }); };
   const rid = () => "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const num = v => { const n = Number(v); return isFinite(n) ? n : null; };
+  const num = v => { if (v == null || v === "") return null; const n = Number(v); return isFinite(n) ? n : null; };
 
   // Made-up sample reports for trying the feature. Not anyone's real results.
   const SAMPLE_A = { date: "2026-08-12", lab: "Sample Lab", tests: [
@@ -85,8 +85,7 @@
       const res = await readReport(payload);
       if ($("sheet").hidden) return;
       step("read", "ok");
-      draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test };
-      setTimeout(showReview, 350);
+      setTimeout(() => review(res), 350);
     } catch (e) {
       const msg = e.message === "type" ? "That file type isn't supported. Choose a PDF or a photo (JPG or PNG)."
         : e.message === "no-text" ? "This PDF has no readable text (it may be a scan). Try taking a clear photo of the results page instead."
@@ -97,6 +96,11 @@
   }
 
   function statusOf(t) { return R.status({ ...t, value: num(t.value) }); }
+  // the review screen for what the reader returned: { date, lab, tests:[{ key, name, value, unit, low, high }], test? }
+  function review(res) {
+    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test };
+    showReview();
+  }
   function showReview() {
     const d = draft;
     openSheet(`<div class="shead"><h2 id="sheetTitle">Check your results</h2><button class="btn" type="button" data-x="close">Cancel</button></div>
@@ -115,16 +119,26 @@
     const known = draft.tests.filter(t => t.key);
     $("rvList").innerHTML = known.map(t => {
       const i = draft.tests.indexOf(t), st = statusOf(t), c = R.CATALOG[t.key];
-      const range = rangeText(t);
+      // in the report's own units when it gave a range; else the app's range, with its unit when the units differ
+      const conv = !!R.std({ key: t.key, value: 1, unit: t.unit }).orig, labRange = t.low != null || t.high != null;
+      const range = conv && labRange ? rangeText(t, true) : rangeText(t) + (conv ? " " + c.unit : "");
       return `<div class="rv st-${st}"><div><div style="font-weight:700">${esc(c.name)}<span class="pill2">${st === "ok" ? "OK" : st}</span></div>
-        <div class="sm">${esc(t.unit || c.unit)} · healthy ${esc(range)}</div></div>
+        <div class="sm">${esc(t.unit || c.unit)} · healthy ${esc(range)}</div>${unitNote(t)}</div>
         <input type="number" inputmode="decimal" step="any" id="rv-${i}" data-i="${i}" value="${esc(t.value)}" aria-label="${esc(c.name)} value">
         <button class="x" type="button" data-rm="${i}" aria-label="Remove ${esc(c.name)}">×</button></div>`;
     }).join("") || `<p class="note" style="padding:10px 0">No results left. Cancel and try again.</p>`;
     const other = draft.tests.length - known.length;
     $("rvCount").textContent = `${known.length} result${known.length === 1 ? "" : "s"} the app tracks` + (other ? `. ${other} other line${other > 1 ? "s" : ""} on the report aren't tracked yet.` : ".");
   }
-  function rangeText(t) {
+  // other units: show what the app will use; a unit it doesn't know: ask the person to check
+  function unitNote(t) {
+    const c = R.CATALOG[t.key], v = num(t.value);
+    if (R.unitState(t.key, t.unit) === "unknown") return `<div class="sm unitw">${esc(T(`Unit not recognised. Check that this value is in ${c.unit}.`))}</div>`;
+    const s = v == null ? null : R.std({ key: t.key, value: v, unit: t.unit });
+    return s && s.orig ? `<div class="sm unitc">${esc(T(`The app uses ${s.value} ${c.unit}`))}</div>` : "";
+  }
+  function rangeText(t, asWritten) {
+    t = asWritten ? { ...t, low: num(t.low), high: num(t.high) } : R.std({ ...t, value: num(t.value) ?? 0, low: num(t.low), high: num(t.high) });
     const c = R.CATALOG[t.key] || {}, lo = t.low ?? c.low, hi = t.high ?? c.high;
     if (c.dir === "high" || !lo) return `under ${hi}`;
     if (c.dir === "low" || hi == null) return `${lo}+`;
@@ -144,6 +158,7 @@
       const t = draft.tests[+e.target.dataset.i]; t.value = e.target.value;
       const row = e.target.closest(".rv"), st = statusOf(t);
       row.className = "rv st-" + st; row.querySelector(".pill2").textContent = st === "ok" ? "OK" : st;
+      const n = row.querySelector(".unitc"); if (n) n.outerHTML = unitNote(t);
     }
   });
   function saveDraft() {
@@ -151,9 +166,10 @@
     if (!date) { app.toast("Add the test date first"); $("rvDate").focus(); return; }
     const bad = draft.tests.find(t => t.key && num(t.value) == null);
     if (bad) { app.toast("One value is empty. Fix it or remove that row."); return; }
-    const vals = t => draft.tests.filter(x => x.key).map(x => x.key + "=" + num(x.value)).sort().join("|");
+    const sv = x => R.std({ key: x.key, value: num(x.value), unit: x.unit }).value;  // compared in the app's units, like saved reports
+    const vals = t => draft.tests.filter(x => x.key).map(x => x.key + "=" + sv(x)).sort().join("|");
     if (!draft.dupOk) {
-      const mine = vals(), keysMine = new Set(draft.tests.filter(x => x.key).map(x => x.key + "=" + num(x.value)));
+      const mine = vals(), keysMine = new Set(draft.tests.filter(x => x.key).map(x => x.key + "=" + sv(x)));
       const dup = (app.getState().reports || []).find(r => {
         const theirs = (r.tests || []).map(x => x.key + "=" + x.value);
         const same = theirs.filter(x => keysMine.has(x)).length, n = Math.max(theirs.length, keysMine.size);
@@ -167,7 +183,7 @@
         return;
       }
     }
-    const report = { id: draft.id, date, added: isoToday(), lab, tests: draft.tests.filter(t => t.key).map(t => ({ key: t.key, name: t.name, value: num(t.value), unit: t.unit || R.CATALOG[t.key].unit, low: t.low ?? null, high: t.high ?? null })) };
+    const report = { id: draft.id, date, added: isoToday(), lab, tests: draft.tests.filter(t => t.key).map(t => R.std({ key: t.key, name: t.name, value: num(t.value), unit: t.unit || R.CATALOG[t.key].unit, low: num(t.low), high: num(t.high) })) };
     if (draft.sample) report.sample = true;
     const st = app.getState(), before = [...(st.reports || [])];
     st.reports = [...before, report];
@@ -373,6 +389,6 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 
   $("hSeg").addEventListener("click", e => { const b = e.target.closest("[data-pane]"); if (b) showPane(b.dataset.pane); });
-  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary };
+  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary, review };
   render();
 })();

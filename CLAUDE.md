@@ -29,6 +29,7 @@ Always act as the app's tester, not only its builder:
 
 ```
 node tests/rules-check.js                         # report name matching, chai taper
+node tests/units-check.js                         # results in other units: saved earlier, review, save, result panel, duplicates, notes, Hindi
 node tests/search-check.js                        # Health tab search: everyday questions, misspellings, missing tests, dose questions
 node tests/steps-check.js                         # step detection on simulated movement
 python3 -m http.server 8790 &                     # then:
@@ -92,7 +93,7 @@ One object in `localStorage` (`reset84`) and, when signed in, one Firestore doc 
 { start: "YYYY-MM-DD",
   days:   { "YYYY-MM-DD": [habitIds ticked] },
   water:  { date: glasses },
-  reports:[{ id, date, added?, lab, sample?, tests:[{ key, name, value, unit, low, high }] }],
+  reports:[{ id, date, added?, lab, sample?, tests:[{ key, name, value, unit, low, high, orig?:{ value, unit, low, high } }] }],
   steps:  { date: total from watch },          // a watch total wins over counted walks
   walks:  [{ id, date, start, end, steps, km, kcal }],
   profile:{ weight, height, age, sex, diab: "yes"|"no", preg: "yes" },
@@ -155,6 +156,8 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 - Report name matching (`keyFor`) ignores look-alike tests (MCH/MCHC, non-HDL, VLDL, TIBC, ionised calcium, urine creatinine, 1,25-dihydroxy vitamin D, ratios such as AST/ALT). If a report lists a test twice, the first value counts. Add new names to `tests/rules-check.js`.
 
 **Retest intervals (checked against sources, Nov 2026)** are in `rules.js` → `RETEST` and `SRC`, shown with links in the app. Vitamin D ~3 months (AAFP/FPIN 2013), B12 2–3 months (GPnotebook), hs-CRP ~2 weeks (AHA/CDC), HbA1c prediabetes yearly (ADA), lipids ~3 months (ACC/AHA 2018), ALT 3–6 months (ACG 2017), Hb/iron ~4 weeks on iron (NHS), TSH 3 months to confirm (NICE NG145), kidney 3 months (KDIGO 2024). Diabetes-range HbA1c → "doctor sets the schedule". Always "or as your doctor advises".
+
+**Units (3.12):** results are kept in the app's units (mg/dL, %, ng/mL, pg/mL, g/dL, µg/dL, mg/L). A result in another unit (glucose, cholesterol, HDL, LDL, triglycerides, calcium, phosphorus in mmol/L; HbA1c mmol/mol; vitamin D nmol/L; B12 pmol/L; creatinine, uric acid, iron µmol/L; haemoglobin g/L; CRP mg/dL) is converted with the lab's range when the report is saved, and reports saved earlier are converted when the app opens (`ResetRules.std` / `stdReport`, called in `shape()` and `latest()`); what the report said stays in `orig`, shown on the review screen ("The app uses …", range in the report's units) and in the result panel ("On your report: …"). A unit it doesn't know is never guessed: the value is kept and the review screen says "Unit not recognised. Check that this value is in …". Factors checked Dec 2026 against MedlinePlus (ency pages: blood sugar, triglycerides, calcium, creatinine, serum iron, 25-hydroxy vitamin D, haemoglobin, B12) and the MSD Manual (desirable lipid levels, dyslipidemia, gout, hypophosphatemia, type 1 diabetes: 7% = 53 mmol/mol). The duplicate check compares in the app's units. Add a new unit with a case in `tests/rules-check.js`.
 
 **Report reading:** AI only extracts numbers; fixed rules decide everything else. Only extracted numbers are kept, never the file. The user reviews and can correct every value before saving. Duplicate check on save.
 
