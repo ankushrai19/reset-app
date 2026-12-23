@@ -771,5 +771,26 @@ I18N.load({
   "No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.": "कोई दवा नहीं जोड़ी गई। जो दवा जोड़ेंगे, वह आज की सूची में सही खाने के समय दिखेगी, ताकि बाकी आदतों की तरह टिक कर सकें।",
   "No advice added. Advice changes your daily habits, for example less salt, or no exercise for now.": "कोई सलाह नहीं जोड़ी गई। सलाह आपकी रोज़ की आदतें बदलती है, जैसे कम नमक, या अभी कोई व्यायाम नहीं।",
   "No tests added. When you upload a report with these tests, they are ticked off by themselves.": "कोई टेस्ट नहीं जोड़ा गया। इन टेस्ट वाली रिपोर्ट अपलोड करने पर ये अपने आप पूरे हो जाते हैं।",
-  "500 mg, 60,000 IU": "जैसे 500 mg, 60,000 IU"
+  "500 mg, 60,000 IU": "जैसे 500 mg, 60,000 IU",
+  // 3.8: advice for a number of days, chosen days, food advice, tests in Plan and calendar
+  "Less oil and fried food": "कम तेल और तला खाना",
+  "No alcohol": "शराब नहीं",
+  "More vegetables and fibre": "ज़्यादा सब्ज़ियाँ और फ़ाइबर",
+  "Foods to avoid": "किन चीज़ों से बचें",
+  "Foods to eat": "क्या खाएँ",
+  "Avoid:": "इनसे बचें:",
+  "Eat:": "ये खाएँ:",
+  "Less oil and fried food, as your doctor advised": "कम तेल और तला खाना, डॉक्टर की सलाह से",
+  "No alcohol, as your doctor advised": "शराब नहीं, डॉक्टर की सलाह से",
+  "More vegetables and fibre, as your doctor advised": "ज़्यादा सब्ज़ियाँ और फ़ाइबर, डॉक्टर की सलाह से",
+  "Until your doctor says": "जब तक डॉक्टर कहें",
+  "Which days": "किन दिनों",
+  "Foods, as your doctor said": "खाने की चीज़ें, जैसा डॉक्टर ने कहा",
+  "Separate them with commas": "कॉमा लगाकर अलग करें",
+  "Pick at least one day": "कम से कम एक दिन चुनें",
+  "Write the foods": "खाने की चीज़ें लिखें",
+  "{name} test": "{name} टेस्ट",
+  "Your doctor says": "आपके डॉक्टर कहते हैं",
+  "Your doctor's advice comes first. The lists below are general guidance.": "डॉक्टर की सलाह सबसे पहले। नीचे की सूचियाँ सामान्य जानकारी हैं।",
+  "{name} test (your doctor asked for it)": "{name} टेस्ट (डॉक्टर ने बताया)"
 });

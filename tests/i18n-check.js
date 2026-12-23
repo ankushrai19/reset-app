@@ -79,20 +79,21 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.evaluate(() => {
     const d = add(TODAY, -3), m = (id, pat, food, x) => ({ id, name: "Sample", str: "", pat, food, wd: 0, from: d, days: null, added: d, ...x });
     state.plan.doctor = { meds: ["100", "001", "010", "101", "110", "011", "111", "hs", "week", "sos"].map((pt, i) => m("m" + i, pt, ["after", "before", "any"][i % 3], i === 1 ? { days: 10, str: "500 mg" } : i === 2 ? { from: add(TODAY, 2) } : {})).concat([m("old", "100", "after", { days: 2 })]),
-      advice: ["salt", "sugar", "protein", "walk", "custom"].map((k, i) => ({ id: "a" + i, kind: k, n: 40, text: "Sample", at: "18:30", added: d })),
+      advice: ["salt", "sugar", "protein", "walk", "custom", "oil", "alcohol", "veg", "avoid", "eat", "rest"].map((k, i) => ({ id: "a" + i, kind: k, n: 40, text: "Sample", at: "18:30", added: d, ...(i % 2 ? { days: 20 } : {}), ...(k === "custom" ? { wds: [1, 3, 5] } : {}) })),
       tests: [{ id: "t1", key: "vitd", name: "", due: add(TODAY, 3), added: d }, { id: "t2", key: null, name: "Sample", due: add(TODAY, -1), added: d }, { id: "t3", key: "hb", name: "", due: add(TODAY, 20), added: d, done: TODAY }],
       visit: { date: add(TODAY, 2), note: "Sample", upd: 1 }, asked: [] };
     persist(); render(); show("today"); });
   await grab("doctor: today");
   for (const v of ["plan", "progress", "trends", "settings"]) { await p.evaluate(v => show(v), v); await grab("doctor: " + v); }
   await p.evaluate(() => { show("health"); HealthUI.showPane("tests"); }); await grab("doctor: results tests");
+  await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); }); await grab("doctor: results overview");
   await p.evaluate(() => { const d = document.createElement("div"); d.innerHTML = ResetDoctor.askHTML("sample-id"); document.getElementById("hBody").prepend(d); }); await grab("doctor: asked after upload");
   await p.evaluate(() => ResetDoctor.open()); await grab("doctor: screen");
   await p.evaluate(() => document.querySelector('[data-dr-ask^="meds:"]').click()); await grab("doctor: remove");
   await p.evaluate(() => { document.querySelector("[data-dr-keep]").click(); document.querySelector('[data-dr="addmed"]').click(); }); await grab("doctor: medicine form");
   for (const pt of ["week", "sos"]) { await p.selectOption("#drPat", pt); await grab("doctor: medicine form " + pt); }
   await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); document.querySelector('[data-dr="addadv"]').click(); });
-  for (const k of ["walk", "custom"]) { await p.check(`input[name=drAdv][value=${k}]`); await grab("doctor: advice form " + k); }
+  for (const k of ["walk", "custom", "avoid"]) { await p.check(`input[name=drAdv][value=${k}]`); await grab("doctor: advice form " + k); }
   await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); document.querySelector('[data-dr="addtest"]').click(); });
   await p.selectOption("#drTest", ""); await grab("doctor: test form");
   await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); state.plan.doctor = undefined; delete state.plan.doctor; persist(); render(); });

@@ -69,29 +69,47 @@
   const ADV = [
     ["salt", "Less salt"],
     ["sugar", "No added sugar"],
+    ["oil", "Less oil and fried food"],
+    ["alcohol", "No alcohol"],
+    ["veg", "More vegetables and fibre"],
+    ["avoid", "Foods to avoid"],
+    ["eat", "Foods to eat"],
     ["protein", "Protein only as much as your doctor says"],
     ["walk", "Walk a set number of minutes a day"],
     ["rest", "No exercise for now"],
     ["custom", "Something else"]];
   const ADVNAME = Object.fromEntries(ADV);
-  const advLabel = a => a.kind === "walk" ? T(`Walk ${a.n} minutes a day`) : a.kind === "custom" ? a.text : T(ADVNAME[a.kind]);
+  const advLabel = a => a.kind === "walk" ? T(`Walk ${a.n} minutes a day`) : a.kind === "custom" ? a.text
+    : a.kind === "avoid" ? T("Avoid:") + " " + a.text : a.kind === "eat" ? T("Eat:") + " " + a.text : T(ADVNAME[a.kind]);
+  // advice runs from the day it was added, for a number of days if the doctor gave one
+  const advLast = a => (a.days ? add(a.added, a.days - 1) : null);
+  const advOn = (a, d) => on(a, d) && (!a.days || d <= advLast(a));
+  const advOver = (a, from, to) => (a.added || "") <= to && (!a.days || advLast(a) >= from) && (!a.removed || a.removed > from);
   // The doctor's advice changes the day's habits. Runs after the report rules and before the weekday filter.
   function advice(list, d) {
     let out = [...list];
-    const adv = (D().advice || []).filter(a => on(a, d)), has = k => adv.find(a => a.kind === k);
+    const adv = (D().advice || []).filter(a => advOn(a, d)), has = k => adv.find(a => a.kind === k);
+    const mk = (a, h) => ({ ...h, w: "", dr: "adv", drUntil: advLast(a) });
+    // a doctor habit takes the place of the app's own habit on the same thing
+    const swap = (a, appIds, h) => { out = out.filter(x => !appIds.includes(x.id)); out.push(mk(a, h)); };
     if (has("rest")) out = out.filter(h => h.id !== "walk" && h.id !== "strength");
     else if (has("walk")) {
-      const n = has("walk").n, i = out.findIndex(h => h.id === "walk");
-      const h = { ...(i >= 0 ? out[i] : { id: "walk", at: "18:00" }), min: n, t: `${n}-min walk, as your doctor advised`, w: "", dr: "adv" };
+      const a = has("walk"), n = a.n, i = out.findIndex(h => h.id === "walk");
+      const h = mk(a, { ...(i >= 0 ? out[i] : { id: "walk", at: "18:00" }), min: n, t: `${n}-min walk, as your doctor advised` });
       if (i >= 0) out[i] = h; else out.push(h);
     }
-    if (has("protein")) out = out.map(h => h.id === "protein" ? { ...h, t: "Protein as your doctor advises", w: "", dr: "adv" } : h);
+    if (has("protein")) out = out.map(h => h.id === "protein" ? mk(has("protein"), { ...h, t: "Protein as your doctor advises" }) : h);
     if (has("sugar")) {
-      out = out.map(h => h.id === "chai" ? { ...h, t: "Chai without sugar", w: "", dr: "adv" } : h);
-      out.push({ id: "dr-sugar", at: "13:00", t: "No added sugar, as your doctor advised", w: "", dr: "adv" });
+      out = out.map(h => h.id === "chai" ? mk(has("sugar"), { ...h, t: "Chai without sugar" }) : h);
+      out.push(mk(has("sugar"), { id: "dr-sugar", at: "13:00", t: "No added sugar, as your doctor advised" }));
     }
-    if (has("salt")) out.push({ id: "dr-salt", at: "13:00", t: "Less salt, as your doctor advised", w: "", dr: "adv" });
-    adv.filter(a => a.kind === "custom").forEach(a => out.push({ id: "dr-" + a.id, at: a.at || "9:00", t: a.text, w: "", dr: "adv" }));
+    if (has("salt")) out.push(mk(has("salt"), { id: "dr-salt", at: "13:00", t: "Less salt, as your doctor advised" }));
+    if (has("oil")) swap(has("oil"), ["nofried"], { id: "dr-oil", at: "17:00", t: "Less oil and fried food, as your doctor advised" });
+    if (has("alcohol")) swap(has("alcohol"), ["noalcohol"], { id: "dr-alcohol", at: "19:00", t: "No alcohol, as your doctor advised" });
+    if (has("veg")) swap(has("veg"), ["plate"], { id: "dr-veg", at: "13:00", t: "More vegetables and fibre, as your doctor advised" });
+    if (has("avoid")) out.push(mk(has("avoid"), { id: "dr-avoid", at: "13:00", t: T("Avoid:") + " " + has("avoid").text }));
+    if (has("eat")) out.push(mk(has("eat"), { id: "dr-eat", at: "8:15", t: T("Eat:") + " " + has("eat").text }));
+    adv.filter(a => a.kind === "custom").forEach(a => out.push(mk(a, { id: "dr-" + a.id, at: a.at || "9:00", t: a.text, ...(a.wds ? { days: a.wds } : {}) })));
     return out;
   }
   function apply(list, d) {
@@ -144,7 +162,7 @@
     const d = today(), dd = D();
     const meds = (dd.meds || []).filter(m => on(m, d) && (!medEnd(m) || d < medEnd(m)));
     const done = (dd.meds || []).filter(m => on(m, d) && medEnd(m) && d >= medEnd(m) && diff(medEnd(m), d) <= 30);
-    const adv = (dd.advice || []).filter(a => on(a, d));
+    const adv = (dd.advice || []).filter(a => advOn(a, d));
     const tests = (dd.tests || []).filter(t => on(t, d)).sort((a, b) => a.due < b.due ? -1 : 1);
     const v = dd.visit && dd.visit.date ? dd.visit : null;
     el.innerHTML = `
@@ -159,11 +177,18 @@
         ${done.length ? `<p class="note"><b>${esc(T("Finished:"))}</b> <span translate="no">${done.map(m => esc(medLabel(m))).join(", ")}</span></p>` : ""}
         <button class="btn primary" type="button" data-dr="addmed">Add a medicine</button></div>
       <div class="card drcard"><h3>Your doctor's advice</h3>
-        ${adv.length ? adv.map(a => `<div class="rep"><div><b>${esc(advLabel(a))}</b>${a.kind === "custom" && a.at ? `<div class="note">${esc(fmt(a.at))}</div>` : ""}</div><div class="row">${rowBtns("advice", a.id)}</div></div>`).join("") : `<p class="note">No advice added. Advice changes your daily habits, for example less salt, or no exercise for now.</p>`}
+        ${adv.length ? adv.map(a => `<div class="rep"><div><b>${esc(advLabel(a))}</b><div class="note">${esc(advLine(a))}</div></div><div class="row">${rowBtns("advice", a.id)}</div></div>`).join("") : `<p class="note">No advice added. Advice changes your daily habits, for example less salt, or no exercise for now.</p>`}
         <button class="btn primary" type="button" data-dr="addadv">Add advice</button></div>
       <div class="card drcard"><h3>Tests your doctor asked for</h3>
         ${tests.length ? tests.map(t => `<div class="rep"><div><b>${esc(testName(t))}</b><div class="note">${esc(testState(t))}</div></div><div class="row">${!t.key && !testDone(t) ? `<button class="btn" type="button" data-dr-done="${t.id}">Done</button>` : ""}${rowBtns("tests", t.id)}</div></div>`).join("") : `<p class="note">No tests added. When you upload a report with these tests, they are ticked off by themselves.</p>`}
         <button class="btn primary" type="button" data-dr="addtest">Add a test</button></div>`;
+  }
+  const wdShort = i => new Date(2026, 0, 4 + i).toLocaleDateString(loc(), { weekday: "short" });
+  function advLine(a) {
+    const parts = [];
+    if (a.kind === "custom") { parts.push(fmt(a.at || "9:00")); if (a.wds) parts.push(a.wds.map(wdShort).join(", ")); }
+    parts.push(a.days ? T(`Until ${fmtD(advLast(a))}`) : T("Until your doctor says"));
+    return parts.join(" · ");
   }
   function visitWhen(date) {
     const n = diff(today(), date);
@@ -199,7 +224,10 @@
       body = `<div class="drpick" role="radiogroup" aria-label="${esc(T("Advice"))}">${ADV.map((a, i) => `<label class="drrad"><input type="radio" name="drAdv" value="${a[0]}"${i === 0 ? " checked" : ""}><span>${esc(T(a[1]))}</span></label>`).join("")}</div>
         <label class="f" for="drMin" id="drMinBox" hidden>Minutes a day<input type="number" inputmode="numeric" id="drMin" min="5" max="120" value="30"></label>
         <div id="drCustomBox" hidden class="drcol"><label class="f" for="drText">What your doctor said<input type="text" id="drText" maxlength="70" autocomplete="off"></label>
-        <label class="f" for="drAt">Time to remind you<input type="time" id="drAt" value="09:00"></label></div>
+        <label class="f" for="drAt">Time to remind you<input type="time" id="drAt" value="09:00"></label>
+        <fieldset class="drdays"><legend>Which days</legend>${[1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" name="drWds" value="${i}" checked><span>${esc(wdShort(i))}</span></label>`).join("")}</fieldset></div>
+        <label class="f" for="drFoods" id="drFoodsBox" hidden>Foods, as your doctor said<input type="text" id="drFoods" maxlength="80" autocomplete="off" placeholder="${esc(T("Separate them with commas"))}"></label>
+        <label class="f" for="drAdvDays">For how many days<input type="number" inputmode="numeric" id="drAdvDays" min="1" max="365" placeholder="${esc(T("Until your doctor says"))}"></label>
         <p class="note">Your doctor's advice replaces the app's own habit where they overlap.</p>`;
     } else {
       title = "Add a test";
@@ -217,7 +245,7 @@
   const close = () => { sheet.hidden = true; sheet.innerHTML = ""; };
   sheet.addEventListener("change", e => {
     if (e.target.id === "drPat") { const p = e.target.value; document.getElementById("drWdBox").hidden = p !== "week"; document.getElementById("drFoodBox").hidden = p === "sos" || p === "hs"; }
-    if (e.target.name === "drAdv") { const k = e.target.value; document.getElementById("drMinBox").hidden = k !== "walk"; document.getElementById("drCustomBox").hidden = k !== "custom"; }
+    if (e.target.name === "drAdv") { const k = e.target.value; document.getElementById("drMinBox").hidden = k !== "walk"; document.getElementById("drCustomBox").hidden = k !== "custom"; document.getElementById("drFoodsBox").hidden = k !== "avoid" && k !== "eat"; }
     if (e.target.id === "drTest") document.getElementById("drTestNameBox").hidden = e.target.value !== "";
   });
   sheet.addEventListener("click", e => { if (e.target.closest("[data-dr='close']")) close(); });
@@ -234,9 +262,18 @@
     } else if (kind === "adv") {
       const k = f.querySelector("input[name=drAdv]:checked").value, item = { id: newId(), kind: k, added: d };
       if (k === "walk") { const n = Number(val("drMin")); if (!(n >= 5 && n <= 120)) { app.toast(T("Minutes: 5 to 120")); return; } item.n = Math.round(n); }
-      if (k === "custom") { item.text = val("drText"); item.at = val("drAt").replace(/^0(\d)/, "$1") || "9:00"; if (!item.text) { app.toast(T("Write what your doctor said")); return; } }
+      if (k === "custom") {
+        item.text = val("drText"); item.at = val("drAt").replace(/^0(\d)/, "$1") || "9:00"; if (!item.text) { app.toast(T("Write what your doctor said")); return; }
+        const w = [...f.querySelectorAll("input[name=drWds]:checked")].map(x => Number(x.value)).sort();
+        if (!w.length) { app.toast(T("Pick at least one day")); return; }
+        if (w.length < 7) item.wds = w;
+      }
+      if (k === "avoid" || k === "eat") { item.text = val("drFoods"); if (!item.text) { app.toast(T("Write the foods")); return; } }
+      const ad = val("drAdvDays");
+      if (ad && !(Number(ad) >= 1 && Number(ad) <= 365)) { app.toast(T("Days: 1 to 365, or leave it empty")); return; }
+      if (ad) item.days = Number(ad);
       // one of each kind: a new one replaces the old
-      (D().advice || []).filter(a => k !== "custom" && a.kind === k && on(a, d)).forEach(a => remove("advice", a.id));
+      (D().advice || []).filter(a => k !== "custom" && a.kind === k && advOn(a, d)).forEach(a => remove("advice", a.id));
       upsert("advice", item);
       app.toast(T("Advice added. Your plan follows it from today."));
     } else {
@@ -306,7 +343,7 @@
   // Plan: what the doctor said, above the phases
   function planHTML() {
     const d = today(), dd = D();
-    const meds = (dd.meds || []).filter(m => on(m, d) && (!medEnd(m) || d < medEnd(m))), adv = (dd.advice || []).filter(a => on(a, d));
+    const meds = (dd.meds || []).filter(m => on(m, d) && (!medEnd(m) || d < medEnd(m))), adv = (dd.advice || []).filter(a => advOn(a, d));
     if (!meds.length && !adv.length) return "";
     return `<div class="card ph"><span class="eyebrow">${esc(T("From your doctor"))}</span><h3>${esc(T("Your doctor's advice comes first"))}</h3>
       ${meds.length ? `<p class="note"><b>${esc(T("Medicines:"))}</b> ${meds.map(m => esc(medLabel(m)) + " (" + esc(medLine(m)) + ")").join("; ")}.</p>` : ""}
@@ -315,10 +352,36 @@
   }
   document.addEventListener("click", e => { if (e.target.closest("[data-dr-q]") && window.BodyMap) BodyMap.open(true); });
 
+  // Plan: extra lines for a phase (dates a..b): "no exercise" while it lasts, and the tests due in it.
+  // Open tests count from today (an overdue one shows in the current phase); done ones stay in the phase they were due.
+  function phaseExtras(a, b) {
+    const d = today(), out = [], dr = `<span class="mk dr">${esc(T("from your doctor"))}</span>`;
+    const rest = (D().advice || []).find(x => x.kind === "rest" && advOver(x, a > d ? a : d, b));
+    if (rest && b >= d) out.push(`<li>${esc(T("No exercise for now"))} ${dr} <span class="note">(${esc(advLast(rest) ? T(`Until ${fmtD(advLast(rest))}`) : T("Until your doctor says"))})</span></li>`);
+    (D().tests || []).filter(t => on(t, d) || (testDone(t) && !t.removed)).forEach(t => {
+      const dn = testDone(t), at = dn ? t.due : (t.due > d ? t.due : d);
+      if (at >= a && at <= b) out.push(`<li>${esc(T(`${testName(t)} test`))} ${dr} <span class="note">(${esc(testState(t))})</span></li>`);
+    });
+    return out.join("");
+  }
+  // calendar: open tests the doctor asked for, as an all-day event on the due date with alarms 3 days before and on the day
+  const calTests = () => openTests().filter(t => t.due >= today()).map(t => ({ id: t.id, name: testName(t), due: t.due }));
+  // Results → Overview: the doctor's food advice, above the app's general eat / avoid lists
+  function foodHTML() {
+    const d = today(), adv = (D().advice || []).filter(a => advOn(a, d) && ["avoid", "eat", "oil", "alcohol", "veg", "salt", "sugar"].includes(a.kind));
+    if (!adv.length) return "";
+    return `<div class="card drcard"><span class="eyebrow">${esc(T("Your doctor says"))}</span>${adv.map(a => `<p>${esc(advLabel(a))} <span class="note">(${esc(advLine(a))})</span></p>`).join("")}
+      <p class="note">${esc(T("Your doctor's advice comes first. The lists below are general guidance."))}</p></div>`;
+  }
   // a name for a doctor habit id, for Trends
   function name(id) {
     if (id === "dr-salt") return T("Less salt");
     if (id === "dr-sugar") return T("No added sugar");
+    if (id === "dr-oil") return T("Less oil and fried food");
+    if (id === "dr-alcohol") return T("No alcohol");
+    if (id === "dr-veg") return T("More vegetables and fibre");
+    if (id === "dr-avoid") return T("Foods to avoid");
+    if (id === "dr-eat") return T("Foods to eat");
     const dd = D(), m = (dd.meds || []).find(m => id.startsWith("dr-" + m.id + "-"));
     if (m) return medLabel(m);
     const a = (dd.advice || []).find(a => id === "dr-" + a.id);
@@ -327,5 +390,5 @@
 
   window.addEventListener("langchange", () => { render(); if (!sheet.hidden) close(); });
 
-  window.ResetDoctor = { courses, courseLi, medLabel, name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
+  window.ResetDoctor = { phaseExtras, calTests, foodHTML, courses, courseLi, medLabel, name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
 })();

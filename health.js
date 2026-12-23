@@ -313,6 +313,7 @@
       ${S.prioHTML(active, showAllPrio)}
       ${p.notes.map(n => `<div class="notice"><span><b>${esc(R.CATALOG[n.key].name)}:</b> ${esc(n.text)}</span></div>`).join("")}
       ${S.bigPicture(active)}
+      ${window.ResetDoctor ? ResetDoctor.foodHTML() : ""}
       ${S.eatAvoidHTML(active)}
       ${planLine}`;
     const all = `<p class="note">Tap a result for what it means, why it happens and what helps.</p>

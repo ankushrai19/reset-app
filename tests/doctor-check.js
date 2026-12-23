@@ -90,6 +90,36 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => resetHabitName("dr-salt"));
   check("Trends name for a doctor habit", r === "Less salt", r);
 
+  // ---- 3.8: advice for a number of days, own advice on chosen days, food advice ----
+  await reset({ start: -25 });
+  await p.evaluate(() => ResetDoctor.open());
+  await p.click('[data-dr="addadv"]'); await p.check('input[name=drAdv][value=rest]'); await p.fill("#drAdvDays", "3");
+  await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  r = [await ids(), await ids(2), await ids(3)];
+  check("'No exercise' for 3 days: no walk today and day 3, walk back on day 4", !r[0].includes("walk") && !r[1].includes("walk") && r[2].includes("walk"), r.map(x => x.includes("walk")));
+  r = await p.evaluate(() => document.getElementById("drBody").textContent);
+  check("advice shows its end date", /No exercise for now/.test(r) && /Until /.test(r), r.slice(0, 400));
+  await p.click('[data-dr="addadv"]'); await p.check('input[name=drAdv][value=custom]'); await p.fill("#drText", "Sample yoga"); await p.fill("#drAt", "07:00");
+  for (const d of ["0", "2", "4", "6"]) await p.uncheck(`input[name=drWds][value="${d}"]`);
+  await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
+  r = await p.evaluate(() => { const o = {}; for (let i = 0; i < 7; i++) { const d = add(TODAY, i); o[parse(d).getDay()] = habits(d).list.some(h => h.t === "Sample yoga"); } return o; });
+  check("own advice only on the chosen days (Mon, Wed, Fri)", r[1] && r[3] && r[5] && !r[0] && !r[2] && !r[4] && !r[6], r);
+  for (const [k, txt] of [["oil"], ["alcohol"], ["veg"], ["avoid", "Sample food one, sample food two"], ["eat", "Sample curd"]]) {
+    await p.click('[data-dr="addadv"]'); await p.check(`input[name=drAdv][value=${k}]`);
+    if (txt) await p.fill("#drFoods", txt);
+    await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(40);
+  }
+  r = await p.evaluate(() => habits(TODAY).list.map(h => h.id + "|" + h.t));
+  check("food advice replaces the app's own habit (oil, alcohol, vegetables)", ["dr-oil", "dr-alcohol", "dr-veg"].every(i => r.some(x => x.startsWith(i + "|"))) && !r.some(x => /^(nofried|noalcohol|plate)\|/.test(x)), r);
+  check("foods to avoid and to eat show as habits", r.includes("dr-avoid|Avoid: Sample food one, sample food two") && r.includes("dr-eat|Eat: Sample curd"), r);
+  await p.evaluate(() => { state.reports = [{ id: "x", date: add(TODAY, -40), added: add(TODAY, -40), lab: "T", tests: [{ key: "hdl", name: "HDL", value: 30, unit: "mg/dL", low: 40, high: 60 }] }]; save({ reports: true }); render(); HealthUI.render(); });
+  r = await p.evaluate(() => document.querySelector('#hBody [data-pane="ov"]').textContent);
+  check("Results shows 'Your doctor says' with the food advice", /Your doctor says/.test(r) && /Sample curd/.test(r), r.slice(0, 300));
+  r = await p.evaluate(() => { show("plan"); return [...document.querySelectorAll("#phases .card.ph")].filter(c => / now/i.test(c.querySelector(".eyebrow").textContent)).map(c => c.textContent)[0] || ""; });
+  check("Plan: 'No exercise for now' with its end date in this phase", /No exercise for now[^(]*\(Until /.test(r), r.slice(-600));
+  r = await p.evaluate(() => icsFile());
+  check("calendar file: own advice on its days, food advice included", /BYDAY=MO,WE,FR;UNTIL=[^\r]*\r\nSUMMARY:Sample yoga/.test(r) && /SUMMARY:Less oil and fried food/.test(r), r.slice(0, 300));
+
   // ---- tests the doctor asked for ----
   await reset();
   await p.evaluate(() => ResetDoctor.open()); await p.click('[data-dr="addtest"]');
@@ -101,6 +131,13 @@ const URL = process.env.URL || "http://localhost:8790/";
   await p.evaluate(() => { state.reports = [{ id: "x", date: TODAY, added: TODAY, lab: "T", tests: [{ key: "vitd", name: "Vitamin D", value: 40, unit: "ng/mL", low: 30, high: 100 }] }]; save({ reports: true }); render(); HealthUI.render(); });
   r = await p.evaluate(() => ({ today: document.getElementById("offer").textContent, tests: document.querySelector('#hBody [data-pane="tests"]').textContent }));
   check("uploading a report with the test ticks it off", !/Tests your doctor asked for/.test(r.today) && /Done on/.test(r.tests), r);
+
+  await reset({ start: -3 });
+  await p.evaluate(() => { state.plan.doctor = { tests: [{ id: "p", key: "hba1c", name: "", due: add(TODAY, 60), added: TODAY }, { id: "q", key: null, name: "Sample scan", due: add(TODAY, 4), added: TODAY }], advice: [{ id: "w", kind: "walk", n: 45, added: TODAY }] }; persist(); render(); show("plan"); });
+  r = await p.evaluate(() => [...document.querySelectorAll("#phases .card.ph")].filter(c => /Phase/.test(c.textContent)).map(c => [/HbA1c test/.test(c.textContent), /Sample scan test/.test(c.textContent)]));
+  check("Plan: each test in the phase its due date falls in", JSON.stringify(r) === "[[false,false],[false,true],[false,false],[true,false]]", r);
+  r = await p.evaluate(() => icsFile());
+  check("calendar file: tests on their due date with alarms; walk at the doctor's minutes", /DTSTART;VALUE=DATE:\d{8}\r\nDTEND;VALUE=DATE:\d{8}\r\nSUMMARY:HbA1c test/.test(r) && /TRIGGER:-P2DT15H/.test(r) && /SUMMARY:45-min walk/.test(r), r.slice(-700));
 
   // ---- after an upload: "Did a doctor ask for these tests?" ----
   await reset();

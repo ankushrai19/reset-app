@@ -540,6 +540,10 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .drform input[type=text],.drform input[type=number],.drform input[type=date],.drform input[type=time]{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;min-height:42px}
 .drform select{min-height:42px;color:var(--ink);font:inherit}
 .drcol{display:flex;flex-direction:column;gap:10px}
+.drdays{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.drdays legend{font-size:.88rem;color:var(--muted);margin-bottom:4px;padding:0}
+.drdays label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:.9rem}
+.drdays label:has(input:checked){border-color:var(--ink);font-weight:700}
 .drpick{display:flex;flex-direction:column;gap:6px}
 .drrad{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
 .drrad:has(input:checked){border-color:var(--ink);font-weight:700}
@@ -1165,12 +1169,14 @@ function renderPlan(){
   if(paused())intro=`<div class="card"><h3>This is the general plan</h3><p class="note">Upload a blood report on the Results tab and the plan adapts to your results: habits for problems you have get added and explained, and ones you don't need are left out.</p></div>`;
   document.getElementById("phases").innerHTML=safetyHTML(false)+(window.ResetDoctor?ResetDoctor.planHTML():"")+intro+PHASES.map(p=>{
     const pp=personal?R.phasePlan(p,reps):{list:paused()?p.habits.filter(h=>GENTLE.includes(h.id)):p.habits,removed:[]};
-    if(window.ResetDoctor&&p.to>=dayN(TODAY))pp.list=ResetDoctor.advice(pp.list,TODAY);
+    // the doctor's advice as it stands on this phase's first day still to come (advice with an end date may stop before)
+    const pa=datesOfDay(p.from)[0],pb=datesOfDay(p.to)[1];
+    if(window.ResetDoctor&&p.to>=dayN(TODAY))pp.list=ResetDoctor.advice(pp.list,pa>TODAY?pa:TODAY);
     // prescribed medicines in this phase take the place of "Supplements as prescribed", as on Today
     const crs=window.ResetDoctor?ResetDoctor.courses(datesOfDay(p.from)[0],datesOfDay(p.to)[1]):[];if(crs.length)pp.list=pp.list.filter(h=>h.id!=="meds");
     const fo=focusIds(pp.list);
     return `<div class="card ph${p.n===cur?" cur":""}"><span class="eyebrow">Days ${p.from}–${p.to} · ${f(datesOfDay(p.from)[0])} – ${f(datesOfDay(p.to)[1])}${p.n===cur?" · now":""}</span><h3>Phase ${p.n}: ${p.name}</h3><p class="note">${p.goal} <b>Daily step goal: ${p.steps.toLocaleString()}.</b></p>
-    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}${crs.map(c=>ResetDoctor.courseLi(c,datesOfDay(p.from)[0])).join("")}</ul>
+    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.drUntil&&x.drUntil<pb?` <span class="note">(${esc(T(`Until ${f(x.drUntil)}`))})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}${crs.map(c=>ResetDoctor.courseLi(c,pa)).join("")}${window.ResetDoctor?ResetDoctor.phaseExtras(pa,pb):""}</ul>
     ${pp.removed.length?`<p class="note">Not needed for you: ${pp.removed.map(h=>esc(window.resetHabitName(h.id))).join(", ")}</p>`:""}</div>`}).join("");
   document.getElementById("start").value=state.start;
   const pf=state.profile||{};PF.forEach(([id,k])=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=pf[k]??""});
@@ -1225,9 +1231,10 @@ const icsDate=(d,t)=>d.replace(/-/g,"")+(t?"T"+t.replace(":","").padStart(4,"0")
 const BYDAY=["SU","MO","TU","WE","TH","FR","SA"];
 function calHabits(){const n=Math.max(1,dayN(TODAY)),p=phaseOf(n),R=window.ResetRules,reps=repsOn(TODAY);
   let list=paused()?p.habits.filter(h=>GENTLE.includes(h.id)):R&&reps.length?R.phasePlan(p,reps).list.filter(h=>!h.extra||(n<=(h.to||99))):p.habits;
+  if(window.ResetDoctor)list=ResetDoctor.advice(list,TODAY);
   const pEnd=datesOfDay(p.to)[1];
   return list.map(h=>{const pad2=x=>String(x).padStart(2,"0"),[hh,mm]=h.at.split(":").map(Number),end=hh*60+mm+(h.min||10);
-    return{h,t:T(h.t),start:pad2(hh)+":"+pad2(mm),end:pad2(Math.floor(end/60)%24)+":"+pad2(end%60),until:h.to?datesOfDay(h.to)[1]:pEnd,
+    return{h,t:T(h.t),start:pad2(hh)+":"+pad2(mm),end:pad2(Math.floor(end/60)%24)+":"+pad2(end%60),until:h.drUntil&&h.drUntil<pEnd?h.drUntil:h.to?datesOfDay(h.to)[1]:pEnd,
       rule:h.days?`FREQ=WEEKLY;BYDAY=${h.days.map(d=>BYDAY[d]).join(",")}`:"FREQ=DAILY"}}).concat(calMeds())}
 // prescribed medicines: each dose at its meal, until the last prescribed day (ongoing ones until the 12 weeks end)
 function calMeds(){const D=window.ResetDoctor;if(!D)return[];const pad2=x=>String(x).padStart(2,"0");
@@ -1237,10 +1244,16 @@ function calMeds(){const D=window.ResetDoctor;if(!D)return[];const pad2=x=>Strin
 function icsFile(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//12-Week Reset//EN","CALSCALE:GREGORIAN"];
   for(const e of calHabits()){L.push("BEGIN:VEVENT",`UID:${e.h.id}-${icsDate(TODAY)}@12-week-reset`,`DTSTAMP:${icsDate(TODAY,"0000")}Z`,`DTSTART:${icsDate(e.from||TODAY,e.start)}`,`DTEND:${icsDate(e.from||TODAY,e.end)}`,
     `RRULE:${e.rule};UNTIL=${icsDate(e.until,"2359")}`,`SUMMARY:${e.t.replace(/[,;]/g,"\\$&")}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${e.t.replace(/[,;]/g,"\\$&")}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT")}
+  // tests the doctor asked for: all day on the due date, alarms 3 days before (9 am) and on the day (9 am)
+  for(const t of window.ResetDoctor?ResetDoctor.calTests():[]){const s=T(`${t.name} test (your doctor asked for it)`).replace(/[,;]/g,"\\$&");
+    L.push("BEGIN:VEVENT",`UID:drtest-${t.id}@12-week-reset`,`DTSTAMP:${icsDate(TODAY,"0000")}Z`,`DTSTART;VALUE=DATE:${icsDate(t.due)}`,`DTEND;VALUE=DATE:${icsDate(add(t.due,1))}`,`SUMMARY:${s}`,
+      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${s}`,"TRIGGER:-P2DT15H","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${s}`,"TRIGGER:PT9H","END:VALARM","END:VEVENT")}
   L.push("END:VCALENDAR");return L.join("\r\n")}
 function renderCal(){document.getElementById("calList").innerHTML=calHabits().map(e=>{const u="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.t)+
   "&dates="+icsDate(e.from||TODAY,e.start)+"/"+icsDate(e.from||TODAY,e.end)+"&recur="+encodeURIComponent("RRULE:"+e.rule+";UNTIL="+icsDate(e.until,"2359"));
-  return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.t)}</a> <span class="note">${esc(fmt(e.start))}</span></li>`}).join("")}
+  return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.t)}</a> <span class="note">${esc(fmt(e.start))}</span></li>`}).join("")+
+  (window.ResetDoctor?ResetDoctor.calTests():[]).map(t=>{const n=T(`${t.name} test (your doctor asked for it)`),u="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(n)+"&dates="+icsDate(t.due)+"/"+icsDate(add(t.due,1));
+    return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> <span class="note">${esc(parse(t.due).toLocaleDateString(window.I18N&&I18N.loc,{day:"numeric",month:"short"}))}</span></li>`}).join("")}
 document.getElementById("calAdd").onclick=async()=>{const f=new File([icsFile()],"12-week-reset-reminders.ics",{type:"text/calendar"});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"12-Week Reset reminders"});return}}catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Calendar file saved. Open it with your calendar app.")};
