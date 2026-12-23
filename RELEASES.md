@@ -1,0 +1,98 @@
+# Release notes
+
+What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
+
+## 3.10 · 23 Dec 2026
+- Doctor visit: every medicine, piece of advice and test has an **Edit** button. The form opens filled in.
+- Changing what you take or do (dose, timing, food, number of days, reminder time) counts from today. Past days and your streak keep the old version. A medicine keeps its start date and course length, and today's tick moves to the edited medicine.
+- Fixing a spelling, the visit an item belongs to, or a test's due date simply corrects it.
+
+## 3.9 · 23 Dec 2026
+- Visit records: each doctor visit keeps its date, the doctor's name, the reason, a note and the reports the doctor looked at.
+- Medicines, advice and tests are linked to the visit they came from.
+- Each visit shows the follow-up report that did the tests the doctor asked for. Each report shows "Seen at the visit on …" or "Follow-up to the visit on …".
+- Before an appointment, Today lists the reports to take along.
+- After an upload, "Yes, a doctor asked" opens a new visit with that report ticked.
+
+## 3.8 · 23 Dec 2026
+- Tests your doctor asked for appear in Plan, in the phase they're due, and in calendar reminders (3 days before and on the day).
+- Advice can last a set number of days; your own advice can be on chosen weekdays.
+- Food advice: less oil and fried food, no alcohol, more vegetables and fibre, foods to avoid and foods to eat. Results → Overview shows "Your doctor says" above the app's own lists.
+- Calendar reminders follow the doctor's advice.
+
+## 3.7 · 23 Dec 2026
+- Medicines appear in each Plan phase they run in, with meal times and "Until …".
+- Calendar reminders include each dose at its meal time until the last prescribed day.
+
+## 3.6 · 23 Dec 2026
+- New **Doctor visit** screen (from +, Results, Plan, Today) for what your doctor told you.
+- Medicines with Indian prescription shorthand (1-0-1 BD, HS, weekly, SOS), before or after food, for a number of days. Each dose is a habit at its meal.
+- Doctor's advice changes your habits: less salt, no added sugar, protein as advised, walk minutes, no exercise for now, or your own.
+- Tests your doctor asked for, ticked off by themselves when a report has them. Next visit card on Today.
+- The doctor's word always wins over the app's plan. The app never suggests or changes a medicine or dose.
+
+## 3.5 · 23 Dec 2026
+- 3D body map on Results → Overview: organs glow by your results (high red, low blue, normal green, not tested grey).
+- Tap an organ for its results, guided tour head to toe, questions for your doctor, read aloud.
+- Phones without 3D support get a 2D drawing. Anatomy: BodyParts3D (CC BY-SA).
+
+## 3.4 · 23 Dec 2026
+- Every habit and test links to the guidance behind it (ICMR–NIN, WHO, MedlinePlus, MSD Manual).
+- Settings → Medical disclaimer and sources.
+- First-time notice: general wellness, not medical advice.
+
+## 3.3 · 14 Nov 2026
+- Safety notes: diabetes medicines, diabetes-range sugar, pregnancy or breastfeeding pauses the report-based plan, adults only, kidney-safe protein.
+- Focus habits: 3 to 5 a day count toward a good day; the rest are optional.
+- Repeat last week after a week under 60%.
+- Weight and waist logging with a graph in Trends.
+- Calendar reminders for habit times.
+- Women's healthy ranges for HDL and haemoglobin when the report gives none.
+
+## 3.2 · 14 Nov 2026
+- Hindi for the whole app: results, summaries, upload, Ask (also understands Hindi and Hinglish questions), Trends.
+- Health text checked against MedlinePlus and the MSD Manual.
+
+## 3.1 · 14 Nov 2026
+- Hindi, first version: language setting in Settings, Hindi dates and font.
+
+## 3.0 · 14 Nov 2026
+- New "Night" look (graphite with lime), with a matching light version and a theme setting.
+- Floating bar Today · Results · + · Progress · Plan; + for quick add.
+- New Today: week strip, Next up card, rings for habits, steps and water.
+- Results in three sections: Overview, All results, Tests. Settings has its own screen.
+
+## 2.3 · 14 Nov 2026
+- Ask about your results: everyday questions and misspellings answered from your latest results (fixed answers, no AI). Never says yes or no to a condition.
+
+## 2.2 · 13 Nov 2026
+- Past days keep the plan they had when a new report is added.
+- Chai sugar tapers faster when sugar is high.
+- Better report name matching; sync no longer brings back deleted items.
+
+## 2.1 · 13 Nov 2026
+- Step counting during walks, daily steps from your watch, step goals per phase, profile, steps and calories graphs.
+
+## 2.0 · 13 Nov 2026
+- Simpler Health tab: live summary of the latest results, slide-up result details, "What changed" after an upload.
+
+## 1.9 · 13 Nov 2026
+- Graphs moved to a new Trends tab.
+
+## 1.8 · 13 Nov 2026
+- Progress graphs: weekly, daily, by habit, time of day, water.
+
+## 1.7 · 13 Nov 2026
+- Lighter "maintenance" habits before a habit is removed, duplicate report check, when to test again (with sources).
+
+## 1.6 · 13 Nov 2026
+- Plan shows weekday-only habits.
+
+## 1.5 · 13 Nov 2026
+- The plan follows your results: unneeded habits drop out, phases and reasons are personalised.
+
+## 1.4 · 13 Nov 2026
+- Updates arrive on next open; version shown in Settings.
+
+## 1.0 to 1.3 · 13 Nov 2026
+- The 12-week habit app, Google sign-in with cloud backup, Today with timers and water, report upload (test mode) with review, report summary and the big-picture cause map.

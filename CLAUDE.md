@@ -31,14 +31,15 @@ All use made-up data and must print only PASS. Also take light and dark screensh
 
 1. Bump `APP_VERSION` in `index.html` (Plan → Settings shows it).
 2. Bump `CACHE` in `sw.js` (`reset-vNN`), and add any new file to its `FILES` list.
-3. Commit and push to `main`. Commit trailer:
+3. Add the version to `RELEASES.md` (newest first, plain language, a few lines). Keep screenshots out of the repo.
+4. Commit and push to `main`. Commit trailer:
    ```
    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
    ```
-4. Confirm GitHub Pages published **this** commit:
+5. Confirm GitHub Pages published **this** commit:
    `gh api "repos/ankushrai19/reset-app/actions/runs?per_page=3"`, then find the run whose `head_sha` matches HEAD with `conclusion: success`.
    **Known quirk:** Pages sometimes skips a push (the newest run shows the previous sha). If so, push an empty commit (`git commit --allow-empty -m "Trigger Pages rebuild for version X"`) and check again.
-5. The service worker fetches app files with `cache: "no-cache"` and reloads once when a new version takes over, so users get updates on next open.
+6. The service worker fetches app files with `cache: "no-cache"` and reloads once when a new version takes over, so users get updates on next open.
 
 The GitHub API through this environment can't create repos or change Pages settings; the owner does those in the browser.
 
@@ -62,6 +63,7 @@ The GitHub API through this environment can't create repos or change Pages setti
 | `pdftext.js` | Reads PDF text on the device with pdf.js and keeps only pages with results (cuts AI tokens). |
 | `firebase.js` | Bundled Firebase SDK (app, auth, firestore) built with esbuild from `firebase@11`. Rebuild only if needed. |
 | `vendor/` | pdf.js 4.10.38 (`pdf.min.mjs`, `pdf.worker.min.mjs`); `fonts/` Inter and Space Grotesk (Latin) and Noto Sans Devanagari (Hindi), variable, OFL, self-hosted so the app works offline and makes no Google font requests. `three/`: Three.js 0.170.0 (MIT) with OrbitControls, GLTFLoader, BufferGeometryUtils, meshopt decoder (imports rewritten to relative paths). `anatomy/body.glb`: BodyParts3D (CC BY-SA 2.1 JP, credit required, see `LICENSE.txt`), about 450 KB, rebuilt with `tools/build-anatomy.py`. |
+| `RELEASES.md` | Release notes for every version, newest first. |
 | `sw.js` | Service worker: offline cache, network-first for app files. |
 
 Script order in `index.html`: in `<head>` the theme script, `i18n.js`, `i18n-hi.js`; then `sync.js` (module), `rules.js`, `steps.js`, main inline script, `charts.js`, `summary.js`, `bodymap.js` (imports `body3d.js` on demand), `doctor.js`, `health.js`, `search.js` (uses `HealthUI.openPanel/bar/fmtDate`). Top-level `const`s in the main script (`state`, `habits`, `add`, `diff`, `parse`, `TODAY`, `PHASES`, `mins`, `esc`...) are used by the later scripts.
