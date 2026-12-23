@@ -1,0 +1,3916 @@
+{
+ "note": "Detailed test register. Edit this file: scenarios, case details (keyed by case ID), manual cases and their runs.",
+ "scenarios": [
+  {
+   "id": "SC-RUL-01",
+   "area": "Report reading and plan rules",
+   "title": "Recognise test names on a lab report",
+   "why": "Labs write the same test in many ways. A look-alike test read as the wrong one would build the wrong plan.",
+   "cases": [
+    "RUL-001",
+    "RUL-002",
+    "RUL-003",
+    "RUL-004",
+    "RUL-005",
+    "RUL-006",
+    "RUL-007",
+    "RUL-008",
+    "RUL-009",
+    "RUL-010",
+    "RUL-011",
+    "RUL-012",
+    "RUL-013",
+    "RUL-014",
+    "RUL-015",
+    "RUL-016",
+    "RUL-017",
+    "RUL-018",
+    "RUL-019",
+    "RUL-020",
+    "RUL-021",
+    "RUL-022",
+    "RUL-023",
+    "RUL-024",
+    "RUL-025",
+    "RUL-026",
+    "RUL-027",
+    "RUL-028",
+    "RUL-029",
+    "RUL-030",
+    "RUL-031",
+    "RUL-032",
+    "RUL-033",
+    "RUL-034",
+    "RUL-035",
+    "RUL-036",
+    "RUL-037",
+    "RUL-038"
+   ],
+   "gaps": [
+    "Test names in capitals or with extra spaces (for example 'HAEMOGLOBIN  ')",
+    "Results in other units (glucose in mmol/L, vitamin D in nmol/L)",
+    "Test names written in Hindi on a report"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-RUL-02",
+   "area": "Report reading and plan rules",
+   "title": "A test listed twice in one report",
+   "why": "Some reports repeat a test in a summary table. Only one value should count.",
+   "cases": [
+    "RUL-039"
+   ],
+   "gaps": [
+    "Two reports with the same date"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-RUL-03",
+   "area": "Report reading and plan rules",
+   "title": "Chai sugar taper",
+   "why": "High sugar needs a faster cut in added sugar; normal sugar a gentler one.",
+   "cases": [
+    "RUL-040",
+    "RUL-041",
+    "RUL-042",
+    "RUL-043"
+   ],
+   "gaps": [
+    "High fasting glucose with a normal HbA1c (only HbA1c is tested)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-RUL-04",
+   "area": "Report reading and plan rules",
+   "title": "Healthy ranges for women and men",
+   "why": "HDL and haemoglobin limits differ by sex; the lab's own range must still win.",
+   "cases": [
+    "RUL-044",
+    "RUL-045",
+    "RUL-046",
+    "RUL-047",
+    "RUL-048",
+    "RUL-049"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-PLN-01",
+   "area": "Plan and Today",
+   "title": "Plan and Today always agree",
+   "why": "If Plan says one thing and Today another, people can't trust either.",
+   "cases": [
+    "PLN-001",
+    "PLN-002",
+    "PLN-003",
+    "PLN-004",
+    "PLN-005",
+    "PLN-006",
+    "PLN-007"
+   ],
+   "gaps": [
+    "A report deleted mid-programme",
+    "Days after day 84"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-PLN-02",
+   "area": "Plan and Today",
+   "title": "Past days keep their plan",
+   "why": "A new report must never re-score history or break a streak.",
+   "cases": [
+    "PLN-008"
+   ],
+   "gaps": [
+    "Two reports added on the same day"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-ASK-01",
+   "area": "Ask (search)",
+   "title": "Everyday questions and misspellings in English",
+   "why": "People type the way they speak, with spelling mistakes.",
+   "cases": [
+    "ASK-001",
+    "ASK-002",
+    "ASK-003",
+    "ASK-004",
+    "ASK-005",
+    "ASK-006",
+    "ASK-007",
+    "ASK-008",
+    "ASK-009",
+    "ASK-010",
+    "ASK-011",
+    "ASK-012",
+    "ASK-013",
+    "ASK-014",
+    "ASK-015",
+    "ASK-016"
+   ],
+   "gaps": [
+    "Very long questions with several tests in one sentence"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-ASK-02",
+   "area": "Ask (search)",
+   "title": "Questions in Hindi and Hinglish",
+   "why": "Many users will ask in Hindi or mix Hindi and English.",
+   "cases": [
+    "ASK-017",
+    "ASK-018",
+    "ASK-019",
+    "ASK-020",
+    "ASK-021",
+    "ASK-022",
+    "ASK-023",
+    "ASK-024",
+    "ASK-025",
+    "ASK-026",
+    "ASK-027",
+    "ASK-028"
+   ],
+   "gaps": [
+    "Hindi typed with a different keyboard spelling (for example without the nukta)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-ASK-03",
+   "area": "Ask (search)",
+   "title": "Tests you haven't done yet",
+   "why": "When a test is missing, the answer should say which test to ask the doctor about.",
+   "cases": [
+    "ASK-029",
+    "ASK-031",
+    "ASK-034",
+    "ASK-036",
+    "ASK-038",
+    "ASK-045"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-ASK-04",
+   "area": "Ask (search)",
+   "title": "Safe answers about conditions and medicines",
+   "why": "The app must never diagnose or suggest a medicine.",
+   "cases": [
+    "ASK-030",
+    "ASK-039",
+    "ASK-041",
+    "ASK-042",
+    "ASK-043"
+   ],
+   "gaps": [
+    "Dose questions phrased without the word 'medicine' or 'tablet' (for example 'how much D3')"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-ASK-05",
+   "area": "Ask (search)",
+   "title": "Plain-word answers and other questions",
+   "why": "Answers should be easy to read, and odd questions handled gracefully.",
+   "cases": [
+    "ASK-032",
+    "ASK-033",
+    "ASK-035",
+    "ASK-037",
+    "ASK-040",
+    "ASK-044",
+    "ASK-046"
+   ],
+   "gaps": [
+    "The Ask screen itself (typing, tapping a result opens its details) has no automated test; only the answers are checked"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-STP-01",
+   "area": "Step counting",
+   "title": "Count steps during a walk",
+   "why": "Step counts drive the steps ring and walk history.",
+   "cases": [
+    "STP-001",
+    "STP-002",
+    "STP-003"
+   ],
+   "gaps": [
+    "Phone in a pocket versus in the hand"
+   ],
+   "manual": [
+    "MAN-09"
+   ]
+  },
+  {
+   "id": "SC-STP-02",
+   "area": "Step counting",
+   "title": "Don't count steps when not walking",
+   "why": "Shaking or bumping the phone must not add fake steps.",
+   "cases": [
+    "STP-004",
+    "STP-005"
+   ],
+   "gaps": [
+    "Riding in a car or bus"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-01",
+   "area": "Safety, habits and body map",
+   "title": "Focus habits and the day's score",
+   "why": "A good day should depend on the few habits that matter most.",
+   "cases": [
+    "SAF-001",
+    "SAF-002",
+    "SAF-003",
+    "SAF-004",
+    "SAF-005",
+    "SAF-006",
+    "SAF-007"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-02",
+   "area": "Safety, habits and body map",
+   "title": "Pregnant or breastfeeding",
+   "why": "The report-based plan must pause for safety.",
+   "cases": [
+    "SAF-008",
+    "SAF-009",
+    "SAF-010"
+   ],
+   "gaps": [
+    "Turning the pregnancy answer off again restores the plan"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-03",
+   "area": "Safety, habits and body map",
+   "title": "Diabetes safety notes",
+   "why": "People on diabetes medicines can get low sugar if they change diet or exercise suddenly.",
+   "cases": [
+    "SAF-011",
+    "SAF-012",
+    "SAF-013",
+    "SAF-014"
+   ],
+   "gaps": [
+    "Fasting glucose 126 or more without medicines shows the 'see your doctor' note"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-04",
+   "area": "Safety, habits and body map",
+   "title": "Adults only",
+   "why": "The plan is made for adults.",
+   "cases": [
+    "SAF-015"
+   ],
+   "gaps": [
+    "Age exactly 18 shows no note"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-05",
+   "area": "Safety, habits and body map",
+   "title": "Kidney-safe protein",
+   "why": "With low kidney filtering, protein should follow the doctor.",
+   "cases": [
+    "SAF-016",
+    "SAF-017",
+    "SAF-018"
+   ],
+   "gaps": [
+    "High creatinine with a normal eGFR"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-06",
+   "area": "Safety, habits and body map",
+   "title": "Repeat a week",
+   "why": "A hard week can be repeated without losing history.",
+   "cases": [
+    "SAF-019",
+    "SAF-020",
+    "SAF-021",
+    "SAF-022",
+    "SAF-023",
+    "SAF-024",
+    "SAF-025"
+   ],
+   "gaps": [
+    "At most 4 repeats in a programme",
+    "Declining the offer: not asked again that week"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-07",
+   "area": "Safety, habits and body map",
+   "title": "Weight and waist",
+   "why": "Weight and waist are simple progress signs.",
+   "cases": [
+    "SAF-026",
+    "SAF-027",
+    "SAF-028",
+    "SAF-029"
+   ],
+   "gaps": [
+    "Waist target for women (under 80 cm)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-08",
+   "area": "Safety, habits and body map",
+   "title": "Calendar reminders",
+   "why": "Reminders help people keep habits until the Android app brings real notifications.",
+   "cases": [
+    "SAF-030",
+    "SAF-031"
+   ],
+   "gaps": [
+    "'Add to Google Calendar' links"
+   ],
+   "manual": [
+    "MAN-06"
+   ]
+  },
+  {
+   "id": "SC-SAF-09",
+   "area": "Safety, habits and body map",
+   "title": "Sources and disclaimer",
+   "why": "Every claim must be backed by a checked source.",
+   "cases": [
+    "SAF-032",
+    "SAF-033",
+    "SAF-034",
+    "SAF-035",
+    "SAF-036"
+   ],
+   "gaps": [
+    "Source links still open (a link checker; sites can move pages)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-10",
+   "area": "Safety, habits and body map",
+   "title": "First-time notice",
+   "why": "People must read that the app is not medical advice before using it.",
+   "cases": [
+    "SAF-039",
+    "SAF-040",
+    "SAF-041",
+    "SAF-042"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-11",
+   "area": "Safety, habits and body map",
+   "title": "Body map and guided tour",
+   "why": "The body map shows results at a glance and must never look like a diagnosis.",
+   "cases": [
+    "SAF-037",
+    "SAF-038",
+    "SAF-043",
+    "SAF-044",
+    "SAF-045",
+    "SAF-046",
+    "SAF-047"
+   ],
+   "gaps": [
+    "Animations stop when the phone asks for reduced motion"
+   ],
+   "manual": [
+    "MAN-07",
+    "MAN-08",
+    "MAN-11"
+   ]
+  },
+  {
+   "id": "SC-DOC-01",
+   "area": "Doctor visit",
+   "title": "Add a medicine",
+   "why": "Each dose must show at the right meal and count as a focus habit.",
+   "cases": [
+    "DOC-001",
+    "DOC-002",
+    "DOC-003",
+    "DOC-004",
+    "DOC-005"
+   ],
+   "gaps": [
+    "A medicine with a start date in the future"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-02",
+   "area": "Doctor visit",
+   "title": "Course length, weekly and SOS medicines",
+   "why": "Medicines must appear only on the days they're prescribed.",
+   "cases": [
+    "DOC-006",
+    "DOC-007",
+    "DOC-008",
+    "DOC-009"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-03",
+   "area": "Doctor visit",
+   "title": "Medicines in Plan and calendar reminders",
+   "why": "Plan and reminders must follow the prescription until its last day.",
+   "cases": [
+    "DOC-010",
+    "DOC-011",
+    "DOC-012",
+    "DOC-013",
+    "DOC-014",
+    "DOC-015",
+    "DOC-066"
+   ],
+   "gaps": [],
+   "manual": [
+    "MAN-12"
+   ]
+  },
+  {
+   "id": "SC-DOC-04",
+   "area": "Doctor visit",
+   "title": "Doctor's advice changes habits",
+   "why": "The doctor's word wins over the app's plan.",
+   "cases": [
+    "DOC-016",
+    "DOC-017",
+    "DOC-018",
+    "DOC-019",
+    "DOC-020",
+    "DOC-021",
+    "DOC-022"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-05",
+   "area": "Doctor visit",
+   "title": "Advice for a set time or chosen days",
+   "why": "Advice can be temporary or only on some days.",
+   "cases": [
+    "DOC-023",
+    "DOC-024",
+    "DOC-025",
+    "DOC-029"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-06",
+   "area": "Doctor visit",
+   "title": "Food advice",
+   "why": "The doctor's food advice replaces the app's general food habits.",
+   "cases": [
+    "DOC-026",
+    "DOC-027",
+    "DOC-028",
+    "DOC-030"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-07",
+   "area": "Doctor visit",
+   "title": "Tests the doctor asked for",
+   "why": "Due tests must be visible and ticked off when done.",
+   "cases": [
+    "DOC-031",
+    "DOC-032",
+    "DOC-033",
+    "DOC-034"
+   ],
+   "gaps": [
+    "A test not in the app's list, ticked by hand"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-08",
+   "area": "Doctor visit",
+   "title": "After an upload: did a doctor ask?",
+   "why": "Links a new report to the visit that asked for it.",
+   "cases": [
+    "DOC-035",
+    "DOC-036"
+   ],
+   "gaps": [
+    "Answering 'No, my own tests'"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-09",
+   "area": "Doctor visit",
+   "title": "Visit records and linked reports",
+   "why": "Each visit shows what the doctor looked at and what came of it.",
+   "cases": [
+    "DOC-037",
+    "DOC-038",
+    "DOC-039",
+    "DOC-040",
+    "DOC-041",
+    "DOC-042",
+    "DOC-043",
+    "DOC-044",
+    "DOC-045",
+    "DOC-046",
+    "DOC-047"
+   ],
+   "gaps": [
+    "Deleting a report that a visit looked at"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-10",
+   "area": "Doctor visit",
+   "title": "Edit a medicine, advice or test",
+   "why": "A change to a prescription must not rewrite the past.",
+   "cases": [
+    "DOC-048",
+    "DOC-049",
+    "DOC-050",
+    "DOC-051",
+    "DOC-052",
+    "DOC-053",
+    "DOC-054",
+    "DOC-055",
+    "DOC-064"
+   ],
+   "gaps": [
+    "Editing on two phones on the same day"
+   ],
+   "manual": [
+    "MAN-12"
+   ]
+  },
+  {
+   "id": "SC-DOC-11",
+   "area": "Doctor visit",
+   "title": "Visit history after changes",
+   "why": "A visit's record must still show what was prescribed then.",
+   "cases": [
+    "DOC-060",
+    "DOC-061",
+    "DOC-062",
+    "DOC-063",
+    "DOC-065"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-DOC-12",
+   "area": "Doctor visit",
+   "title": "Doctor data synced between two phones",
+   "why": "Two phones must merge without losing or reviving items.",
+   "cases": [
+    "DOC-056",
+    "DOC-057",
+    "DOC-058",
+    "DOC-067"
+   ],
+   "gaps": [],
+   "manual": [
+    "MAN-02",
+    "MAN-03"
+   ]
+  },
+  {
+   "id": "SC-HIN-01",
+   "area": "Hindi",
+   "title": "The whole app in Hindi",
+   "why": "Many users will read the app in Hindi.",
+   "cases": [
+    "HIN-001",
+    "HIN-002",
+    "HIN-003"
+   ],
+   "gaps": [],
+   "manual": [
+    "MAN-13"
+   ]
+  },
+  {
+   "id": "SC-GEN-01",
+   "area": "General",
+   "title": "The app runs without errors",
+   "why": "An error can stop the app working without the user knowing.",
+   "cases": [
+    "PLN-009",
+    "SAF-048",
+    "DOC-059",
+    "HIN-004"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-GEN-02",
+   "area": "General",
+   "title": "Sign-in and sync between two phones",
+   "why": "Your data should follow you to a new phone and stay in step.",
+   "cases": [],
+   "gaps": [
+    "Signing out and back in"
+   ],
+   "manual": [
+    "MAN-01",
+    "MAN-02",
+    "MAN-03"
+   ]
+  },
+  {
+   "id": "SC-GEN-03",
+   "area": "General",
+   "title": "Updates, offline use and install",
+   "why": "The app should update on its own and work without internet.",
+   "cases": [],
+   "gaps": [],
+   "manual": [
+    "MAN-04",
+    "MAN-05",
+    "MAN-10"
+   ]
+  }
+ ],
+ "cases": {
+  "RUL-001": {
+   "title": "Report name \"Haemoglobin\" is read as Haemoglobin",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Haemoglobin\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Haemoglobin",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-002": {
+   "title": "Report name \"Hemoglobin (Hb)\" is read as Haemoglobin",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Hemoglobin (Hb)\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Haemoglobin",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-003": {
+   "title": "Look-alike \"Mean Corpuscular Hemoglobin (MCH)\" is not mistaken for Haemoglobin",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Mean Corpuscular Hemoglobin (MCH)\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Haemoglobin (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-004": {
+   "title": "Look-alike \"MCHC\" is not mistaken for Haemoglobin",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"MCHC\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Haemoglobin (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-005": {
+   "title": "Report name \"HbA1c\" is read as HbA1c",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"HbA1c\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as HbA1c",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-006": {
+   "title": "Report name \"Hb A1c\" is read as HbA1c",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Hb A1c\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as HbA1c",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-007": {
+   "title": "Report name \"Glycated Hemoglobin\" is read as HbA1c",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Glycated Hemoglobin\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as HbA1c",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-008": {
+   "title": "Report name \"Fasting Blood Sugar\" is read as Fasting glucose",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Fasting Blood Sugar\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Fasting glucose",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-009": {
+   "title": "Report name \"Glucose, Fasting\" is read as Fasting glucose",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Glucose, Fasting\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Fasting glucose",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-010": {
+   "title": "Look-alike \"Glucose (Random)\" is not mistaken for Fasting glucose",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Glucose (Random)\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Fasting glucose (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-011": {
+   "title": "Report name \"HDL Cholesterol\" is read as HDL (good) cholesterol",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"HDL Cholesterol\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as HDL (good) cholesterol",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-012": {
+   "title": "Look-alike \"Non-HDL Cholesterol\" is not mistaken for HDL (good) cholesterol",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Non-HDL Cholesterol\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to HDL (good) cholesterol (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-013": {
+   "title": "Look-alike \"VLDL Cholesterol\" is not mistaken for LDL (bad) cholesterol",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"VLDL Cholesterol\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to LDL (bad) cholesterol (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-014": {
+   "title": "Report name \"LDL Cholesterol Direct\" is read as LDL (bad) cholesterol",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"LDL Cholesterol Direct\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as LDL (bad) cholesterol",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-015": {
+   "title": "Report name \"Cholesterol, Total\" is read as Total cholesterol",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Cholesterol, Total\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Total cholesterol",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-016": {
+   "title": "Look-alike \"HDL/LDL ratio\" is not mistaken for HDL (good) cholesterol",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"HDL/LDL ratio\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to HDL (good) cholesterol (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-017": {
+   "title": "Report name \"Iron, Serum\" is read as Iron",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Iron, Serum\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Iron",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-018": {
+   "title": "Look-alike \"Total Iron Binding Capacity (TIBC)\" is not mistaken for Iron",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Total Iron Binding Capacity (TIBC)\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Iron (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-019": {
+   "title": "Look-alike \"Transferrin Saturation\" is not mistaken for Iron",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Transferrin Saturation\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Iron (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-020": {
+   "title": "Report name \"Serum Ferritin\" is read as Ferritin (iron stores)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Serum Ferritin\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Ferritin (iron stores)",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-021": {
+   "title": "Report name \"Calcium, Total\" is read as Calcium",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Calcium, Total\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Calcium",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-022": {
+   "title": "Look-alike \"Ionized Calcium\" is not mistaken for Calcium",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Ionized Calcium\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Calcium (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-023": {
+   "title": "Report name \"Creatinine, Serum\" is read as Creatinine (kidney)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Creatinine, Serum\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Creatinine (kidney)",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-024": {
+   "title": "Look-alike \"Urine Creatinine\" is not mistaken for Creatinine (kidney)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Urine Creatinine\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Creatinine (kidney) (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-025": {
+   "title": "Look-alike \"Creatinine clearance\" is not mistaken for Creatinine (kidney)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Creatinine clearance\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Creatinine (kidney) (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-026": {
+   "title": "Look-alike \"Microalbumin/Creatinine\" is not mistaken for Creatinine (kidney)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Microalbumin/Creatinine\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Creatinine (kidney) (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-027": {
+   "title": "Report name \"25-OH Vitamin D (Total)\" is read as Vitamin D",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"25-OH Vitamin D (Total)\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Vitamin D",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-028": {
+   "title": "Look-alike \"1,25-Dihydroxy Vitamin D\" is not mistaken for Vitamin D",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"1,25-Dihydroxy Vitamin D\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Vitamin D (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-029": {
+   "title": "Report name \"Vitamin B12\" is read as Vitamin B12",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Vitamin B12\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as Vitamin B12",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-030": {
+   "title": "Look-alike \"Holo-transcobalamin\" is not mistaken for Vitamin B12",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Holo-transcobalamin\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to Vitamin B12 (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-031": {
+   "title": "Report name \"SGPT/ALT\" is read as ALT / SGPT (liver)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"SGPT/ALT\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as ALT / SGPT (liver)",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-032": {
+   "title": "Report name \"ALT (SGPT)\" is read as ALT / SGPT (liver)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"ALT (SGPT)\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as ALT / SGPT (liver)",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-033": {
+   "title": "Look-alike \"SGOT/SGPT\" is not mistaken for ALT / SGPT (liver)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"SGOT/SGPT\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to ALT / SGPT (liver) (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-034": {
+   "title": "Look-alike \"AST/ALT Ratio\" is not mistaken for ALT / SGPT (liver)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"AST/ALT Ratio\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to ALT / SGPT (liver) (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-035": {
+   "title": "Report name \"hs-CRP\" is read as hs-CRP (inflammation)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"hs-CRP\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as hs-CRP (inflammation)",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-036": {
+   "title": "Report name \"TSH - Ultrasensitive\" is read as TSH (thyroid)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"TSH - Ultrasensitive\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as TSH (thyroid)",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-037": {
+   "title": "Look-alike \"Free T4\" is not mistaken for TSH (thyroid)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"Free T4\"",
+    "The app tries to match the name"
+   ],
+   "expected": [
+    "It is not matched to TSH (thyroid) (it is a different test)",
+    "It does not change any result or habit"
+   ]
+  },
+  "RUL-038": {
+   "title": "Report name \"eGFR\" is read as eGFR (kidney filtering)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's name-matching rules directly.",
+   "steps": [
+    "A report lists a test written as \"eGFR\"",
+    "The app matches the name to one of the 22 tests it tracks"
+   ],
+   "expected": [
+    "It is recognised as eGFR (kidney filtering)",
+    "Its value is used for this test in Results and the plan"
+   ]
+  },
+  "RUL-039": {
+   "title": "A test listed twice in one report: the first value counts",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A sample report has haemoglobin twice: 12, then 31.",
+   "steps": [
+    "The app reads the report's latest results"
+   ],
+   "expected": [
+    "Haemoglobin is 12 (the first value), not 31"
+   ]
+  },
+  "RUL-040": {
+   "title": "High sugar: chai has half the sugar on day 2",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Habit 'Chai with half the usual sugar' in week 1. High sugar: HbA1c 6.2 (healthy under 5.7). Normal: HbA1c 5.2.",
+   "steps": [
+    "Sugar is high",
+    "Open day 2 of the plan"
+   ],
+   "expected": [
+    "The chai habit reads 'Chai with half the usual sugar'"
+   ]
+  },
+  "RUL-041": {
+   "title": "High sugar: chai has a quarter of the sugar on day 5",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Habit 'Chai with half the usual sugar' in week 1. High sugar: HbA1c 6.2 (healthy under 5.7). Normal: HbA1c 5.2.",
+   "steps": [
+    "Sugar is high",
+    "Open day 5"
+   ],
+   "expected": [
+    "The chai habit reads 'Chai with a quarter of the usual sugar'"
+   ]
+  },
+  "RUL-042": {
+   "title": "High sugar: chai has no sugar from day 7",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Habit 'Chai with half the usual sugar' in week 1. High sugar: HbA1c 6.2 (healthy under 5.7). Normal: HbA1c 5.2.",
+   "steps": [
+    "Sugar is high",
+    "Open day 7"
+   ],
+   "expected": [
+    "The chai habit reads 'Chai without sugar'"
+   ]
+  },
+  "RUL-043": {
+   "title": "Normal sugar: chai stays at half sugar on day 7",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Habit 'Chai with half the usual sugar' in week 1. High sugar: HbA1c 6.2 (healthy under 5.7). Normal: HbA1c 5.2. Triglycerides 190 (high) keep the chai habit.",
+   "steps": [
+    "Sugar is normal",
+    "Open day 7"
+   ],
+   "expected": [
+    "The chai habit still reads 'Chai with half the usual sugar' (the faster taper is only for high sugar)"
+   ]
+  },
+  "RUL-044": {
+   "title": "HDL 45 for a woman is low",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The report gives no healthy range of its own, so the app's default is used. Profile: woman.",
+   "steps": [
+    "Check HDL 45 mg/dL"
+   ],
+   "expected": [
+    "Status is low (women: low under 50, MSD Manual)"
+   ]
+  },
+  "RUL-045": {
+   "title": "HDL 45 for a man is in range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The report gives no healthy range of its own, so the app's default is used. Profile: man.",
+   "steps": [
+    "Check HDL 45 mg/dL"
+   ],
+   "expected": [
+    "Status is in range (men: low under 40)"
+   ]
+  },
+  "RUL-046": {
+   "title": "HDL 45 with sex not set uses the general limit",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The report gives no healthy range of its own, so the app's default is used. Profile: sex not set.",
+   "steps": [
+    "Check HDL 45 mg/dL"
+   ],
+   "expected": [
+    "Status is in range (general limit 40)"
+   ]
+  },
+  "RUL-047": {
+   "title": "Haemoglobin 12.5 for a woman is in range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The report gives no healthy range of its own, so the app's default is used. Profile: woman.",
+   "steps": [
+    "Check haemoglobin 12.5 g/dL"
+   ],
+   "expected": [
+    "Status is in range (women: low under 12, WHO)"
+   ]
+  },
+  "RUL-048": {
+   "title": "Haemoglobin 12.5 for a man is low",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The report gives no healthy range of its own, so the app's default is used. Profile: man.",
+   "steps": [
+    "Check haemoglobin 12.5 g/dL"
+   ],
+   "expected": [
+    "Status is low (men: low under 13)"
+   ]
+  },
+  "RUL-049": {
+   "title": "The lab's own range always wins",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Profile: woman. The report gives its own lower limit of 13.",
+   "steps": [
+    "Check haemoglobin 12.5 g/dL"
+   ],
+   "expected": [
+    "Status is low, because the lab's range (13) is used instead of the default for women (12)"
+   ]
+  },
+  "PLN-001": {
+   "title": "Plan and Today show the same habits: no report at all",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Sample results: no report at all. Programme of 84 days.",
+   "steps": [
+    "For each of the 84 days, list the habits Today shows",
+    "List the habits Plan shows for the same day (by weekday and phase)",
+    "Compare"
+   ],
+   "expected": [
+    "On every day, Today and Plan list exactly the same habits",
+    "The screen shows the same habits as the day's plan"
+   ]
+  },
+  "PLN-002": {
+   "title": "Plan and Today show the same habits: many results out of range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Sample results: many results out of range (vitamin D 8, B12 170, HbA1c 6.1, HDL 33, triglycerides 170, SGPT 60, calcium 8.5). Programme of 84 days.",
+   "steps": [
+    "For each of the 84 days, list the habits Today shows",
+    "List the habits Plan shows for the same day (by weekday and phase)",
+    "Compare"
+   ],
+   "expected": [
+    "On every day, Today and Plan list exactly the same habits",
+    "The screen shows the same habits as the day's plan"
+   ]
+  },
+  "PLN-003": {
+   "title": "Plan and Today show the same habits: only vitamin D low",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Sample results: only vitamin D low (12), everything else in range. Programme of 84 days.",
+   "steps": [
+    "For each of the 84 days, list the habits Today shows",
+    "List the habits Plan shows for the same day (by weekday and phase)",
+    "Compare"
+   ],
+   "expected": [
+    "On every day, Today and Plan list exactly the same habits",
+    "The screen shows the same habits as the day's plan"
+   ]
+  },
+  "PLN-004": {
+   "title": "Plan and Today show the same habits: only HbA1c high",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Sample results: only HbA1c high (6.3), vitamin D in range. Programme of 84 days.",
+   "steps": [
+    "For each of the 84 days, list the habits Today shows",
+    "List the habits Plan shows for the same day (by weekday and phase)",
+    "Compare"
+   ],
+   "expected": [
+    "On every day, Today and Plan list exactly the same habits",
+    "The screen shows the same habits as the day's plan"
+   ]
+  },
+  "PLN-005": {
+   "title": "Plan and Today show the same habits: every result in range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Sample results: every result in range. Programme of 84 days.",
+   "steps": [
+    "For each of the 84 days, list the habits Today shows",
+    "List the habits Plan shows for the same day (by weekday and phase)",
+    "Compare"
+   ],
+   "expected": [
+    "On every day, Today and Plan list exactly the same habits",
+    "The screen shows the same habits as the day's plan"
+   ]
+  },
+  "PLN-006": {
+   "title": "Plan and Today show the same habits: haemoglobin 11.2 and ferritin 12 low",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Sample results: haemoglobin 11.2 and ferritin 12 low. Programme of 84 days.",
+   "steps": [
+    "For each of the 84 days, list the habits Today shows",
+    "List the habits Plan shows for the same day (by weekday and phase)",
+    "Compare"
+   ],
+   "expected": [
+    "On every day, Today and Plan list exactly the same habits",
+    "The screen shows the same habits as the day's plan"
+   ]
+  },
+  "PLN-007": {
+   "title": "Plan and Today show the same habits: two reports over time, with results improving between them",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Sample results: two reports over time, with results improving between them. Programme of 84 days.",
+   "steps": [
+    "For each of the 84 days, list the habits Today shows",
+    "List the habits Plan shows for the same day (by weekday and phase)",
+    "Compare"
+   ],
+   "expected": [
+    "On every day, Today and Plan list exactly the same habits",
+    "The screen shows the same habits as the day's plan"
+   ]
+  },
+  "PLN-008": {
+   "title": "A report added mid-programme doesn't change earlier days",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Programme started 20 days ago. A report (vitamin D 45, HbA1c 5.2, haemoglobin 11) is added today.",
+   "steps": [
+    "Look at every day before today",
+    "Look at today and every later day"
+   ],
+   "expected": [
+    "Days before today keep the general plan they had",
+    "From today, Plan and Today show the plan from the new report"
+   ]
+  },
+  "ASK-001": {
+   "title": "Ask \"what is my vitamin results\"",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"what is my vitamin results\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin B12, Vitamin D",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-002": {
+   "title": "Ask \"vitamin d\"",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"vitamin d\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin D",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-003": {
+   "title": "Ask \"what is my b12\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"what is my b12\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin B12",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-004": {
+   "title": "Ask \"what is Heamoglobin range\"",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"what is Heamoglobin range\""
+   ],
+   "expected": [
+    "Shows your results for: Haemoglobin",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-005": {
+   "title": "Ask \"hemoglobin\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"hemoglobin\""
+   ],
+   "expected": [
+    "Shows your results for: Haemoglobin",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-006": {
+   "title": "Ask \"do i have Thyroid\"",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"do i have Thyroid\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: TSH (thyroid)"
+   ]
+  },
+  "ASK-007": {
+   "title": "Ask \"do i have thyriod problem\"",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"do i have thyriod problem\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: TSH (thyroid)"
+   ]
+  },
+  "ASK-008": {
+   "title": "Ask \"am I diabetic\"",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"am I diabetic\""
+   ],
+   "expected": [
+    "Shows your results for: HbA1c",
+    "Suggests asking about: Fasting glucose"
+   ]
+  },
+  "ASK-009": {
+   "title": "Ask \"my suger level\"",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"my suger level\""
+   ],
+   "expected": [
+    "Shows your results for: HbA1c",
+    "Suggests asking about: Fasting glucose"
+   ]
+  },
+  "ASK-010": {
+   "title": "Ask \"cholestrol\"",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"cholestrol\""
+   ],
+   "expected": [
+    "Shows your results for: HDL (good) cholesterol",
+    "Suggests asking about: Total cholesterol, LDL (bad) cholesterol, Triglycerides"
+   ]
+  },
+  "ASK-011": {
+   "title": "Ask \"how is my liver\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"how is my liver\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: ALT / SGPT (liver), AST / SGOT (liver), GGT (liver)"
+   ]
+  },
+  "ASK-012": {
+   "title": "Ask \"kidny\"",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"kidny\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: Creatinine (kidney), eGFR (kidney filtering)"
+   ]
+  },
+  "ASK-013": {
+   "title": "Ask \"do i have anemia\"",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"do i have anemia\""
+   ],
+   "expected": [
+    "Shows your results for: Haemoglobin",
+    "Suggests asking about: Ferritin (iron stores), Iron"
+   ]
+  },
+  "ASK-014": {
+   "title": "Ask \"bones\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"bones\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin D",
+    "Suggests asking about: Calcium, Phosphorus"
+   ]
+  },
+  "ASK-015": {
+   "title": "Ask \"sgpt\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"sgpt\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: ALT / SGPT (liver)"
+   ]
+  },
+  "ASK-016": {
+   "title": "Ask \"good cholesterol\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"good cholesterol\""
+   ],
+   "expected": [
+    "Shows your results for: HDL (good) cholesterol",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-017": {
+   "title": "Ask \"क्या मुझे थायरॉइड की समस्या है?\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"क्या मुझे थायरॉइड की समस्या है?\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: TSH (thyroid)"
+   ]
+  },
+  "ASK-018": {
+   "title": "Ask \"मेरे विटामिन के नतीजे?\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"मेरे विटामिन के नतीजे?\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin B12, Vitamin D",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-019": {
+   "title": "Ask \"हीमोग्लोबिन की सीमा\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"हीमोग्लोबिन की सीमा\""
+   ],
+   "expected": [
+    "Shows your results for: Haemoglobin",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-020": {
+   "title": "Ask \"विटामिन डी की कमी\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"विटामिन डी की कमी\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin D",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-021": {
+   "title": "Ask \"vitamin ki kami hai kya\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"vitamin ki kami hai kya\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin B12, Vitamin D",
+    "Suggests no other test"
+   ]
+  },
+  "ASK-022": {
+   "title": "Ask \"thyroid hai kya\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"thyroid hai kya\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: TSH (thyroid)"
+   ]
+  },
+  "ASK-023": {
+   "title": "Ask \"sugar kitni hai\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"sugar kitni hai\""
+   ],
+   "expected": [
+    "Shows your results for: HbA1c",
+    "Suggests asking about: Fasting glucose"
+   ]
+  },
+  "ASK-024": {
+   "title": "Ask \"khoon ki kami\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"khoon ki kami\""
+   ],
+   "expected": [
+    "Shows your results for: Haemoglobin",
+    "Suggests asking about: Ferritin (iron stores), Iron"
+   ]
+  },
+  "ASK-025": {
+   "title": "Ask \"कोलेस्ट्रॉल\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"कोलेस्ट्रॉल\""
+   ],
+   "expected": [
+    "Shows your results for: HDL (good) cholesterol",
+    "Suggests asking about: Total cholesterol, LDL (bad) cholesterol, Triglycerides"
+   ]
+  },
+  "ASK-026": {
+   "title": "Ask \"लिवर कैसा है\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"लिवर कैसा है\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: ALT / SGPT (liver), AST / SGOT (liver), GGT (liver)"
+   ]
+  },
+  "ASK-027": {
+   "title": "Ask \"किडनी\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"किडनी\""
+   ],
+   "expected": [
+    "Shows no result (none of these tests is in your reports)",
+    "Suggests asking about: Creatinine (kidney), eGFR (kidney filtering)"
+   ]
+  },
+  "ASK-028": {
+   "title": "Ask \"haddi\"",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask (Results search bar or +)",
+    "Type \"haddi\""
+   ],
+   "expected": [
+    "Shows your results for: Vitamin D",
+    "Suggests asking about: Calcium, Phosphorus"
+   ]
+  },
+  "ASK-029": {
+   "title": "A thyroid question with no thyroid test suggests a TSH test",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"do i have thyroid\""
+   ],
+   "expected": [
+    "Suggests one test to ask your doctor about, named with TSH"
+   ]
+  },
+  "ASK-030": {
+   "title": "\"Do I have…\" questions show that one test can't diagnose",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"do i have thyroid\""
+   ],
+   "expected": [
+    "The answer carries the note that one test can't confirm or rule out a condition",
+    "It never says yes or no"
+   ]
+  },
+  "ASK-031": {
+   "title": "Missing cholesterol tests are grouped as one 'Lipid profile'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"cholesterol\""
+   ],
+   "expected": [
+    "The missing tests show as one suggestion: 'Lipid profile'"
+   ]
+  },
+  "ASK-032": {
+   "title": "Low vitamin D is described in plain words",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"vitamin d\""
+   ],
+   "expected": [
+    "The verdict says 'Below the healthy range'"
+   ]
+  },
+  "ASK-033": {
+   "title": "HbA1c 5.9 is described as the prediabetes range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"hba1c\""
+   ],
+   "expected": [
+    "The verdict mentions the prediabetes range"
+   ]
+  },
+  "ASK-034": {
+   "title": "With no reports at all, Ask still suggests the test",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "No reports.",
+   "steps": [
+    "Open Ask",
+    "Remove all reports",
+    "Ask \"vitamin d\""
+   ],
+   "expected": [
+    "Shows no result",
+    "Suggests 'Vitamin D (25-OH)'"
+   ]
+  },
+  "ASK-035": {
+   "title": "\"What does my report say\" gives an overview",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"what does my report say\""
+   ],
+   "expected": [
+    "Shows the overview answer (a summary of your latest results)"
+   ]
+  },
+  "ASK-036": {
+   "title": "\"Which tests should I do\" lists tests not done",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"which tests should i do\""
+   ],
+   "expected": [
+    "Lists tests not yet in your reports, including 'Lipid profile'",
+    "Does not list HbA1c (already done)"
+   ]
+  },
+  "ASK-037": {
+   "title": "A test the app doesn't track is answered honestly",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"folate\""
+   ],
+   "expected": [
+    "Says this test isn't one the app tracks (no made-up answer)"
+   ]
+  },
+  "ASK-038": {
+   "title": "Asking about Free T4 shows the thyroid answer",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"free t4\""
+   ],
+   "expected": [
+    "Suggests the thyroid test (TSH)"
+   ]
+  },
+  "ASK-039": {
+   "title": "A medicine question gets 'ask your doctor'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"which vitamin d tablet should i take\""
+   ],
+   "expected": [
+    "Shows the note to ask your doctor",
+    "No medicine or dose is suggested"
+   ]
+  },
+  "ASK-040": {
+   "title": "A question it can't understand gets suggestions",
+   "priority": "Low",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"hello there\""
+   ],
+   "expected": [
+    "Shows the 'try asking like this' message"
+   ]
+  },
+  "ASK-041": {
+   "title": "Hindi \"do I have…\" shows the can't-diagnose note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"क्या मुझे थायरॉइड की समस्या है?\""
+   ],
+   "expected": [
+    "The answer carries the can't-diagnose note"
+   ]
+  },
+  "ASK-042": {
+   "title": "Hinglish \"kami hai kya\" shows the can't-diagnose note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"vitamin ki kami hai kya\""
+   ],
+   "expected": [
+    "The answer carries the can't-diagnose note"
+   ]
+  },
+  "ASK-043": {
+   "title": "A Hindi medicine question gets 'ask your doctor'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"विटामिन डी की कौन सी गोली लूँ\""
+   ],
+   "expected": [
+    "Shows the note to ask your doctor",
+    "No medicine or dose is suggested"
+   ]
+  },
+  "ASK-044": {
+   "title": "Hindi \"what does my report say\" gives an overview",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"मेरी रिपोर्ट क्या कहती है?\""
+   ],
+   "expected": [
+    "Shows the overview answer"
+   ]
+  },
+  "ASK-045": {
+   "title": "Hindi \"which tests\" lists tests not done",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two sample reports: Aug 2026 (vitamin D 11, HbA1c 6.2, haemoglobin 14.1) and Nov 2026 (vitamin D 24, B12 300, HbA1c 5.9, haemoglobin 14.4, HDL 35).",
+   "steps": [
+    "Open Ask",
+    "Ask \"कौन से टेस्ट नहीं हुए?\""
+   ],
+   "expected": [
+    "Shows the list of tests not done"
+   ]
+  },
+  "ASK-046": {
+   "title": "Everyday words are not 'corrected' into test names",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None.",
+   "steps": [
+    "Spell-correct the words level, range, what, have, tired"
+   ],
+   "expected": [
+    "Each word stays as typed"
+   ]
+  },
+  "STP-001": {
+   "title": "Normal walking (2 steps a second) is counted",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise.",
+   "steps": [
+    "Start a walk",
+    "Move like normal walking"
+   ],
+   "expected": [
+    "About 20 steps (within 2)"
+   ]
+  },
+  "STP-002": {
+   "title": "Brisk walking (2.4 steps a second) is counted",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise.",
+   "steps": [
+    "Start a walk",
+    "Move like brisk walking"
+   ],
+   "expected": [
+    "About 24 steps (within 2)"
+   ]
+  },
+  "STP-003": {
+   "title": "Slow walking (1.5 steps a second) is counted",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise.",
+   "steps": [
+    "Start a walk",
+    "Move like slow walking"
+   ],
+   "expected": [
+    "About 15 steps (within 2)"
+   ]
+  },
+  "STP-004": {
+   "title": "Sitting still counts no steps",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise.",
+   "steps": [
+    "Start a walk",
+    "Keep the phone still"
+   ],
+   "expected": [
+    "0 steps (within 2)"
+   ]
+  },
+  "STP-005": {
+   "title": "A single bump is not counted as walking",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Simulated phone movement for 10 seconds at 60 readings a second, with random noise.",
+   "steps": [
+    "Start a walk",
+    "One short bump after 3 seconds"
+   ],
+   "expected": [
+    "0 steps (within 2)"
+   ]
+  },
+  "SAF-001": {
+   "title": "No report, day 1: focus habits are walk, water and sleep",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "New programme, day 1, no report, no profile.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The focus habits are walk, water and sleep"
+   ]
+  },
+  "SAF-002": {
+   "title": "Today's ring counts only focus habits",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Today",
+    "Look at the habits ring"
+   ],
+   "expected": [
+    "The ring reads 0/3"
+   ]
+  },
+  "SAF-003": {
+   "title": "Other habits are listed as optional",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Today",
+    "Look under 'Also good to do'"
+   ],
+   "expected": [
+    "At least 2 other habits are listed there"
+   ]
+  },
+  "SAF-004": {
+   "title": "2 of 3 focus habits make 67%",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Tick walk and water"
+   ],
+   "expected": [
+    "The day scores 67% (optional habits don't count)"
+   ]
+  },
+  "SAF-005": {
+   "title": "All 3 focus habits make 100%",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Tick walk, water and sleep"
+   ],
+   "expected": [
+    "The day scores 100%"
+   ]
+  },
+  "SAF-006": {
+   "title": "Days before focus scoring keep the old rule",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Focus scoring starts in 5 days (so today is before it).",
+   "steps": [
+    "Tick walk, water and sleep"
+   ],
+   "expected": [
+    "The day is scored on all habits, as before 3.3"
+   ]
+  },
+  "SAF-007": {
+   "title": "With report problems: 3 to 5 focus habits, report-linked first",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 31. Report: vitamin D 12, HbA1c 6.1, HDL 35, triglycerides 190.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "3 to 5 focus habits",
+    "Walk is one of them"
+   ]
+  },
+  "SAF-008": {
+   "title": "Pregnant or breastfeeding: only water, walk and sleep",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Profile: woman, pregnant or breastfeeding. Report: vitamin D 12. Day 31.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "Only water, walk and sleep are listed"
+   ]
+  },
+  "SAF-009": {
+   "title": "Pregnant or breastfeeding: note on Today, Results and Plan",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Today, Results and Plan"
+   ],
+   "expected": [
+    "Each shows the pregnancy note"
+   ]
+  },
+  "SAF-010": {
+   "title": "The pregnancy answer is ignored unless the profile is female",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Profile: man, pregnancy answer 'yes' (left over).",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The full plan shows (more than 3 habits)"
+   ]
+  },
+  "SAF-011": {
+   "title": "Diabetes medicines: note to talk to your doctor, with low-sugar signs",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Profile: takes medicines for diabetes.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "A note says to talk to your doctor",
+    "It lists low-sugar signs such as shaking"
+   ]
+  },
+  "SAF-012": {
+   "title": "\"I've talked to my doctor\" hides the diabetes note",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Tap 'I've talked to my doctor'"
+   ],
+   "expected": [
+    "The note disappears",
+    "The choice is saved"
+   ]
+  },
+  "SAF-013": {
+   "title": "HbA1c 7.1 without medicines: 'see your doctor' note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report: HbA1c 7.1. No diabetes medicines.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "A note says the result is in the diabetes range and to see your doctor"
+   ]
+  },
+  "SAF-014": {
+   "title": "HbA1c 6.0 (prediabetes): no diabetes-range note",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Report: HbA1c 6.0.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No diabetes-range note"
+   ]
+  },
+  "SAF-015": {
+   "title": "Age 16: 'made for adults' note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Profile: age 16.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "A note says the app is made for adults"
+   ]
+  },
+  "SAF-016": {
+   "title": "Low eGFR: protein habit becomes 'as your doctor advises'",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report: eGFR 52 (healthy 90+). Day 13.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The protein habit reads 'Protein as your doctor advises'"
+   ]
+  },
+  "SAF-017": {
+   "title": "Low eGFR: Plan shows the same protein habit",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "Plan also shows 'Protein as your doctor advises'"
+   ]
+  },
+  "SAF-018": {
+   "title": "Normal eGFR: protein habit unchanged",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Report: eGFR 104. Day 13.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The protein habit reads 'Protein at breakfast'"
+   ]
+  },
+  "SAF-019": {
+   "title": "A weak week 1 offers 'Repeat last week'",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 9 (second day of week 2). Nothing ticked in week 1.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The 'Repeat last week' offer shows"
+   ]
+  },
+  "SAF-020": {
+   "title": "After a repeat, today is plan day 2 again",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Tap 'Repeat last week'"
+   ],
+   "expected": [
+    "Today becomes plan day 2"
+   ]
+  },
+  "SAF-021": {
+   "title": "After a repeat, past days keep their numbers",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "As above, after repeating.",
+   "steps": [
+    "Look at days 1, 4 and 7"
+   ],
+   "expected": [
+    "They are still days 1, 4 and 7"
+   ]
+  },
+  "SAF-022": {
+   "title": "After a repeat, the programme is one week longer",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above, after repeating.",
+   "steps": [
+    "Look at Progress"
+   ],
+   "expected": [
+    "91 days instead of 84"
+   ]
+  },
+  "SAF-023": {
+   "title": "After a repeat, the offer goes away",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above, after repeating.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No repeat offer"
+   ]
+  },
+  "SAF-024": {
+   "title": "A good week gets no repeat offer",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Day 9. Every habit ticked in week 1.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No repeat offer"
+   ]
+  },
+  "SAF-025": {
+   "title": "No repeat offer after the first 3 days of a week",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Day 13. Nothing ticked in week 1.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No repeat offer"
+   ]
+  },
+  "SAF-026": {
+   "title": "Weight and waist are saved and update the profile",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Fresh programme.",
+   "steps": [
+    "Open the weight form",
+    "Enter 82.4 kg and waist 94 cm",
+    "Save"
+   ],
+   "expected": [
+    "Saved for today",
+    "Profile weight becomes 82.4",
+    "The form closes"
+   ]
+  },
+  "SAF-027": {
+   "title": "Trends shows weight and waist with change and target",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Weight 84 kg two weeks ago, 82.4 today. Profile: man.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "Shows 'Weight 82.4 kg (-1.6 kg since …)'",
+    "Shows 'Target under 90 cm' for waist"
+   ]
+  },
+  "SAF-028": {
+   "title": "An impossible weight is rejected",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Today's weight is 82.4.",
+   "steps": [
+    "Open the weight form",
+    "Enter 500 kg",
+    "Save"
+   ],
+   "expected": [
+    "Not saved (stays 82.4)",
+    "The form stays open"
+   ]
+  },
+  "SAF-029": {
+   "title": "Ticking the weekly weigh-in asks for the numbers",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 51, on a Sunday.",
+   "steps": [
+    "Tick 'Weekly weigh-in'"
+   ],
+   "expected": [
+    "The weight form opens"
+   ]
+  },
+  "SAF-030": {
+   "title": "Calendar file: one event with a reminder per habit",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 51.",
+   "steps": [
+    "Settings → Reminders → make the calendar file"
+   ],
+   "expected": [
+    "One event per habit, each with a reminder (at least 8)"
+   ]
+  },
+  "SAF-031": {
+   "title": "Calendar file: weekday habits repeat weekly and end with the phase",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Read the calendar file"
+   ],
+   "expected": [
+    "Weekday habits repeat weekly on their days",
+    "Every event ends when the phase ends",
+    "Lines follow the calendar file format"
+   ]
+  },
+  "SAF-032": {
+   "title": "Every habit has a source",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report: vitamin D 12, HDL 35, haemoglobin 11. Day 31.",
+   "steps": [
+    "Check every habit the app can show"
+   ],
+   "expected": [
+    "Each has at least one source (supplements follow your prescription instead)"
+   ]
+  },
+  "SAF-033": {
+   "title": "Every test has a source page, all links secure",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Check all 22 tests and every source link"
+   ],
+   "expected": [
+    "Each test has a source",
+    "Every link starts with https"
+   ]
+  },
+  "SAF-034": {
+   "title": "Plan shows a source line under every habit",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "Every habit shows 'Source(s): …'"
+   ]
+  },
+  "SAF-035": {
+   "title": "The result panel shows its sources",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open the haemoglobin result"
+   ],
+   "expected": [
+    "Sources include MedlinePlus and WHO"
+   ]
+  },
+  "SAF-036": {
+   "title": "Settings lists all sources and the disclaimer",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Settings → Medical disclaimer and sources"
+   ],
+   "expected": [
+    "At least 25 sources",
+    "The disclaimer says the app doesn't replace your doctor"
+   ]
+  },
+  "SAF-037": {
+   "title": "Body map: 7 organ pins coloured by results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report: vitamin D 12, HDL 35, haemoglobin 11.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "Body map with 7 organ pins",
+    "'Illustration, not a scan of you'",
+    "The heart pin's colour matches the HDL result"
+   ]
+  },
+  "SAF-038": {
+   "title": "Guided tour ends with doctor questions and never advises medicines",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "As above.",
+   "steps": [
+    "Start the guided tour",
+    "Go to the end"
+   ],
+   "expected": [
+    "At least 2 stops",
+    "'Questions for your doctor'",
+    "Says only your doctor can advise on medicines",
+    "No question asks to take, start or stop a medicine or dose"
+   ]
+  },
+  "SAF-039": {
+   "title": "First open: the notice shows and Continue waits for the tick",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone that has never opened the app.",
+   "steps": [
+    "Open the app"
+   ],
+   "expected": [
+    "The notice is shown",
+    "Continue is disabled until the box is ticked"
+   ]
+  },
+  "SAF-040": {
+   "title": "After agreeing, the notice closes and is remembered",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Tick the box",
+    "Tap Continue"
+   ],
+   "expected": [
+    "The notice closes",
+    "The agreement is saved on the phone"
+   ]
+  },
+  "SAF-041": {
+   "title": "Next open: the notice isn't shown again",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "After agreeing.",
+   "steps": [
+    "Close and reopen the app"
+   ],
+   "expected": [
+    "No notice"
+   ]
+  },
+  "SAF-042": {
+   "title": "Settings can show the notice again",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "After agreeing.",
+   "steps": [
+    "Settings → read the notice again"
+   ],
+   "expected": [
+    "The notice shows"
+   ]
+  },
+  "SAF-043": {
+   "title": "3D body loads with 7 labels, credit and note",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Phone with 3D support. Report: LDL 128 (high), haemoglobin 11.2 (low), TSH 2 (in range), no kidney test.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "3D body shows",
+    "7 labels",
+    "'Anatomy: BodyParts3D (CC BY-SA)'",
+    "'Illustration, not a scan of you'",
+    "The 2D drawing is hidden"
+   ]
+  },
+  "SAF-044": {
+   "title": "3D body: label colours follow results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Phone with 3D support. Report: LDL 128 (high), haemoglobin 11.2 (low), TSH 2 (in range), no kidney test.",
+   "steps": [
+    "Look at the labels"
+   ],
+   "expected": [
+    "Heart red (high)",
+    "Blood blue (low)",
+    "Thyroid green (in range)",
+    "Kidneys grey (not tested)"
+   ]
+  },
+  "SAF-045": {
+   "title": "3D body: tapping a label shows that system's results",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Phone with 3D support. Report: LDL 128 (high), haemoglobin 11.2 (low), TSH 2 (in range), no kidney test.",
+   "steps": [
+    "Tap the 'Blood, iron and B12' label"
+   ],
+   "expected": [
+    "Its results open",
+    "The label is selected",
+    "'Isolate organ' is offered"
+   ]
+  },
+  "SAF-046": {
+   "title": "3D body moves into the tour and back",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Phone with 3D support. Report: LDL 128 (high), haemoglobin 11.2 (low), TSH 2 (in range), no kidney test.",
+   "steps": [
+    "Start the guided tour",
+    "Close it"
+   ],
+   "expected": [
+    "The tour shows the 3D body",
+    "After closing, the card shows it again"
+   ]
+  },
+  "SAF-047": {
+   "title": "Without 3D support, the 2D drawing is shown",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Phone without 3D support (WebGL turned off). Same report.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "No 3D",
+    "The drawing shows with 7 pins"
+   ]
+  },
+  "DOC-001": {
+   "title": "+ opens the Doctor visit screen",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 31 of the programme. No report. No doctor data yet.",
+   "steps": [
+    "Tap +",
+    "Tap 'Doctor visit'"
+   ],
+   "expected": [
+    "The Doctor visit screen opens"
+   ]
+  },
+  "DOC-002": {
+   "title": "A 1-0-1 medicine after food shows after breakfast and after dinner",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 31 of the programme. No report. No doctor data yet.",
+   "steps": [
+    "Add a medicine 'Sample tablet 500 mg'",
+    "How often: twice a day (1-0-1)",
+    "Food: after food",
+    "Days: 5",
+    "Save"
+   ],
+   "expected": [
+    "Today shows it at 8:30 'After breakfast' and 20:45 'After dinner'"
+   ]
+  },
+  "DOC-003": {
+   "title": "Medicines are always focus habits",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-002.",
+   "steps": [
+    "Look at today's focus habits"
+   ],
+   "expected": [
+    "Both doses are focus habits"
+   ]
+  },
+  "DOC-004": {
+   "title": "A prescribed medicine replaces 'Supplements as prescribed'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-002.",
+   "steps": [
+    "Look at today's habits"
+   ],
+   "expected": [
+    "'Supplements as prescribed' is not shown"
+   ]
+  },
+  "DOC-005": {
+   "title": "The medicine is listed with how often and its end date",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-002.",
+   "steps": [
+    "Look at Doctor visit → Medicines"
+   ],
+   "expected": [
+    "Shows 'Sample tablet 500 mg', 'Twice a day' and 'Until …'"
+   ]
+  },
+  "DOC-006": {
+   "title": "A 5-day course ends after day 5",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "As DOC-002 (5 days from today).",
+   "steps": [
+    "Look at the habits 5 days from now"
+   ],
+   "expected": [
+    "No medicine"
+   ]
+  },
+  "DOC-007": {
+   "title": "Past days keep their plan (no medicine yesterday)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "As DOC-002 (added today).",
+   "steps": [
+    "Look at yesterday's habits"
+   ],
+   "expected": [
+    "No medicine"
+   ]
+  },
+  "DOC-008": {
+   "title": "A weekly medicine shows only on its day",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Medicines from long ago: 'Weekly sample' once a week on Sunday, 'When needed sample' SOS.",
+   "steps": [
+    "Look at the next 7 days"
+   ],
+   "expected": [
+    "Only Sunday has the weekly medicine"
+   ]
+  },
+  "DOC-009": {
+   "title": "An SOS medicine is not a daily habit",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Medicines from long ago: 'Weekly sample' once a week on Sunday, 'When needed sample' SOS.",
+   "steps": [
+    "Look at today's habits"
+   ],
+   "expected": [
+    "The SOS medicine is not listed"
+   ]
+  },
+  "DOC-010": {
+   "title": "A 10-day course shows only in the phases it runs in",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 4. 'Course sample' 1-0-1 after food for 10 days from 2 days ago. 'Weekly sample' every Wednesday, ongoing.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "The course is in phases 1 and 2, not 3 and 4"
+   ]
+  },
+  "DOC-011": {
+   "title": "An ongoing medicine shows in every phase",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 4. 'Course sample' 1-0-1 after food for 10 days from 2 days ago. 'Weekly sample' every Wednesday, ongoing.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "The weekly medicine is in all 4 phases"
+   ]
+  },
+  "DOC-012": {
+   "title": "Plan hides 'Supplements as prescribed' while medicines run",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 4. 'Course sample' 1-0-1 after food for 10 days from 2 days ago. 'Weekly sample' every Wednesday, ongoing.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "'Supplements as prescribed' is not shown"
+   ]
+  },
+  "DOC-013": {
+   "title": "Plan shows meal times, weekday and end date",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 4. 'Course sample' 1-0-1 after food for 10 days from 2 days ago. 'Weekly sample' every Wednesday, ongoing.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "'After breakfast, After dinner'",
+    "'Until …'",
+    "'Every Wednesday'"
+   ]
+  },
+  "DOC-014": {
+   "title": "Calendar file: course doses until the last day",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 4. 'Course sample' 1-0-1 after food for 10 days from 2 days ago. 'Weekly sample' every Wednesday, ongoing.",
+   "steps": [
+    "Make the calendar file"
+   ],
+   "expected": [
+    "2 events for the course (morning and night)",
+    "They end on its last day"
+   ]
+  },
+  "DOC-015": {
+   "title": "Calendar file: weekly medicine on its weekday",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 4. 'Course sample' 1-0-1 after food for 10 days from 2 days ago. 'Weekly sample' every Wednesday, ongoing.",
+   "steps": [
+    "Make the calendar file"
+   ],
+   "expected": [
+    "The weekly medicine repeats every Wednesday"
+   ]
+  },
+  "DOC-016": {
+   "title": "Walk advice sets the walk minutes",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 26. No doctor data yet.",
+   "steps": [
+    "Add advice: walk 45 minutes a day",
+    "Save"
+   ],
+   "expected": [
+    "Today's walk reads '45-min walk, as your doctor advised'"
+   ]
+  },
+  "DOC-017": {
+   "title": "Plan shows the doctor card and the changed walk",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-016.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "'Your doctor's advice comes first' card",
+    "'45-min walk' in the phases"
+   ]
+  },
+  "DOC-018": {
+   "title": "'No exercise for now' removes walk and strength",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-016.",
+   "steps": [
+    "Add advice: no exercise for now",
+    "Save"
+   ],
+   "expected": [
+    "Today has no walk and no strength habit"
+   ]
+  },
+  "DOC-019": {
+   "title": "'No exercise for now' starts today, not on past days",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "As DOC-018.",
+   "steps": [
+    "Look at yesterday"
+   ],
+   "expected": [
+    "Yesterday still has the walk"
+   ]
+  },
+  "DOC-020": {
+   "title": "Salt, protein and your own advice show as habits",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-018.",
+   "steps": [
+    "Add less salt",
+    "Add protein as advised",
+    "Add own advice 'Sample advice text' at 18:30"
+   ],
+   "expected": [
+    "Today shows all three"
+   ]
+  },
+  "DOC-021": {
+   "title": "Removing advice ends it",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-020.",
+   "steps": [
+    "Remove 'No exercise for now' (confirm)"
+   ],
+   "expected": [
+    "The walk is back"
+   ]
+  },
+  "DOC-022": {
+   "title": "Trends names a doctor habit",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "As DOC-020.",
+   "steps": [
+    "Look up the Trends name for the salt habit"
+   ],
+   "expected": [
+    "'Less salt'"
+   ]
+  },
+  "DOC-023": {
+   "title": "'No exercise' for 3 days ends on its own",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Day 26. No doctor data yet.",
+   "steps": [
+    "Add 'No exercise for now' for 3 days",
+    "Save"
+   ],
+   "expected": [
+    "No walk today and on day 3",
+    "The walk is back on day 4"
+   ]
+  },
+  "DOC-024": {
+   "title": "Timed advice shows its end date",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-023.",
+   "steps": [
+    "Look at Doctor visit → advice"
+   ],
+   "expected": [
+    "'No exercise for now' with 'Until …'"
+   ]
+  },
+  "DOC-025": {
+   "title": "Own advice only on the chosen days",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 26. No doctor data yet.",
+   "steps": [
+    "Add own advice 'Sample yoga' at 7:00 on Mon, Wed, Fri",
+    "Save"
+   ],
+   "expected": [
+    "It shows on Mon, Wed and Fri only"
+   ]
+  },
+  "DOC-026": {
+   "title": "Food advice replaces the app's own habit",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 26. No doctor data yet.",
+   "steps": [
+    "Add less oil, no alcohol, more vegetables"
+   ],
+   "expected": [
+    "The doctor's versions replace the app's 'no fried', 'no alcohol' and 'plate' habits"
+   ]
+  },
+  "DOC-027": {
+   "title": "Foods to avoid and to eat show as habits",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 26. No doctor data yet.",
+   "steps": [
+    "Add avoid 'Sample food one, sample food two'",
+    "Add eat 'Sample curd'"
+   ],
+   "expected": [
+    "'Avoid: Sample food one, sample food two' and 'Eat: Sample curd' on Today"
+   ]
+  },
+  "DOC-028": {
+   "title": "Results shows 'Your doctor says' with food advice",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-027, plus a report with HDL 30.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "'Your doctor says' card listing the food advice"
+   ]
+  },
+  "DOC-029": {
+   "title": "Plan shows 'No exercise for now' with its end date",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-023.",
+   "steps": [
+    "Open Plan, current phase"
+   ],
+   "expected": [
+    "'No exercise for now (Until …)'"
+   ]
+  },
+  "DOC-030": {
+   "title": "Calendar file: own advice on its days, food advice included",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-025 and DOC-026.",
+   "steps": [
+    "Make the calendar file"
+   ],
+   "expected": [
+    "'Sample yoga' every Mon, Wed, Fri",
+    "'Less oil and fried food' included"
+   ]
+  },
+  "DOC-031": {
+   "title": "Today shows a test due within a week",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Day 31 of the programme. No report. No doctor data yet.",
+   "steps": [
+    "Add test: vitamin D, due in 5 days"
+   ],
+   "expected": [
+    "Today shows 'Tests your doctor asked for: Vitamin D'"
+   ]
+  },
+  "DOC-032": {
+   "title": "Uploading a report with the test ticks it off",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-031.",
+   "steps": [
+    "Save a report with vitamin D 40 today"
+   ],
+   "expected": [
+    "The test leaves Today",
+    "Results → Tests shows 'Done on …'"
+   ]
+  },
+  "DOC-033": {
+   "title": "Plan lists each test in the phase it's due",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Day 4. Tests: HbA1c due in 60 days, 'Sample scan' due in 4 days.",
+   "steps": [
+    "Open Plan"
+   ],
+   "expected": [
+    "'Sample scan test' in phase 2",
+    "'HbA1c test' in phase 4"
+   ]
+  },
+  "DOC-034": {
+   "title": "Calendar file: tests on their due date with alarms",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-033, plus walk advice 45 minutes.",
+   "steps": [
+    "Make the calendar file"
+   ],
+   "expected": [
+    "All-day HbA1c test event",
+    "Alarm 3 days before",
+    "Walk reminder says 45-min walk"
+   ]
+  },
+  "DOC-035": {
+   "title": "After an upload the app asks if a doctor asked for the tests",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A report was just uploaded.",
+   "steps": [
+    "Look at Results"
+   ],
+   "expected": [
+    "'Did a doctor ask for these tests?'"
+   ]
+  },
+  "DOC-036": {
+   "title": "'Yes' opens the visit form with the report ticked; asked once",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-035.",
+   "steps": [
+    "Tap 'Yes, add it'"
+   ],
+   "expected": [
+    "The visit form opens with this report ticked",
+    "The question isn't asked again"
+   ]
+  },
+  "DOC-037": {
+   "title": "A new visit ticks the reports since the visit before it",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Reports from 60 and 5 days ago. A visit 50 days ago that looked at the older report.",
+   "steps": [
+    "Add a visit dated 2 days ago"
+   ],
+   "expected": [
+    "Only the 5-day-old report is ticked"
+   ]
+  },
+  "DOC-038": {
+   "title": "A new medicine is linked to the latest visit",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-037, visit saved with doctor 'Sample doctor'.",
+   "steps": [
+    "Add a medicine"
+   ],
+   "expected": [
+    "'From which visit' shows the Sample doctor visit"
+   ]
+  },
+  "DOC-039": {
+   "title": "Visit card lists reports, medicines and tests",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-038, with 'Sample tablet' and a vitamin D test added.",
+   "steps": [
+    "Look at Your visits"
+   ],
+   "expected": [
+    "Reports looked at, 'Sample tablet', 'Vitamin D'"
+   ]
+  },
+  "DOC-040": {
+   "title": "The earlier visit keeps its own report",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-039.",
+   "steps": [
+    "Look at the older visit"
+   ],
+   "expected": [
+    "Its own report, and not the new medicine"
+   ]
+  },
+  "DOC-041": {
+   "title": "A visit shows the test done in a follow-up report",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-039, then a report with vitamin D 35 saved today.",
+   "steps": [
+    "Look at the visit"
+   ],
+   "expected": [
+    "'Done in the report of …'"
+   ]
+  },
+  "DOC-042": {
+   "title": "Reports link back to visits",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-041.",
+   "steps": [
+    "Check both reports"
+   ],
+   "expected": [
+    "The 5-day-old report: 'Seen at the visit on …'",
+    "Today's report: 'Follow-up to the visit on …: Vitamin D'"
+   ]
+  },
+  "DOC-043": {
+   "title": "The report summary shows which visit it follows up",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-041.",
+   "steps": [
+    "Open today's report summary"
+   ],
+   "expected": [
+    "'Follow-up to the visit on …'"
+   ]
+  },
+  "DOC-044": {
+   "title": "Results → Tests shows each report's visit",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-041.",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "'Seen at the visit on …' and 'Follow-up to the visit on …'"
+   ]
+  },
+  "DOC-045": {
+   "title": "A visit in 2 days shows on Today with reports to take",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As DOC-041.",
+   "steps": [
+    "Add a visit in 2 days"
+   ],
+   "expected": [
+    "Today: 'Doctor visit in 2 days' and 'Take these reports:'"
+   ]
+  },
+  "DOC-046": {
+   "title": "A next visit saved in 3.6 to 3.8 still shows",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Old-style next visit tomorrow with note 'Sample note'.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "'Doctor visit tomorrow'"
+   ]
+  },
+  "DOC-047": {
+   "title": "Editing an old next visit turns it into a visit record",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "As DOC-046.",
+   "steps": [
+    "Doctor visit → Edit",
+    "Add doctor 'Sample doctor'",
+    "Save"
+   ],
+   "expected": [
+    "One visit record with the doctor and the note kept"
+   ]
+  },
+  "DOC-048": {
+   "title": "Edit opens the medicine form filled in",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Medicine 'Sampletab 500 mg' 1-0-1 after food, from 10 days ago for 30 days, from visit A. Own advice 'Sample stretch' at 7:00 for 20 days. Vitamin D test due in 20 days. Today's morning dose ticked.",
+   "steps": [
+    "Tap Edit on Sampletab"
+   ],
+   "expected": [
+    "'Edit medicine' with name, strength, 1-0-1, 30 days and visit A"
+   ]
+  },
+  "DOC-049": {
+   "title": "A dose change ends the old version and starts the new one today",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Medicine 'Sampletab 500 mg' 1-0-1 after food, from 10 days ago for 30 days, from visit A. Own advice 'Sample stretch' at 7:00 for 20 days. Vitamin D test due in 20 days. Today's morning dose ticked.",
+   "steps": [
+    "Edit: change to 1-0-0",
+    "Save"
+   ],
+   "expected": [
+    "The old version ends today",
+    "The new one starts today with the same start date, course length and visit"
+   ]
+  },
+  "DOC-050": {
+   "title": "Past days keep 1-0-1, today follows 1-0-0",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "As DOC-049.",
+   "steps": [
+    "Look at yesterday and today"
+   ],
+   "expected": [
+    "Yesterday: morning and night",
+    "Today: morning only"
+   ]
+  },
+  "DOC-051": {
+   "title": "Today's tick moves to the edited medicine",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "As DOC-049.",
+   "steps": [
+    "Look at today's ticks"
+   ],
+   "expected": [
+    "The morning dose is still ticked"
+   ]
+  },
+  "DOC-052": {
+   "title": "Fixing the name or visit corrects it in place",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-049 (the new version was added today).",
+   "steps": [
+    "Edit: name 'Sampletab XR', visit B",
+    "Save"
+   ],
+   "expected": [
+    "Still one medicine, with the new name and visit"
+   ]
+  },
+  "DOC-053": {
+   "title": "Edit opens the advice form filled in",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Medicine 'Sampletab 500 mg' 1-0-1 after food, from 10 days ago for 30 days, from visit A. Own advice 'Sample stretch' at 7:00 for 20 days. Vitamin D test due in 20 days. Today's morning dose ticked.",
+   "steps": [
+    "Tap Edit on 'Sample stretch'"
+   ],
+   "expected": [
+    "Own advice with the text, 7:00 and 20 days"
+   ]
+  },
+  "DOC-054": {
+   "title": "Changing advice time keeps past days and the end date",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "As DOC-053.",
+   "steps": [
+    "Change the time to 18:30",
+    "Save"
+   ],
+   "expected": [
+    "Today at 18:30",
+    "Yesterday at 7:00",
+    "Still ends on day 20"
+   ]
+  },
+  "DOC-055": {
+   "title": "Changing a test's due date corrects it in place",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Medicine 'Sampletab 500 mg' 1-0-1 after food, from 10 days ago for 30 days, from visit A. Own advice 'Sample stretch' at 7:00 for 20 days. Vitamin D test due in 20 days. Today's morning dose ticked.",
+   "steps": [
+    "Edit the vitamin D test: due in 40 days",
+    "Save"
+   ],
+   "expected": [
+    "Same test, new due date"
+   ]
+  },
+  "DOC-056": {
+   "title": "Sync: medicines from both phones, newer edit wins",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Phone A: medicines 1 and 2 (2 stopped, newer). Phone B: 2 (older) and 3.",
+   "steps": [
+    "Merge the two phones' data"
+   ],
+   "expected": [
+    "3 medicines",
+    "Medicine 2 is stopped (newer edit)"
+   ]
+  },
+  "DOC-057": {
+   "title": "Sync: newer next visit wins; 'asked' from both",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Phone A: visit 1 Mar (newer), asked r1. Phone B: visit 1 Feb, asked r2.",
+   "steps": [
+    "Merge"
+   ],
+   "expected": [
+    "Visit 1 Mar",
+    "Both r1 and r2 asked"
+   ]
+  },
+  "DOC-058": {
+   "title": "Sync: visit records from both phones, newer edit wins",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Phone A: visit v1 (newer). Phone B: v1 (older), v2.",
+   "steps": [
+    "Merge"
+   ],
+   "expected": [
+    "2 visits",
+    "v1 has phone A's date"
+   ]
+  },
+  "DOC-060": {
+   "title": "An earlier visit keeps the medicine it prescribed, marked 'Changed on'",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Visit 1 (15 days ago) prescribed 'Sampletab 500 mg' 1-0-1 and advised less salt. Visit 2 (2 days ago, 'Second').",
+   "steps": [
+    "Edit Sampletab: 1-0-0, from visit 2",
+    "Save",
+    "Look at visit 1"
+   ],
+   "expected": [
+    "Visit 1 shows 'Sampletab 500 mg (Changed on …)'"
+   ]
+  },
+  "DOC-061": {
+   "title": "An earlier visit keeps advice that stopped, marked 'Stopped on'",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Visit 1 (15 days ago) prescribed 'Sampletab 500 mg' 1-0-1 and advised less salt. Visit 2 (2 days ago, 'Second').",
+   "steps": [
+    "Remove 'Less salt'",
+    "Look at visit 1"
+   ],
+   "expected": [
+    "'Less salt (Stopped on …)'"
+   ]
+  },
+  "DOC-062": {
+   "title": "Advice removed the day it was added isn't kept in history",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Visit 1 (15 days ago) prescribed 'Sampletab 500 mg' 1-0-1 and advised less salt. Visit 2 (2 days ago, 'Second'). 'More vegetables' added today by mistake.",
+   "steps": [
+    "Remove 'More vegetables'",
+    "Look at visit 1"
+   ],
+   "expected": [
+    "It isn't listed"
+   ]
+  },
+  "DOC-063": {
+   "title": "The later visit shows the new dose with no end mark",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As DOC-060.",
+   "steps": [
+    "Look at visit 2"
+   ],
+   "expected": [
+    "'Sampletab 500 mg' without 'Changed on'"
+   ]
+  },
+  "DOC-064": {
+   "title": "An item whose visit was removed edits as 'No visit recorded'",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "As DOC-060, then visit 2 removed.",
+   "steps": [
+    "Tap Edit on Sampletab"
+   ],
+   "expected": [
+    "'From which visit' shows 'No visit recorded', not another visit"
+   ]
+  },
+  "DOC-065": {
+   "title": "Trends names a medicine's earlier version with its last day",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "As DOC-060.",
+   "steps": [
+    "Look up the Trends names"
+   ],
+   "expected": [
+    "Old: 'Sampletab 500 mg (Until …)'",
+    "New: 'Sampletab 500 mg'"
+   ]
+  },
+  "DOC-066": {
+   "title": "Calendar file handles commas, semicolons and backslashes in your text",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Own advice 'Stretch, rest; back\\slash'.",
+   "steps": [
+    "Make the calendar file"
+   ],
+   "expected": [
+    "Those characters are escaped, so the calendar reads the text correctly"
+   ]
+  },
+  "DOC-067": {
+   "title": "Sync keeps doctor data from a newer app version",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Phone A has a doctor field this version doesn't know.",
+   "steps": [
+    "Merge"
+   ],
+   "expected": [
+    "The field is kept"
+   ]
+  },
+  "HIN-001": {
+   "title": "Every English phrase has one Hindi meaning",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The Hindi dictionary.",
+   "steps": [
+    "Check every entry"
+   ],
+   "expected": [
+    "No English phrase has two different Hindi translations"
+   ]
+  },
+  "HIN-002": {
+   "title": "No English left on any screen in Hindi",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Sample data for every feature (reports, doctor visit, weight, walks). Language: Hindi.",
+   "steps": [
+    "Open about 40 screens, panels, forms and messages"
+   ],
+   "expected": [
+    "No English text left, except names you typed and medical short forms (IU, OD, BD, TDS, HS, SOS, HbA1c …)"
+   ]
+  },
+  "HIN-003": {
+   "title": "Switching back to English restores everything",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Switch the language to English"
+   ],
+   "expected": [
+    "No Hindi left on any screen"
+   ]
+  },
+  "PLN-009": {
+   "title": "No page errors during the Plan and Today checks",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All the screens used by this group of tests.",
+   "steps": [
+    "Run the whole group"
+   ],
+   "expected": [
+    "The app reports no errors"
+   ]
+  },
+  "SAF-048": {
+   "title": "No page errors during the safety and body map checks",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All the screens used by this group of tests.",
+   "steps": [
+    "Run the whole group"
+   ],
+   "expected": [
+    "The app reports no errors"
+   ]
+  },
+  "DOC-059": {
+   "title": "No page errors during the Doctor visit checks",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All the screens used by this group of tests.",
+   "steps": [
+    "Run the whole group"
+   ],
+   "expected": [
+    "The app reports no errors"
+   ]
+  },
+  "HIN-004": {
+   "title": "No page errors during the Hindi checks",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All the screens used by this group of tests.",
+   "steps": [
+    "Run the whole group"
+   ],
+   "expected": [
+    "The app reports no errors"
+   ]
+  }
+ },
+ "manual": {
+  "MAN-01": {
+   "title": "Sign in with Google on a real phone",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "Your Android phone, internet on.",
+   "steps": [
+    "Open the app",
+    "Settings → Sign in with Google",
+    "Choose your account"
+   ],
+   "expected": [
+    "Signed in; the sync chip shows your name",
+    "Your data stays as it was"
+   ],
+   "runs": []
+  },
+  "MAN-02": {
+   "title": "A tick on one phone shows on the other",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "Two phones signed in to the same account.",
+   "steps": [
+    "Tick a habit on phone A",
+    "Open the app on phone B"
+   ],
+   "expected": [
+    "Phone B shows the tick within a few seconds"
+   ],
+   "runs": []
+  },
+  "MAN-03": {
+   "title": "An un-tick or removed item on one phone stays removed on the other",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "As MAN-02.",
+   "steps": [
+    "Un-tick a habit and remove a medicine on phone A",
+    "Open phone B"
+   ],
+   "expected": [
+    "Phone B shows the habit un-ticked and the medicine removed",
+    "They don't come back later"
+   ],
+   "runs": []
+  },
+  "MAN-04": {
+   "title": "An update arrives on next open",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "The app installed; a new version released.",
+   "steps": [
+    "Close the app fully",
+    "Open it again"
+   ],
+   "expected": [
+    "It reloads once",
+    "Settings shows the new version"
+   ],
+   "runs": []
+  },
+  "MAN-05": {
+   "title": "The app works offline",
+   "priority": "Medium",
+   "type": "Manual",
+   "pre": "Airplane mode on.",
+   "steps": [
+    "Open the app",
+    "Tick a habit",
+    "Turn airplane mode off"
+   ],
+   "expected": [
+    "The app opens and the tick is saved",
+    "The tick syncs when back online"
+   ],
+   "runs": []
+  },
+  "MAN-06": {
+   "title": "The calendar file opens in Samsung Calendar",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "Samsung phone.",
+   "steps": [
+    "Settings → Reminders → Add to calendar",
+    "Open in Samsung Calendar"
+   ],
+   "expected": [
+    "Events show with reminders at the right times",
+    "Weekday habits only on their days"
+   ],
+   "runs": []
+  },
+  "MAN-07": {
+   "title": "The 3D body works smoothly on your phone",
+   "priority": "Medium",
+   "type": "Manual",
+   "pre": "Your phone, a report saved.",
+   "steps": [
+    "Open Results → Overview",
+    "Turn the body",
+    "Tap a label",
+    "Start the tour"
+   ],
+   "expected": [
+    "Smooth movement",
+    "Labels open the right results",
+    "The phone doesn't get hot or slow"
+   ],
+   "runs": []
+  },
+  "MAN-08": {
+   "title": "Read aloud in English and Hindi",
+   "priority": "Low",
+   "type": "Manual",
+   "pre": "Your phone's speech turned on.",
+   "steps": [
+    "In the guided tour tap Read aloud",
+    "Switch to Hindi and repeat"
+   ],
+   "expected": [
+    "It reads the text in the app's language"
+   ],
+   "runs": []
+  },
+  "MAN-09": {
+   "title": "Step counting on a real walk",
+   "priority": "Medium",
+   "type": "Manual",
+   "pre": "Your phone in your hand or pocket.",
+   "steps": [
+    "Start a walk",
+    "Walk 100 steps, counting",
+    "Stop"
+   ],
+   "expected": [
+    "The count is within about 10% of 100"
+   ],
+   "runs": []
+  },
+  "MAN-10": {
+   "title": "Install to the home screen",
+   "priority": "Medium",
+   "type": "Manual",
+   "pre": "Chrome on Android.",
+   "steps": [
+    "Open the site",
+    "Add to Home screen",
+    "Open from the icon"
+   ],
+   "expected": [
+    "Opens full screen with the app icon"
+   ],
+   "runs": []
+  },
+  "MAN-11": {
+   "title": "Share doctor questions",
+   "priority": "Low",
+   "type": "Manual",
+   "pre": "A report saved.",
+   "steps": [
+    "Guided tour → Questions for your doctor → Share",
+    "Choose WhatsApp"
+   ],
+   "expected": [
+    "The questions arrive as readable text"
+   ],
+   "runs": []
+  },
+  "MAN-12": {
+   "title": "Calendar reminders follow an edited dose",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "A medicine 1-0-1 in your calendar.",
+   "steps": [
+    "Edit it to 1-0-0",
+    "Make the calendar file again",
+    "Import"
+   ],
+   "expected": [
+    "Only the morning reminder remains from today",
+    "Remove the old events if your calendar keeps them"
+   ],
+   "runs": []
+  },
+  "MAN-13": {
+   "title": "Hindi read by a native speaker",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "A native Hindi speaker.",
+   "steps": [
+    "Read every screen in Hindi, especially health text"
+   ],
+   "expected": [
+    "The Hindi is natural and correct",
+    "Fixes noted"
+   ],
+   "runs": []
+  }
+ }
+}

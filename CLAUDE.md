@@ -37,13 +37,13 @@ node tests/safety-check.js                        # safety notes, focus habits, 
 node tests/doctor-check.js                        # Doctor visit: medicines, advice, tests asked for, visit, sync merge
 node tests/i18n-check.js                          # Hindi (also: one Hindi meaning per English phrase): no English left on any screen (incl. panels, summary, upload, Ask, Trends); switching back is clean
 ```
-All use made-up data and must print only PASS. A new check goes through the suite's `check()` (which calls `tests/log.js`) so it appears in the register; write its label as a plain sentence the owner can read. Also take light and dark screenshots of anything you changed.
+All use made-up data and must print only PASS. A new check goes through the suite's `check()` (which calls `tests/log.js`) so it appears in the register; write its label as a plain sentence the owner can read. Then add its details to `tests/details.json`: put its ID in a main scenario's `cases` (or add a scenario with a one-line `why`), and under `cases` give a title, priority (High/Medium/Low), type (Positive/Negative/Edge case), preconditions, steps and expected result, with the real values compared; add anything still untested to the scenario's `gaps`. `run-all` lists cases without details, and `--release` stops on them. Also take light and dark screenshots of anything you changed.
 
 ## Releasing (do all of these every time)
 
 1. Bump `APP_VERSION` in `index.html` (Plan → Settings shows it).
 2. Bump `CACHE` in `sw.js` (`reset-vNN`), and add any new file to its `FILES` list.
-3. Run `node tests/run-all.js --release` (after the version bump): records the run in the test register (`tests/cases.json`, `tests.html`, `tests/register.xlsx`; new cases get this version, missing ones are marked removed). Commit those three files.
+3. Run `node tests/run-all.js --release` (after the version bump): records the run in the test register (`tests/cases.json`, `tests.html`, `tests/register.xlsx`; new cases get this version, missing ones are marked removed). Commit those three files (and `tests/details.json` if changed).
 4. Add the version to `RELEASES.md` (newest first, plain language, a few lines). Keep screenshots out of the repo.
 5. Commit and push to `main`. Commit trailer:
    ```
@@ -76,7 +76,7 @@ The GitHub API through this environment can't create repos or change Pages setti
 | `pdftext.js` | Reads PDF text on the device with pdf.js and keeps only pages with results (cuts AI tokens). |
 | `firebase.js` | Bundled Firebase SDK (app, auth, firestore) built with esbuild from `firebase@11`. Rebuild only if needed. |
 | `vendor/` | pdf.js 4.10.38 (`pdf.min.mjs`, `pdf.worker.min.mjs`); `fonts/` Inter and Space Grotesk (Latin) and Noto Sans Devanagari (Hindi), variable, OFL, self-hosted so the app works offline and makes no Google font requests. `three/`: Three.js 0.170.0 (MIT) with OrbitControls, GLTFLoader, BufferGeometryUtils, meshopt decoder (imports rewritten to relative paths). `anatomy/body.glb`: BodyParts3D (CC BY-SA 2.1 JP, credit required, see `LICENSE.txt`), about 450 KB, rebuilt with `tools/build-anatomy.py`. |
-| `tests.html`, `tests/register.xlsx`, `tests/cases.json` | Test register: every test case with an ID, area, version added / removed and last status. Page at `/reset-app/tests.html` (not cached by the service worker). Built by `tools/test-register.py`, called from `tests/run-all.js`. |
+| `tests.html`, `tests/register.xlsx`, `tests/cases.json`, `tests/details.json` | Test register: Area → main scenario (with why it matters, pass count, "Not covered yet" gaps) → test case (ID, title, priority, type, preconditions, steps, expected, last result, version added / removed, the automated check behind it). `details.json` is written by hand (scenarios, case details, manual cases); `cases.json` holds IDs and history. Manual cases (`MAN-NN`, things only a real phone can check) show "Not run yet" until a run is added to their `runs` list (`{date, result: "Pass"/"Fail", by, note}`) when the owner reports one. Excel sheets: Scenarios, Test cases, Gaps, History. Page at `/reset-app/tests.html` (not cached by the service worker). Built by `tools/test-register.py`, called from `tests/run-all.js`. |
 | `RELEASES.md` | Release notes for every version, newest first. |
 | `sw.js` | Service worker: offline cache, network-first for app files. |
 
