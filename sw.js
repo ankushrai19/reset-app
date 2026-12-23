@@ -1,4 +1,4 @@
-const CACHE = "reset-v26";
+const CACHE = "reset-v27";
 const FILES = ["./", "./index.html", "./i18n.js", "./i18n-hi.js", "./sync.js", "./firebase.js", "./rules.js", "./steps.js", "./charts.js", "./summary.js", "./bodymap.js", "./doctor.js", "./body3d.js", "./vendor/three/three.module.min.js", "./vendor/three/OrbitControls.js", "./vendor/three/GLTFLoader.js", "./vendor/three/BufferGeometryUtils.js", "./vendor/three/meshopt_decoder.module.js", "./vendor/anatomy/body.glb", "./health.js", "./search.js", "./pdftext.js", "./vendor/pdf.min.mjs", "./vendor/pdf.worker.min.mjs", "./vendor/fonts/inter-latin.woff2", "./vendor/fonts/space-grotesk-latin.woff2", "./vendor/fonts/noto-sans-devanagari.woff2", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-192-maskable.png", "./icon-512-maskable.png", "./icon-180.png"];
 
 self.addEventListener("install", e => {
