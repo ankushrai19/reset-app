@@ -411,6 +411,34 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 :root[data-theme="dark"] .bmzoom{background:radial-gradient(90% 80% at 50% 45%,#16233a,#0b0d12)}
 .bmzoom.whole{height:260px}
 .bmzoom .bmsvg{overflow:hidden}
+/* 3D body (body3d.js): a dark lab screen in both themes */
+.bm3d{position:absolute;inset:0;display:none}
+.bmstage.is3d .bm3d,.bmzoom.is3d .bm3d{display:block}
+.bmstage.is3d .bmfig,.bmstage.is3d .bmscan{display:none}
+.bmstage.is3d,.bmzoom.is3d{border-color:#1d2a3c;background:radial-gradient(120% 70% at 50% 35%,#15284a 0%,#0a1220 55%,#070a10 100%)}
+.bmstage.is3d .bmnote,.bmzoom.is3d .bmnote{color:#9fb0c6;z-index:1;pointer-events:none}
+.bmzoom.is3d{height:320px;padding:0}
+.bmzoom.is3d.whole{height:380px}
+.bm3dcv{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.bm3dover{position:absolute;inset:0;pointer-events:none}
+.bm3dlines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bm3dlines path{stroke:currentColor}
+.bm3dlines .s-high{color:#ff8a7a} .bm3dlines .s-low{color:#7aa2ff} .bm3dlines .s-ok{color:#5cc58c} .bm3dlines .s-none{color:#8a94a6}
+.bmlab{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(9,14,22,.84);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.bmlab span{color:#e8eef6}
+.bmlab i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.bmlab.s-high{color:#ff8a7a} .bmlab.s-low{color:#7aa2ff} .bmlab.s-ok{color:#5cc58c} .bmlab.s-none{color:#8a94a6}
+.bmlab.s-none i{box-shadow:none}
+.bmlab.sel{border-color:#e8eef6;box-shadow:0 0 0 1px #e8eef6}
+.bm3dover.tour .bmlab{pointer-events:none}
+.bm3dcred{position:absolute;right:10px;top:10px;pointer-events:auto;font-size:.68rem;color:#8a9bb2;text-decoration:none;padding:4px 6px}
+.bm3dbtns{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;pointer-events:auto}
+.bm3b{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(9,14,22,.72);color:#e8eef6;display:grid;place-items:center;cursor:pointer;padding:0}
+.bm3b svg{width:20px;height:20px}
+.bm3b[aria-pressed="true"]{border-color:#c6f24e;color:#c6f24e}
+.bm3b[hidden]{display:none}
+.bmstage.is3d .bmwhole{background:rgba(9,14,22,.84);color:#e8eef6;border-color:rgba(255,255,255,.16)}
+.bmstage.is3d .bmwhole.sel{box-shadow:0 0 0 1px #e8eef6;border-color:#e8eef6}
 .bmhelp{display:flex;flex-direction:column;gap:4px;padding:12px 14px}
 .c-acc{color:var(--acc-fg)}
 .bmqs{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
@@ -694,6 +722,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
         <p class="note">Habits, healthy ranges and test explanations follow the sources below. When your report shows the lab's own range, that range is used. Ranges can differ a little between labs.</p>
         <details class="tview"><summary id="srcSum">All sources</summary><ul class="srclist" id="srcList"></ul></details>
         <div class="row"><button class="btn" id="agreeShow" type="button">Read the first-time notice again</button></div>
+        <p class="note">3D body on the body map: BodyParts3D, © The Database Center for Life Science (DBCLS), Japan, under the <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan licence</a>. Simplified and recoloured for this app; the thyroid lobes and the arm and leg blood vessels are drawn by hand.</p>
       </div>
       <p class="note" id="appVer"></p>
   </section>

@@ -161,6 +161,44 @@ const URL = process.env.URL || "http://localhost:8790/";
     await c2.close();
   }
 
+  // ---- 3D body (3.5): software WebGL; and the drawing as the fallback without WebGL ----
+  {
+    const sample = () => {
+      const t = (k, v, lo, hi) => ({ key: k, name: k, value: v, unit: "", low: lo, high: hi });
+      state = shape({ start: add(TODAY, -20), reports: [{ id: "r", date: add(TODAY, -3), added: add(TODAY, -3), lab: "T", tests: [t("ldl", 128, null, 100), t("hb", 11.2, 13, 17), t("tsh", 2, 0.4, 4.5)] }], profile: {}, plan: { focusFrom: add(TODAY, -100) } });
+      persist(); render(); show("health"); HealthUI.showPane("ov");
+    };
+    const b3 = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+    const c3 = await b3.newContext({ ...devices["Pixel 7"] }); await c3.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}"));
+    const q = await c3.newPage(); q.on("pageerror", e => errs.push(e.message));
+    await q.goto(URL); await q.waitForTimeout(400); await q.evaluate(sample);
+    await q.waitForFunction(() => document.querySelector("#bmCard .bmstage.is3d canvas"), null, { timeout: 20000 }).catch(() => {});
+    await q.waitForTimeout(400);
+    let s = await q.evaluate(() => {
+      const c = document.getElementById("bmCard"), lab = id => (c.querySelector(`.bmlab[data-lab="${id}"]`) || {}).className || "";
+      return { is3d: !!c.querySelector(".bmstage.is3d canvas"), labs: c.querySelectorAll(".bmlab").length, heart: lab("heart"), blood: lab("blood"), thyroid: lab("thyroid"), kidney: lab("kidney"),
+        cred: /BodyParts3D \(CC BY-SA\)/.test(c.textContent), note: /not a scan/.test(c.textContent), drawingHidden: getComputedStyle(c.querySelector(".bmfig")).display === "none" };
+    });
+    check("3D body: loads, 7 labels, credit and illustration note", s.is3d && s.labs === 7 && s.cred && s.note && s.drawingHidden, s);
+    check("3D body: label colours follow results (high, low, ok, not tested)", /s-high/.test(s.heart) && /s-low/.test(s.blood) && /s-ok/.test(s.thyroid) && /s-none/.test(s.kidney), s);
+    await q.evaluate(() => document.querySelector('#bmCard .bmlab[data-lab="blood"]').click()); await q.waitForTimeout(300);
+    s = await q.evaluate(() => ({ h: document.querySelector("#bmCard .bmselh h3").textContent, sel: document.querySelector('#bmCard .bmlab[data-lab="blood"]').classList.contains("sel"), iso: !document.querySelector('#bmCard [data-b3="iso"]').hidden }));
+    check("3D body: tapping a label shows that system's results", /Blood, iron and B12/.test(s.h) && s.sel && s.iso, s);
+    await q.evaluate(() => document.querySelector('#bmCard [data-bm="tour"]').click()); await q.waitForTimeout(300);
+    s = await q.evaluate(() => ({ t: !!document.querySelector("#bmTour .bmzoom.is3d canvas") }));
+    await q.evaluate(() => BodyMap.close()); await q.waitForTimeout(200);
+    s.back = await q.evaluate(() => !!document.querySelector("#bmCard .bm3d canvas"));
+    check("3D body: shown in the tour, back on the card after closing", s.t && s.back, s);
+    await c3.close();
+    const c4 = await b3.newContext({ ...devices["Pixel 7"] });
+    await c4.addInitScript(() => { localStorage.setItem("reset84agree", "{\"v\":1}"); const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+    const q4 = await c4.newPage(); q4.on("pageerror", e => errs.push(e.message));
+    await q4.goto(URL); await q4.waitForTimeout(400); await q4.evaluate(sample); await q4.waitForTimeout(800);
+    s = await q4.evaluate(() => ({ is3d: !!document.querySelector("#bmCard .is3d"), pins: document.querySelectorAll("#bmCard .bmpin").length, shown: getComputedStyle(document.querySelector("#bmCard .bmfig")).display !== "none" }));
+    check("no WebGL: the drawing is shown instead (7 pins)", !s.is3d && s.pins === 7 && s.shown, s);
+    await b3.close();
+  }
+
   console.log("page errors:", errs.length ? errs : "none");
   await b.close(); process.exit(fail || errs.length ? 1 : 0);
 })();

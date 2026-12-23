@@ -658,3 +658,12 @@ I18N.load({
   "List copied": "सूची कॉपी हो गई", "Couldn't share. Try again.": "शेयर नहीं हो पाया। फिर कोशिश करें।",
   "Next: Thyroid": "आगे: थायरॉइड", "Next: Heart and blood vessels": "आगे: दिल और रक्त वाहिकाएँ", "Next: Liver": "आगे: लिवर", "Next: Blood sugar": "आगे: ब्लड शुगर", "Next: Kidneys": "आगे: किडनी", "Next: Blood, iron and B12": "आगे: खून, आयरन और B12", "Next: Bones and muscles": "आगे: हड्डियाँ और मांसपेशियाँ", "Next: Whole body": "आगे: पूरा शरीर", "Next: Questions for your doctor": "आगे: डॉक्टर से पूछने के सवाल"
 });
+// 3.5: 3D body
+I18N.load({
+  "Heart": "दिल", "Blood": "खून", "Bones": "हड्डियाँ",
+  "Isolate organ": "सिर्फ़ यह अंग दिखाएँ", "Hide skin": "त्वचा छिपाएँ", "Show skin": "त्वचा दिखाएँ", "Whole body view": "पूरे शरीर का दृश्य",
+  "Anatomy: BodyParts3D (CC BY-SA)": "शरीर-रचना: BodyParts3D (CC BY-SA)",
+  "3D body on the body map: BodyParts3D, © The Database Center for Life Science (DBCLS), Japan, under the": "बॉडी मैप का 3D शरीर: BodyParts3D, © DBCLS, जापान,",
+  "CC BY-SA 2.1 Japan licence": "CC BY-SA 2.1 जापान लाइसेंस के तहत",
+  ". Simplified and recoloured for this app; the thyroid lobes and the arm and leg blood vessels are drawn by hand.": "। इस ऐप के लिए इसे सरल किया गया और रंग बदले गए; थायरॉइड और हाथ-पैर की रक्त वाहिकाएँ हाथ से बनाई गई हैं।"
+});

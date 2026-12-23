@@ -6,7 +6,7 @@ const { chromium, devices } = require("playwright");
 const path = require("path"), fs = require("fs"), os = require("os");
 const URL = process.env.URL || "http://localhost:8790/";
 // Words that stay as they are in Hindi too: test codes, units, brands, the sample lab's name, week labels
-const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|W\d+|report)$/;
+const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|W\d+|report)$/;
 // Not checked: source titles on links (citations stay in their original language), the file name, user-typed lab names
 const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.steps + p.note,#sheetIn > p.note:first-of-type";
 // one English phrase must have one Hindi meaning (a later entry would silently replace an earlier one)

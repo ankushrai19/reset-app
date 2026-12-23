@@ -49,8 +49,34 @@
     </svg>`;
   }
 
+  // ---------- 3D body (body3d.js), loaded when the card first shows; the drawing above stays as the fallback ----------
+  let ok3d = null, load3d = null;
+  function webgl() {
+    try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
+  }
+  function get3d() {
+    if (!load3d) load3d = (webgl() ? import("./body3d.js").then(() => window.Body3D.ready) : Promise.reject(new Error("no WebGL")))
+      .then(() => { ok3d = true; }, e => { ok3d = false; console.warn("3D body unavailable, showing the drawing", e); });
+    return load3d;
+  }
+  const states = map => Object.fromEntries(Object.values(map).map(s => [s.id, s.st]));
+  function mount() {
+    const host = document.querySelector("#bmCard .bm3d");
+    if (!host || !last || ok3d === false || !wrap.hidden) return;
+    get3d().then(() => {
+      if (!ok3d || !host.isConnected || !wrap.hidden) return;
+      const map = Object.fromEntries(SYS.map(s => [s.id, sysState(s, last.L)]));
+      host.closest(".bmstage").classList.add("is3d");
+      window.Body3D.attach(host, { states: states(map), focus: picked ? sel : null, mode: "card", onPick: id => pick(id) });
+    });
+  }
+  function pick(id) {
+    sel = id; picked = true; redraw();
+    const p = $("bmCard") && $("bmCard").querySelector(`[data-bm="${id}"]`); if (p) p.focus({ preventScroll: true });
+  }
+
   // ---------- card on Overview ----------
-  let sel = null, last = null;
+  let sel = null, last = null, picked = false;
   function card(L, rowFn) {
     last = { L, rowFn };
     const list = SYS.map(s => sysState(s, L)), map = Object.fromEntries(list.map(s => [s.id, s]));
@@ -61,7 +87,8 @@
     return `<div class="card bmcard" id="bmCard">
       <div><span class="eyebrow">Body map</span><h2>Your body at a glance</h2></div>
       <div class="bmkey" aria-hidden="true"><span><i class="s-high"></i>High</span><span><i class="s-low"></i>Low</span><span><i class="s-ok"></i>In range</span><span><i class="s-none"></i>Not tested</span></div>
-      <div class="bmstage">
+      <div class="bmstage${ok3d ? " is3d" : ""}">
+        <div class="bm3d"></div>
         <button type="button" class="bmwhole ${cls(whole.st)}${sel === "whole" ? " sel" : ""}" data-bm="whole" aria-pressed="${sel === "whole"}"><i></i>Whole body</button>
         <div class="bmfig">${figure(map, null)}${pins}</div>
         <div class="bmscan" aria-hidden="true"></div>
@@ -75,9 +102,12 @@
       <div class="bmbtns"><button type="button" class="btn primary" data-bm="tour"${tested ? "" : " disabled"}>Start guided tour</button><button type="button" class="btn" data-bm="qs">Questions for your doctor</button></div>
     </div>`;
   }
+  // card() returns HTML that health.js puts on the page; the 3D view moves in once it is there
+  const card3d = (L, rowFn) => { requestAnimationFrame(mount); return card(L, rowFn); };
   function redraw() {
     const el = $("bmCard"); if (!el || !last) return;
     el.outerHTML = card(last.L, last.rowFn);
+    mount();
   }
 
   // ---------- guided tour (full screen) ----------
@@ -123,7 +153,7 @@
     return `${head}<div class="bmtbody" id="bmSay">
       <span class="eyebrow c-${cls(s.st)}">${esc(s.name)}</span>
       <h2>${esc(s.count)}</h2>
-      <div class="bmzoom ${s.whole ? "whole" : ""}">${figure(map, s.id, s.box)}<span class="bmnote">Illustration</span></div>
+      <div class="bmzoom ${s.whole ? "whole" : ""}${ok3d ? " is3d" : ""}">${ok3d ? `<div class="bm3d"></div>` : figure(map, s.id, s.box)}<span class="bmnote">Illustration</span></div>
       <div class="card rlist">${s.ts.map(t => s.rowFn(t.key, s.L[t.key])).join("")}</div>
       <p class="note">Tap a result for more.</p>
       ${s.bad.map(t => `<div><b>${esc(R.CATALOG[t.key].name)}</b><p>${esc(R.CATALOG[t.key].about)}</p></div>`).join("")}
@@ -137,6 +167,8 @@
     stopSpeech();
     wrap.innerHTML = `<div class="in">${stopHTML(stops[at], at)}</div>`;
     wrap.scrollTop = 0;
+    const h = wrap.querySelector(".bm3d"), s = stops[at];
+    if (h && ok3d) window.Body3D.attach(h, { states: states(s.map), focus: s.whole ? null : s.id, mode: "tour" });
     const f = wrap.querySelector("[data-bt='next'],[data-bt='close']:not(.iconbtn)"); if (f) f.focus({ preventScroll: true });
   }
   function open(toEnd) {
@@ -151,6 +183,7 @@
   }
   function close() {
     stopSpeech(); wrap.hidden = true; wrap.innerHTML = ""; document.body.style.overflow = "";
+    mount();
     if (prevFocus && prevFocus.isConnected) prevFocus.focus();
   }
 
@@ -206,9 +239,9 @@
     const a = b.dataset.bm;
     if (a === "tour") open(false);
     else if (a === "qs") open(true);
-    else { sel = a; redraw(); const p = $("bmCard").querySelector(`[data-bm="${a}"]`); if (p) p.focus({ preventScroll: true }); }
+    else pick(a);
   });
   window.addEventListener("langchange", () => { if (!wrap.hidden) draw(); });
 
-  window.BodyMap = { card, open, close, SYS, sysState, questions };
+  window.BodyMap = { card: card3d, open, close, SYS, sysState, questions };
 })();
