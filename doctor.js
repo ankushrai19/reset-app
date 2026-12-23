@@ -219,15 +219,17 @@
   const loose = () => ["meds", "advice", "tests"].flatMap(k => (D()[k] || []).filter(x => !x.removed && !(x.visit && visitById(x.visit))));
   // what one visit holds: the reports it looked at, what was prescribed and advised, the tests asked and the report that answered them
   function visitCard(v) {
-    const dd = D(), mine = k => (dd[k] || []).filter(x => !x.removed && (v ? x.visit === v.id : !(x.visit && visitById(x.visit))));
+    // a visit keeps everything it prescribed, also what later changed or stopped (not items removed the day they were added: mistakes)
+    const dd = D(), mine = k => (dd[k] || []).filter(x => v ? x.visit === v.id && (!x.removed || x.removed > (x.added || "")) : !x.removed && !(x.visit && visitById(x.visit)));
+    const ended = (x, k) => !x.removed ? "" : ` <span class="note">(${esc(x.replacedBy ? T(`Changed on ${fmtD(x.removed)}`) : k === "tests" ? T(`Removed on ${fmtD(x.removed)}`) : T(`Stopped on ${fmtD(x.removed)}`))})</span>`;
     const reps = v ? (v.reports || []).map(repById).filter(Boolean) : [];
     const meds = mine("meds"), adv = mine("advice"), tests = mine("tests");
     const line = (label, body) => body ? `<div class="drline"><span class="note">${esc(T(label))}</span>${body}</div>` : "";
     return `<div class="card drcard drvisit">${v ? `<h3>${esc(visitName(v))}</h3>${v.why ? `<p>${esc(v.why)}</p>` : ""}${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}` : `<h3>${esc(T("Earlier advice"))}</h3><p class="note">${esc(T("Added before visits were recorded, or without a visit."))}</p>`}
       ${line("Looked at:", reps.map(r => `<div class="drrow"><span>${esc(repName(r))}</span>${sumBtn(r.id)}</div>`).join(""))}
-      ${line("Prescribed:", meds.length ? `<p translate="no">${meds.map(m => esc(medLabel(m))).join(", ")}</p>` : "")}
-      ${line("Advice:", adv.length ? `<p>${adv.map(a => esc(advLabel(a))).join("; ")}</p>` : "")}
-      ${line("Tests asked:", tests.map(t => { const rp = testReport(t); return `<div class="drrow"><span><b>${esc(testName(t))}</b> <span class="note">${esc(rp ? T(`Done in the report of ${fmtD(rp.date, true)}`) : testState(t))}</span></span>${rp ? sumBtn(rp.id) : ""}</div>`; }).join(""))}
+      ${line("Prescribed:", meds.map(m => `<p><span translate="no">${esc(medLabel(m))}</span>${ended(m, "meds")}</p>`).join(""))}
+      ${line("Advice:", adv.map(a => `<p>${esc(advLabel(a))}${ended(a, "advice")}</p>`).join(""))}
+      ${line("Tests asked:", tests.map(t => { const rp = testReport(t); return `<div class="drrow"><span><b>${esc(testName(t))}</b> <span class="note">${esc(rp ? T(`Done in the report of ${fmtD(rp.date, true)}`) : testState(t))}</span>${ended(t, "tests")}</span>${rp ? sumBtn(rp.id) : ""}</div>`; }).join(""))}
       ${v ? `<div class="row">${confirm === "visits" + v.id ? `<button class="btn" type="button" data-dr-keep>Keep</button><button class="btn danger" type="button" data-dr-del="visits:${v.id}">Remove</button>` : `<button class="btn" type="button" data-dr-edit="${v.id}">Edit</button><button class="btn" type="button" data-dr-ask="visits:${v.id}">Remove</button>`}</div>` : ""}</div>`;
   }
   // the coming visit: when, and what to take
@@ -264,7 +266,7 @@
   const opt = (v, label, sel) => `<option value="${v}"${sel ? " selected" : ""}>${esc(T(label))}</option>`;
   // which visit a medicine, advice or test came from (the latest visit up to today is picked if it was in the last 60 days)
   function visitPick(cur) {
-    const lp = lastPast(), pick = cur !== undefined ? cur || "" : lp && diff(lp.date, today()) <= 60 ? lp.id : "";
+    const lp = lastPast(), pick = cur !== undefined ? (cur && visitById(cur) ? cur : "") : lp && diff(lp.date, today()) <= 60 ? lp.id : "";
     const vs = visits().filter(v => v.date <= today() || v.id === pick);
     return `<label class="f" for="drFromVis">From which visit<select id="drFromVis">${vs.map(v => `<option value="${esc(v.id)}"${v.id === pick ? " selected" : ""}>${esc(visitName(v))}</option>`).join("")}<option value=""${pick ? "" : " selected"}>${esc(T("No visit recorded"))}</option></select></label>`;
   }
@@ -348,7 +350,7 @@
     const st = app.getState(), done = st.days[d];
     const moved = done && done.some(h => h.startsWith("dr-" + old.id));
     if (moved) st.days[d] = done.map(h => h.startsWith("dr-" + old.id) ? "dr-" + id + h.slice(3 + old.id.length) : h);
-    remove(k, old.id); upsert(k, item);
+    upsert(k, { ...old, removed: d, replacedBy: id }); upsert(k, item);
     if (moved) app.save({ day: d });
   }
   const close = () => { sheet.hidden = true; sheet.innerHTML = ""; };
@@ -526,7 +528,7 @@
     if (id === "dr-avoid") return T("Foods to avoid");
     if (id === "dr-eat") return T("Foods to eat");
     const dd = D(), m = (dd.meds || []).find(m => id.startsWith("dr-" + m.id + "-"));
-    if (m) return medLabel(m);
+    if (m) return medLabel(m) + (m.replacedBy && m.removed ? " (" + T(`Until ${fmtD(add(m.removed, -1))}`) + ")" : "");
     const a = (dd.advice || []).find(a => id === "dr-" + a.id);
     return a ? a.text : "";
   }

@@ -237,6 +237,39 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => state.plan.doctor.tests);
   check("test due date changed in place", r.length === 1 && r[0].id === "t1" && r[0].due === await p.evaluate(() => add(TODAY, 40)), r);
 
+  // ---- QA pass (3.11): visit history, removed visits, calendar text, Trends names ----
+  await reset({ reports: [{ id: "r1", date: await p.evaluate(() => add(TODAY, -20)), added: await p.evaluate(() => add(TODAY, -20)), lab: "T", tests: [{ key: "vitd", name: "Vitamin D", value: 12, unit: "ng/mL", low: 30, high: 100 }] }] });
+  await p.evaluate(() => { const y = add(TODAY, -15);
+    state.plan.doctor = { visits: [{ id: "v1", date: y, reports: ["r1"], added: y }, { id: "v2", date: add(TODAY, -2), doctor: "Second", reports: [], added: add(TODAY, -2) }],
+      meds: [{ id: "m1", name: "Sampletab", str: "500 mg", pat: "101", food: "after", wd: null, from: y, days: 60, added: y, visit: "v1" }],
+      advice: [{ id: "a1", kind: "salt", added: y, visit: "v1" }, { id: "a2", kind: "veg", added: TODAY, visit: "v1" }],
+      tests: [{ id: "t1", key: "hba1c", name: "", due: add(TODAY, 10), added: y, visit: "v1" }] };
+    persist(); render(); ResetDoctor.open(); });
+  // the dose changes at the second visit; salt advice stops; veg advice was a mistake (removed the day it was added)
+  await p.click('[data-dr-ed="meds:m1"]'); await p.selectOption("#drPat", "100"); await p.selectOption("#drFromVis", "v2");
+  await p.evaluate(() => document.querySelector("#drSheet button[type=submit]").click()); await p.waitForTimeout(60);
+  for (const id of ["a1", "a2"]) { await p.click(`[data-dr-ask="advice:${id}"]`); await p.click(`[data-dr-del="advice:${id}"]`); await p.waitForTimeout(40); }
+  r = await p.evaluate(() => [...document.querySelectorAll(".drvisit")].map(c => c.textContent.replace(/\s+/g, " ")));
+  const v1 = r.find(x => !/Second/.test(x)) || "", v2 = r.find(x => /Second/.test(x)) || "";
+  check("an earlier visit still shows the medicine it prescribed, marked when it changed", /Sampletab 500 mg \(Changed on/.test(v1), v1);
+  check("an earlier visit still shows advice that later stopped, marked when it stopped", /Less salt \(Stopped on/.test(v1), v1);
+  check("advice removed on the day it was added is not kept in the visit history", !/More vegetables/.test(v1), v1);
+  check("the later visit shows the new dose without an end mark", /Sampletab 500 mg/.test(v2) && !/Changed on/.test(v2), v2);
+  // a removed visit: editing its medicine does not move it to another visit
+  await p.evaluate(() => { const d = state.plan.doctor; d.visits.find(v => v.id === "v2").removed = TODAY; persist(); render(); ResetDoctor.open(); });
+  const nid = await p.evaluate(() => state.plan.doctor.meds.find(m => !m.removed).id);
+  await p.click(`[data-dr-ed="meds:${nid}"]`);
+  r = await p.evaluate(() => document.getElementById("drFromVis").value);
+  check("editing an item whose visit was removed offers 'No visit recorded', not another visit", r === "", r);
+  await p.evaluate(() => document.querySelector('#drSheet [data-dr="close"]').click());
+  // Trends: the version before a change has its own name
+  r = await p.evaluate(() => [ResetDoctor.name("dr-m1-m"), ResetDoctor.name(state.plan.doctor.meds.find(m => !m.removed).id ? "dr-" + state.plan.doctor.meds.find(m => !m.removed).id + "-m" : "")]);
+  check("Trends names the medicine before a change with its last day", /^Sampletab 500 mg \(Until /.test(r[0]) && r[1] === "Sampletab 500 mg", r);
+  // calendar: commas, semicolons and backslashes in your own text are escaped
+  await p.evaluate(() => { state.plan.doctor.advice.push({ id: "a9", kind: "custom", text: "Stretch, rest; back\\slash", at: "9:00", added: TODAY }); persist(); });
+  r = await p.evaluate(() => icsFile().split(/\r?\n/).find(l => l.startsWith("SUMMARY:Stretch")));
+  check("calendar file escapes commas, semicolons and backslashes in your text", r === "SUMMARY:Stretch\\, rest\\; back\\\\slash", r);
+
   // ---- sync merge (two phones) ----
   const src = require("fs").readFileSync(__dirname + "/../sync.js", "utf8");
   const fn = src.match(/function merge\(local, cloud\) \{[\s\S]*?\n\}/);
@@ -250,6 +283,8 @@ const URL = process.env.URL || "http://localhost:8790/";
     a.plan.doctor.visits = [{ id: "v1", upd: 2, date: "2026-03-01" }]; c.plan.doctor.visits = [{ id: "v2", upd: 1, date: "2026-02-01" }, { id: "v1", upd: 1, date: "2026-02-28" }];
     const v = merge(a, c).plan.doctor.visits;
     check("sync: visit records from both phones, newer edit wins", v.length === 2 && v.find(x => x.id === "v1").date === "2026-03-01", v);
+    a.plan.doctor.future = { x: 1 };
+    check("sync keeps doctor data from a newer app version it doesn't know", JSON.stringify(merge(a, c).plan.doctor.future) === '{"x":1}', merge(a, c).plan.doctor);
   } else check("sync merge function found", false);
 
   check("no page errors", !errs.length, errs);

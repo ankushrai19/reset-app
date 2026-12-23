@@ -824,5 +824,9 @@ I18N.load({
   "Edit advice": "सलाह बदलें",
   "Edit test": "टेस्ट बदलें",
   "Saved": "सेव हो गया",
-  "A change counts from today. Past days keep what you had.": "बदलाव आज से लागू होगा। पिछले दिन जैसे थे वैसे ही रहेंगे।"
+  "A change counts from today. Past days keep what you had.": "बदलाव आज से लागू होगा। पिछले दिन जैसे थे वैसे ही रहेंगे।",
+  // 3.11: visit history marks
+  "Changed on {date}": "{date} को बदला गया",
+  "Stopped on {date}": "{date} को बंद किया गया",
+  "Removed on {date}": "{date} को हटाया गया"
 });

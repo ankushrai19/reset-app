@@ -70,7 +70,8 @@ function merge(local, cloud) {
   const ld = lp.doctor, cd = cp.doctor;
   if (ld || cd) {
     const a = ld || {}, b = cd || {}, byId = k => { const m = new Map(); for (const x of [...(b[k] || []), ...(a[k] || [])]) { const o = m.get(x.id); if (!o || (x.upd || 0) >= (o.upd || 0)) m.set(x.id, x); } return [...m.values()]; };
-    plan.doctor = { ...(a.visits || b.visits ? { visits: byId("visits") } : {}), meds: byId("meds"), advice: byId("advice"), tests: byId("tests"), asked: [...new Set([...(b.asked || []), ...(a.asked || [])])],
+    // fields this version doesn't know (added by a newer version) are kept
+    plan.doctor = { ...b, ...a, ...(a.visits || b.visits ? { visits: byId("visits") } : {}), meds: byId("meds"), advice: byId("advice"), tests: byId("tests"), asked: [...new Set([...(b.asked || []), ...(a.asked || [])])],
       visit: ((a.visit || {}).upd || 0) >= ((b.visit || {}).upd || 0) ? (a.visit || b.visit || null) : b.visit };
   }
   const body = { ...(cloud.body || {}), ...(local.body || {}) };

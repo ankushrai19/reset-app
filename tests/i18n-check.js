@@ -83,7 +83,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
       advice: ["salt", "sugar", "protein", "walk", "custom", "oil", "alcohol", "veg", "avoid", "eat", "rest"].map((k, i) => ({ id: "a" + i, kind: k, n: 40, text: "Sample", at: "18:30", added: d, ...(i % 2 ? { days: 20 } : {}), ...(k === "custom" ? { wds: [1, 3, 5] } : {}) })),
       tests: [{ id: "t1", key: "vitd", name: "", due: add(TODAY, 3), added: d }, { id: "t2", key: null, name: "Sample", due: add(TODAY, -1), added: d }, { id: "t3", key: "hb", name: "", due: add(TODAY, 20), added: d, done: TODAY }],
       visits: [{ id: "v1", date: d, doctor: "Sample", why: "Sample", note: "Sample", reports: state.reports.map(r => r.id) }, { id: "v2", date: add(TODAY, 2), doctor: "Sample", reports: [] }], asked: [] };
-    state.plan.doctor.meds[0].visit = "v1"; state.plan.doctor.tests[0].visit = "v1"; state.plan.doctor.tests[2].visit = "v1"; state.plan.doctor.advice[0].visit = "v1";
+    state.plan.doctor.meds[0].visit = "v1"; state.plan.doctor.meds.push({ ...state.plan.doctor.meds[0], id: "old1", removed: TODAY, replacedBy: "x" }, { ...state.plan.doctor.meds[0], id: "old2", removed: TODAY }); state.plan.doctor.tests.push({ ...state.plan.doctor.tests[0], id: "old3", removed: TODAY }); state.plan.doctor.tests[0].visit = "v1"; state.plan.doctor.tests[2].visit = "v1"; state.plan.doctor.advice[0].visit = "v1";
     persist(); render(); show("today"); });
   await grab("doctor: today");
   for (const v of ["plan", "progress", "trends", "settings"]) { await p.evaluate(v => show(v), v); await grab("doctor: " + v); }
