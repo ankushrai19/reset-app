@@ -133,7 +133,7 @@
     const plan = R.plan(all.filter(r => r.date <= report.date));
     const eat = uniq(bad.flatMap(t => (INFO[t.key] || {}).eat || [])).slice(0, 10);
     const avoid = uniq(bad.flatMap(t => (INFO[t.key] || {}).avoid || [])).slice(0, 8);
-    const tests = uniq(bad.flatMap(t => (INFO[t.key] || {}).tests || []));
+    const qs = questions(bad, all.filter(r => r.date <= report.date).flatMap(r => r.tests.map(t => t.key)));
     const habits = HABITS.filter(h => h.keys.some(k => bad.some(t => t.key === k)));
     const card = (t, short) => {
       const c = R.CATALOG[t.key], info = INFO[t.key] || {};
@@ -170,7 +170,7 @@
       ${habits.length ? `<div class="card"><h3 style="margin-bottom:6px">Daily habits that help</h3><table><thead><tr><th>Habit</th><th>Target</th></tr></thead><tbody>${habits.map(h => `<tr><td style="color:var(--ink)">${esc(h.habit)}</td><td>${esc(h.target)}</td></tr>`).join("")}</tbody></table>
         <p class="note" style="margin-top:8px">Your Today list already builds these up gradually.</p></div>` : ""}
       ${retestHTML(R.retest(all.filter(r => r.date <= report.date), report.date), report.date)}
-      ${tests.length ? `<div class="card"><h3 style="margin-bottom:6px">Tests to ask your doctor about</h3><ul class="clean">${tests.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      ${questionsHTML(qs, true)}
       ${ok.length ? `<div class="card"><h3 style="margin-bottom:8px">Comfortably normal</h3><div class="chips">${ok.map(t => `<span>${esc(window.I18N ? I18N.t(R.CATALOG[t.key].name) : R.CATALOG[t.key].name)} ${t.value}</span>`).join("")}</div></div>` : ""}
       <p class="note">Medicines and doses are your doctor's decision. This summary explains your numbers in plain language and doesn't diagnose anything.</p>
       <div class="sfoot"><button class="btn primary" type="button" data-x="close">Done</button></div>`;
@@ -200,12 +200,49 @@
       <ol class="prio">${list.map(t => `<li><b>${esc(R.CATALOG[t.key].name)} is ${t.status} (${t.value}, healthy ${esc(rangeText(t))}).</b> ${esc((INFO[t.key] || {}).act || "")}</li>`).join("")}</ol>
       ${bad.length > 3 ? `<button class="linkbtn" type="button" data-x="prio">${showAll ? "Show top 3" : `Show all ${bad.length}`}</button>` : ""}</div>`;
   }
+  // "Questions for your doctor": one list used by Results → Overview, each report's Summary, the body map and its tour.
+  // ts: results with status (and phase when known: no phase counts as active); have: test keys already in the reports,
+  // so a test you already have isn't suggested again. Never medicines or doses.
+  const HAVE = { "HbA1c": "hba1c", "Haemoglobin": "hb", "Ferritin": "ferritin" };
+  function questions(ts, have) {
+    const qs = [], got = new Set(have || []);
+    // head to toe, the body map's order, so the list reads the same everywhere
+    const SYS = (window.BodyMap && BodyMap.SYS) || [], at = k => { const i = SYS.findIndex(s => s.keys.includes(k)); return i < 0 ? 99 : i; };
+    ts = [...ts].sort((a, b) => at(a.key) - at(b.key) || (SYS[at(a.key)] ? SYS[at(a.key)].keys.indexOf(a.key) - SYS[at(b.key)].keys.indexOf(b.key) : 0));
+    for (const t of ts) {
+      const c = R.CATALOG[t.key]; if (!c) continue;
+      const v = `${t.value} ${t.unit || c.unit}`;
+      if ((t.status === "low" || t.status === "high") && (t.phase == null || t.phase === "active")) {
+        qs.push(`My ${c.name} result was ${v}. What could be causing it and when should I test again?`);
+        // further tests: skip repeats (asked above) and tests already in the reports
+        const more = ((INFO[t.key] || {}).tests || []).filter(x => !/^Repeat /.test(x) && !(HAVE[x] && got.has(HAVE[x])));
+        if (more.length) qs.push(`Do I need these tests too: ${more.join(", ")}?`);
+      } else if (t.phase === "maintain") qs.push(`My ${c.name} is back in range. When should I test it again?`);
+    }
+    return uniq(qs);
+  }
+  // folded card with the questions and a Share button (Results → Overview and report Summary)
+  function questionsHTML(qs, open) {
+    if (!qs.length) return "";
+    return `<details class="card fold qcard"${open ? " open" : ""}><summary><b>Questions for your doctor</b><span class="note">${qs.length} item${qs.length > 1 ? "s" : ""}</span></summary>
+      <ol class="bmqs">${qs.map(q => `<li>${esc(q)}</li>`).join("")}</ol>
+      <p class="note">Take these to your next appointment. One test can't confirm or rule out a condition, and only your doctor can advise on medicines.</p>
+      <div class="row"><button type="button" class="btn" data-qs-share>Share list</button></div></details>`;
+  }
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-qs-share]"); if (!b) return;
+    const box = b.closest(".qcard"), items = [...box.querySelectorAll(".bmqs li")].map((li, i) => `${i + 1}. ${li.innerText}`);
+    const text = `${box.querySelector("summary b").innerText}\n\n${items.join("\n")}`;
+    try {
+      if (navigator.share) { await navigator.share({ text }); return; }
+      await navigator.clipboard.writeText(text); window.resetApp.toast("List copied");
+    } catch (err) { if (err && err.name !== "AbortError") window.resetApp.toast("Couldn't share. Try again."); }
+  });
   function eatAvoidHTML(bad) {
     const eat = uniq(bad.flatMap(t => (INFO[t.key] || {}).eat || [])).slice(0, 10);
     const avoid = uniq(bad.flatMap(t => (INFO[t.key] || {}).avoid || [])).slice(0, 8);
-    const tests = uniq(bad.flatMap(t => (INFO[t.key] || {}).tests || []));
     const sec = (title, cls, items, open) => items.length ? `<details class="card fold"${open ? " open" : ""}><summary><b class="${cls}">${title}</b><span class="note">${items.length} item${items.length > 1 ? "s" : ""}</span></summary><ul class="clean">${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
-    return sec("Eat more", "c-good", eat) + sec("Cut down", "c-bad", avoid) + sec("Tests to ask your doctor about", "", tests);
+    return sec("Eat more", "c-good", eat) + sec("Cut down", "c-bad", avoid);
   }
   function srcLine(rs) {
     if (!rs.length) return "";
@@ -234,5 +271,5 @@
       ${histFn(t.key, reports)}`;
   }
 
-  window.ReportSummary = { html, build, retestHTML, bigPicture, prioHTML, eatAvoidHTML, detailHTML, sortBad, label, rangeText, srcLine, info: k => INFO[k] || {} };
+  window.ReportSummary = { html, build, questions, questionsHTML, retestHTML, bigPicture, prioHTML, eatAvoidHTML, detailHTML, sortBad, label, rangeText, srcLine, info: k => INFO[k] || {} };
 })();

@@ -3381,6 +3381,106 @@
    "ver": "3.13"
   },
   {
+   "id": "SAF-061",
+   "suite": "safety-check",
+   "name": "Results → Overview has 'Questions for your doctor', the same list in the same order as the body map tour",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-062",
+   "suite": "safety-check",
+   "name": "'Tests to ask your doctor about' is gone from Results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-063",
+   "suite": "safety-check",
+   "name": "questions: out of range asks the cause, back in range asks when to test again",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-064",
+   "suite": "safety-check",
+   "name": "glucose high without an HbA1c result: asks about HbA1c",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-065",
+   "suite": "safety-check",
+   "name": "no question suggests a medicine or a dose",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-066",
+   "suite": "safety-check",
+   "name": "a test already on your reports (HbA1c, Ferritin) is not suggested again: Results, tour and Summary",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-067",
+   "suite": "safety-check",
+   "name": "report Summary has the same questions, open, with no 'Tests to ask' card",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-068",
+   "suite": "safety-check",
+   "name": "an older report's Summary asks about its own results only",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-069",
+   "suite": "safety-check",
+   "name": "all results in range, never out before: no questions card",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
+   "id": "SAF-070",
+   "suite": "safety-check",
+   "name": "Share list sends the title and the numbered questions",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.13"
+  },
+  {
    "id": "STP-001",
    "suite": "steps-check",
    "name": "walking 2 steps/s",

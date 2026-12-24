@@ -118,20 +118,13 @@
   let stops = [], at = 0, prevFocus = null;
   const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
 
-  const HAVE = { "HbA1c": "hba1c", "Haemoglobin": "hb", "Ferritin": "ferritin" };
+  // the same list as Results → Overview and the report Summary (ReportSummary.questions), in head-to-toe order
   function questions(list) {
-    const qs = [], have = new Set(list.flatMap(s => s.ts.map(t => t.key)).concat(last ? Object.keys(last.L) : []));
-    for (const s of list) for (const t of s.ts) {
-      const c = R.CATALOG[t.key], v = `${t.value} ${t.unit || c.unit}`;
-      if (t.phase === "active" && (t.status === "low" || t.status === "high")) {
-        qs.push(`My ${c.name} result was ${v}. What could be causing it and when should I test again?`);
-        // further tests to ask about: skip repeats (asked above) and tests already in the reports
-        const more = (window.ReportSummary.info(t.key).tests || []).filter(x => !/^Repeat /.test(x) && !(HAVE[x] && have.has(HAVE[x])));
-        if (more.length) qs.push(`Do I need these tests too: ${more.join(", ")}?`);
-      } else if (t.phase === "maintain") qs.push(`My ${c.name} is back in range. When should I test it again?`);
-    }
-    return [...new Set(qs)];
+    const have = list.flatMap(s => s.ts.map(t => t.key)).concat(last ? Object.keys(last.L) : []);
+    return window.ReportSummary.questions(list.flatMap(s => s.ts), have);
   }
+  // every system, for Results → Overview
+  const questionsFor = L => window.ReportSummary.questions(SYS.map(s => sysState(s, L)).flatMap(s => s.ts), Object.keys(L));
   function stopHTML(s, i) {
     const S = window.ReportSummary, H = window.HealthUI, n = stops.length;
     const prog = Array.from({ length: n }, (_, j) => `<span class="${j <= i ? "on" : ""}"></span>`).join("");
@@ -243,5 +236,5 @@
   });
   window.addEventListener("langchange", () => { if (!wrap.hidden) draw(); });
 
-  window.BodyMap = { card: card3d, open, close, SYS, sysState, questions };
+  window.BodyMap = { card: card3d, open, close, SYS, sysState, questions, questionsFor };
 })();

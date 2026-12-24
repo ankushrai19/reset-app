@@ -334,6 +334,7 @@
       ${S.bigPicture(active)}
       ${window.ResetDoctor ? ResetDoctor.foodHTML() : ""}
       ${S.eatAvoidHTML(active)}
+      ${S.questionsHTML(window.BodyMap ? BodyMap.questionsFor(L) : S.questions(Object.values(L), Object.keys(L)))}
       ${planLine}`;
     const all = `<p class="note">Tap a result for what it means, why it happens and what helps.</p>
       ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}`;

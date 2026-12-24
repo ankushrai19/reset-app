@@ -65,6 +65,9 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.evaluate(() => { state.reports = []; state.start = add(TODAY, -20); for (let i = 0; i < 20; i++) state.days[add(TODAY, -20 + i)] = i % 3 ? ["water", "walk", "meds", "sun"] : ["water"]; state.water[add(TODAY, -2)] = 6; state.steps[add(TODAY, -1)] = 6400; persist(); render(); show("health"); });
   await p.click("#hSample"); await p.waitForTimeout(150);
   await views("samples");
+  // 3.14: one "Questions for your doctor" list on Results → Overview and in each report's Summary
+  await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); document.querySelectorAll(".qcard").forEach(d => { d.open = true; }); }); await grab("results: questions for your doctor");
+  for (const i of [0, 1]) { await p.evaluate(i => HealthUI.showSummary(state.reports[i].id), i); await grab("summary " + i + ": questions"); await p.evaluate(() => document.querySelector('#sheet [data-x="close"]').click()); }
   // 3.13 weight goal: each goal kind with its notes, the Settings form and its messages, and weight loss you didn't plan
   for (const [goal, body, pf] of [
     [{ kind: "lose", target: 68, startW: 80 }, [80, 79.4, 78.8, 78.2, 77.6, 77], {}], [{ kind: "lose", target: 68, startW: 80 }, [80, 78.5, 77, 75.5, 74, 72.5], { diab: "yes" }],

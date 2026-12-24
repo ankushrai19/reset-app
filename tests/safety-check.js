@@ -142,6 +142,33 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => { document.querySelector('#bmCard [data-bm="tour"]').click(); const n = document.querySelectorAll("#bmTour .bmprog span").length; BodyMap.close(); BodyMap.open(true); const t = document.getElementById("bmTour").innerText, q = [...document.querySelectorAll("#bmTour .bmqs li")].map(x => x.textContent).join(" | "); BodyMap.close(); return { n, t, q, closed: document.getElementById("bmTour").hidden }; });
   check("body map tour: stops, doctor questions, no medicine advice", r.n >= 2 && /Questions for your doctor/.test(r.t) && /only your doctor can advise on medicines/.test(r.t) && r.q.length > 0 && !/\b(take|start|stop|dose|tablet|medicine|supplement|injection)/i.test(r.q) && r.closed, r);
 
+  // ---- one "Questions for your doctor" list (3.14; it replaced "Tests to ask your doctor about") ----
+  const R2 = (id, date, rows) => ({ id, date, added: date, lab: "T", tests: rows.map(([k, v, lo, hi]) => ({ key: k, name: k, value: v, unit: "", low: lo ?? null, high: hi ?? null })) });
+  const qsOf = sel => [...document.querySelectorAll(sel + " .bmqs li")].map(x => x.textContent);
+  await reset({ reports: [R2("a", "2026-01-01", [["vitd", 12, 30, 100], ["glucose", 130, 70, 100], ["hdl", 35, 40, null]]), R2("b", "2026-03-01", [["vitd", 40, 30, 100], ["glucose", 125, 70, 100]])] });
+  r = await p.evaluate(qsOf => { show("health"); HealthUI.showPane("ov"); const ov = eval(qsOf)("#v-health .qcard"), page = document.getElementById("v-health").innerText;
+    BodyMap.open(true); const tour = eval(qsOf)("#bmTour"); BodyMap.close(); return { ov, tour, page }; }, qsOf.toString());
+  check("Results → Overview has 'Questions for your doctor', the same list in the same order as the body map tour", r.ov.length > 0 && JSON.stringify(r.ov) === JSON.stringify(r.tour), r);
+  check("'Tests to ask your doctor about' is gone from Results", !/Tests to ask your doctor about/.test(r.page), "");
+  check("questions: out of range asks the cause, back in range asks when to test again", r.ov.some(q => /^My Fasting glucose result was 125 mg\/dL/.test(q)) && r.ov.some(q => /^My Vitamin D.* is back in range/.test(q)), r.ov);
+  check("glucose high without an HbA1c result: asks about HbA1c", r.ov.includes("Do I need these tests too: HbA1c?"), r.ov);
+  check("no question suggests a medicine or a dose", !r.ov.some(q => /\b(take|start|stop|dose|tablet|medicine|supplement|injection)/i.test(q)), r.ov);
+  await reset({ reports: [R2("a", "2026-01-01", [["glucose", 130, 70, 100], ["hba1c", 5.9, null, 5.7], ["iron", 40, 60, 170], ["ferritin", 50, 30, 300]])] });
+  r = await p.evaluate(qsOf => { show("health"); HealthUI.showPane("ov"); const ov = eval(qsOf)("#v-health .qcard"); BodyMap.open(true); const tour = eval(qsOf)("#bmTour"); BodyMap.close();
+    HealthUI.showSummary("a"); const sum = eval(qsOf)("#sheet .qcard"), st = document.getElementById("sheetIn").innerText; document.querySelector('#sheet [data-x="close"]').click(); return { ov, tour, sum, st }; }, qsOf.toString());
+  check("a test already on your reports (HbA1c, Ferritin) is not suggested again: Results, tour and Summary", [r.ov, r.tour, r.sum].every(l => l.length && !l.some(q => /these tests too: .*(HbA1c|Ferritin)/.test(q))), r);
+  check("report Summary has the same questions, open, with no 'Tests to ask' card", JSON.stringify(r.sum) === JSON.stringify(r.ov) && !/Tests to ask your doctor about/.test(r.st), r);
+  await reset({ reports: [R2("a", "2026-01-01", [["vitd", 12, 30, 100]]), R2("b", "2026-03-01", [["vitd", 40, 30, 100], ["glucose", 130, 70, 100]])] });
+  r = await p.evaluate(qsOf => { HealthUI.showSummary("a"); const a = eval(qsOf)("#sheet .qcard"); document.querySelector('#sheet [data-x="close"]').click(); return a; }, qsOf.toString());
+  check("an older report's Summary asks about its own results only", r.length && r.every(q => !/glucose/i.test(q)) && r.some(q => /Vitamin D/.test(q)), r);
+  await reset({ reports: [R2("a", "2026-01-01", [["vitd", 40, 30, 100], ["glucose", 90, 70, 100]])] });
+  r = await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); return !!document.querySelector("#v-health .qcard"); });
+  check("all results in range, never out before: no questions card", !r, r);
+  await reset({ reports: [R2("a", "2026-01-01", [["vitd", 12, 30, 100]])] });
+  r = await p.evaluate(async () => { let sent = null; navigator.share = async o => { sent = o.text; }; show("health"); HealthUI.showPane("ov");
+    const d = document.querySelector("#v-health .qcard"); d.open = true; d.querySelector("[data-qs-share]").click(); await new Promise(f => setTimeout(f, 50)); return sent; });
+  check("Share list sends the title and the numbered questions", /^Questions for your doctor\n\n1\. My Vitamin D/.test(r || ""), r);
+
   // ---- gaps closed (Dec 2026) ----
   await reset({ reports: rep([["vitd", 12, 30, 100]]), profile: { sex: "f", preg: "yes" }, start: -30 });
   r = await p.evaluate(() => { const before = habits(TODAY).list.length; state.profile.preg = ""; persist(); render(); return { before, after: habits(TODAY).list.length, ids: habits(TODAY).list.map(h => h.id), note: document.getElementById("safety").textContent }; });

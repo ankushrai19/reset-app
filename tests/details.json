@@ -549,6 +549,28 @@
    ]
   },
   {
+   "id": "SC-SAF-12",
+   "area": "Safety, habits and body map",
+   "title": "Questions for your doctor (one list)",
+   "why": "One list everywhere, so you know what to take to the doctor; it never suggests a test you already have, or a medicine.",
+   "cases": [
+    "SAF-061",
+    "SAF-062",
+    "SAF-063",
+    "SAF-064",
+    "SAF-065",
+    "SAF-066",
+    "SAF-067",
+    "SAF-068",
+    "SAF-069",
+    "SAF-070"
+   ],
+   "gaps": [
+    "Sharing to WhatsApp on a real phone (the test checks the text the app sends)"
+   ],
+   "manual": []
+  },
+  {
    "id": "SC-DOC-01",
    "area": "Doctor visit",
    "title": "Add a medicine",
@@ -6417,6 +6439,130 @@
    ],
    "expected": [
     "The MedlinePlus 'Weight loss - unintentional' page is listed"
+   ]
+  },
+  "SAF-061": {
+   "title": "Results and the body map tour show the same questions",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1 (Jan): vitamin D 12, fasting glucose 130, HDL 35. Report 2 (Mar): vitamin D 40, fasting glucose 125.",
+   "steps": [
+    "Open Results → Overview",
+    "Open the tour's last stop"
+   ],
+   "expected": [
+    "The same 'Questions for your doctor', in the same order"
+   ]
+  },
+  "SAF-062": {
+   "title": "'Tests to ask your doctor about' is gone from Results",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Report 1 (Jan): vitamin D 12, fasting glucose 130, HDL 35. Report 2 (Mar): vitamin D 40, fasting glucose 125.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "No 'Tests to ask your doctor about' card"
+   ]
+  },
+  "SAF-063": {
+   "title": "Out of range asks the cause; back in range asks when to test again",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1 (Jan): vitamin D 12, fasting glucose 130, HDL 35. Report 2 (Mar): vitamin D 40, fasting glucose 125.",
+   "steps": [
+    "Read the questions"
+   ],
+   "expected": [
+    "'My Fasting glucose result was 125 mg/dL…'",
+    "'My Vitamin D is back in range. When should I test it again?'"
+   ]
+  },
+  "SAF-064": {
+   "title": "Glucose high without an HbA1c result asks about HbA1c",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Report 1 (Jan): vitamin D 12, fasting glucose 130, HDL 35. Report 2 (Mar): vitamin D 40, fasting glucose 125.",
+   "steps": [
+    "Read the questions"
+   ],
+   "expected": [
+    "'Do I need these tests too: HbA1c?'"
+   ]
+  },
+  "SAF-065": {
+   "title": "No question suggests a medicine or a dose",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Report 1 (Jan): vitamin D 12, fasting glucose 130, HDL 35. Report 2 (Mar): vitamin D 40, fasting glucose 125.",
+   "steps": [
+    "Read the questions"
+   ],
+   "expected": [
+    "None mentions take, start, stop, dose, tablet, medicine, supplement or injection"
+   ]
+  },
+  "SAF-066": {
+   "title": "A test you already have is not suggested again",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "One report: fasting glucose 130, HbA1c 5.9, iron 40 (low), ferritin 50 (normal).",
+   "steps": [
+    "Read the questions on Results, the tour and the report Summary"
+   ],
+   "expected": [
+    "No 'Do I need these tests too' with HbA1c or Ferritin (before 3.14, Results listed both)"
+   ]
+  },
+  "SAF-067": {
+   "title": "Report Summary has the same questions, open",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "One report: fasting glucose 130, HbA1c 5.9, iron 40 (low), ferritin 50 (normal).",
+   "steps": [
+    "Open the report's Summary"
+   ],
+   "expected": [
+    "Same questions as Results, same order",
+    "No 'Tests to ask' card"
+   ]
+  },
+  "SAF-068": {
+   "title": "An older report's Summary asks about its own results",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Report 1: vitamin D 12. Report 2 (later): vitamin D 40, glucose 130.",
+   "steps": [
+    "Open report 1's Summary"
+   ],
+   "expected": [
+    "Questions about vitamin D only, nothing about glucose"
+   ]
+  },
+  "SAF-069": {
+   "title": "No questions card when everything is in range",
+   "priority": "Low",
+   "type": "Negative",
+   "pre": "One report, all in range, never out before.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "No questions card"
+   ]
+  },
+  "SAF-070": {
+   "title": "Share list sends the title and numbered questions",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Vitamin D 12.",
+   "steps": [
+    "Open the card",
+    "Tap Share list"
+   ],
+   "expected": [
+    "Shared text starts 'Questions for your doctor', then '1. My Vitamin D…'"
    ]
   }
  },
