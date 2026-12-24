@@ -3481,6 +3481,16 @@
    "ver": "3.14"
   },
   {
+   "id": "SAF-071",
+   "suite": "safety-check",
+   "name": "Results shows 'Questions for your doctor' once (the card), not also as a body map button",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.14"
+  },
+  {
    "id": "STP-001",
    "suite": "steps-check",
    "name": "walking 2 steps/s",

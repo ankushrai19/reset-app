@@ -99,7 +99,7 @@
         ${cur.ts.length ? `<div class="rlist">${cur.ts.map(t => rowFn(t.key, L[t.key])).join("")}</div>`
           : `<p class="note">None of your reports has these tests: ${esc(cur.keys.map(k => R.CATALOG[k].name).join(", "))}. Ask your doctor whether you need them.</p>`}
       </div>
-      <div class="bmbtns"><button type="button" class="btn primary" data-bm="tour"${tested ? "" : " disabled"}>Start guided tour</button><button type="button" class="btn" data-bm="qs">Questions for your doctor</button></div>
+      <div class="bmbtns"><button type="button" class="btn primary" data-bm="tour"${tested ? "" : " disabled"}>Start guided tour</button></div>
     </div>`;
   }
   // card() returns HTML that health.js puts on the page; the 3D view moves in once it is there
@@ -231,7 +231,6 @@
     const b = e.target.closest("[data-bm]"); if (!b || !b.closest("#bmCard")) return;
     const a = b.dataset.bm;
     if (a === "tour") open(false);
-    else if (a === "qs") open(true);
     else pick(a);
   });
   window.addEventListener("langchange", () => { if (!wrap.hidden) draw(); });

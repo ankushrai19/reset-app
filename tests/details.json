@@ -556,6 +556,7 @@
    "cases": [
     "SAF-061",
     "SAF-062",
+    "SAF-071",
     "SAF-063",
     "SAF-064",
     "SAF-065",
@@ -6563,6 +6564,19 @@
    ],
    "expected": [
     "Shared text starts 'Questions for your doctor', then '1. My Vitamin D…'"
+   ]
+  },
+  "SAF-071": {
+   "title": "Results shows 'Questions for your doctor' once",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Report 1 (Jan): vitamin D 12, fasting glucose 130, HDL 35. Report 2 (Mar): vitamin D 40, fasting glucose 125.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "The body map card has 'Start guided tour' and no 'Questions for your doctor' button",
+    "'Questions for your doctor' appears once, as the card"
    ]
   }
  },

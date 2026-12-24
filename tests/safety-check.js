@@ -150,6 +150,8 @@ const URL = process.env.URL || "http://localhost:8790/";
     BodyMap.open(true); const tour = eval(qsOf)("#bmTour"); BodyMap.close(); return { ov, tour, page }; }, qsOf.toString());
   check("Results → Overview has 'Questions for your doctor', the same list in the same order as the body map tour", r.ov.length > 0 && JSON.stringify(r.ov) === JSON.stringify(r.tour), r);
   check("'Tests to ask your doctor about' is gone from Results", !/Tests to ask your doctor about/.test(r.page), "");
+  const once = await p.evaluate(() => ({ btn: !!document.querySelector('#bmCard [data-bm="qs"]'), n: [...document.querySelectorAll("#v-health button, #v-health summary b")].filter(e => /Questions for your doctor/.test(e.textContent)).length, tour: !!document.querySelector('#bmCard [data-bm="tour"]') }));
+  check("Results shows 'Questions for your doctor' once (the card), not also as a body map button", !once.btn && once.n === 1 && once.tour, once);
   check("questions: out of range asks the cause, back in range asks when to test again", r.ov.some(q => /^My Fasting glucose result was 125 mg\/dL/.test(q)) && r.ov.some(q => /^My Vitamin D.* is back in range/.test(q)), r.ov);
   check("glucose high without an HbA1c result: asks about HbA1c", r.ov.includes("Do I need these tests too: HbA1c?"), r.ov);
   check("no question suggests a medicine or a dose", !r.ov.some(q => /\b(take|start|stop|dose|tablet|medicine|supplement|injection)/i.test(q)), r.ov);
