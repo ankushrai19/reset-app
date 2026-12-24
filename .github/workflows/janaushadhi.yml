@@ -1,5 +1,5 @@
-# Downloads the official Jan Aushadhi (PMBI) product list with MRPs, for the medicines preview.
-# Runs by hand (Actions tab) or on a push to the preview branch; uploads the list as a build artifact.
+# Downloads the official Jan Aushadhi (PMBI) product list with MRPs, as the public website does
+# (a guest token, then the product list), for the medicines preview. Prints a compressed copy in the log.
 name: Jan Aushadhi list
 on:
   workflow_dispatch:
@@ -12,12 +12,12 @@ jobs:
     steps:
       - name: Download the product list
         run: |
-          curl -sS -m 120 -X POST -H 'Content-Type: application/json' \
+          B=https://janaushadhi.gov.in:8443
+          TOKEN=$(curl -sS -m 60 -H 'Origin: https://janaushadhi.gov.in' "$B/auth/generateGuestToken" | python3 -c 'import sys,json;print(json.load(sys.stdin)["responseBody"])')
+          echo "token length ${#TOKEN}"
+          curl -sS -m 180 -X POST -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
             -H 'Origin: https://janaushadhi.gov.in' -H 'Referer: https://janaushadhi.gov.in/' \
             -d '{"pageIndex":0,"pageSize":1000000,"searchText":"","orderBy":"asc","columnName":"drug_code"}' \
-            https://janaushadhi.gov.in:8443/api/v1/website/getAllProductForWeb -o janaushadhi.json -w '%{http_code}\n'
-          ls -la janaushadhi.json; head -c 800 janaushadhi.json; echo
-      - uses: actions/upload-artifact@v4
-        with:
-          name: janaushadhi
-          path: janaushadhi.json
+            "$B/api/v1/website/getAllProductForWeb" -o janaushadhi.json -w '%{http_code}\n'
+          ls -la janaushadhi.json; head -c 1200 janaushadhi.json; echo
+          echo "BEGIN-DATA"; gzip -9c janaushadhi.json | base64 -w 0; echo; echo "END-DATA"
