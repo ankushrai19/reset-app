@@ -2,6 +2,9 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.21 · 24 Dec 2026
+- Compare is easier to find: after you save a report, the "New report saved" message has a Compare button, and Results → Overview keeps a "Your last two reports" card with what changed and a Compare button, also after you close the message or open the app again.
+
 ## 3.20 · 24 Dec 2026
 - Updates now reach you even if the app stays open in the background: it looks for a new version whenever you come back to it (and every hour), and updates once you're not in the middle of something (a walk timer, an open screen, typing). It then says "Updated to version …". Before, a new version could show up only after Android restarted the app, which is why Compare sometimes didn't appear.
 
