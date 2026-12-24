@@ -1389,15 +1389,24 @@ let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(
 document.getElementById("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;document.getElementById("install").hidden=true};
 window.addEventListener("appinstalled",()=>{document.getElementById("install").hidden=true;toast("Installed")});
 const APP_VERSION="3.19 (2026-12-24)";
+// busy: a walk timer is running, a sheet, panel or full screen is open, or a field is being typed in
+function appBusy(){return !!timer||[...document.querySelectorAll("#sheet,#addSheet,#bodySheet,#askScreen,#bmTour,#drSheet,#consent,.panelwrap")].some(e=>!e.hidden)||!!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))}
 if("serviceWorker" in navigator){
-  const hadController=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
-  // when a new version takes over, reload once so every file is the new one
-  let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadController&&!reloaded){reloaded=true;location.reload()}});
+  const hadController=!!navigator.serviceWorker.controller;let reg=null,pending=false,reloaded=false,iv=null;
+  const check=()=>{if(reg)reg.update().catch(()=>{})};
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{reg=r;r.update().catch(()=>{})}).catch(()=>{});
+  // 3.20: Android can keep the app open in the background for days, so look for a new version
+  // whenever the app comes back on screen and every hour, not only when it starts
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){check();tryReload()}});
+  setInterval(check,3600000);
+  // when a new version takes over, reload once so every file is the new one, but never in the middle of something
+  function tryReload(){if(pending&&!reloaded&&!appBusy()){reloaded=true;clearInterval(iv);try{sessionStorage.setItem("reset84updated","1")}catch(e){}location.reload()}}
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadController||pending)return;pending=true;tryReload();if(!reloaded)iv=setInterval(tryReload,2000)});
 }
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 render();
+try{if(sessionStorage.getItem("reset84updated")){sessionStorage.removeItem("reset84updated");toast(`Updated to version ${APP_VERSION.split(" ")[0]}`)}}catch(e){}
 document.getElementById("appVer").textContent="App version "+APP_VERSION;
 </script>
 <script src="weight.js"></script>

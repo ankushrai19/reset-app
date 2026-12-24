@@ -1130,6 +1130,27 @@
     "Tapping tick boxes on a real phone and how fast it feels (checked by hand)"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-UPD-01",
+   "area": "App updates",
+   "title": "A new version reaches a phone that keeps the app open",
+   "why": "Android can keep the app alive in the background for days; before 3.20 it only looked for a new version when it fully restarted, so new features (like Compare) appeared late or not at all.",
+   "cases": [
+    "UPD-001",
+    "UPD-002",
+    "UPD-003",
+    "UPD-004",
+    "UPD-005",
+    "UPD-006",
+    "UPD-007",
+    "UPD-008"
+   ],
+   "gaps": [
+    "The update on a real phone (checked by hand): open the app after a release and see 'Updated to version …'",
+    "Hourly check while the app stays on screen (only the check on return is tested)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -7679,6 +7700,102 @@
    ],
    "expected": [
     "No tick boxes; 'Upload one more report to compare them.'"
+   ]
+  },
+  "UPD-001": {
+   "title": "No update: no reload",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The app was opened before (a version is installed) and stays open in the background. No new version published.",
+   "steps": [
+    "Bring the app back on screen"
+   ],
+   "expected": [
+    "The app isn't reloaded"
+   ]
+  },
+  "UPD-002": {
+   "title": "Not in the middle of something",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app was opened before (a version is installed) and stays open in the background. A new version is published; the comparison sheet is open.",
+   "steps": [
+    "Bring the app back on screen"
+   ],
+   "expected": [
+    "No reload; the sheet stays open"
+   ]
+  },
+  "UPD-003": {
+   "title": "Update after the sheet closes",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Close the sheet"
+   ],
+   "expected": [
+    "The app reloads once into the new version (9.99); before 3.20 it stayed on the old version until Android restarted it"
+   ]
+  },
+  "UPD-004": {
+   "title": "Says it updated",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Look at the message"
+   ],
+   "expected": [
+    "'Updated to version 9.99'"
+   ]
+  },
+  "UPD-005": {
+   "title": "Data kept",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "2 reports saved before the update.",
+   "steps": [
+    "After the update"
+   ],
+   "expected": [
+    "Still 2 reports"
+   ]
+  },
+  "UPD-006": {
+   "title": "Not during a walk timer",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "A newer version is published; a walk timer is running.",
+   "steps": [
+    "Bring the app back on screen"
+   ],
+   "expected": [
+    "No reload while the timer runs"
+   ]
+  },
+  "UPD-007": {
+   "title": "Update when the timer stops",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Stop the timer"
+   ],
+   "expected": [
+    "The app updates (9.98)"
+   ]
+  },
+  "UPD-008": {
+   "title": "No page errors",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "All of the above.",
+   "steps": [
+    "Watch for errors"
+   ],
+   "expected": [
+    "None"
    ]
   }
  },

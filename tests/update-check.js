@@ -1,0 +1,71 @@
+// node tests/update-check.js (serves its own copy of the app on port 8791, so it can change the version)
+// 3.20: a new version reaches a phone that keeps the app open in the background: the app looks for
+// updates when it comes back on screen, and reloads only when nothing is in progress. Made-up values only.
+const { chromium, devices } = require("playwright");
+const fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process"), http = require("http");
+let fail = 0;
+const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label, JSON.stringify(info)); console.log((ok ? "PASS " : "FAIL ") + label.padEnd(70), ok ? "" : JSON.stringify(info)); };
+const root = path.join(__dirname, ".."), dir = fs.mkdtempSync(path.join(os.tmpdir(), "reset-upd-")), PORT = 8791, URL = `http://localhost:${PORT}/`;
+const up = () => new Promise(r => http.get(URL, res => { res.resume(); r(true); }).on("error", () => r(false)));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+(async () => {
+  // a copy of the app files (no git, no tests)
+  for (const f of fs.readdirSync(root)) if (!/^(\.git|tests|tools|node_modules)$/.test(f)) fs.cpSync(path.join(root, f), path.join(dir, f), { recursive: true });
+  const server = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: dir, stdio: "ignore" });
+  for (let i = 0; i < 50 && !(await up()); i++) await wait(100);
+  const b = await chromium.launch(), errs = [];
+  try {
+    const ctx = await b.newContext({ ...devices["Pixel 7"] });
+    await ctx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}"));
+    const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
+    await p.goto(URL);
+    await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 });
+    await p.reload(); await p.waitForTimeout(800);   // the app has been opened before: a version is installed
+    const old = await p.evaluate(() => APP_VERSION);
+    // the app comes back on screen (Android keeps it alive in the background)
+    const back = () => p.evaluate(() => { Object.defineProperty(document, "visibilityState", { get: () => "visible", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
+    const mark = () => p.evaluate(() => { window.__same = 1; });
+    const same = () => p.evaluate(() => window.__same === 1).catch(() => false);
+
+    await mark(); await back(); await p.waitForTimeout(2500);
+    check("no new version: coming back to the app doesn't reload it", await same() && (await p.evaluate(() => APP_VERSION)) === old, old);
+
+    // a new version is published while the app is open in the background
+    const sw = path.join(dir, "sw.js"), ix = path.join(dir, "index.html");
+    fs.writeFileSync(sw, fs.readFileSync(sw, "utf8").replace(/const CACHE = "reset-v\d+";/, 'const CACHE = "reset-vtest";'));
+    fs.writeFileSync(ix, fs.readFileSync(ix, "utf8").replace(/const APP_VERSION="[^"]+";/, 'const APP_VERSION="9.99 (test)";'));
+
+    // busy: the comparison sheet is open
+    await p.evaluate(() => { const T = (key, value, low, high) => ({ key, name: key, value, unit: "", low, high });
+      state.reports = [0, 1].map(i => ({ id: "u" + i, date: add(TODAY, -60 + i * 50), added: add(TODAY, -60 + i * 50), lab: "Sample Lab", tests: [T("vitd", 12 + i * 20, 30, 100)] })); persist(); render();
+      ResetCompare.open(); });
+    await mark(); await back();
+    await p.waitForTimeout(5000);
+    check("new version found while a sheet is open: no reload, the sheet stays open", await same() && await p.evaluate(() => !document.getElementById("sheet").hidden), "");
+
+    // the sheet is closed: the app reloads once into the new version and says so
+    await p.evaluate(() => document.querySelector('#sheet [data-x="close"]').click());
+    let v = null;
+    for (let i = 0; i < 40; i++) { await wait(250); v = await p.evaluate(() => typeof APP_VERSION !== "undefined" ? APP_VERSION : null).catch(() => null); if (v && v !== old) break; }
+    check("after the sheet is closed the app reloads into the new version", v === "9.99 (test)", [old, v]);
+    await p.waitForTimeout(500);
+    const t = await p.evaluate(() => document.getElementById("toast").hidden ? "" : document.getElementById("toast").innerText).catch(() => "");
+    check("it says 'Updated to version 9.99'", /Updated to version 9\.99/.test(t), t);
+    check("your data is still there after the update (2 reports)", (await p.evaluate(() => state.reports.length)) === 2, "");
+
+    // a walk timer running: no reload until it stops
+    fs.writeFileSync(sw, fs.readFileSync(sw, "utf8").replace('const CACHE = "reset-vtest";', 'const CACHE = "reset-vtest2";'));
+    fs.writeFileSync(ix, fs.readFileSync(ix, "utf8").replace('const APP_VERSION="9.99 (test)";', 'const APP_VERSION="9.98 (test)";'));
+    await p.evaluate(() => { timer = { id: "walk", start: Date.now(), end: Date.now() + 600000 }; });
+    await mark(); await back(); await p.waitForTimeout(5000);
+    check("new version found during a walk timer: no reload while it runs", await same() && (await p.evaluate(() => APP_VERSION)) === "9.99 (test)", "");
+    await p.evaluate(() => { timer = null; });
+    v = null; for (let i = 0; i < 40; i++) { await wait(250); v = await p.evaluate(() => APP_VERSION).catch(() => null); if (v === "9.98 (test)") break; }
+    check("when the timer stops the app updates", v === "9.98 (test)", v);
+    check("no page errors", errs.length === 0, errs);
+  } finally {
+    await b.close(); server.kill(); fs.rmSync(dir, { recursive: true, force: true });
+  }
+  process.exit(fail ? 1 : 0);
+})();

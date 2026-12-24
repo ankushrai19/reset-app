@@ -4354,6 +4354,86 @@
    "ver": "3.19"
   },
   {
+   "id": "UPD-001",
+   "suite": "update-check",
+   "name": "no new version: coming back to the app doesn't reload it",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
+   "id": "UPD-002",
+   "suite": "update-check",
+   "name": "new version found while a sheet is open: no reload, the sheet stays open",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
+   "id": "UPD-003",
+   "suite": "update-check",
+   "name": "after the sheet is closed the app reloads into the new version",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
+   "id": "UPD-004",
+   "suite": "update-check",
+   "name": "it says 'Updated to version 9.99'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
+   "id": "UPD-005",
+   "suite": "update-check",
+   "name": "your data is still there after the update (2 reports)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
+   "id": "UPD-006",
+   "suite": "update-check",
+   "name": "new version found during a walk timer: no reload while it runs",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
+   "id": "UPD-007",
+   "suite": "update-check",
+   "name": "when the timer stops the app updates",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
+   "id": "UPD-008",
+   "suite": "update-check",
+   "name": "no page errors",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.19"
+  },
+  {
    "id": "WGT-001",
    "suite": "weight-check",
    "name": "BMI 80 kg at 170 cm is 27.7, in the obesity range for Indians (over 27.5)",

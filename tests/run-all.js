@@ -5,7 +5,7 @@
 const { spawnSync, spawn } = require("child_process");
 const fs = require("fs"), path = require("path"), http = require("http");
 const root = path.join(__dirname, "..");
-const SUITES = ["rules-check", "units-check", "compare-check", "search-check", "ask-screen-check", "steps-check", "plan-sync-check", "safety-check", "weight-check", "doctor-check", "i18n-check"];
+const SUITES = ["rules-check", "units-check", "compare-check", "search-check", "ask-screen-check", "steps-check", "plan-sync-check", "safety-check", "weight-check", "doctor-check", "update-check", "i18n-check"];
 const up = () => new Promise(r => http.get("http://localhost:8790/", res => { res.resume(); r(true); }).on("error", () => r(false)));
 
 (async () => {

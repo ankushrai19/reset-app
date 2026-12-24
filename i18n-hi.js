@@ -926,4 +926,6 @@ I18N.load({
   "You can compare up to {n} reports.": "आप ज़्यादा से ज़्यादा {n} रिपोर्ट की तुलना कर सकते हैं।", "Change reports": "रिपोर्ट बदलें",
   "Not in the latest report": "सबसे नई रिपोर्ट में नहीं", "{n} reports": "{n} रिपोर्ट",
   "What changed compares your first and last report with each result.": "\"क्या बदला\" हर नतीजे की पहली और आख़िरी रिपोर्ट की तुलना करता है।",
+  // 3.20: updates while the app stays open
+  "Updated to version {v}": "वर्ज़न {v} पर अपडेट हो गया",
 });
