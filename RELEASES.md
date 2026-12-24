@@ -2,6 +2,10 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.19 · 24 Dec 2026
+- Compare reports: tick the reports you want on Results → Tests (your newest two are ticked to start) and tap Compare. Pick 2 to 4 reports; with 3 or 4 you see a column per report date, so you can follow a result over time. Ticking is instant. "Change reports" takes you back to the tick boxes.
+- Fixed: with one report of your own and the sample reports, Compare compared the two samples and left your report out.
+
 ## 3.18 · 24 Dec 2026
 - Compare reports: Share now sends a picture of the comparison as a table (test, earlier to later, what changed, with the notes and plan changes), so it looks the same in WhatsApp as in the app. In English or Hindi, always on a white background. Phones that can't share pictures get tidier text, one line per test.
 
