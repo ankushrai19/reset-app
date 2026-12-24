@@ -761,6 +761,406 @@
    "ver": "3.15"
   },
   {
+   "id": "CMP-001",
+   "suite": "compare-check",
+   "name": "a result that comes back into its healthy range is 'Back in range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-002",
+   "suite": "compare-check",
+   "name": "a result that leaves its healthy range is 'Now out of range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-003",
+   "suite": "compare-check",
+   "name": "a small change in a result still out of range is 'Still out of range', not 'better'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-004",
+   "suite": "compare-check",
+   "name": "a result in range both times is 'In range both times'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-005",
+   "suite": "compare-check",
+   "name": "different lab ranges: both values are checked against the later lab's range (25 low both times)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-006",
+   "suite": "compare-check",
+   "name": "different lab ranges: an earlier 'low' on a stricter range doesn't count as 'Back in range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-007",
+   "suite": "compare-check",
+   "name": "HbA1c retested 30 days later is 'Too soon to judge'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-008",
+   "suite": "compare-check",
+   "name": "HbA1c retested 3 months later gets a normal verdict",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-009",
+   "suite": "compare-check",
+   "name": "a unit the app doesn't know is 'Unit not recognised', never compared",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-010",
+   "suite": "compare-check",
+   "name": "a result in mmol/L is compared in the app's units (6.5 mmol/L = 117 mg/dL, change -5)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-011",
+   "suite": "compare-check",
+   "name": "a test only in the later report is 'New test'; only in the earlier one 'Not in the later report'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-012",
+   "suite": "compare-check",
+   "name": "the reports can be picked in either order: the older one is always the earlier",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-013",
+   "suite": "compare-check",
+   "name": "two reports with the same test date: the one saved later is the later report",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-014",
+   "suite": "compare-check",
+   "name": "a sample report is never compared with your own report",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-015",
+   "suite": "compare-check",
+   "name": "by default your own newest two reports are compared, not sample reports",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-016",
+   "suite": "compare-check",
+   "name": "with only one own report, the two sample reports are compared",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-017",
+   "suite": "compare-check",
+   "name": "a deleted report or the same report twice gives a message, not a crash",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-018",
+   "suite": "compare-check",
+   "name": "pregnant or breastfeeding: numbers only, no verdicts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-019",
+   "suite": "compare-check",
+   "name": "a report that lists a test twice: the first value counts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-020",
+   "suite": "compare-check",
+   "name": "HDL 45 without a lab range: low both times for a woman (under 50), in range for a man",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-021",
+   "suite": "compare-check",
+   "name": "Results -> Tests has no 'Compare reports' button with only one report",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-022",
+   "suite": "compare-check",
+   "name": "'Compare reports' opens the newest report against the one before it",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-023",
+   "suite": "compare-check",
+   "name": "the summary gives the dates, days apart and counts: 1 back in range, 1 still out of range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-024",
+   "suite": "compare-check",
+   "name": "rows are ordered: back in range, still out of range, new test, not in the later report",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-025",
+   "suite": "compare-check",
+   "name": "it shows the plan days kept between the two tests (3 good days of 45), as context only",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-026",
+   "suite": "compare-check",
+   "name": "a medicine started between the two tests is named, with 'ask your doctor'; one started earlier isn't",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-027",
+   "suite": "compare-check",
+   "name": "no row or note on the screen says a result improved or got worse",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-028",
+   "suite": "compare-check",
+   "name": "changing the earlier report compares the new pair",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-029",
+   "suite": "compare-check",
+   "name": "picking the same report twice says 'Pick two different reports.'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-030",
+   "suite": "compare-check",
+   "name": "Share sends the title, the dates and one line per test",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-031",
+   "suite": "compare-check",
+   "name": "pregnant or breastfeeding: the screen shows numbers only and says why",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-032",
+   "suite": "compare-check",
+   "name": "after saving a second report the banner counts 1 back in range, 1 still out of range (not 'improved')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-033",
+   "suite": "compare-check",
+   "name": "'Compare with your earlier report' on the banner compares the new report with the one before it",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-034",
+   "suite": "compare-check",
+   "name": "result panel: glucose 118 -> 112, still high, says 'from 118' without 'improving'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-035",
+   "suite": "compare-check",
+   "name": "result panel: vitamin D 12 -> 34 says 'back in range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-036",
+   "suite": "compare-check",
+   "name": "report summary: no 'improving' or 'getting worse' for a small change",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-037",
+   "suite": "compare-check",
+   "name": "Ask: 'fasting glucose' gives the earlier value without 'improving'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-038",
+   "suite": "compare-check",
+   "name": "Compare reports fits a Galaxy S8 screen in dark mode (no sideways scroll)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-039",
+   "suite": "compare-check",
+   "name": "Compare reports fits a Galaxy S8 screen in light mode (no sideways scroll)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
+   "id": "CMP-040",
+   "suite": "compare-check",
+   "name": "no page errors",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.15"
+  },
+  {
    "id": "DOC-001",
    "suite": "doctor-check",
    "name": "+ opens the Doctor visit screen",

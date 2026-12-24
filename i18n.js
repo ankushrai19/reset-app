@@ -25,6 +25,10 @@
   function tr(s, depth) {
     if (exact.has(s)) return exact.get(s);
     if ((depth || 0) > 2) return null;
+    // a list whose every item is a known phrase ("Free T3 and T4, Thyroid antibodies") goes item by item,
+    // before a general pattern such as "{a} and {b}" can split it in the wrong place
+    const L = /^(.+?)(\.?)$/.exec(s);
+    if (L && /, /.test(L[1]) && !/; /.test(L[1])) { const parts = L[1].split(", "); if (parts.every(x => exact.has(x.trim()))) return parts.map(x => exact.get(x.trim())).join(", ") + (L[2] ? "।" : ""); }
     for (const p of patterns) {
       const m = p.re.exec(s);
       if (!m) continue;

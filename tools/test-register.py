@@ -24,6 +24,7 @@ AREAS = {  # suite: (ID prefix, area, what it covers)
     "doctor-check": ("DOC", "Doctor visit", "Medicines, advice, tests, visits, editing, sync"),
     "ask-screen-check": ("ASK", "Ask (search)", "The Ask screen: open, type, tap a result, close"),
     "units-check": ("RUL", "Report reading and plan rules", "Results in other units on screen: review, save, panel, notes"),
+    "compare-check": ("CMP", "Compare reports", "Two reports side by side: what counts as a change, lab ranges, units, banner, trend lines"),
     "i18n-check": ("HIN", "Hindi", "No English left on any screen; switching back is clean"),
 }
 

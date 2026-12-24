@@ -121,10 +121,10 @@
   }
   function trendText(t) {
     if (!t.prev) return "";
-    const c = R.CATALOG[t.key], d = t.value - t.prev.value;
+    const d = t.value - t.prev.value;
     if (Math.abs(d) < 1e-9) return `Same as ${fmtDate(t.prev.date)}.`;
-    const good = c.dir === "low" ? d > 0 : c.dir === "high" ? d < 0 : null;
-    return `${d > 0 ? "Up" : "Down"} from ${t.prev.value} on ${fmtDate(t.prev.date)}${good == null ? "" : good ? ", improving" : ", getting worse"}.`;
+    const k = (R.trend(t) || {}).kind;
+    return `${d > 0 ? "Up" : "Down"} from ${t.prev.value} on ${fmtDate(t.prev.date)}${k === "back" ? ", back in range" : k === "out" ? ", now out of range" : ""}.`;
   }
 
   function html(report, all, barFn) {
@@ -140,7 +140,7 @@
       return `<div class="mcard st-${t.status === "ok" ? "near" : t.status}">
         <div class="mtop"><span class="nm">${esc(c.name)}<span class="pill2">${t.status === "ok" ? "near" : t.status}</span></span><span class="mval"><b>${t.value}</b> ${esc(t.unit || c.unit)}</span></div>
         ${barFn(t)}
-        <span class="note"><b>${esc(label(t))}</b>${t.prev ? " · " + esc(trendText(t)) : ""}</span>
+        <span class="note"><b>${esc(label(t))}</b>${t.prev ? ` · <span>${esc(trendText(t))}</span>` : ""}</span>
         ${short ? `<p class="note">${esc(c.about)}</p>` : `<div class="sx">
           <div><b>What it means</b><p>${esc(c.about)}</p>${srcLine(R.testRefs(t.key))}</div>
           <div><b>Why it happens</b><p>${esc(info.why || "")}</p></div>

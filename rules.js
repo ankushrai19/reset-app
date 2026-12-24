@@ -176,7 +176,7 @@
       seen.add(t.key);
       const prevT = out[t.key];
       const hist = prevT ? prevT.hist : [];
-      const cur = { ...t, date: r.date, reportId: r.id, prev: prevT ? { value: prevT.value, date: prevT.date } : null };
+      const cur = { ...t, date: r.date, reportId: r.id, prev: prevT ? { key: t.key, value: prevT.value, date: prevT.date, unit: prevT.unit, low: prevT.low ?? null, high: prevT.high ?? null } : null };
       cur.status = status(cur);
       cur.hist = [...hist, { date: r.date, value: cur.value, status: cur.status }];
       out[t.key] = cur;
@@ -194,6 +194,31 @@
     }
     return out;
   }
+
+  // 3.16: what changed between two results of one test, on one yardstick: the earlier value is checked
+  // against the later result's range (the lab's, else the app's), so a lab with a different range
+  // doesn't look like a change. No source gives how big a change is meaningful for these tests, so
+  // the app only names a change when a result crosses its healthy range; otherwise it shows the numbers.
+  //   kind: "back" (out -> in), "out" (in -> out), "still" (out both times), "ok" (in both times),
+  //         "soon" (HbA1c under 8 weeks apart: it shows about 2 to 3 months of blood sugar, MedlinePlus),
+  //         "unit" (a unit the app doesn't know: can't compare)
+  const SOON = { hba1c: 56 };
+  function verdict(a, b, days) {
+    if (!a || !b) return null;
+    if (unitState(a.key, a.unit) === "unknown" || unitState(b.key, b.unit) === "unknown") return { kind: "unit" };
+    a = std(a); b = std(b);
+    const c = CATALOG[b.key] || {}, lo = b.low ?? null, hi = b.high ?? null;
+    const sb = status(b), sa = status({ ...a, low: lo, high: hi });
+    const same = (x, y) => x == null && y == null || x != null && y != null && Math.abs(Number(x) - Number(y)) < 1e-9;
+    const differ = !same(a.low ?? c.low, b.low ?? c.low) || !same(a.high ?? c.high, b.high ?? c.high);
+    const bad = x => x === "low" || x === "high", d = Number(b.value) - Number(a.value);
+    const kind = SOON[b.key] && days != null && days < SOON[b.key] ? "soon" : bad(sa) && !bad(sb) ? "back" : !bad(sa) && bad(sb) ? "out" : bad(sb) ? "still" : "ok";
+    return { kind, sa, sb, d: Math.round(d * 1000) / 1000, differ };
+  }
+
+  const daysApart = (x, y) => { const f = d => { const [Y, M, D] = d.split("-").map(Number); return Date.UTC(Y, M - 1, D); }; return Math.round((f(y) - f(x)) / 864e5); };
+  // the verdict for a result from latest() against the one before it
+  const trend = t => t && t.prev ? verdict({ ...t.prev, key: t.key }, t, daysApart(t.prev.date, t.date)) : null;
 
   const fill = (s, t) => s.replace("{v}", t.value).replace("{lo}", t.low ?? CATALOG[t.key].low).replace("{hi}", t.high ?? CATALOG[t.key].high);
 
@@ -424,5 +449,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { setSex, std, stdReport, unitState, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();

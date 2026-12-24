@@ -299,6 +299,21 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 /* upload sheet */
 .sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .sheet .in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.cmppick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmppick label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:650;color:var(--muted);min-width:0}
+.cmppick select{width:100%;min-width:0}
+.cmpsum p,.cmpctx p{margin:0 0 6px}
+.cmplist{padding:2px 14px}
+.cmprow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmprow:last-child{border-bottom:0}
+.cmpn{min-width:0}
+.cmpn .note{margin:4px 0 0}
+.cmpv{font-size:.95rem;margin-top:2px}
+.cmpk{flex:none;max-width:45%;text-align:center;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--c0);color:var(--muted)}
+.cmpk.good{background:var(--done-soft);color:var(--done)}
+.cmpk.bad{background:var(--bad-soft);color:var(--bad)}
+.cmpk.warn{background:var(--sun-soft);color:var(--sun)}
+.cmpk.info{background:var(--sky-soft);color:var(--sky)}
 .shead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .steps li{display:flex;gap:10px;align-items:center}
@@ -1382,6 +1397,7 @@ document.getElementById("appVer").textContent="App version "+APP_VERSION;
 <script src="bodymap.js"></script>
 <script src="doctor.js"></script>
 <script src="health.js"></script>
+<script src="compare.js"></script>
 <script src="search.js"></script>
 </body>
 </html>

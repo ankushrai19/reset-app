@@ -192,12 +192,11 @@
 
   function trendLine(k, t) {
     if (!t.prev) return "";
-    const c = R.CATALOG[k], d = t.value - t.prev.value;
+    const d = t.value - t.prev.value;
     if (Math.abs(d) < 1e-9) return ` Same as on ${H.fmtDate(t.prev.date)}.`;
-    // "improving" only makes sense if one of the two results was out of range
-    const prevSt = t.hist && t.hist.length > 1 ? t.hist[t.hist.length - 2].status : "ok";
-    const good = t.status === "ok" && prevSt === "ok" ? null : c.dir === "low" ? d > 0 : c.dir === "high" ? d < 0 : null;
-    return ` Earlier: ${t.prev.value} on ${H.fmtDate(t.prev.date)}${good == null ? "" : good ? ", so it's improving" : ", so it's getting worse"}.`;
+    // 3.16: named only when the result crossed its healthy range
+    const v = R.trend({ ...t, key: k }) || {};
+    return ` Earlier: ${t.prev.value} on ${H.fmtDate(t.prev.date)}${v.kind === "back" ? ", so it's back in range" : v.kind === "out" ? ", so it's now out of range" : ""}.`;
   }
   function foundCard(f) {
     const { key: k, t } = f, c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status, ef = R.effects(k, t.status);

@@ -218,11 +218,11 @@
   }
   function trend(t) {
     if (!t.prev) return "";
-    const c = R.CATALOG[t.key], d = t.value - t.prev.value;
+    const d = t.value - t.prev.value;
     if (Math.abs(d) < 1e-9) return `<span class="trend">Same as ${fmtDate(t.prev.date)} (${t.prev.value})</span>`;
-    const good = c.dir === "low" ? d > 0 : c.dir === "high" ? d < 0 : null;
-    const arrow = d > 0 ? "↑" : "↓";
-    return `<span class="trend ${good == null ? "" : good ? "better" : "worse"}">${arrow} from ${t.prev.value} on ${fmtDate(t.prev.date)}${good == null ? "" : good ? ", improving" : ", getting worse"}</span>`;
+    // 3.16: named only when the result crossed its healthy range (no source for a meaningful smaller change)
+    const k = (R.trend(t) || {}).kind, arrow = d > 0 ? "↑" : "↓";
+    return `<span class="trend ${k === "back" ? "better" : k === "out" ? "worse" : ""}">${arrow} from ${t.prev.value} on ${fmtDate(t.prev.date)}${k === "back" ? ", back in range" : k === "out" ? ", now out of range" : ""}</span>`;
   }
   function history(key, reports) {
     const pts = [...reports].sort((a, b) => a.date < b.date ? -1 : 1).map(r => ({ date: r.date, t: (r.tests || []).find(x => x.key === key) })).filter(p => p.t);
@@ -267,13 +267,13 @@
     document.querySelectorAll("#hBody [data-pane]").forEach(d => { d.hidden = d.dataset.pane !== p; });
   }
   function changesSince(before, after) {
-    const Lb = R.latest(before), La = R.latest(after), out = { improved: 0, worse: 0, back: 0, newOut: 0, first: !before.length };
+    const Lb = R.latest(before), La = R.latest(after), out = { worse: 0, back: 0, still: 0, newOut: 0, first: !before.length };
     const bad = t => t && (t.status === "low" || t.status === "high");
+    // 3.16: the same rule as Compare reports: only a result that crossed its healthy range counts as a change
     for (const [k, t] of Object.entries(La)) {
       const b = Lb[k]; if (!b || t.date === b.date && t.value === b.value) { if (!b && bad(t)) out.newOut++; continue; }
-      if (bad(b) && !bad(t)) { out.back++; continue; }
-      if (!bad(b) && bad(t)) { out.worse++; continue; }
-      if (bad(t)) { const c = R.CATALOG[k], d = t.value - b.value, good = c.dir === "low" ? d > 0 : c.dir === "high" ? d < 0 : Math.abs(t.value - (c.low + c.high) / 2) < Math.abs(b.value - (c.low + c.high) / 2); if (Math.abs(d) > 1e-9) good ? out.improved++ : out.worse++; }
+      const v = R.verdict(b, t, R.daysApart(b.date, t.date)) || {};
+      if (v.kind === "back") out.back++; else if (v.kind === "out") out.worse++; else if (bad(t)) out.still++;
     }
     out.needs = Object.values(La).filter(bad).length;
     return out;
@@ -284,13 +284,13 @@
     if (b.first) parts.push(`${b.needs} result${b.needs === 1 ? "" : "s"} need${b.needs === 1 ? "s" : ""} attention. Your plan is now personalised.`);
     else {
       if (b.back) parts.push(`${b.back} back in range`);
-      if (b.improved) parts.push(`${b.improved} improved`);
-      if (b.worse) parts.push(`${b.worse} got worse`);
+      if (b.worse) parts.push(`${b.worse} now out of range`);
       if (b.newOut) parts.push(`${b.newOut} new out of range`);
+      if (b.still) parts.push(`${b.still} still out of range`);
       if (!parts.length) parts.push("No big changes");
     }
     const T = x => (window.I18N ? I18N.t(x) : x);
-    return `<div class="banner" role="status"><div><b>New report saved (${esc(fmtDate(b.date))}).</b> ${esc(b.first ? T(parts[0]) : parts.map(T).join(", ") + T(". Your plan was updated."))}</div><button class="x" type="button" data-x="banner" aria-label="Close">×</button></div>`;
+    return `<div class="banner" role="status"><div><b>New report saved (${esc(fmtDate(b.date))}).</b> ${esc(b.first ? T(parts[0]) : parts.map(T).join(", ") + T(". Your plan was updated."))}${!b.first && b.id && window.ResetCompare ? `<div><button class="linkbtn" type="button" data-cmp-new="${b.id}">Compare with your earlier report</button></div>` : ""}</div><button class="x" type="button" data-x="banner" aria-label="Close">×</button></div>`;
   }
   function row(k, t) {
     const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status;
@@ -341,7 +341,7 @@
     const tests = `${window.ResetDoctor ? ResetDoctor.testsHTML() : ""}<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
-      <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2><div class="card" style="padding:2px 14px">
+      <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2>${window.ResetCompare && ResetCompare.pair(reports) ? `<button type="button" class="btn" data-cmp style="align-self:flex-start">Compare reports</button>` : ""}<div class="card" style="padding:2px 14px">
         ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep"><div><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div>`).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
@@ -373,6 +373,8 @@
     if (x && x.dataset.x === "upload") { $("hUpload").click(); return; }
     if (x && x.dataset.x === "plan") { app.show("plan"); return; }
     if (sum) { showSummary(sum.dataset.sum); return; }
+    if (e.target.closest("[data-cmp]")) { ResetCompare.open(); return; }
+    const cn = e.target.closest("[data-cmp-new]"); if (cn) { ResetCompare.open(null, cn.dataset.cmpNew); return; }
     const m = e.target.closest("[data-m]"), del = e.target.closest("[data-del]"), yes = e.target.closest("[data-del-yes]"), no = e.target.closest("[data-del-no]");
     if (del) { confirmDel = del.dataset.del; render(); return; }
     if (no) { confirmDel = null; render(); return; }
@@ -390,6 +392,6 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 
   $("hSeg").addEventListener("click", e => { const b = e.target.closest("[data-pane]"); if (b) showPane(b.dataset.pane); });
-  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary, review };
+  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary, review, openSheet };
   render();
 })();

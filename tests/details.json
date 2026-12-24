@@ -962,6 +962,91 @@
     "Real phone: the goal card on Today on a real weigh-in day"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-CMP-01",
+   "area": "Compare reports",
+   "title": "What counts as a change",
+   "why": "Only a result crossing its healthy range is called a change, on one yardstick, so a different lab or a small wobble never looks like progress or a setback.",
+   "cases": [
+    "CMP-001",
+    "CMP-002",
+    "CMP-003",
+    "CMP-004",
+    "CMP-005",
+    "CMP-006",
+    "CMP-007",
+    "CMP-008",
+    "CMP-009",
+    "CMP-010",
+    "CMP-011",
+    "CMP-019",
+    "CMP-020"
+   ],
+   "gaps": [
+    "How big a change is meaningful for each test: no checked source could be opened (the EFLM database doesn't allow reuse without permission), so smaller changes show numbers only",
+    "Pregnancy ranges: the app doesn't know the pregnancy dates, so it pauses all verdicts while pregnant or breastfeeding"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-CMP-02",
+   "area": "Compare reports",
+   "title": "Which two reports",
+   "why": "The right pair is compared by default, in the right order, and sample reports never mix with yours.",
+   "cases": [
+    "CMP-012",
+    "CMP-013",
+    "CMP-014",
+    "CMP-015",
+    "CMP-016",
+    "CMP-017",
+    "CMP-021",
+    "CMP-022",
+    "CMP-028",
+    "CMP-029"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-CMP-03",
+   "area": "Compare reports",
+   "title": "The Compare screen",
+   "why": "Plain counts, the plan days and medicines between the tests as context only, a share for the doctor, and it fits every phone.",
+   "cases": [
+    "CMP-018",
+    "CMP-023",
+    "CMP-024",
+    "CMP-025",
+    "CMP-026",
+    "CMP-027",
+    "CMP-030",
+    "CMP-031",
+    "CMP-038",
+    "CMP-039",
+    "CMP-040"
+   ],
+   "gaps": [
+    "Sharing to WhatsApp on a real phone (the test checks the text the app sends)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-CMP-04",
+   "area": "Compare reports",
+   "title": "After an upload and in trend lines",
+   "why": "The banner, the result panel, the report summary and Ask use the same rule as the comparison, so they never disagree.",
+   "cases": [
+    "CMP-032",
+    "CMP-033",
+    "CMP-034",
+    "CMP-035",
+    "CMP-036",
+    "CMP-037"
+   ],
+   "gaps": [],
+   "manual": []
   }
  ],
  "cases": {
@@ -6577,6 +6662,494 @@
    "expected": [
     "The body map card has 'Start guided tour' and no 'Questions for your doctor' button",
     "'Questions for your doctor' appears once, as the card"
+   ]
+  },
+  "CMP-001": {
+   "title": "Back in range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1 (Sep): vitamin D 12 (range 30 to 100). Report 2 (Dec): vitamin D 34.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "Vitamin D: 'Back in range'"
+   ]
+  },
+  "CMP-002": {
+   "title": "Now out of range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1 (Sep): TSH 3 (range 0.5 to 4.5). Report 2 (Dec): TSH 5.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "TSH: 'Now out of range'"
+   ]
+  },
+  "CMP-003": {
+   "title": "A small change while still out of range isn't called better",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Report 1 (Sep): fasting glucose 118 (healthy under 100). Report 2 (Dec): 112.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "Fasting glucose: 'Still out of range', with 118 → 112 (-6); no 'better' or 'improved'"
+   ]
+  },
+  "CMP-004": {
+   "title": "In range both times",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Report 1 (Sep): total cholesterol 180 (under 200). Report 2 (Dec): 190.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "Total cholesterol: 'In range both times'"
+   ]
+  },
+  "CMP-005": {
+   "title": "Different lab ranges: one yardstick (both low)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Report 1: vitamin D 25, lab range 20 to 100. Report 2: vitamin D 25, lab range 30 to 100.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "'Still out of range' (25 is low on the later lab's range both times), not 'Now out of range'",
+    "Note: the two labs use different healthy ranges"
+   ]
+  },
+  "CMP-006": {
+   "title": "Different lab ranges: no false 'Back in range'",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Report 1: vitamin D 25, lab range 30 to 100. Report 2: vitamin D 25, lab range 20 to 100.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "'In range both times', not 'Back in range'",
+    "Note about different ranges"
+   ]
+  },
+  "CMP-007": {
+   "title": "HbA1c retested too soon",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Report 1: HbA1c 6.1. Report 2, 30 days later: 5.5.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "'Too soon to judge', with the note that HbA1c shows the past two to three months (MedlinePlus)"
+   ]
+  },
+  "CMP-008": {
+   "title": "HbA1c retested after 3 months",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Report 1: HbA1c 6.1 (range 4 to 5.6). Report 2, 3 months later: 5.5.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "'Back in range'"
+   ]
+  },
+  "CMP-009": {
+   "title": "Unknown unit is never compared",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Report 1: B12 300 in unit 'xyz'. Report 2: B12 150 pg/mL.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "'Unit not recognised', both units shown, no verdict"
+   ]
+  },
+  "CMP-010": {
+   "title": "Other units compared in the app's units",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1: fasting glucose 6.5 mmol/L (range 3.9 to 5.5). Report 2: 112 mg/dL.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "117 → 112 mg/dL, change -5, 'Still out of range'"
+   ]
+  },
+  "CMP-011": {
+   "title": "A test in only one report",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Report 1: iron 50. Report 2: LDL 140.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "LDL: 'New test' (with 'Out of range.')",
+    "Iron: 'Not in the later report'"
+   ]
+  },
+  "CMP-012": {
+   "title": "Either order",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Report 1 (Sep): vitamin D 12. Report 2 (Dec): vitamin D 34.",
+   "steps": [
+    "Compare with the later report picked first"
+   ],
+   "expected": [
+    "The older report is always the earlier one; same verdict"
+   ]
+  },
+  "CMP-013": {
+   "title": "Same test date",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two reports dated 1 Dec: vitamin D 40 saved 2 Dec, vitamin D 12 saved 5 Dec.",
+   "steps": [
+    "Compare them"
+   ],
+   "expected": [
+    "The one saved later (12) is the later report: 40 → 12, 'Now out of range'"
+   ]
+  },
+  "CMP-014": {
+   "title": "Sample and own reports are never mixed",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "One own report and one sample report.",
+   "steps": [
+    "Compare them"
+   ],
+   "expected": [
+    "'Sample reports can't be compared with your own reports.'"
+   ]
+  },
+  "CMP-015": {
+   "title": "Default pair: your own reports",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two own reports and two sample reports.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "Your own two newest reports are compared"
+   ]
+  },
+  "CMP-016": {
+   "title": "Default pair: samples when you have one own report",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "One own report and two sample reports.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "The two sample reports are compared"
+   ]
+  },
+  "CMP-017": {
+   "title": "Deleted report or same report twice",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Two reports.",
+   "steps": [
+    "Compare with a deleted report's id",
+    "Compare a report with itself"
+   ],
+   "expected": [
+    "A message, no crash"
+   ]
+  },
+  "CMP-018": {
+   "title": "Pregnant or breastfeeding: numbers only (rules)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Profile: woman, pregnant. Vitamin D 12 then 34.",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "No verdicts; the change +22 is still given"
+   ]
+  },
+  "CMP-019": {
+   "title": "A test listed twice",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Report 1 lists vitamin D 12 and then 50.",
+   "steps": [
+    "Compare with a later report"
+   ],
+   "expected": [
+    "The first value (12) is used"
+   ]
+  },
+  "CMP-020": {
+   "title": "HDL by sex without a lab range",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "HDL 45 then 47, no lab range.",
+   "steps": [
+    "Compare as a woman",
+    "Compare as a man"
+   ],
+   "expected": [
+    "Woman: 'Still out of range' (low under 50)",
+    "Man: 'In range both times' (40)"
+   ]
+  },
+  "CMP-021": {
+   "title": "No button with one report",
+   "priority": "Low",
+   "type": "Negative",
+   "pre": "One own report.",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "No 'Compare reports' button"
+   ]
+  },
+  "CMP-022": {
+   "title": "Opens the newest two",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1 (50 days ago), Report 2 (5 days ago).",
+   "steps": [
+    "Results → Tests",
+    "Tap Compare reports"
+   ],
+   "expected": [
+    "Earlier: report 1, Later: report 2"
+   ]
+  },
+  "CMP-023": {
+   "title": "Summary line",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Vitamin D 12 → 34, fasting glucose 118 → 112, plus a new and a missing test; 45 days apart.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "'45 days apart', '1 back in range', '1 still out of range'; no 'better', 'worse' or 'improved'"
+   ]
+  },
+  "CMP-024": {
+   "title": "Row order",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "Vitamin D, fasting glucose, LDL (new), iron (not in the later report)"
+   ]
+  },
+  "CMP-025": {
+   "title": "Plan days between the tests",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "3 days fully ticked between the two tests, 45 days apart.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "'3 good days out of 45 on your plan' and 'This shows what happened, not why.'"
+   ]
+  },
+  "CMP-026": {
+   "title": "Medicine started between the tests",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Doctor visit: Medicine A started 20 days ago, Medicine B 55 days ago; tests 50 and 5 days ago.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "Medicine A is listed with 'Ask your doctor how this affects these results.'; Medicine B isn't"
+   ]
+  },
+  "CMP-027": {
+   "title": "No 'improved' or 'worse' anywhere",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Any two reports.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "The sheet never says improved, better or worse"
+   ]
+  },
+  "CMP-028": {
+   "title": "Pick another pair",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Three reports.",
+   "steps": [
+    "Change the earlier report"
+   ],
+   "expected": [
+    "The comparison redraws for the new pair"
+   ]
+  },
+  "CMP-029": {
+   "title": "Same report twice",
+   "priority": "Low",
+   "type": "Negative",
+   "pre": "Three reports.",
+   "steps": [
+    "Pick the same report as earlier and later"
+   ],
+   "expected": [
+    "'Pick two different reports.'"
+   ]
+  },
+  "CMP-030": {
+   "title": "Share",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Vitamin D 12 → 34.",
+   "steps": [
+    "Tap Share"
+   ],
+   "expected": [
+    "Text starts 'What changed', has 'Vitamin D: 12 → 34 ng/mL (+22) (Back in range)' and the 'doesn't diagnose' note"
+   ]
+  },
+  "CMP-031": {
+   "title": "Pregnant or breastfeeding: the screen",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Profile: woman, pregnant. Two reports.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "Numbers shown, no verdicts, and the note why"
+   ]
+  },
+  "CMP-032": {
+   "title": "Banner after an upload",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1: vitamin D 12, glucose 118.",
+   "steps": [
+    "Upload a report with vitamin D 34, glucose 112",
+    "Save"
+   ],
+   "expected": [
+    "Banner: '1 back in range', '1 still out of range'; never 'improved' (before 3.16 it said '1 improved')"
+   ]
+  },
+  "CMP-033": {
+   "title": "Banner button",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Tap 'Compare with your earlier report'"
+   ],
+   "expected": [
+    "Compares the new report with report 1"
+   ]
+  },
+  "CMP-034": {
+   "title": "Result panel: small change",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Fasting glucose 118 then 112.",
+   "steps": [
+    "Open the glucose result"
+   ],
+   "expected": [
+    "'↓ from 118 on …' without 'improving' (before 3.16 it said 'improving')"
+   ]
+  },
+  "CMP-035": {
+   "title": "Result panel: back in range",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Vitamin D 12 then 34.",
+   "steps": [
+    "Open the vitamin D result"
+   ],
+   "expected": [
+    "'↑ from 12 on …, back in range'"
+   ]
+  },
+  "CMP-036": {
+   "title": "Report summary trend line",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "As above.",
+   "steps": [
+    "Open report 2's Summary"
+   ],
+   "expected": [
+    "'Up from 12 on …, back in range.'; no 'improving' or 'getting worse'"
+   ]
+  },
+  "CMP-037": {
+   "title": "Ask trend line",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Fasting glucose 118 then 112.",
+   "steps": [
+    "Ask 'fasting glucose'"
+   ],
+   "expected": [
+    "'Earlier: 118 on …' without 'improving'"
+   ]
+  },
+  "CMP-038": {
+   "title": "Narrow screen, dark",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two reports.",
+   "steps": [
+    "Open Compare reports on a Galaxy S8 in dark mode"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "CMP-039": {
+   "title": "Narrow screen, light",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two reports.",
+   "steps": [
+    "Open Compare reports on a Galaxy S8 in light mode"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "CMP-040": {
+   "title": "No page errors",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All of the above.",
+   "steps": [
+    "Run every step"
+   ],
+   "expected": [
+    "No page errors"
    ]
   }
  },
