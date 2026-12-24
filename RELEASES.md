@@ -2,6 +2,9 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.20 · 24 Dec 2026
+- Updates now reach you even if the app stays open in the background: it looks for a new version whenever you come back to it (and every hour), and updates once you're not in the middle of something (a walk timer, an open screen, typing). It then says "Updated to version …". Before, a new version could show up only after Android restarted the app, which is why Compare sometimes didn't appear.
+
 ## 3.19 · 24 Dec 2026
 - Compare reports: tick the reports you want on Results → Tests (your newest two are ticked to start) and tap Compare. Pick 2 to 4 reports; with 3 or 4 you see a column per report date, so you can follow a result over time. Ticking is instant. "Change reports" takes you back to the tick boxes.
 - Fixed: with one report of your own and the sample reports, Compare compared the two samples and left your report out.
