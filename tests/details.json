@@ -3179,8 +3179,8 @@
     "Save"
    ],
    "expected": [
-    "No walk today and on day 3",
-    "The walk is back on day 4"
+    "No walk or strength on days 1 to 3",
+    "From day 4 the habits are the usual plan for that day (walk back, except on Sunday, the plan's rest day)"
    ]
   },
   "DOC-024": {

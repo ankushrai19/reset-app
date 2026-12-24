@@ -92,11 +92,13 @@ const URL = process.env.URL || "http://localhost:8790/";
 
   // ---- 3.8: advice for a number of days, own advice on chosen days, food advice ----
   await reset({ start: -25 });
+  // day 4 must be back to that day's usual plan (Sunday has no walk in the plan, so compare with the plan without advice)
+  const usual = []; for (let i = 0; i < 8; i++) usual.push(await ids(i));
   await p.evaluate(() => ResetDoctor.open());
   await p.click('[data-dr="addadv"]'); await p.check('input[name=drAdv][value=rest]'); await p.fill("#drAdvDays", "3");
   await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(60);
-  r = [await ids(), await ids(2), await ids(3)];
-  check("'No exercise' for 3 days: no walk today and day 3, walk back on day 4", !r[0].includes("walk") && !r[1].includes("walk") && r[2].includes("walk"), r.map(x => x.includes("walk")));
+  r = []; for (let i = 0; i < 8; i++) r.push(await ids(i));
+  check("'No exercise' for 3 days: no walk today and day 3, walk back on day 4", !r[0].includes("walk") && !r[2].includes("walk") && r.slice(3).every((x, i) => x.join() === usual[i + 3].join()) && usual.slice(3).some(x => x.includes("walk")), r.map(x => x.includes("walk")));
   r = await p.evaluate(() => document.getElementById("drBody").textContent);
   check("advice shows its end date", /No exercise for now/.test(r) && /Until /.test(r), r.slice(0, 400));
   await p.click('[data-dr="addadv"]'); await p.check('input[name=drAdv][value=custom]'); await p.fill("#drText", "Sample yoga"); await p.fill("#drAt", "07:00");

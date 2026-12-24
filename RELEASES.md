@@ -2,6 +2,13 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.12 · 24 Dec 2026
+- Results in other units are now read correctly. A report that gives glucose, cholesterol, HbA1c, vitamin D, B12, creatinine, haemoglobin and others in units like mmol/L, mmol/mol, nmol/L, µmol/L or g/L is converted to the app's units, with the lab's own range. Before, 7.5 mmol/L glucose could look normal.
+- Reports you saved earlier are fixed when the app opens. Nothing to re-upload.
+- The review screen still shows what is printed on your report and adds "The app uses …". The result panel shows "On your report: …".
+- A unit the app doesn't know is never guessed: the review screen asks you to check the value.
+- Fixes: "S.G.P.T" style names are recognised; with two reports from the same test date, the one saved later counts; medicine and dose questions in Ask ("how much d3 should i take", "can i stop metformin", "kitni goli") always say "ask your doctor"; a medicine edited on two phones on the same day is no longer listed twice after sync.
+
 ## 3.11 · 23 Dec 2026
 Fixes from a QA pass on Doctor visit:
 - A visit keeps what it prescribed even after the doctor changes it later: "(Changed on …)" or "(Stopped on …)".
