@@ -1,0 +1,23 @@
+# Downloads the official Jan Aushadhi (PMBI) product list with MRPs, for the medicines preview.
+# Runs by hand (Actions tab) or on a push to the preview branch; uploads the list as a build artifact.
+name: Jan Aushadhi list
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/medicines-preview]
+    paths: [.github/workflows/janaushadhi.yml]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the product list
+        run: |
+          curl -sS -m 120 -X POST -H 'Content-Type: application/json' \
+            -H 'Origin: https://janaushadhi.gov.in' -H 'Referer: https://janaushadhi.gov.in/' \
+            -d '{"pageIndex":0,"pageSize":1000000,"searchText":"","orderBy":"asc","columnName":"drug_code"}' \
+            https://janaushadhi.gov.in:8443/api/v1/website/getAllProductForWeb -o janaushadhi.json -w '%{http_code}\n'
+          ls -la janaushadhi.json; head -c 800 janaushadhi.json; echo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: janaushadhi
+          path: janaushadhi.json
