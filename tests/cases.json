@@ -1361,6 +1361,56 @@
    "ver": "3.17"
   },
   {
+   "id": "CMP-061",
+   "suite": "compare-check",
+   "name": "Share sends a picture: a PNG 1080 pixels wide, tall enough for the table",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.17"
+  },
+  {
+   "id": "CMP-062",
+   "suite": "compare-check",
+   "name": "the picture has one table row per test, with the values and what changed",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.17"
+  },
+  {
+   "id": "CMP-063",
+   "suite": "compare-check",
+   "name": "the picture keeps the notes, the plan changes and the 'doesn't diagnose' note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.17"
+  },
+  {
+   "id": "CMP-064",
+   "suite": "compare-check",
+   "name": "a phone that can't share pictures gets tidy text: one line per test, names in bold",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.17"
+  },
+  {
+   "id": "CMP-065",
+   "suite": "compare-check",
+   "name": "the picture's column names have Hindi",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.17"
+  },
+  {
    "id": "DOC-001",
    "suite": "doctor-check",
    "name": "+ opens the Doctor visit screen",

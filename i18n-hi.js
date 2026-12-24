@@ -918,4 +918,6 @@ I18N.load({
   "From the day this report was saved. Your 12 weeks carry on; a habit that is new to you starts easy for its first week.": "यह रिपोर्ट सेव होने के दिन से। आपके 12 हफ़्ते जारी रहते हैं; जो आदत आपके लिए नई है, वह पहले हफ़्ते आसान शुरू होती है।",
   "Out of range on {n} tests in a row. Ask your doctor what this means for you and whether anything should change.": "लगातार {n} टेस्ट में सामान्य से बाहर। अपने डॉक्टर से पूछें कि आपके लिए इसका क्या मतलब है और क्या कुछ बदलना चाहिए।",
   "Your doctor will set when to test again.": "दोबारा टेस्ट कब कराना है, यह आपके डॉक्टर तय करेंगे।", "Test again around {d}.": "लगभग {d} को दोबारा टेस्ट कराएँ।",
+  // 3.18: Compare reports shared as a picture
+  "Earlier → later": "पहले → बाद में", "Picture saved": "तस्वीर सेव हो गई",
 });

@@ -146,15 +146,98 @@
     if (!cur || !e.target.closest("#cmpA, #cmpB")) return;
     cur = [$("cmpA").value, $("cmpB").value]; render();
   });
+  // ---------- Share: a picture of the comparison as a table (WhatsApp shows plain text as one long block) ----------
+  // Built from what is on screen, so it is in the app's language. Always light, whatever the theme.
+  const T = s => window.I18N && I18N.lang === "hi" ? (I18N.tr(s) ?? s) : s;
+  const INK = "#0f1218", MUTED = "#596173", LINE = "#e1e4ea", HEAD = "#f1f3f6";
+  const PILL = { good: ["#ddf2e6", "#1e7f57"], bad: ["#fbe4e1", "#b4362a"], warn: ["#fcebd3", "#9a5a0b"], info: ["#e3ebf8", "#2f5fb3"], "": ["#e6e9ef", "#596173"] };
+  const FONT = '"Inter", "Noto Sans Devanagari", system-ui, sans-serif';
+  function shareData(box) {
+    const q = (s, el = box) => { const x = el.querySelector(s); return x ? x.innerText.replace(/\s+/g, " ").trim() : ""; };
+    const sum = box.querySelector(".cmpsum");
+    return {
+      title: q("#sheetTitle"), eyebrow: (box.querySelector(".shead .eyebrow") || {}).textContent || "", dates: q("b", sum), days: q(".note", sum), counts: q(".cmpcount"),
+      rows: [...box.querySelectorAll(".cmprow")].map(r => ({ name: q("b", r), vals: q(".cmpv", r), label: q(".cmpk", r),
+        cls: ["good", "bad", "warn", "info"].find(c => r.querySelector(".cmpk").classList.contains(c)) || "", notes: [...r.querySelectorAll(".cmpn > p.note")].map(n => n.innerText.replace(/\s+/g, " ").trim()) })),
+      plan: box.querySelector(".cmpplan") ? { head: q(".cmpplan h3"), lines: [...box.querySelectorAll(".cmpplan > p:not(.note)")].map(p => p.innerText.replace(/\s+/g, " ").trim()) } : null,
+      foot: q(".cmpnote"),
+    };
+  }
+  function wrap(ctx, text, w) {
+    const out = []; let line = "";
+    for (const word of String(text).split(" ")) {
+      const t = line ? line + " " + word : word;
+      if (ctx.measureText(t).width <= w || !line) line = t; else { out.push(line); line = word; }
+    }
+    if (line) out.push(line);
+    return out;
+  }
+  // draws twice: once to measure the height, once for real
+  function paint(d, ctx, W) {
+    const P = 56, C1 = 360, C2 = 330, GAP = 24, x2 = P + C1 + GAP, x3 = x2 + C2 + GAP, C3 = W - P - x3;
+    let y = P;
+    const font = (sz, wt) => { ctx.font = `${wt || 400} ${sz}px ${FONT}`; };
+    const text = (s, x, yy, col) => { ctx.fillStyle = col || INK; ctx.fillText(s, x, yy); };
+    const para = (s, x, w, sz, wt, col, lh) => { font(sz, wt); for (const l of wrap(ctx, s, w)) { text(l, x, y + sz, col); y += lh || Math.round(sz * 1.4); } };
+    ctx.textBaseline = "alphabetic";
+    para("12-Week Reset · " + d.eyebrow, P, W - 2 * P, 26, 600, MUTED);
+    y += 4; para(d.title, P, W - 2 * P, 52, 700, INK, 64);
+    y += 8; para(d.dates + (d.days ? "  ·  " + d.days : ""), P, W - 2 * P, 30, 600, INK);
+    if (d.counts) para(d.counts, P, W - 2 * P, 28, 400, MUTED);
+    y += 24;
+    // table head
+    font(24, 700); ctx.fillStyle = HEAD; ctx.fillRect(P - 16, y, W - 2 * P + 32, 56);
+    [[T("Test"), P], [T("Earlier → later"), x2], [T("What changed"), x3]].forEach(([s, x]) => text(s, x, y + 37, MUTED));
+    y += 56;
+    for (const r of d.rows) {
+      const top = y + 22;
+      font(30, 700); const n = wrap(ctx, r.name, C1);
+      font(28, 400); const v = wrap(ctx, r.vals, C2);
+      font(24, 700); const k = wrap(ctx, r.label, C3 - 28);
+      const h = Math.max(n.length * 40, v.length * 38, k.length * 32 + 14);
+      font(30, 700); n.forEach((l, i) => text(l, P, top + 30 + i * 40));
+      font(28, 400); v.forEach((l, i) => text(l, x2, top + 30 + i * 38));
+      const [bg, fg] = PILL[r.cls]; font(24, 700);
+      const pw = Math.min(C3, Math.max(...k.map(l => ctx.measureText(l).width)) + 28);
+      ctx.fillStyle = bg; roundRect(ctx, x3, top, pw, k.length * 32 + 14, 18); ctx.fill();
+      k.forEach((l, i) => text(l, x3 + 14, top + 30 + i * 32, fg));
+      y = top + h + 8;
+      for (const note of r.notes) { para(note, P, W - 2 * P, 24, 400, MUTED, 34); }
+      y += 18; ctx.fillStyle = LINE; ctx.fillRect(P - 16, y, W - 2 * P + 32, 2); y += 2;
+    }
+    if (d.plan) {
+      y += 32; para(d.plan.head, P, W - 2 * P, 32, 700, INK);
+      y += 4; for (const l of d.plan.lines) para(l, P, W - 2 * P, 28, 400, INK);
+    }
+    y += 28; para(d.foot, P, W - 2 * P, 24, 400, MUTED, 34);
+    return y + P;
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  async function image() {
+    const box = $("sheetIn"), d = shareData(box), W = 1080;
+    try { await Promise.all([document.fonts.load(`400 28px Inter`), document.fonts.load(`700 28px Inter`), document.fonts.load(`400 28px "Noto Sans Devanagari"`, "अ"), document.fonts.load(`700 28px "Noto Sans Devanagari"`, "अ")]); } catch (e) {}
+    const c = document.createElement("canvas"); c.width = W; c.height = 10;
+    c.height = Math.ceil(paint(d, c.getContext("2d"), W));
+    const ctx = c.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, c.height); paint(d, ctx, W);
+    const blob = await new Promise(res => c.toBlob(res, "image/png"));
+    return { blob, canvas: c, data: d };
+  }
+  // the text version, for apps that can't take a picture: one line per test, bold names in WhatsApp
+  function shareText(d) {
+    return [`*${d.title}*`, d.dates + (d.days ? " (" + d.days + ")" : ""), d.counts, "",
+      ...d.rows.map(r => `*${r.name}*: ${r.vals} - ${r.label}`), "", d.foot].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+  }
   document.addEventListener("click", async e => {
     if (e.target.closest("[data-cmp-plan]")) { document.querySelector('#sheet [data-x="close"]').click(); app.show("plan"); return; }
     if (!e.target.closest("[data-cmp-share]")) return;
-    const box = $("sheetIn"), lines = [...box.querySelectorAll(".cmprow")].map(r => `${r.querySelector("b").innerText}: ${r.querySelector(".cmpv").innerText} (${r.querySelector(".cmpk").innerText})`);
-    const text = `${box.querySelector("#sheetTitle").innerText}\n${box.querySelector(".cmpsum b").innerText}\n\n${lines.join("\n")}\n\n${box.querySelector(".cmpnote").innerText}`;
     try {
+      const { blob, data } = await image(), text = shareText(data);
+      const file = blob && new File([blob], "compare-reports.png", { type: "image/png" });
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: data.title }); return; }
       if (navigator.share) { await navigator.share({ text }); return; }
+      if (file) { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); app.toast("Picture saved"); return; }
       await navigator.clipboard.writeText(text); app.toast("Copied");
     } catch (err) { if (err && err.name !== "AbortError") app.toast("Couldn't share. Try again."); }
   });
-  window.ResetCompare = { compare, pair, open };
+  window.ResetCompare = { compare, pair, open, image, shareText };
 })();

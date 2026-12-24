@@ -1089,6 +1089,23 @@
    ],
    "gaps": [],
    "manual": []
+  },
+  {
+   "id": "SC-CMP-07",
+   "area": "Compare reports",
+   "title": "Share the comparison as a picture",
+   "why": "Shared as plain text, WhatsApp showed the comparison as one long block; a picture of the table looks the same as in the app and is easy to show a doctor.",
+   "cases": [
+    "CMP-061",
+    "CMP-062",
+    "CMP-063",
+    "CMP-064",
+    "CMP-065"
+   ],
+   "gaps": [
+    "The share menu and how WhatsApp shows the picture on a real phone (checked by hand)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -7432,6 +7449,67 @@
    ],
    "expected": [
     "The comparison closes and Plan opens"
+   ]
+  },
+  "CMP-061": {
+   "title": "Share sends a picture",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two reports: vitamin D 40 then 12, total cholesterol 150 then 160. The phone can share pictures.",
+   "steps": [
+    "Open Compare reports",
+    "Tap Share"
+   ],
+   "expected": [
+    "A PNG picture 1080 pixels wide goes to the share menu (WhatsApp shows it as it looks in the app)"
+   ]
+  },
+  "CMP-062": {
+   "title": "Picture: one table row per test",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Two reports: vitamin D 40 then 12, total cholesterol 150 then 160.",
+   "steps": [
+    "Build the picture"
+   ],
+   "expected": [
+    "Two rows; Vitamin D: '40 → 12', 'Now out of range' in red"
+   ]
+  },
+  "CMP-063": {
+   "title": "Picture keeps notes, plan changes, disclaimer",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Two reports: vitamin D 40 then 12, total cholesterol 150 then 160.",
+   "steps": [
+    "Build the picture"
+   ],
+   "expected": [
+    "Vitamin D row has 'Test again around …'; 'Added:' under the plan heading; 'doesn't diagnose' at the bottom"
+   ]
+  },
+  "CMP-064": {
+   "title": "Text when pictures can't be shared",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Two reports: vitamin D 40 then 12, total cholesterol 150 then 160. The phone can't share pictures.",
+   "steps": [
+    "Tap Share"
+   ],
+   "expected": [
+    "Text: '*What changed*', then '*Vitamin D*: 40 → 12 ng/mL (-28) - Now out of range' (bold names in WhatsApp)"
+   ]
+  },
+  "CMP-065": {
+   "title": "Picture column names in Hindi",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Hindi on.",
+   "steps": [
+    "Build the picture"
+   ],
+   "expected": [
+    "'Test', 'Earlier → later', 'What changed' have Hindi entries"
    ]
   }
  },

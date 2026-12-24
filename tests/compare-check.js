@@ -103,9 +103,9 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   check("changing the earlier report compares the new pair", /→/.test(r.one) && r.one.startsWith(await p.evaluate(() => HealthUI.fmtDate(add(TODAY, -80)))), r.one);
   check("picking the same report twice says 'Pick two different reports.'", /Pick two different reports\./.test(r.msg), r.msg.slice(0, 200));
   // share
-  r = await p.evaluate(async () => { document.querySelector('#sheet [data-x="close"]').click(); ResetCompare.open("r1", "r2"); let sent = null; navigator.share = async x => { sent = x.text; };
-    document.querySelector("[data-cmp-share]").click(); await new Promise(r => setTimeout(r, 50)); return sent; });
-  check("Share sends the title, the dates and one line per test", r && /^What changed\n/.test(r) && /Vitamin D: 12 → 34 ng\/mL \(\+22\) \(Back in range\)/.test(r) && /doesn't diagnose/.test(r), r);
+  r = await p.evaluate(async () => { document.querySelector('#sheet [data-x="close"]').click(); ResetCompare.open("r1", "r2"); let sent = null; navigator.canShare = () => false; navigator.share = async x => { sent = x.text; };
+    document.querySelector("[data-cmp-share]").click(); for (let i = 0; i < 50 && !sent; i++) await new Promise(r => setTimeout(r, 100)); return sent; });
+  check("Share sends the title, the dates and one line per test", r && /^\*What changed\*\n/.test(r) && /\*Vitamin D\*: 12 → 34 ng\/mL \(\+22\) - Back in range/.test(r) && /doesn't diagnose/.test(r), r);
   // pregnant
   await seed(R1, { profile: { sex: "f", preg: "yes" } });
   r = await p.evaluate(() => { ResetCompare.open(); return document.getElementById("sheetIn").innerText; });
@@ -186,6 +186,31 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   check("pregnant or breastfeeding: no plan changes, no 'in a row' notes, numbers only", !r.plan && !/in a row|Test again/.test(r.text), r.text.slice(0, 200));
   r = await p.evaluate(() => { state.profile = {}; persist(); render(); ResetCompare.open(); document.querySelector("[data-cmp-plan]").click(); return [document.getElementById("sheet").hidden, document.getElementById("v-plan").hidden === false || document.querySelector("#v-plan.on, #v-plan:not([hidden])") != null]; });
   check("'See Plan' closes the comparison and opens Plan", r[0] === true && r[1] === true, r);
+
+  // ---------- 3.18: Share sends a picture (a table), so WhatsApp shows it as it looks in the app ----------
+  const shareRun = canFiles => p.evaluate(async canFiles => {
+    const T = (key, value, low, high) => ({ key, name: key, value, unit: "", low, high });
+    state = shape({ start: add(TODAY, -30), profile: {}, plan: { focusFrom: add(TODAY, -100) }, reports: [
+      { id: "s1", date: add(TODAY, -60), added: add(TODAY, -60), lab: "Sample Lab", tests: [T("vitd", 40, 30, 100), T("chol", 150, 0, 200)] },
+      { id: "s2", date: TODAY, added: TODAY, lab: "Sample Lab", tests: [T("vitd", 12, 30, 100), T("chol", 160, 0, 200)] }] });
+    persist(); render(); ResetCompare.open();
+    let got = null; navigator.canShare = () => canFiles; navigator.share = async x => { got = x; };
+    document.querySelector("[data-cmp-share]").click();
+    for (let i = 0; i < 50 && !got; i++) await new Promise(r => setTimeout(r, 100));
+    if (!got) return null;
+    if (!got.files) return { text: got.text };
+    const f = got.files[0], bmp = await createImageBitmap(f);
+    return { name: f.name, type: f.type, w: bmp.width, h: bmp.height, title: got.title };
+  }, canFiles);
+  r = await shareRun(true);
+  check("Share sends a picture: a PNG 1080 pixels wide, tall enough for the table", r && r.type === "image/png" && r.w === 1080 && r.h > 600, r);
+  r = await p.evaluate(async () => { const { data } = await ResetCompare.image(); return data; });
+  check("the picture has one table row per test, with the values and what changed", r.rows.length === 2 && r.rows.some(x => x.name === "Vitamin D" && /40 → 12/.test(x.vals) && x.label === "Now out of range" && x.cls === "bad"), r.rows);
+  check("the picture keeps the notes, the plan changes and the 'doesn't diagnose' note", r.rows.find(x => x.name === "Vitamin D").notes.some(n => /Test again around/.test(n)) && r.plan && /Added:/.test(r.plan.lines.join(" ")) && /doesn't diagnose/.test(r.foot), r);
+  r = await shareRun(false);
+  check("a phone that can't share pictures gets tidy text: one line per test, names in bold", r && /^\*What changed\*/.test(r.text) && /\n\*Vitamin D\*: 40 → 12 ng\/mL \(-28\) - Now out of range/.test(r.text) && /doesn't diagnose/.test(r.text), r);
+  r = await p.evaluate(() => ["Test", "Earlier → later", "What changed", "Picture saved"].filter(s => !I18N.tr(s)));
+  check("the picture's column names have Hindi", r.length === 0, r);
 
   // ---------- narrow screen, dark ----------
   for (const [dev, scheme] of [["Galaxy S8", "dark"], ["Galaxy S8", "light"]]) {
