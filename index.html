@@ -564,6 +564,10 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .mk.focus{background:var(--acc-soft);color:var(--acc-fg)}
 .mk.dr{background:var(--sun-soft);color:var(--ink);margin-left:4px}
 .drcard{display:flex;flex-direction:column;gap:10px}
+.rep:has(>.medinfo){flex-wrap:wrap}.rep>.medinfo{flex-basis:100%;margin-top:0;}
+.medinfo{margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:14px}.medinfo p{margin:0}.medinfo a{color:var(--acc-fg)}
+.medja{border-left:3px solid var(--done);padding:2px 0 2px 10px;display:flex;flex-direction:column;gap:3px}
+.medwarn{border-left:3px solid var(--sun);padding:2px 0 2px 10px}
 .drcard .rep:first-of-type{border-top:0}
 .drcard .btn.primary{align-self:flex-start}
 .drcard input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit}
@@ -1414,6 +1418,7 @@ document.getElementById("appVer").textContent="App version "+APP_VERSION;
 <script src="charts.js"></script>
 <script src="summary.js"></script>
 <script src="bodymap.js"></script>
+<script src="medicines.js"></script>
 <script src="doctor.js"></script>
 <script src="health.js"></script>
 <script src="compare.js"></script>

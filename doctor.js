@@ -187,6 +187,36 @@
     if (m.from > today()) parts.push(T(`Starts ${fmtD(m.from)}`));
     return parts.join(" · ");
   }
+  // Preview (M1, M2): the salt typed from the strip, a medicine sharing it, and the Jan Aushadhi medicine with exactly the same salts.
+  // Never a suggestion to switch: the doctor or pharmacist decides.
+  const link = s => `<a href="${esc(s.u)}" target="_blank" rel="noopener" translate="no">${esc(s.t)}</a>`;
+  function medInfo(m, twins) {
+    const M = window.ResetMeds; if (!M || !m.salt) return "";
+    const r = M.match(m.salt), p = r.p, rs = M.rupees, r0 = v => "₹" + Math.round(v).toLocaleString("en-IN"), out = [];
+    if (!p.salts.length) return `<div class="medinfo"><p class="note">${esc(T("Salt not recognised. Write each salt with its strength, as on the strip: Metformin 500 mg."))}</p></div>`;
+    out.push(`<p><span class="note">${esc(T("Contains:"))}</span> <span translate="no">${esc(p.salts.map(M.amtText).join(" + "))}</span>${p.slow ? ` <span class="note">${esc(T("(slow release)"))}</span>` : ""}</p>`);
+    (twins[m.id] || []).forEach(t => { const o = (D().meds || []).find(x => x.id === t.id); if (o) out.push(`<p class="medwarn">${esc(T(`${medLabel(o)} also contains ${t.salts.join(", ")}. Ask your doctor whether you should take both.`))}</p>`); });
+    const c = M.course(m), each = m.mrp && m.pack ? m.mrp / m.pack : null;
+    const howMany = c ? T(c.month ? `For a month (${c.n} tablets, one each time):` : `For your course (${c.n} tablets, one each time):`) : "";
+    if (r.kind === "keep") out.push(`<p class="note">${esc(T("Ask your doctor before changing the brand of this medicine: even small differences between brands can matter."))} ${link(M.SRC[r.src])}</p>`);
+    else if (r.kind === "form") out.push(`<p class="note">${esc(T("Jan Aushadhi prices are shown for tablets and capsules only."))}</p>`);
+    else if (r.kind === "wait") out.push(`<p class="note">${esc(T("Loading Jan Aushadhi prices…"))}</p>`);
+    else if (r.kind === "nomatch") out.push(`<p class="note">${esc(T("No Jan Aushadhi medicine with exactly the same salts, strengths and type."))}</p>`);
+    else {
+      const h = r.hits[0];
+      out.push(`<div class="medja"><p><b>${esc(T("Jan Aushadhi"))}</b> <span translate="no">${esc(h.name)}</span></p><p class="note">${esc(T(`${h.n} for ${rs(h.mrp)} (${rs(h.mrp / h.n)} each)`))}</p>
+        ${r.hits.slice(1).map(x => `<p class="note"><span translate="no">${esc(x.name)}</span>: ${esc(T(`${x.n} for ${rs(x.mrp)} (${rs(x.mrp / x.n)} each)`))}</p>`).join("")}
+        ${h.p.gr && !p.gr ? `<p class="note">${esc(T("This one is gastro-resistant. Check with your pharmacist that it is the same type as yours."))}</p>` : ""}</div>`);
+      if (c) out.push(`<p>${esc(howMany)} ${esc(T(`about ${r0(c.n * h.mrp / h.n)} at Jan Aushadhi`))}${each ? esc(", " + T(`about ${r0(c.n * each)} with your brand`)) : ""}.</p>`);
+    }
+    if (r.kind !== "match" && each && c) out.push(`<p>${esc(howMany)} ${esc(T(`about ${r0(c.n * each)} with your brand`))}.</p>`);
+    return `<div class="medinfo">${out.join("")}</div>`;
+  }
+  // once under the medicines: before switching, and where the prices come from
+  function medNote(meds) {
+    const M = window.ResetMeds; if (!M || !M.loaded() || !meds.some(m => m.salt && M.match(m.salt).kind === "match")) return "";
+    return `<p class="note">${esc(T(`Ask your doctor or pharmacist before you switch. Jan Aushadhi MRP as of ${fmtD(M.asOf(), true)}; shops may sell for less.`))} ${link(M.SRC.ja)} · ${link(M.SRC.kendra)} · ${link(M.SRC.msd)}</p>`;
+  }
   const fromVisit = x => { const v = x.visit && visitById(x.visit); return v ? T(`From the visit on ${fmtD(v.date)}`) : ""; };
   const sumBtn = id => `<button class="btn" type="button" data-dr-sum="${esc(id)}">${esc(T("Summary"))}</button>`;
   const repName = r => T(`Report of ${fmtD(r.date, true)}`);
@@ -199,12 +229,14 @@
     const tests = (dd.tests || []).filter(t => on(t, d)).sort((a, b) => a.due < b.due ? -1 : 1);
     const up = upcoming(), past = visits().filter(v => v.date < d || (v.date === d && v !== up));
     const sub = (x, line) => esc([line, fromVisit(x)].filter(Boolean).join(" · "));
+    const twins = window.ResetMeds ? ResetMeds.same(meds.filter(m => m.salt)) : {};
+    if (window.ResetMeds && meds.some(m => m.salt) && !ResetMeds.loaded()) ResetMeds.load().then(render).catch(() => {});
     el.innerHTML = `
       <p class="note">Add what your doctor told you. Your plan follows your doctor's advice over the app's own. The app never suggests or changes medicines or doses.</p>
       ${up ? upcomingCard(up) : ""}
       <button class="btn primary drwide" type="button" data-dr="addvisit">Add a visit</button>
       <div class="card drcard"><h3>Medicines</h3>
-        ${meds.length ? meds.map(m => `<div class="rep"><div><b>${esc(medLabel(m))}</b><div class="note">${sub(m, medLine(m))}</div></div><div class="row">${rowBtns("meds", m.id)}</div></div>`).join("") : `<p class="note">No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.</p>`}
+        ${meds.length ? meds.map(m => `<div class="rep"><div><b>${esc(medLabel(m))}</b><div class="note">${sub(m, medLine(m))}</div></div><div class="row">${rowBtns("meds", m.id)}</div>${medInfo(m, twins)}</div>`).join("") + medNote(meds) : `<p class="note">No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.</p>`}
         ${done.length ? `<p class="note"><b>${esc(T("Finished:"))}</b> <span translate="no">${done.map(m => esc(medLabel(m))).join(", ")}</span></p>` : ""}
         <button class="btn primary" type="button" data-dr="addmed">Add a medicine</button></div>
       <div class="card drcard"><h3>Your doctor's advice</h3>
@@ -296,6 +328,10 @@
       body = `${vp()}<p class="note">Copy it exactly as written on your prescription. If anything is unclear, ask your doctor or pharmacist.</p>
         <label class="f" for="drName">Medicine name<input type="text" id="drName" maxlength="60" required autocomplete="off"></label>
         <label class="f" for="drStr">Strength (optional)<input type="text" id="drStr" maxlength="30" placeholder="500 mg, 60,000 IU" autocomplete="off"></label>
+        <label class="f" for="drSalt">What's in it (optional)<input type="text" id="drSalt" maxlength="120" placeholder="Metformin 500 mg SR" autocomplete="off" translate="no"></label>
+        <p class="note">Copy the salt and strength printed on the strip or box, with letters like SR or ER. The app then shows the Jan Aushadhi medicine with exactly the same salts, and its price.</p>
+        <div class="fields"><label class="f" for="drMrp">Price on the strip, ₹ (optional)<input type="number" inputmode="decimal" id="drMrp" min="0" max="100000" step="0.01"></label>
+        <label class="f" for="drPack">Tablets in the strip<input type="number" inputmode="numeric" id="drPack" min="1" max="1000"></label></div>
         <label class="f" for="drPat">How often<select id="drPat">${PAT.map((p, i) => opt(p[0], p[1], i === 0)).join("")}</select></label>
         <label class="f" for="drWd" id="drWdBox" hidden>Day of the week<select id="drWd">${[0, 1, 2, 3, 4, 5, 6].map(i => `<option value="${i}"${i === wd ? " selected" : ""}>${esc(wdName(i))}</option>`).join("")}</select></label>
         <label class="f" for="drFood" id="drFoodBox">Food<select id="drFood">${FOOD.map((f, i) => opt(f[0], f[1], i === 0)).join("")}</select></label>
@@ -330,7 +366,7 @@
   function fill(kind, x) {
     const set = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) { el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })); } };
     const hm = t => (t || "9:00").padStart(5, "0");
-    if (kind === "med") { set("drName", x.name); set("drStr", x.str || ""); set("drPat", x.pat); set("drWd", x.wd); set("drFood", x.food); set("drFrom", x.from); set("drDays", x.days || ""); }
+    if (kind === "med") { set("drName", x.name); set("drStr", x.str || ""); set("drSalt", x.salt || ""); set("drMrp", x.mrp || ""); set("drPack", x.pack || ""); set("drPat", x.pat); set("drWd", x.wd); set("drFood", x.food); set("drFrom", x.from); set("drDays", x.days || ""); }
     else if (kind === "adv") {
       const rb = sheet.querySelector(`input[name=drAdv][value="${x.kind}"]`); if (rb) { rb.checked = true; rb.dispatchEvent(new Event("change", { bubbles: true })); }
       if (x.kind === "walk") set("drMin", x.n);
@@ -381,7 +417,9 @@
       const name = val("drName"), days = val("drDays"), from = val("drFrom") || d, pat = val("drPat");
       if (!name) { app.toast(T("Add the medicine name")); return; }
       if (days && !(Number(days) >= 1 && Number(days) <= 365)) { app.toast(T("Days: 1 to 365, or leave it empty")); return; }
-      const m = { name, str: val("drStr"), pat, food: val("drFood"), wd: pat === "week" ? Number(val("drWd")) : null, from, days: days ? Number(days) : null, visit: vis };
+      const mrp = val("drMrp"), pack = val("drPack");
+      if ((mrp && !(Number(mrp) > 0)) || (pack && !(Number(pack) >= 1))) { app.toast(T("Check the price and the number of tablets")); return; }
+      const m = { name, str: val("drStr"), salt: val("drSalt"), mrp: mrp ? Number(mrp) : null, pack: pack ? Math.round(Number(pack)) : null, pat, food: val("drFood"), wd: pat === "week" ? Number(val("drWd")) : null, from, days: days ? Number(days) : null, visit: vis };
       if (old) { saveEdit("meds", old, m); app.toast(T("Saved")); }
       else { upsert("meds", { ...m, id: newId(), added: d }); app.toast(T("Medicine added. It shows on Today.")); }
     } else if (kind === "adv") {
