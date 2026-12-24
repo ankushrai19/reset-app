@@ -2,6 +2,12 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.14 · 24 Dec 2026
+- One list of **Questions for your doctor** everywhere: Results → Overview, each report's Summary, the body map and its guided tour. It replaces "Tests to ask your doctor about".
+- The list no longer suggests a test you already have on your reports (for example HbA1c or Ferritin).
+- New **Share list** button on Results, to send the questions before an appointment.
+- The questions go head to toe in every place, so the list reads the same wherever you open it.
+
 ## 3.13 · 24 Dec 2026
 - New: **weight goal** in Settings. Choose lose, gain or keep your weight, with a target. The app only accepts a target within a healthy weight for your height (BMI 18.5 to 23 for Indians, ICMR–NIN).
 - Trends shows your progress: start, kg lost or gained, kg left, and your BMI. Today shows it on weigh-in days.
