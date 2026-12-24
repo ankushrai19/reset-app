@@ -908,4 +908,14 @@ I18N.load({
   "↑ from {v} on {d}, now out of range": "↑ {d} के {v} से, अब सामान्य से बाहर", "↓ from {v} on {d}, now out of range": "↓ {d} के {v} से, अब सामान्य से बाहर",
   "From your report of {d}. Earlier: {v} on {e}, so it's back in range.": "{d} की आपकी रिपोर्ट से। पहले: {e} को {v}, यानी फिर सामान्य है।",
   "From your report of {d}. Earlier: {v} on {e}, so it's now out of range.": "{d} की आपकी रिपोर्ट से। पहले: {e} को {v}, यानी अब सामान्य से बाहर है।",
+  // 3.17: new habits start easy mid-programme; Compare reports: plan changes, next test, results out of range again
+  "Starting easy this week, because it was just added to your plan.": "इस हफ़्ते आसान शुरुआत, क्योंकि यह अभी आपके प्लान में जुड़ा है।",
+  "half the usual sugar for 3 days, a quarter for 3 days, then none": "3 दिन आधी चीनी, 3 दिन चौथाई, फिर बिना चीनी",
+  "Days {a}–{b}: {c}, to start easy": "दिन {a}–{b}: {c}, आसान शुरुआत के लिए", "Day {a}: {c}, to start easy": "दिन {a}: {c}, आसान शुरुआत के लिए",
+  "What this changes in your plan": "इससे आपके प्लान में क्या बदलता है",
+  "Your plan follows your newest report, so comparing these two doesn't change it.": "आपका प्लान आपकी सबसे नई रिपोर्ट से चलता है, इसलिए इन दोनों की तुलना से वह नहीं बदलता।",
+  "Back to the full habit:": "फिर से पूरी आदत:", "Your plan stays the same.": "आपका प्लान वैसा ही रहता है।",
+  "From the day this report was saved. Your 12 weeks carry on; a habit that is new to you starts easy for its first week.": "यह रिपोर्ट सेव होने के दिन से। आपके 12 हफ़्ते जारी रहते हैं; जो आदत आपके लिए नई है, वह पहले हफ़्ते आसान शुरू होती है।",
+  "Out of range on {n} tests in a row. Ask your doctor what this means for you and whether anything should change.": "लगातार {n} टेस्ट में सामान्य से बाहर। अपने डॉक्टर से पूछें कि आपके लिए इसका क्या मतलब है और क्या कुछ बदलना चाहिए।",
+  "Your doctor will set when to test again.": "दोबारा टेस्ट कब कराना है, यह आपके डॉक्टर तय करेंगे।", "Test again around {d}.": "लगभग {d} को दोबारा टेस्ट कराएँ।",
 });

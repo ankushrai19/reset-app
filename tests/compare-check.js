@@ -134,6 +134,59 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   check("report summary: no 'improving' or 'getting worse' for a small change", !/improving|getting worse/.test(r.s) && /Up from 12 on .*, back in range\./.test(r.s), r.s.slice(0, 300));
   check("Ask: 'fasting glucose' gives the earlier value without 'improving'", /Earlier: 118/.test(r.at) && !/improving|getting worse/.test(r.at), r.at.slice(0, 300));
 
+  // ---------- 3.17: a habit that starts mid-programme starts easy ----------
+  // programme started 14 days ago (today is day 15); report 1 on day 1, report 2 saved today
+  const mid = (t1, t2, extra = {}) => p.evaluate(([t1, t2, extra]) => {
+    const T = (key, value, low, high) => ({ key, name: key, value, unit: "", low, high });
+    state = shape({ start: add(TODAY, -14), profile: {}, plan: { focusFrom: add(TODAY, -100) }, reports: [
+      ...(t1 ? [{ id: "m1", date: add(TODAY, -14), added: add(TODAY, -14), lab: "Sample Lab", tests: t1.map(x => T(...x)) }] : []),
+      { id: "m2", date: TODAY, added: TODAY, lab: "Sample Lab", tests: t2.map(x => T(...x)) }], ...extra });
+    persist(); render(); const o = {};
+    for (let d = -1; d <= 8; d++) o[dayN(add(TODAY, d))] = Object.fromEntries(habits(add(TODAY, d)).list.filter(h => ["sun", "chai"].includes(h.id)).map(h => [h.id, h.t]));
+    o.today = dayN(TODAY); o.phase = phaseOf(dayN(TODAY)).name;
+    show("plan"); o.plan = [...document.querySelectorAll("#phases li")].map(l => l.innerText.replace(/\s+/g, " ")).filter(t => /to start easy/.test(t));
+    return o; }, [t1, t2, extra]);
+  r = await mid([["vitd", 40, 30, 100], ["hba1c", 5.2, 4, 5.6]], [["vitd", 12, 30, 100], ["hba1c", 6.1, 4, 5.6]]);
+  check("vitamin D found low on day 15 (normal before): the sun habit is 10 min on days 15 to 21", [15, 16, 18, 21].every(d => r[d].sun === "10 min of sun on bare arms"), r);
+  check("from day 22 the sun habit is the phase's full 20 to 30 min", r[22].sun === "20–30 min of sun", r[22]);
+  check("high sugar found on day 15: chai with half the sugar days 15 to 17, a quarter 18 to 20, none on day 21", [15, 17].every(d => r[d].chai === "Chai with half the usual sugar") && [18, 20].every(d => r[d].chai === "Chai with a quarter of the usual sugar") && r[21].chai === "Chai without sugar", r);
+  check("the day before the report keeps its plan: no sun or chai habit on day 14", !r[14].sun && !r[14].chai, r[14]);
+  check("the 12 weeks carry on after a report: today is still day 15, phase Build", r.today === 15 && r.phase === "Build", [r.today, r.phase]);
+  check("Plan shows when the new habit starts easy: 'Days 15–21: 10 min of sun on bare arms, to start easy'", r.plan.some(t => /Days 15–21: 10 min of sun on bare arms, to start easy/.test(t)) && r.plan.some(t => /Days 15–21: half the usual sugar for 3 days, a quarter for 3 days, then none/.test(t)), r.plan);
+  r = await mid(null, [["vitd", 12, 30, 100]]);
+  check("a habit already on the plan (first report confirms it) doesn't restart easy: sun stays 20 min", r[15].sun === "20 min of sun on arms and legs" && !r.plan.length, [r[15], r.plan]);
+  r = await mid([["tg", 120, 0, 150]], [["tg", 200, 0, 150]]);
+  check("chai switched on by high triglycerides (sugar normal): half the sugar in its first week", r[15].chai === "Chai with half the usual sugar" && r[21].chai === "Chai with half the usual sugar", [r[15], r[21]]);
+
+  // ---------- 3.17: Compare reports: plan changes, next test, out of range again ----------
+  const three = (vals, extra = {}) => p.evaluate(([vals, extra]) => {
+    const T = (key, value, low, high) => ({ key, name: key, value, unit: "", low, high });
+    state = shape({ start: add(TODAY, -30), profile: extra.profile || {}, plan: { focusFrom: add(TODAY, -100) }, reports: vals.map((t, i) => ({ id: "t" + i, date: add(TODAY, -90 + 40 * i), added: add(TODAY, -90 + 40 * i), lab: "Sample Lab", tests: t.map(x => T(...x)) })) });
+    persist(); render(); ResetCompare.open(extra.a, extra.b); const s = document.getElementById("sheetIn");
+    return { plan: (s.querySelector(".cmpplan") || {}).innerText || "", rows: Object.fromEntries([...s.querySelectorAll(".cmprow")].map(e => [e.dataset.k, e.innerText.replace(/\s+/g, " ")])), text: s.innerText,
+      due: (ResetRules.retest(state.reports, TODAY).all.find(i => i.key === "vitd") || {}).due }; }, [vals, extra]);
+  r = await three([[["vitd", 40, 30, 100]], [["vitd", 12, 30, 100]]]);
+  check("the newest report finds vitamin D low: 'What this changes in your plan' lists the sun habit as added", /What this changes in your plan/.test(r.plan) && /Added:.*sun/.test(r.plan.replace(/\n/g, " ")), r.plan);
+  check("the plan section says the 12 weeks carry on and new habits start easy", /Your 12 weeks carry on/.test(r.plan) && /starts easy/.test(r.plan), r.plan);
+  r = await three([[["vitd", 12, 30, 100]], [["vitd", 34, 30, 100]]]);
+  check("vitamin D back in range: the sun habit is listed as 'Lighter for now'", /Lighter for now:/.test(r.plan), r.plan);
+  check("the back-in-range row says when to test again, the same date as 'When to test again'", r.due && r.rows.vitd.includes("Test again around " + (await p.evaluate(d => HealthUI.fmtDate(d), r.due))), [r.rows.vitd, r.due]);
+  r = await three([[["chol", 150, 0, 200]], [["chol", 160, 0, 200]]]);
+  check("nothing crossed its range: 'Your plan stays the same.'", /Your plan stays the same\./.test(r.plan), r.plan);
+  r = await three([[["vitd", 12, 30, 100]], [["vitd", 14, 30, 100]], [["vitd", 18, 30, 100]]]);
+  check("vitamin D low on 3 tests in a row: 'Out of range on 3 tests in a row. Ask your doctor…', with the MedlinePlus source", /Out of range on 3 tests in a row\. Ask your doctor/.test(r.rows.vitd) && /How to understand your lab results/.test(r.text), r.rows.vitd);
+  r = await three([[["vitd", 40, 30, 100]], [["vitd", 40, 30, 100]], [["vitd", 18, 30, 100]]]);
+  check("out of range for the first time: no 'tests in a row' note", !/in a row/.test(r.rows.vitd), r.rows.vitd);
+  r = await three([[["vitd", 12, 30, 100]], [["vitd", 14, 30, 100]], [["vitd", 18, 30, 100]]], { a: "t0", b: "t1" });
+  check("comparing two older reports: 'Your plan follows your newest report…' and no next-test dates", /Your plan follows your newest report/.test(r.plan) && !/Test again around/.test(r.text) && /Out of range on 2 tests in a row/.test(r.rows.vitd), [r.plan, r.rows.vitd]);
+  r = await three([[["hba1c", 6.0, 4, 5.6]], [["hba1c", 6.8, 4, 5.6]]]);
+  check("HbA1c in the diabetes range: 'Your doctor will set when to test again.'", /Your doctor will set when to test again\./.test(r.rows.hba1c), r.rows.hba1c);
+  check("nothing in the comparison suggests a medicine or dose", !/\b(dose|tablet|supplement|medicine to take|start taking|stop taking)\b/i.test(r.text), "");
+  r = await three([[["vitd", 12, 30, 100]], [["vitd", 14, 30, 100]]], { profile: { sex: "f", preg: "yes" } });
+  check("pregnant or breastfeeding: no plan changes, no 'in a row' notes, numbers only", !r.plan && !/in a row|Test again/.test(r.text), r.text.slice(0, 200));
+  r = await p.evaluate(() => { state.profile = {}; persist(); render(); ResetCompare.open(); document.querySelector("[data-cmp-plan]").click(); return [document.getElementById("sheet").hidden, document.getElementById("v-plan").hidden === false || document.querySelector("#v-plan.on, #v-plan:not([hidden])") != null]; });
+  check("'See Plan' closes the comparison and opens Plan", r[0] === true && r[1] === true, r);
+
   // ---------- narrow screen, dark ----------
   for (const [dev, scheme] of [["Galaxy S8", "dark"], ["Galaxy S8", "light"]]) {
     const c2 = await b.newContext({ ...devices[dev], colorScheme: scheme });

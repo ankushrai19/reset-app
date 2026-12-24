@@ -43,6 +43,8 @@
 
   const num = t => t ? `${t.value}` : "–";
   const sign = d => d > 0 ? "+" + d : String(d);
+  // 3.17, for the newest report: when to test again, and results out of range on 2+ tests in a row
+  let extra = {};
   function row(r) {
     const c = R.CATALOG[r.key], unit = (r.b || r.a).unit || c.unit;
     const vals = r.kind === "unit" ? `<span translate="no">${esc(num(r.a))} ${esc(r.a.unit || "")} → ${esc(num(r.b))} ${esc(r.b.unit || "")}</span>`
@@ -53,6 +55,10 @@
     if (r.kind === "soon") notes.push("HbA1c shows your average blood sugar over the past two to three months, so this test came too soon to show the full change.");
     if (r.kind === "unit") notes.push("One of these results is in a unit the app doesn't know, so it can't compare them. Check the report.");
     if (r.kind === "new" && (r.sb === "low" || r.sb === "high")) notes.push("Out of range.");
+    const run = extra.run && extra.run[r.key];
+    if (run >= 2 && r.kind !== "paused") notes.push(`Out of range on ${run} tests in a row. Ask your doctor what this means for you and whether anything should change.`);
+    const due = extra.due && extra.due[r.key];
+    if (due && ["out", "still", "back", "new", "soon"].includes(r.kind)) notes.push(due === "doctor" ? "Your doctor will set when to test again." : `Test again around ${H.fmtDate(due)}.`);
     return `<div class="cmprow" data-k="${r.key}"><div class="cmpn"><b>${esc(c.name)}</b><div class="cmpv">${vals}</div>${notes.map(x => `<p class="note">${esc(x)}</p>`).join("")}</div><span class="cmpk ${CLS[r.kind]}">${esc(LABEL[r.kind])}</span></div>`;
   }
 
@@ -69,6 +75,33 @@
     return meds.filter(m => m.from > a.date && m.from <= b.date && !(m.removed && m.removed === m.added) && !m.replaces);
   }
 
+  // how many tests in a row each result has been out of range, up to report b
+  function runs(reports, b) {
+    const L = R.latest(reports.filter(r => !!r.sample === !!b.sample && older(r, b) <= 0)), out = {};
+    for (const [k, t] of Object.entries(L)) { let n = 0; for (let i = t.hist.length - 1; i >= 0 && (t.hist[i].status === "low" || t.hist[i].status === "high"); i--) n++; out[k] = n; }
+    return out;
+  }
+  // what the newest report changed in the current phase's plan: habits added, made lighter, back to full, left out
+  function planChanges(reports, b) {
+    if (typeof phaseOf !== "function" || typeof dayN !== "function") return null;
+    const ph = phaseOf(Math.max(1, dayN(TODAY))), before = reports.filter(r => r.id !== b.id);
+    const A = R.phasePlan(ph, before).list, B = R.phasePlan(ph, reports).list;
+    const ia = new Map(A.map(h => [h.id, h])), ib = new Map(B.map(h => [h.id, h]));
+    const name = h => h.maint && R.MAINT[h.id] ? R.MAINT[h.id].t : h.t;
+    return { added: B.filter(h => !ia.has(h.id)).map(name), lighter: B.filter(h => ia.has(h.id) && h.maint && !ia.get(h.id).maint).map(name),
+      full: B.filter(h => ia.has(h.id) && !h.maint && ia.get(h.id).maint).map(name), out: A.filter(h => !ib.has(h.id)).map(h => window.resetHabitName ? resetHabitName(h.id) : h.t) };
+  }
+  function planHTML(reports, b, newest) {
+    if (!newest) return `<div class="card cmpplan"><h3>What this changes in your plan</h3><p class="note">Your plan follows your newest report, so comparing these two doesn't change it.</p></div>`;
+    const c = planChanges(reports, b); if (!c) return "";
+    const line = (lab, xs) => xs.length ? `<p><b>${lab}</b> ${xs.map(x => `<span>${esc(x)}</span>`).join("; ")}</p>` : "";
+    const any = c.added.length + c.lighter.length + c.full.length + c.out.length;
+    return `<div class="card cmpplan"><h3>What this changes in your plan</h3>
+      ${any ? line("Added:", c.added) + line("Lighter for now:", c.lighter) + line("Back to the full habit:", c.full) + line("Left out:", c.out) : `<p>Your plan stays the same.</p>`}
+      <p class="note">From the day this report was saved. Your 12 weeks carry on; a habit that is new to you starts easy for its first week.</p>
+      <div class="row"><button class="btn" type="button" data-cmp-plan>See Plan</button></div></div>`;
+  }
+
   function html() {
     const reports = app.getState().reports || [], res = compare(reports, cur[0], cur[1], { paused: typeof paused === "function" && paused() });
     const opt = sel => [...reports].sort(older).reverse().map(r => `<option value="${r.id}"${r.id === sel ? " selected" : ""}>${esc(H.fmtDate(r.date))}${r.lab ? " · " + esc(r.lab) : ""}${r.sample ? " · sample" : ""}</option>`).join("");
@@ -79,6 +112,10 @@
       return `${head}${pick}<div class="card"><p>${esc(msg)}</p></div><div class="sfoot"><button class="btn primary" type="button" data-x="close">Done</button></div>`;
     }
     const { a, b, days, rows, counts: k } = res, paused_ = rows.some(r => r.kind === "paused");
+    const same = [...reports].filter(r => !!r.sample === !!b.sample).sort(older), newest = same.length > 0 && same[same.length - 1].id === b.id;
+    const rt = newest && !paused_ ? R.retest(reports.filter(r => !!r.sample === !!b.sample), TODAY) : null;
+    extra = { run: paused_ ? {} : runs(reports, b), due: rt ? Object.fromEntries([...rt.all.map(i => [i.key, i.due]), ...rt.doctor.map(i => [i.key, "doctor"])]) : {} };
+    const anyRun = rows.some(r => (extra.run[r.key] || 0) >= 2 && r.a && r.b);
     const sum = [k.back && `${k.back} back in range`, k.out && `${k.out} now out of range`, k.still && `${k.still} still out of range`, k.ok && `${k.ok} in range both times`].filter(Boolean);
     const gd = goodDays(a, b), meds = medsBetween(a, b);
     const groups = Object.keys(ORDER).map(kind => rows.filter(r => r.kind === kind)).filter(g => g.length);
@@ -91,6 +128,8 @@
         <p class="note">Small ups and downs between tests are normal. The app names a change only when a result crosses its healthy range.</p></div>
       ${ctx.length ? `<div class="card cmpctx">${ctx.join("")}<p class="note">Results can change for many reasons. This shows what happened, not why.</p></div>` : ""}
       <div class="card cmplist">${groups.map(g => g.map(row).join("")).join("")}</div>
+      ${anyRun ? `<p class="note">Source: <a href="${R.REF.mplabres.url}" target="_blank" rel="noopener" translate="no">${esc(R.REF.mplabres.name)}</a></p>` : ""}
+      ${paused_ ? "" : planHTML(reports, b, newest)}
       <p class="note cmpnote">This compares numbers only. It doesn't diagnose anything. Talk to your doctor about your results.</p>
       <div class="sfoot"><button class="btn" type="button" data-cmp-share>Share</button><button class="btn primary" type="button" data-x="close">Done</button></div>`;
   }
@@ -108,6 +147,7 @@
     cur = [$("cmpA").value, $("cmpB").value]; render();
   });
   document.addEventListener("click", async e => {
+    if (e.target.closest("[data-cmp-plan]")) { document.querySelector('#sheet [data-x="close"]').click(); app.show("plan"); return; }
     if (!e.target.closest("[data-cmp-share]")) return;
     const box = $("sheetIn"), lines = [...box.querySelectorAll(".cmprow")].map(r => `${r.querySelector("b").innerText}: ${r.querySelector(".cmpv").innerText} (${r.querySelector(".cmpk").innerText})`);
     const text = `${box.querySelector("#sheetTitle").innerText}\n${box.querySelector(".cmpsum b").innerText}\n\n${lines.join("\n")}\n\n${box.querySelector(".cmpnote").innerText}`;

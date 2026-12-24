@@ -1047,6 +1047,48 @@
    ],
    "gaps": [],
    "manual": []
+  },
+  {
+   "id": "SC-CMP-05",
+   "area": "Compare reports",
+   "title": "A new habit starts easy, the 12 weeks carry on",
+   "why": "A report mid-programme never restarts the 12 weeks; a habit that is new to you starts easy for its first week, as the programme itself does.",
+   "cases": [
+    "CMP-041",
+    "CMP-042",
+    "CMP-043",
+    "CMP-044",
+    "CMP-045",
+    "CMP-046",
+    "CMP-047",
+    "CMP-048"
+   ],
+   "gaps": [
+    "Only sun and chai have an easier version; other habits a report adds (B12 food, iron food, calcium, no alcohol) are simple food habits and start as they are"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-CMP-06",
+   "area": "Compare reports",
+   "title": "What the comparison means for you next",
+   "why": "After comparing, you see what changed in your plan, when to test again, and when a result that keeps staying out of range is worth taking to your doctor.",
+   "cases": [
+    "CMP-049",
+    "CMP-050",
+    "CMP-051",
+    "CMP-052",
+    "CMP-053",
+    "CMP-054",
+    "CMP-055",
+    "CMP-056",
+    "CMP-057",
+    "CMP-058",
+    "CMP-059",
+    "CMP-060"
+   ],
+   "gaps": [],
+   "manual": []
   }
  ],
  "cases": {
@@ -7150,6 +7192,246 @@
    ],
    "expected": [
     "No page errors"
+   ]
+  },
+  "CMP-041": {
+   "title": "New sun habit starts at 10 min",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Programme started 14 days ago (today is day 15). Report 1 on day 1: vitamin D 40. Report 2 saved today: vitamin D 12.",
+   "steps": [
+    "Look at the sun habit on days 15 to 21"
+   ],
+   "expected": [
+    "'10 min of sun on bare arms' every day (before 3.17: '20 min of sun on arms and legs' at once)"
+   ]
+  },
+  "CMP-042": {
+   "title": "Full sun habit after the first week",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Look at day 22"
+   ],
+   "expected": [
+    "'20–30 min of sun' (the phase's habit)"
+   ]
+  },
+  "CMP-043": {
+   "title": "New chai habit steps down over a week",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Programme started 14 days ago (today is day 15). Report 1 on day 1: HbA1c 5.2. Report 2 saved today: HbA1c 6.1.",
+   "steps": [
+    "Look at chai on days 15 to 21"
+   ],
+   "expected": [
+    "Half the sugar days 15–17, a quarter days 18–20, none on day 21 (before 3.17: 'Chai without sugar' at once)"
+   ]
+  },
+  "CMP-044": {
+   "title": "Days before the report keep their plan",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "As above.",
+   "steps": [
+    "Look at day 14"
+   ],
+   "expected": [
+    "No sun or chai habit"
+   ]
+  },
+  "CMP-045": {
+   "title": "No restart after a report",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "As above.",
+   "steps": [
+    "Look at today's day number and phase"
+   ],
+   "expected": [
+    "Day 15, Build (not day 1)"
+   ]
+  },
+  "CMP-046": {
+   "title": "Plan shows the easy start",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open Plan, phase 2"
+   ],
+   "expected": [
+    "'Days 15–21: 10 min of sun on bare arms, to start easy' and the chai step-down"
+   ]
+  },
+  "CMP-047": {
+   "title": "A habit already shown doesn't restart",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Programme started 14 days ago; no report until today; today's report: vitamin D 12.",
+   "steps": [
+    "Look at the sun habit today"
+   ],
+   "expected": [
+    "'20 min of sun on arms and legs' (it was already on the plan as untested), no easy-start note"
+   ]
+  },
+  "CMP-048": {
+   "title": "Chai from triglycerides starts with half the sugar",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Programme started 14 days ago (today is day 15). Report 1 on day 1: triglycerides 120. Report 2 saved today: triglycerides 200.",
+   "steps": [
+    "Look at chai on days 15 and 21"
+   ],
+   "expected": [
+    "'Chai with half the usual sugar'"
+   ]
+  },
+  "CMP-049": {
+   "title": "Comparison lists habits added",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1: vitamin D 40. Report 2 (newest): vitamin D 12.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "'What this changes in your plan' → 'Added:' with the sun habit"
+   ]
+  },
+  "CMP-050": {
+   "title": "Comparison explains the 12 weeks carry on",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Read the plan section"
+   ],
+   "expected": [
+    "'Your 12 weeks carry on; a habit that is new to you starts easy for its first week.'"
+   ]
+  },
+  "CMP-051": {
+   "title": "Comparison lists lighter habits",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Report 1: vitamin D 12. Report 2 (newest): 34.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "'Lighter for now:' with the sun habit"
+   ]
+  },
+  "CMP-052": {
+   "title": "Next test date per result",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Read the vitamin D row"
+   ],
+   "expected": [
+    "'Test again around {date}', the same date as Results → Tests → When to test again"
+   ]
+  },
+  "CMP-053": {
+   "title": "No plan change",
+   "priority": "Low",
+   "type": "Negative",
+   "pre": "Total cholesterol 150 then 160.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "'Your plan stays the same.'"
+   ]
+  },
+  "CMP-054": {
+   "title": "Out of range on several tests in a row",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Vitamin D 12, 14, 18 on three reports.",
+   "steps": [
+    "Compare the last two"
+   ],
+   "expected": [
+    "'Out of range on 3 tests in a row. Ask your doctor what this means for you and whether anything should change.' and the MedlinePlus source"
+   ]
+  },
+  "CMP-055": {
+   "title": "First time out of range: no 'in a row' note",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Vitamin D 40, 40, 18.",
+   "steps": [
+    "Compare the last two"
+   ],
+   "expected": [
+    "No 'in a row' note"
+   ]
+  },
+  "CMP-056": {
+   "title": "Older pair: no plan change claimed",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Vitamin D 12, 14, 18 on three reports.",
+   "steps": [
+    "Compare the first two"
+   ],
+   "expected": [
+    "'Your plan follows your newest report…'; no next-test dates; 'Out of range on 2 tests in a row'"
+   ]
+  },
+  "CMP-057": {
+   "title": "Diabetes-range HbA1c: the doctor sets the next test",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "HbA1c 6.0 then 6.8.",
+   "steps": [
+    "Read the HbA1c row"
+   ],
+   "expected": [
+    "'Your doctor will set when to test again.'"
+   ]
+  },
+  "CMP-058": {
+   "title": "No medicine or dose advice",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "As above.",
+   "steps": [
+    "Read the whole comparison"
+   ],
+   "expected": [
+    "No dose, tablet, supplement, start or stop taking"
+   ]
+  },
+  "CMP-059": {
+   "title": "Pregnant: no plan changes or notes",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Woman, pregnant. Vitamin D 12 then 14.",
+   "steps": [
+    "Open Compare reports"
+   ],
+   "expected": [
+    "Numbers only; no plan section, 'in a row' or 'test again' notes"
+   ]
+  },
+  "CMP-060": {
+   "title": "See Plan",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Two reports.",
+   "steps": [
+    "Tap 'See Plan' in the comparison"
+   ],
+   "expected": [
+    "The comparison closes and Plan opens"
    ]
   }
  },

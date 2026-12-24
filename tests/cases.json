@@ -1161,6 +1161,206 @@
    "ver": "3.16"
   },
   {
+   "id": "CMP-041",
+   "suite": "compare-check",
+   "name": "vitamin D found low on day 15 (normal before): the sun habit is 10 min on days 15 to 21",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-042",
+   "suite": "compare-check",
+   "name": "from day 22 the sun habit is the phase's full 20 to 30 min",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-043",
+   "suite": "compare-check",
+   "name": "high sugar found on day 15: chai with half the sugar days 15 to 17, a quarter 18 to 20, none on day 21",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-044",
+   "suite": "compare-check",
+   "name": "the day before the report keeps its plan: no sun or chai habit on day 14",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-045",
+   "suite": "compare-check",
+   "name": "the 12 weeks carry on after a report: today is still day 15, phase Build",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-046",
+   "suite": "compare-check",
+   "name": "Plan shows when the new habit starts easy: 'Days 15–21: 10 min of sun on bare arms, to start easy'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-047",
+   "suite": "compare-check",
+   "name": "a habit already on the plan (first report confirms it) doesn't restart easy: sun stays 20 min",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-048",
+   "suite": "compare-check",
+   "name": "chai switched on by high triglycerides (sugar normal): half the sugar in its first week",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-049",
+   "suite": "compare-check",
+   "name": "the newest report finds vitamin D low: 'What this changes in your plan' lists the sun habit as added",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-050",
+   "suite": "compare-check",
+   "name": "the plan section says the 12 weeks carry on and new habits start easy",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-051",
+   "suite": "compare-check",
+   "name": "vitamin D back in range: the sun habit is listed as 'Lighter for now'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-052",
+   "suite": "compare-check",
+   "name": "the back-in-range row says when to test again, the same date as 'When to test again'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-053",
+   "suite": "compare-check",
+   "name": "nothing crossed its range: 'Your plan stays the same.'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-054",
+   "suite": "compare-check",
+   "name": "vitamin D low on 3 tests in a row: 'Out of range on 3 tests in a row. Ask your doctor…', with the MedlinePlus source",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-055",
+   "suite": "compare-check",
+   "name": "out of range for the first time: no 'tests in a row' note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-056",
+   "suite": "compare-check",
+   "name": "comparing two older reports: 'Your plan follows your newest report…' and no next-test dates",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-057",
+   "suite": "compare-check",
+   "name": "HbA1c in the diabetes range: 'Your doctor will set when to test again.'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-058",
+   "suite": "compare-check",
+   "name": "nothing in the comparison suggests a medicine or dose",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-059",
+   "suite": "compare-check",
+   "name": "pregnant or breastfeeding: no plan changes, no 'in a row' notes, numbers only",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
+   "id": "CMP-060",
+   "suite": "compare-check",
+   "name": "'See Plan' closes the comparison and opens Plan",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.16"
+  },
+  {
    "id": "DOC-001",
    "suite": "doctor-check",
    "name": "+ opens the Doctor visit screen",

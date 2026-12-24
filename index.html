@@ -983,7 +983,7 @@ const repsOn=date=>(state.reports||[]).filter(r=>(r.added||r.date)<=date);
 function habits(date){const n=dayN(date),p=phaseOf(n),wd=parse(date).getDay();
   let list=p.habits;
   if(paused())list=list.filter(h=>GENTLE.includes(h.id));
-  else if(window.ResetRules)list=ResetRules.apply(list,n,wd,repsOn(date));
+  else if(window.ResetRules)list=ResetRules.apply(list,n,wd,repsOn(date),dayN);
   // what the doctor said (doctor.js) wins over the app's own plan: advice changes habits, medicines are added
   if(window.ResetDoctor)list=ResetDoctor.apply(list,date);
   list=list.filter(h=>!h.days||h.days.includes(wd)).sort((a,b)=>mins(a.at)-mins(b.at));
@@ -1183,7 +1183,7 @@ function renderSources(){const R=window.ResetRules;if(!R)return;const seen=new S
     tests=[R.REF.mplab,R.REF.msd,R.REF.whohb,R.REF.msdms,R.REF.msdlip],
     retest=Object.values(R.SRC);
   const g=(h,list)=>{const items=list.map(li).join("");return items?`<h4>${esc(T(h))}</h4>${items}`:""};
-  const html=g("Daily habits",hab)+g("Healthy ranges and what each test means",tests)+g("Weight goal",[R.REF.nin,R.REF.mpwtloss])+g("When to test again",retest);
+  const html=g("Daily habits",hab)+g("Healthy ranges and what each test means",tests)+g("Weight goal",[R.REF.nin,R.REF.mpwtloss])+g("Compare reports",[R.REF.mplabres])+g("When to test again",retest);
   document.getElementById("srcList").innerHTML=html;
   document.getElementById("srcSum").textContent=T("All sources ({n})").replace("{n}",seen.size)}
 const AGREE="reset84agree",consent=document.getElementById("consent");
@@ -1217,7 +1217,7 @@ function renderPlan(){
   }
   if(paused())intro=`<div class="card"><h3>This is the general plan</h3><p class="note">Upload a blood report on the Results tab and the plan adapts to your results: habits for problems you have get added and explained, and ones you don't need are left out.</p></div>`;
   document.getElementById("phases").innerHTML=safetyHTML(false)+(window.ResetDoctor?ResetDoctor.planHTML():"")+intro+PHASES.map(p=>{
-    const pp=personal?R.phasePlan(p,reps):{list:paused()?p.habits.filter(h=>GENTLE.includes(h.id)):p.habits,removed:[]};
+    const pp=personal?R.phasePlan(p,reps,dayN):{list:paused()?p.habits.filter(h=>GENTLE.includes(h.id)):p.habits,removed:[]};
     // the doctor's advice as it stands on this phase's first day still to come (advice with an end date may stop before)
     const pa=datesOfDay(p.from)[0],pb=datesOfDay(p.to)[1];
     if(window.ResetDoctor&&p.to>=dayN(TODAY))pp.list=ResetDoctor.advice(pp.list,pa>TODAY?pa:TODAY);
@@ -1225,7 +1225,7 @@ function renderPlan(){
     const crs=window.ResetDoctor?ResetDoctor.courses(datesOfDay(p.from)[0],datesOfDay(p.to)[1]):[];if(crs.length)pp.list=pp.list.filter(h=>h.id!=="meds");
     const fo=focusIds(pp.list);
     return `<div class="card ph${p.n===cur?" cur":""}"><span class="eyebrow">Days ${p.from}–${p.to} · ${f(datesOfDay(p.from)[0])} – ${f(datesOfDay(p.to)[1])}${p.n===cur?" · now":""}</span><h3>Phase ${p.n}: ${p.name}</h3><p class="note">${p.goal} <b>Daily step goal: ${p.steps.toLocaleString()}.</b></p>
-    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.drUntil&&x.drUntil<pb?` <span class="note">(${esc(T(`Until ${f(x.drUntil)}`))})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}${crs.map(c=>ResetDoctor.courseLi(c,pa)).join("")}${window.ResetDoctor?ResetDoctor.phaseExtras(pa,pb):""}</ul>
+    <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.easeFrom?` <span class="note">(<span>${esc(x.easeFrom===x.easeTo?`Day ${x.easeFrom}: ${x.easeText}, to start easy`:`Days ${x.easeFrom}–${x.easeTo}: ${x.easeText}, to start easy`)}</span>)</span>`:""}${x.drUntil&&x.drUntil<pb?` <span class="note">(${esc(T(`Until ${f(x.drUntil)}`))})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}${crs.map(c=>ResetDoctor.courseLi(c,pa)).join("")}${window.ResetDoctor?ResetDoctor.phaseExtras(pa,pb):""}</ul>
     ${pp.removed.length?`<p class="note">Not needed for you: ${pp.removed.map(h=>esc(window.resetHabitName(h.id))).join(", ")}</p>`:""}</div>`}).join("");
   document.getElementById("start").value=state.start;
   const pf=state.profile||{};PF.forEach(([id,k])=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=pf[k]??""});

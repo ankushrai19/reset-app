@@ -86,6 +86,18 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.evaluate(() => HealthUI.showSummary("c2")); await grab("summary: trend lines"); await p.evaluate(() => document.querySelector('#sheet [data-x="close"]').click());
   await ask(["vitamin d", "tsh"]);
   await p.evaluate(() => { state.reports = state.reports.filter(r => r.sample); delete state.plan.doctor; persist(); render(); });
+  // 3.17: a habit that starts easy mid-programme (Today, Plan), and the comparison's plan changes, next test and "in a row" notes
+  await p.evaluate(() => { const T = (key, value, low, high) => ({ key, name: key, value, unit: "", low, high }), keep = state.reports, st = state.start;
+    window.__keep = [keep, st]; state.start = add(TODAY, -14);
+    state.reports = [{ id: "e1", date: add(TODAY, -90), added: add(TODAY, -90), lab: "Sample Lab", tests: [T("vitd", 12, 30, 100), T("hba1c", 5.2, 4, 5.6), T("chol", 150, 0, 200)] },
+      { id: "e2", date: add(TODAY, -14), added: add(TODAY, -14), lab: "Sample Lab", tests: [T("vitd", 18, 30, 100), T("hba1c", 5.3, 4, 5.6), T("chol", 150, 0, 200)] },
+      { id: "e3", date: TODAY, added: TODAY, lab: "Sample Lab", tests: [T("vitd", 20, 30, 100), T("hba1c", 6.8, 4, 5.6), T("chol", 210, 0, 200)] }];
+    persist(); render(); show("today"); });
+  await grab("today: new habit starts easy");
+  await p.evaluate(() => show("plan")); await grab("plan: start easy notes");
+  await p.evaluate(() => { show("health"); ResetCompare.open("e2", "e3"); }); await grab("compare: plan changes, next test, in a row, doctor sets");
+  await p.evaluate(() => { const a = document.getElementById("cmpB"); a.value = "e2"; const b = document.getElementById("cmpA"); b.value = "e1"; a.dispatchEvent(new Event("change", { bubbles: true })); }); await grab("compare: older pair");
+  await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); [state.reports, state.start] = window.__keep; persist(); render(); });
   // 3.13 weight goal: each goal kind with its notes, the Settings form and its messages, and weight loss you didn't plan
   for (const [goal, body, pf] of [
     [{ kind: "lose", target: 68, startW: 80 }, [80, 79.4, 78.8, 78.2, 77.6, 77], {}], [{ kind: "lose", target: 68, startW: 80 }, [80, 78.5, 77, 75.5, 74, 72.5], { diab: "yes" }],

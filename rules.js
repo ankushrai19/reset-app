@@ -295,12 +295,40 @@
   const KIDNEY = { t: "Protein as your doctor advises", w: "", pw: "Your kidney results need a doctor's review. Don't add protein powders or extra protein without their OK." };
   const kidneySafe = (list, L) => { const k = kidneyKey(L); return k ? list.map(h => h.id === "protein" ? { ...h, ...KIDNEY, pk: k } : h) : list; };
 
+  // 3.17: a habit a report switches on mid-programme (it was off before that report was saved) starts easy
+  // for its first 7 days, counted from the day the report was saved, the way the 12 weeks start:
+  // sun 10 minutes; chai with half the sugar (with high sugar: half, a quarter, then none, as in week 1).
+  // Returns { habitId: "YYYY-MM-DD" the habit last switched on }. With no report, these habits are shown (untested).
+  const EASE_IDS = ["sun", "chai"], easeCache = new Map();
+  const EASE_W = "Starting easy this week, because it was just added to your plan.";
+  function starts(reports) {
+    const key = (reports || []).map(r => r.id + ":" + (r.added || r.date)).join("|");
+    if (easeCache.has(key)) return easeCache.get(key);
+    const out = {}, on = Object.fromEntries(EASE_IDS.map(id => [id, true]));
+    for (const d of [...new Set((reports || []).map(r => r.added || r.date))].sort()) {
+      const L = plan(reports.filter(r => (r.added || r.date) <= d)).latest;
+      for (const id of EASE_IDS) { const now = isNeeded(id, L); if (now && !on[id]) out[id] = d; on[id] = now; }
+    }
+    for (const id of EASE_IDS) if (!on[id]) delete out[id];
+    if (easeCache.size > 50) easeCache.clear();
+    easeCache.set(key, out); return out;
+  }
+  // the easy version of habit h on day k (1-7) of its first week
+  function easy(h, k, L) {
+    if (h.id === "sun") return { ...h, t: "10 min of sun on bare arms", min: 10, w: EASE_W, easing: true };
+    if (h.id === "chai") return { ...h, t: sugarHigh(L) ? TAPER(k) : "Chai with half the usual sugar", w: EASE_W, easing: true };
+    return h;
+  }
+  const EASE_PLAN = { sun: "10 min of sun on bare arms", chai: "Chai with half the usual sugar", chaiHigh: "half the usual sugar for 3 days, a quarter for 3 days, then none" };
+
   // Apply the plan to one day's habit list (call before filtering by weekday).
-  function apply(list, dayN, wd, reports) {
+  // dayOf (optional): date -> programme day number, for habits that start easy mid-programme.
+  function apply(list, dayN, wd, reports, dayOf) {
     if (!reports || !reports.length) return list;
     const p = plan(reports);
     let out = personalise(list, p);
     if (dayN <= 7 && sugarHigh(p.latest)) out = out.map(h => h.id === "chai" ? { ...h, t: TAPER(Math.max(1, dayN)), w: taperW } : h);
+    if (dayOf && dayN > 7) { const st = starts(reports); out = out.map(h => { if (!st[h.id]) return h; const k = dayN - dayOf(st[h.id]) + 1; return k >= 1 && k <= 7 ? easy(h, k, p.latest) : h; }); }
     out = kidneySafe(out, p.latest);
     const have = new Set(out.map(h => h.id));
     for (const x of Object.values(p.adds)) {
@@ -318,11 +346,14 @@
   }
 
   // A whole phase, personalised (all weekdays), plus what was removed and why.
-  function phasePlan(phase, reports) {
+  // dayOf (optional): marks habits that start easy in this phase (easeFrom / easeTo day numbers, easeText)
+  function phasePlan(phase, reports, dayOf) {
     if (!reports || !reports.length) return { list: phase.habits, removed: [] };
     const p = plan(reports), removed = phase.habits.filter(h => !isNeeded(h.id, p.latest));
     let kept = personalise(phase.habits, p);
     if (phase.from === 1 && sugarHigh(p.latest)) kept = kept.map(h => h.id === "chai" ? { ...h, t: TAPER_PLAN, w: taperW } : h);
+    if (dayOf) { const st = starts(reports); kept = kept.map(h => { if (!st[h.id]) return h; const a = Math.max(8, dayOf(st[h.id])), b = dayOf(st[h.id]) + 6;
+      return b >= a && a <= phase.to && b >= phase.from ? { ...h, easeFrom: Math.max(a, phase.from), easeTo: Math.min(b, phase.to), easeText: h.id === "chai" && sugarHigh(p.latest) ? EASE_PLAN.chaiHigh : EASE_PLAN[h.id] } : h; }); }
     kept = kidneySafe(kept, p.latest);
     const have = new Set(kept.map(h => h.id));
     for (const x of Object.values(p.adds)) {
@@ -372,6 +403,7 @@
     mptg: { name: "MedlinePlus: Triglycerides", short: "MedlinePlus", url: "https://medlineplus.gov/triglycerides.html" },
     msdms: { name: "MSD Manual: Metabolic syndrome", short: "MSD Manual", url: "https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/obesity-and-the-metabolic-syndrome/metabolic-syndrome" },
     msdlip: { name: "MSD Manual: Desirable lipid levels in adults", short: "MSD Manual", url: "https://www.msdmanuals.com/home/multimedia/table/desirable-lipid-levels-in-adults" },
+    mplabres: { name: "MedlinePlus: How to understand your lab results", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" },
     mpwtloss: { name: "MedlinePlus: Weight loss - unintentional", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003107.htm" },
     mplab: { name: "MedlinePlus Lab Tests", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" },
     msd: { name: "MSD Manual, Consumer Version", short: "MSD Manual", url: "https://www.msdmanuals.com/home" }
@@ -449,5 +481,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();
