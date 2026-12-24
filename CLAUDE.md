@@ -3,7 +3,7 @@
 A habit app that turns a blood report into a 12-week daily routine that starts easy and builds up. Installable web app (PWA) for Android, hosted on GitHub Pages. Owner: Anki (GitHub `ankushrai19`).
 
 - Live: https://ankushrai19.github.io/reset-app/
-- Current version: 3.14 (24 Dec 2026), offline cache `reset-v31`
+- Current version: 3.15 (24 Dec 2026), offline cache `reset-v32`
 - Owner's phone: Android, Samsung Galaxy Watch
 
 ## How to work on this repo
@@ -198,7 +198,7 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 
 ## Status and next steps
 
-Done (on the branch, not released): body map Questions button removed (3.15). Done: one "Questions for your doctor" list (3.14); weight goal (3.13); results in other units converted, gap tests and their fixes (3.12); QA pass fixes for Doctor visit, automatic GitHub test runs and test register (3.11); Edit medicines, advice and tests, past days keep the old version (3.10); Doctor visit records linking reports, prescriptions and follow-up tests to each visit (3.9); Doctor visit: medicines, doctor's advice, tests the doctor asked for, next visit (3.6), medicines in Plan and calendar reminders until their end date (3.7), doctor's tests in Plan and calendar, timed advice, food advice (3.8); 3D body map with guided tour and doctor questions (3.5); sources for every habit and test, medical disclaimer, first-time notice (3.4); safety notes, focus habits, repeat week, weight and waist, calendar reminders (3.3), Health tab search (2.3), Stage 1 report upload in test mode, summaries, personalised plan, maintenance step, retest schedule, Trends graphs, step counting during walks, daily steps from watch, profile, sync.
+Done: body map Questions button removed (3.15); one "Questions for your doctor" list (3.14); weight goal (3.13); results in other units converted, gap tests and their fixes (3.12); QA pass fixes for Doctor visit, automatic GitHub test runs and test register (3.11); Edit medicines, advice and tests, past days keep the old version (3.10); Doctor visit records linking reports, prescriptions and follow-up tests to each visit (3.9); Doctor visit: medicines, doctor's advice, tests the doctor asked for, next visit (3.6), medicines in Plan and calendar reminders until their end date (3.7), doctor's tests in Plan and calendar, timed advice, food advice (3.8); 3D body map with guided tour and doctor questions (3.5); sources for every habit and test, medical disclaimer, first-time notice (3.4); safety notes, focus habits, repeat week, weight and waist, calendar reminders (3.3), Health tab search (2.3), Stage 1 report upload in test mode, summaries, personalised plan, maintenance step, retest schedule, Trends graphs, step counting during walks, daily steps from watch, profile, sync.
 
 **Before going public (owner asked to be reminded, Nov 2026):**
 - Privacy law: India's DPDP Act 2023 treats health data as sensitive personal data. Needs a clear consent step, a privacy policy, and an in-app "Delete my account and data" (Google Play requires account deletion too).

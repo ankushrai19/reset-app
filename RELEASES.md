@@ -2,6 +2,9 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.15 · 24 Dec 2026
+- Results shows "Questions for your doctor" once: the body map card no longer has its own Questions button, since the card further down shows the same list with Share. The guided tour still ends with the questions.
+
 ## 3.14 · 24 Dec 2026
 - One list of **Questions for your doctor** everywhere: Results → Overview, each report's Summary, the body map and its guided tour. It replaces "Tests to ask your doctor about".
 - The list no longer suggests a test you already have on your reports (for example HbA1c or Ferritin).
