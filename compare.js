@@ -9,35 +9,46 @@
   const older = (a, b) => cmp(a.date, b.date) || cmp(a.added || a.date, b.added || b.date);
   const firsts = r => { const m = {}; for (const t of R.stdReport(r).tests || []) if (t.key && R.CATALOG[t.key] && !m[t.key]) m[t.key] = t; return m; };
 
-  // the two reports compared by default: the newest and the one before it, never mixing sample and own reports
+  // the two reports compared by default: the newest and the one before it, never mixing sample and own reports.
+  // With only one own report there is no default (3.19: before, the two sample reports were picked, which hid your own report).
   function pair(reports) {
-    const own = (reports || []).filter(r => !r.sample), list = (own.length >= 2 ? own : (reports || []).filter(r => r.sample)).slice().sort(older);
+    const own = (reports || []).filter(r => !r.sample), list = (own.length ? own : (reports || []).filter(r => r.sample)).slice().sort(older);
     return list.length >= 2 ? [list[list.length - 2].id, list[list.length - 1].id] : null;
   }
+  const MAX = 4;
 
-  // opts: { paused } (pregnant or breastfeeding: numbers only)
-  function compare(reports, aId, bId, opts = {}) {
-    let a = (reports || []).find(r => r.id === aId), b = (reports || []).find(r => r.id === bId);
-    if (!a || !b) return { error: "missing" };
-    if (a.id === b.id) return { error: "same" };
-    if (!!a.sample !== !!b.sample) return { error: "sample" };
-    if (older(a, b) > 0) [a, b] = [b, a];
-    const days = R.daysApart(a.date, b.date), A = firsts(a), B = firsts(b), rows = [];
+  // 2 to 4 reports (3.19). Each row has every report's value (vals, oldest first); the verdict compares the
+  // first and the last report that have the test. opts: { paused } (pregnant or breastfeeding: numbers only)
+  function compareMany(reports, ids, opts = {}) {
+    const list = (ids || []).map(id => (reports || []).find(r => r.id === id));
+    if (list.length < 2 || list.some(r => !r)) return { error: "missing" };
+    if (new Set(ids).size !== ids.length) return { error: "same" };
+    if (list.length > MAX) return { error: "many" };
+    if (new Set(list.map(r => !!r.sample)).size > 1) return { error: "sample" };
+    list.sort(older);
+    const F = list.map(firsts), n = list.length, rows = [];
     for (const k of Object.keys(R.CATALOG)) {
-      const x = A[k], y = B[k]; if (!x && !y) continue;
+      const vals = F.map(f => f[k] || null), have = vals.map((v, i) => v ? i : -1).filter(i => i >= 0);
+      if (!have.length) continue;
+      const fi = have[0], li = have[have.length - 1], x = vals[fi], y = vals[li];
       let v;
-      if (x && y) v = opts.paused ? { kind: "paused", d: Math.round((Number(y.value) - Number(x.value)) * 1000) / 1000 } : R.verdict(x, y, days);
-      else v = { kind: y ? "new" : "gone", sb: y ? R.status(y) : null };
-      rows.push({ key: k, a: x || null, b: y || null, ...v });
+      if (!vals[n - 1]) v = { kind: "gone", sb: null };
+      else if (have.length === 1) v = { kind: "new", sb: R.status(y) };
+      else if (opts.paused) v = { kind: "paused", d: Math.round((Number(y.value) - Number(x.value)) * 1000) / 1000 };
+      else v = R.verdict(x, y, R.daysApart(list[fi].date, list[li].date));
+      rows.push({ key: k, a: vals[n - 1] ? (have.length > 1 ? x : null) : vals[li], b: vals[n - 1], vals, ...v });
     }
-    const n = k => rows.filter(r => r.kind === k).length;
-    return { a, b, days, rows, counts: { back: n("back"), out: n("out"), still: n("still"), ok: n("ok"), soon: n("soon"), new: n("new"), gone: n("gone"), unit: n("unit") }, differ: rows.some(r => r.differ) };
+    const c = k => rows.filter(r => r.kind === k).length;
+    return { a: list[0], b: list[n - 1], list, days: R.daysApart(list[0].date, list[n - 1].date), rows,
+      counts: { back: c("back"), out: c("out"), still: c("still"), ok: c("ok"), soon: c("soon"), new: c("new"), gone: c("gone"), unit: c("unit") }, differ: rows.some(r => r.differ) };
   }
+  // two reports (3.16); the earlier one is always first
+  function compare(reports, aId, bId, opts = {}) { return compareMany(reports, [aId, bId], opts); }
 
   // ---------- screen ----------
-  if (typeof window === "undefined" || !window.HealthUI) { if (typeof module !== "undefined") module.exports = { compare, pair }; return; }
+  if (typeof window === "undefined" || !window.HealthUI) { if (typeof module !== "undefined") module.exports = { compare, compareMany, pair, MAX }; return; }
   const H = window.HealthUI, app = window.resetApp, $ = id => document.getElementById(id);
-  const LABEL = { back: "Back in range", out: "Now out of range", still: "Still out of range", ok: "In range both times", soon: "Too soon to judge", new: "New test", gone: "Not in the later report", unit: "Unit not recognised", paused: "Numbers only" };
+  const LABEL = { back: "Back in range", out: "Now out of range", still: "Still out of range", ok: "In range both times", soon: "Too soon to judge", new: "New test", gone: "Not in the later report", gone3: "Not in the latest report", unit: "Unit not recognised", paused: "Numbers only" };
   const CLS = { back: "good", out: "bad", still: "warn", ok: "", soon: "info", new: "info", gone: "", unit: "warn", paused: "" };
   let cur = null;
 
@@ -45,8 +56,10 @@
   const sign = d => d > 0 ? "+" + d : String(d);
   // 3.17, for the newest report: when to test again, and results out of range on 2+ tests in a row
   let extra = {};
-  function row(r) {
-    const c = R.CATALOG[r.key], unit = (r.b || r.a).unit || c.unit;
+  // a value coloured by its own report's range (low blue, high red)
+  const cell = t => t ? `<span class="cmpc ${({ low: "lo", high: "hi" })[R.status(t)] || ""}" translate="no">${esc(num(t))}</span>` : `<span class="cmpc none" translate="no">–</span>`;
+  function row(r, many) {
+    const c = R.CATALOG[r.key], unit = (r.b || r.a || r.vals.find(Boolean)).unit || c.unit;
     const vals = r.kind === "unit" ? `<span translate="no">${esc(num(r.a))} ${esc(r.a.unit || "")} → ${esc(num(r.b))} ${esc(r.b.unit || "")}</span>`
       : r.a && r.b ? `<span translate="no">${esc(num(r.a))} → ${esc(num(r.b))}</span> ${esc(unit)}${r.kind !== "unit" && Math.abs(r.d) > 1e-9 ? ` <span class="note" translate="no">(${esc(sign(r.d))})</span>` : ""}`
       : `<span translate="no">${esc(num(r.b || r.a))}</span> ${esc(unit)}`;
@@ -59,7 +72,10 @@
     if (run >= 2 && r.kind !== "paused") notes.push(`Out of range on ${run} tests in a row. Ask your doctor what this means for you and whether anything should change.`);
     const due = extra.due && extra.due[r.key];
     if (due && ["out", "still", "back", "new", "soon"].includes(r.kind)) notes.push(due === "doctor" ? "Your doctor will set when to test again." : `Test again around ${H.fmtDate(due)}.`);
-    return `<div class="cmprow" data-k="${r.key}"><div class="cmpn"><b>${esc(c.name)}</b><div class="cmpv">${vals}</div>${notes.map(x => `<p class="note">${esc(x)}</p>`).join("")}</div><span class="cmpk ${CLS[r.kind]}">${esc(LABEL[r.kind])}</span></div>`;
+    const label = esc(LABEL[r.kind === "gone" && many ? "gone3" : r.kind]);
+    if (many) return `<div class="cmprow many" data-k="${r.key}"><div class="cmpn"><b>${esc(c.name)}</b> <span class="note">${esc(unit)}</span></div><span class="cmpk ${CLS[r.kind]}">${label}</span>
+      <div class="cmpvals" style="--n:${r.vals.length}">${r.vals.map(cell).join("")}</div>${notes.map(x => `<p class="note">${esc(x)}</p>`).join("")}</div>`;
+    return `<div class="cmprow" data-k="${r.key}"><div class="cmpn"><b>${esc(c.name)}</b><div class="cmpv">${vals}</div>${notes.map(x => `<p class="note">${esc(x)}</p>`).join("")}</div><span class="cmpk ${CLS[r.kind]}">${label}</span></div>`;
   }
 
   // habits kept between the two test dates (context only, never shown as the cause)
@@ -103,15 +119,14 @@
   }
 
   function html() {
-    const reports = app.getState().reports || [], res = compare(reports, cur[0], cur[1], { paused: typeof paused === "function" && paused() });
-    const opt = sel => [...reports].sort(older).reverse().map(r => `<option value="${r.id}"${r.id === sel ? " selected" : ""}>${esc(H.fmtDate(r.date))}${r.lab ? " · " + esc(r.lab) : ""}${r.sample ? " · sample" : ""}</option>`).join("");
-    const pick = `<div class="cmppick"><label>Earlier report<select id="cmpA">${opt(res.a ? res.a.id : cur[0])}</select></label><label>Later report<select id="cmpB">${opt(res.b ? res.b.id : cur[1])}</select></label></div>`;
+    const reports = app.getState().reports || [], res = compareMany(reports, cur, { paused: typeof paused === "function" && paused() });
+    const pick = `<div class="row"><button class="btn" type="button" data-cmp-change>Change reports</button></div>`;
     const head = `<div class="shead"><div><span class="eyebrow">Compare reports</span><h2 id="sheetTitle">What changed</h2></div><button class="btn" type="button" data-x="close">Close</button></div>`;
     if (res.error) {
-      const msg = { missing: "One of these reports was deleted. Pick another.", same: "Pick two different reports.", sample: "Sample reports can't be compared with your own reports." }[res.error];
+      const msg = { missing: "One of these reports was deleted. Pick another.", same: "Pick two different reports.", many: "You can compare up to 4 reports.", sample: "Sample reports can't be compared with your own reports." }[res.error];
       return `${head}${pick}<div class="card"><p>${esc(msg)}</p></div><div class="sfoot"><button class="btn primary" type="button" data-x="close">Done</button></div>`;
     }
-    const { a, b, days, rows, counts: k } = res, paused_ = rows.some(r => r.kind === "paused");
+    const { a, b, list, days, rows, counts: k } = res, many = list.length > 2, paused_ = rows.some(r => r.kind === "paused");
     const same = [...reports].filter(r => !!r.sample === !!b.sample).sort(older), newest = same.length > 0 && same[same.length - 1].id === b.id;
     const rt = newest && !paused_ ? R.retest(reports.filter(r => !!r.sample === !!b.sample), TODAY) : null;
     extra = { run: paused_ ? {} : runs(reports, b), due: rt ? Object.fromEntries([...rt.all.map(i => [i.key, i.due]), ...rt.doctor.map(i => [i.key, "doctor"])]) : {} };
@@ -123,28 +138,32 @@
     if (gd && gd.n) ctx.push(`<p>Between these tests you had ${gd.g} good days out of ${gd.n} on your plan.</p>`);
     if (meds.length) ctx.push(`<p><span>Started between these tests:</span> <span translate="no">${meds.map(m => esc(window.ResetDoctor ? ResetDoctor.medLabel(m) : m.name)).join(", ")}</span>. <span>Ask your doctor how this affects these results.</span></p>`);
     return `${head}${pick}
-      <div class="card cmpsum"><p><b>${esc(H.fmtDate(a.date))} → ${esc(H.fmtDate(b.date))}</b> <span class="note">${days === 1 ? "1 day apart" : `${days} days apart`}</span></p>
+      <div class="card cmpsum"><p><b>${esc(H.fmtDate(a.date))} → ${esc(H.fmtDate(b.date))}</b> <span class="note">${days === 1 ? "1 day apart" : `${days} days apart`}</span>${many ? ` <span class="note">· <span>${list.length} reports</span></span>` : ""}</p>
         ${paused_ ? `<p class="note">While you are pregnant or breastfeeding, the app shows the numbers only. Your doctor will explain them.</p>` : sum.length ? `<p class="cmpcount">${sum.map(x => `<span>${x}</span>`).join(", ")}</p>` : ""}
-        <p class="note">Small ups and downs between tests are normal. The app names a change only when a result crosses its healthy range.</p></div>
+        <p class="note">Small ups and downs between tests are normal. The app names a change only when a result crosses its healthy range.</p>
+        ${many ? `<p class="note">What changed compares your first and last report with each result.</p>` : ""}</div>
       ${ctx.length ? `<div class="card cmpctx">${ctx.join("")}<p class="note">Results can change for many reasons. This shows what happened, not why.</p></div>` : ""}
-      <div class="card cmplist">${groups.map(g => g.map(row).join("")).join("")}</div>
+      <div class="card cmplist">${many ? `<div class="cmphead" style="--n:${list.length}">${list.map(r => `<span>${esc(H.fmtDate(r.date))}</span>`).join("")}</div>` : ""}${groups.map(g => g.map(r => row(r, many)).join("")).join("")}</div>
       ${anyRun ? `<p class="note">Source: <a href="${R.REF.mplabres.url}" target="_blank" rel="noopener" translate="no">${esc(R.REF.mplabres.name)}</a></p>` : ""}
       ${paused_ ? "" : planHTML(reports, b, newest)}
       <p class="note cmpnote">This compares numbers only. It doesn't diagnose anything. Talk to your doctor about your results.</p>
       <div class="sfoot"><button class="btn" type="button" data-cmp-share>Share</button><button class="btn primary" type="button" data-x="close">Done</button></div>`;
   }
   function render() { $("sheetIn").innerHTML = html(); }
+  // open(ids) for 2 to 4 reports, open(a, b) for two, open() for the default pair, open(null, id) from the banner
   function open(aId, bId) {
     const reports = app.getState().reports || [];
-    let p = aId && bId ? [aId, bId] : pair(reports);
+    let p = Array.isArray(aId) ? aId.slice() : aId && bId ? [aId, bId] : pair(reports);
     // from the banner: this report and the one before it (same kind: sample or own)
     if (!aId && bId) { const r = reports.find(x => x.id === bId), prev = r && reports.filter(x => x.id !== bId && !!x.sample === !!r.sample && older(x, r) < 0).sort(older).pop(); p = prev ? [prev.id, bId] : null; }
     if (!p) return false;
     cur = p; H.openSheet(html()); $("sheet").scrollTop = 0; return true;
   }
-  document.addEventListener("change", e => {
-    if (!cur || !e.target.closest("#cmpA, #cmpB")) return;
-    cur = [$("cmpA").value, $("cmpB").value]; render();
+  // "Change reports": back to the tick boxes on Results -> Tests
+  document.addEventListener("click", e => {
+    if (!e.target.closest("[data-cmp-change]")) return;
+    document.querySelector('#sheet [data-x="close"]').click(); app.show("health"); H.showPane("tests");
+    const l = document.querySelector("#hBody [data-cmpbar]"); if (l) l.scrollIntoView({ block: "start" });
   });
   // ---------- Share: a picture of the comparison as a table (WhatsApp shows plain text as one long block) ----------
   // Built from what is on screen, so it is in the app's language. Always light, whatever the theme.
@@ -157,8 +176,10 @@
     const sum = box.querySelector(".cmpsum");
     return {
       title: q("#sheetTitle"), eyebrow: (box.querySelector(".shead .eyebrow") || {}).textContent || "", dates: q("b", sum), days: q(".note", sum), counts: q(".cmpcount"),
-      rows: [...box.querySelectorAll(".cmprow")].map(r => ({ name: q("b", r), vals: q(".cmpv", r), label: q(".cmpk", r),
-        cls: ["good", "bad", "warn", "info"].find(c => r.querySelector(".cmpk").classList.contains(c)) || "", notes: [...r.querySelectorAll(".cmpn > p.note")].map(n => n.innerText.replace(/\s+/g, " ").trim()) })),
+      cols: [...box.querySelectorAll(".cmphead span")].map(x => x.innerText.trim()),
+      rows: [...box.querySelectorAll(".cmprow")].map(r => ({ name: q("b", r), vals: r.querySelector(".cmpvals") ? [...r.querySelectorAll(".cmpc")].map(x => x.innerText.trim()) : q(".cmpv", r),
+        tone: [...r.querySelectorAll(".cmpc")].map(x => x.classList.contains("lo") ? "lo" : x.classList.contains("hi") ? "hi" : ""), unit: q(".cmpn > span.note", r), label: q(".cmpk", r),
+        cls: ["good", "bad", "warn", "info"].find(c => r.querySelector(".cmpk").classList.contains(c)) || "", notes: [...r.querySelectorAll(":scope > p.note, .cmpn > p.note")].map(n => n.innerText.replace(/\s+/g, " ").trim()) })),
       plan: box.querySelector(".cmpplan") ? { head: q(".cmpplan h3"), lines: [...box.querySelectorAll(".cmpplan > p:not(.note)")].map(p => p.innerText.replace(/\s+/g, " ").trim()) } : null,
       foot: q(".cmpnote"),
     };
@@ -174,7 +195,8 @@
   }
   // draws twice: once to measure the height, once for real
   function paint(d, ctx, W) {
-    const P = 56, C1 = 360, C2 = 330, GAP = 24, x2 = P + C1 + GAP, x3 = x2 + C2 + GAP, C3 = W - P - x3;
+    const many = d.cols.length > 2, P = 56, C1 = many ? 270 : 360, C2 = many ? 470 : 330, GAP = 24, x2 = P + C1 + GAP, x3 = x2 + C2 + GAP, C3 = W - P - x3;
+    const CW = many ? Math.floor(C2 / d.cols.length) : C2;
     let y = P;
     const font = (sz, wt) => { ctx.font = `${wt || 400} ${sz}px ${FONT}`; };
     const text = (s, x, yy, col) => { ctx.fillStyle = col || INK; ctx.fillText(s, x, yy); };
@@ -186,17 +208,22 @@
     if (d.counts) para(d.counts, P, W - 2 * P, 28, 400, MUTED);
     y += 24;
     // table head
-    font(24, 700); ctx.fillStyle = HEAD; ctx.fillRect(P - 16, y, W - 2 * P + 32, 56);
-    [[T("Test"), P], [T("Earlier → later"), x2], [T("What changed"), x3]].forEach(([s, x]) => text(s, x, y + 37, MUTED));
-    y += 56;
+    font(24, 700);
+    const heads = many ? d.cols.map(c => wrap(ctx, c, CW - 12)) : [[T("Earlier → later")]], hh = Math.max(56, 22 + Math.max(...heads.map(h => h.length)) * 30);
+    ctx.fillStyle = HEAD; ctx.fillRect(P - 16, y, W - 2 * P + 32, hh);
+    text(T("Test"), P, y + 37, MUTED); text(T("What changed"), x3, y + 37, MUTED);
+    heads.forEach((h, i) => h.forEach((l, j) => text(l, x2 + i * CW, y + 37 + j * 30, MUTED)));
+    y += hh;
     for (const r of d.rows) {
       const top = y + 22;
       font(30, 700); const n = wrap(ctx, r.name, C1);
-      font(28, 400); const v = wrap(ctx, r.vals, C2);
+      if (many && r.unit) { font(22, 400); n.unitLines = wrap(ctx, r.unit, C1); }
+      font(28, 400); const v = many ? [r.vals] : wrap(ctx, r.vals, C2);
       font(24, 700); const k = wrap(ctx, r.label, C3 - 28);
-      const h = Math.max(n.length * 40, v.length * 38, k.length * 32 + 14);
+      const ul = n.unitLines || [], h = Math.max(n.length * 40 + ul.length * 30, v.length * 38, k.length * 32 + 14);
       font(30, 700); n.forEach((l, i) => text(l, P, top + 30 + i * 40));
-      font(28, 400); v.forEach((l, i) => text(l, x2, top + 30 + i * 38));
+      font(22, 400); ul.forEach((l, i) => text(l, P, top + 30 + n.length * 40 + i * 30 - 6, MUTED));
+      font(28, 400); if (many) r.vals.forEach((x, i) => { font(28, r.tone[i] ? 700 : 400); text(x, x2 + i * CW, top + 30, { lo: "#2f5fb3", hi: "#b4362a" }[r.tone[i]] || INK); }); else v.forEach((l, i) => text(l, x2, top + 30 + i * 38));
       const [bg, fg] = PILL[r.cls]; font(24, 700);
       const pw = Math.min(C3, Math.max(...k.map(l => ctx.measureText(l).width)) + 28);
       ctx.fillStyle = bg; roundRect(ctx, x3, top, pw, k.length * 32 + 14, 18); ctx.fill();
@@ -225,7 +252,7 @@
   // the text version, for apps that can't take a picture: one line per test, bold names in WhatsApp
   function shareText(d) {
     return [`*${d.title}*`, d.dates + (d.days ? " (" + d.days + ")" : ""), d.counts, "",
-      ...d.rows.map(r => `*${r.name}*: ${r.vals} - ${r.label}`), "", d.foot].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+      ...d.rows.map(r => `*${r.name}*: ${Array.isArray(r.vals) ? r.vals.join(" → ") + (r.unit ? " " + r.unit : "") : r.vals} - ${r.label}`), "", d.foot].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
   }
   document.addEventListener("click", async e => {
     if (e.target.closest("[data-cmp-plan]")) { document.querySelector('#sheet [data-x="close"]').click(); app.show("plan"); return; }
@@ -239,5 +266,5 @@
       await navigator.clipboard.writeText(text); app.toast("Copied");
     } catch (err) { if (err && err.name !== "AbortError") app.toast("Couldn't share. Try again."); }
   });
-  window.ResetCompare = { compare, pair, open, image, shareText };
+  window.ResetCompare = { compare, compareMany, pair, open, image, shareText, MAX, current: () => cur && cur.slice() };
 })();

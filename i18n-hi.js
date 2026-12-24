@@ -920,4 +920,10 @@ I18N.load({
   "Your doctor will set when to test again.": "दोबारा टेस्ट कब कराना है, यह आपके डॉक्टर तय करेंगे।", "Test again around {d}.": "लगभग {d} को दोबारा टेस्ट कराएँ।",
   // 3.18: Compare reports shared as a picture
   "Earlier → later": "पहले → बाद में", "Picture saved": "तस्वीर सेव हो गई",
+  // 3.19: tick 2 to 4 reports to compare
+  "Compare": "तुलना करें", "Compare ({n})": "तुलना करें ({n})", "Tick 2 to 4 reports to compare.": "तुलना के लिए 2 से 4 रिपोर्ट पर टिक करें।",
+  "Upload one more report to compare them.": "तुलना के लिए एक और रिपोर्ट अपलोड करें।", "Compare the report from {d}": "{d} की रिपोर्ट की तुलना करें",
+  "You can compare up to {n} reports.": "आप ज़्यादा से ज़्यादा {n} रिपोर्ट की तुलना कर सकते हैं।", "Change reports": "रिपोर्ट बदलें",
+  "Not in the latest report": "सबसे नई रिपोर्ट में नहीं", "{n} reports": "{n} रिपोर्ट",
+  "What changed compares your first and last report with each result.": "\"क्या बदला\" हर नतीजे की पहली और आख़िरी रिपोर्ट की तुलना करता है।",
 });

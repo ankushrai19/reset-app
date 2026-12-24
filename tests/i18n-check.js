@@ -77,9 +77,16 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
     state.plan.doctor = { meds: [{ id: "m1", name: "Medicine A", str: "500 mg", pat: "100", food: "after", from: add(TODAY, -20), days: 0, added: add(TODAY, -20) }] }; persist(); render();
     ResetCompare.open("c1", "c2"); });
   await grab("compare: every kind of row, medicine, good days");
-  await p.evaluate(() => { const b = document.getElementById("cmpB"); b.value = "c1"; b.dispatchEvent(new Event("change", { bubbles: true })); }); await grab("compare: same report twice");
-  await p.evaluate(() => { const a = document.getElementById("cmpA"); a.value = state.reports.find(r => r.sample).id; a.dispatchEvent(new Event("change", { bubbles: true }));
-    const b = document.getElementById("cmpB"); b.value = "c2"; b.dispatchEvent(new Event("change", { bubbles: true })); }); await grab("compare: sample with own report");
+  await p.evaluate(() => ResetCompare.open("c1", "c1")); await grab("compare: same report twice");
+  await p.evaluate(() => ResetCompare.open(state.reports.find(r => r.sample).id, "c2")); await grab("compare: sample with own report");
+  await p.evaluate(() => ResetCompare.open(["c1", "c2", "c1", "c2", "c1"])); await grab("compare: too many");
+  // 3.19 tick boxes: hints, and a comparison of 3 reports
+  await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); show("health"); HealthUI.showPane("tests");
+    document.querySelectorAll("#hBody [data-pick]:checked").forEach(c => c.click()); }); await grab("tick boxes: none ticked");
+  await p.evaluate(() => { const boxes = [...document.querySelectorAll("#hBody [data-pick]")]; boxes.forEach(c => c.click()); }); await grab("tick boxes: sample with own");
+  await p.evaluate(() => { const own = state.reports.filter(r => !r.sample).map(r => r.id); state.reports.push({ id: "c0", date: add(TODAY, -200), added: add(TODAY, -200), lab: "Sample Lab", tests: [{ key: "vitd", name: "Vitamin D", value: 22, unit: "ng/mL", low: 30, high: 100 }] });
+    persist(); render(); ResetCompare.open(["c0", ...own]); }); await grab("compare: 3 reports");
+  await p.evaluate(() => { state.reports = state.reports.filter(r => r.id !== "c0"); persist(); render(); });
   await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); state.profile.sex = "f"; state.profile.preg = "yes"; persist(); render(); ResetCompare.open("c1", "c2"); }); await grab("compare: pregnant, numbers only");
   await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); delete state.profile.preg; persist(); render(); show("health"); HealthUI.showPane("tests"); }); await grab("results: tests with Compare reports");
   for (const k of ["vitd", "tsh", "glucose"]) { await p.evaluate(k => HealthUI.openPanel(k), k); await grab("panel trend: " + k); await p.evaluate(() => document.querySelector("[data-x=pclose]").click()); }
@@ -96,7 +103,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await grab("today: new habit starts easy");
   await p.evaluate(() => show("plan")); await grab("plan: start easy notes");
   await p.evaluate(() => { show("health"); ResetCompare.open("e2", "e3"); }); await grab("compare: plan changes, next test, in a row, doctor sets");
-  await p.evaluate(() => { const a = document.getElementById("cmpB"); a.value = "e2"; const b = document.getElementById("cmpA"); b.value = "e1"; a.dispatchEvent(new Event("change", { bubbles: true })); }); await grab("compare: older pair");
+  await p.evaluate(() => ResetCompare.open("e1", "e2")); await grab("compare: older pair");
   await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); [state.reports, state.start] = window.__keep; persist(); render(); });
   // 3.13 weight goal: each goal kind with its notes, the Settings form and its messages, and weight loss you didn't plan
   for (const [goal, body, pf] of [

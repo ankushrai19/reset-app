@@ -298,6 +298,7 @@
   }
   function render() {
     const st = app.getState(), reports = st.reports || [];
+    syncPicked(reports); const canPick = !!window.ResetCompare && reports.length >= 2;
     const hasSample = reports.some(r => r.sample);
     $("hSample").textContent = hasSample ? "Remove sample reports" : "Try sample reports";
     $("hSample").hidden = reports.length > 0 && !hasSample;
@@ -341,13 +342,29 @@
     const tests = `${window.ResetDoctor ? ResetDoctor.testsHTML() : ""}<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
-      <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2>${window.ResetCompare && ResetCompare.pair(reports) ? `<button type="button" class="btn" data-cmp style="align-self:flex-start">Compare reports</button>` : ""}<div class="card" style="padding:2px 14px">
-        ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep"><div><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
+      <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2>${canPick ? `<div class="cmpbar" data-cmpbar><button type="button" class="btn" data-cmp></button><span class="note" data-cmphint></span></div>` : window.ResetCompare && reports.length === 1 ? `<p class="note">Upload one more report to compare them.</p>` : ""}<div class="card" style="padding:2px 14px">
+        ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div>`).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
       <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF or photo. You check every number before it's saved.</span></button>`;
     $("hBody").innerHTML = `<div class="view" data-pane="ov">${ov}</div><div class="view" data-pane="all">${all}</div><div class="view" data-pane="tests">${tests}</div>`;
-    showPane(pane);
+    showPane(pane); pickState();
+  }
+
+  // 3.19: tick 2 to 4 reports to compare. Ticking only updates the button (no redraw of Results).
+  // Starts with your newest two; starts again when a report is added or removed.
+  let picked = [], pickedFor = "";
+  function syncPicked(reports) {
+    const ids = reports.map(r => r.id).sort().join();
+    if (ids !== pickedFor) { pickedFor = ids; picked = (window.ResetCompare && ResetCompare.pair(reports)) || []; }
+  }
+  function pickState() {
+    const btn = document.querySelector("#hBody [data-cmp]"), hint = document.querySelector("#hBody [data-cmphint]"); if (!btn) return;
+    const reports = app.getState().reports || [], sel = picked.map(id => reports.find(r => r.id === id)).filter(Boolean);
+    const mixed = new Set(sel.map(r => !!r.sample)).size > 1, ok = sel.length >= 2 && !mixed;
+    btn.textContent = sel.length >= 2 ? `Compare (${sel.length})` : "Compare";
+    btn.disabled = !ok; btn.classList.toggle("primary", ok);
+    hint.textContent = mixed ? "Sample reports can't be compared with your own reports." : sel.length < 2 ? "Tick 2 to 4 reports to compare." : "";
   }
 
   // detail panel that slides up from the bottom
@@ -373,13 +390,22 @@
     if (x && x.dataset.x === "upload") { $("hUpload").click(); return; }
     if (x && x.dataset.x === "plan") { app.show("plan"); return; }
     if (sum) { showSummary(sum.dataset.sum); return; }
-    if (e.target.closest("[data-cmp]")) { ResetCompare.open(); return; }
+    if (e.target.closest("[data-cmp]")) { const reports = app.getState().reports || []; ResetCompare.open([...picked].sort((a, b) => { const x = reports.find(r => r.id === a), y = reports.find(r => r.id === b); return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; })); return; }
     const cn = e.target.closest("[data-cmp-new]"); if (cn) { ResetCompare.open(null, cn.dataset.cmpNew); return; }
     const m = e.target.closest("[data-m]"), del = e.target.closest("[data-del]"), yes = e.target.closest("[data-del-yes]"), no = e.target.closest("[data-del-no]");
     if (del) { confirmDel = del.dataset.del; render(); return; }
     if (no) { confirmDel = null; render(); return; }
     if (yes) { const st = app.getState(); st.reports = st.reports.filter(r => r.id !== yes.dataset.delYes); confirmDel = null; banner = null; app.save({ reports: true }); app.render(); app.toast("Report deleted"); return; }
     if (m) openPanel(m.dataset.m);
+  });
+  $("hBody").addEventListener("change", e => {
+    const c = e.target.closest("[data-pick]"); if (!c) return;
+    const id = c.dataset.pick;
+    if (c.checked) {
+      if (picked.length >= ResetCompare.MAX) { c.checked = false; app.toast(`You can compare up to ${ResetCompare.MAX} reports.`); return; }
+      if (!picked.includes(id)) picked.push(id);
+    } else picked = picked.filter(x => x !== id);
+    pickState();
   });
   $("hUpload").onclick = () => { $("hFile").value = ""; $("hFile").click(); };
   $("hFile").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; if (f) startUpload(f); });

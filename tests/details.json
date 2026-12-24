@@ -1106,6 +1106,30 @@
     "The share menu and how WhatsApp shows the picture on a real phone (checked by hand)"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-CMP-08",
+   "area": "Compare reports",
+   "title": "Pick 2 to 4 reports with tick boxes",
+   "why": "With more than two reports you choose which to compare, and see a result's whole path (12 → 18 → 24 → 34) in one table.",
+   "cases": [
+    "CMP-066",
+    "CMP-067",
+    "CMP-068",
+    "CMP-069",
+    "CMP-070",
+    "CMP-071",
+    "CMP-072",
+    "CMP-073",
+    "CMP-074",
+    "CMP-075",
+    "CMP-076",
+    "CMP-077"
+   ],
+   "gaps": [
+    "Tapping tick boxes on a real phone and how fast it feels (checked by hand)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -7510,6 +7534,151 @@
    ],
    "expected": [
     "'Test', 'Earlier → later', 'What changed' have Hindi entries"
+   ]
+  },
+  "CMP-066": {
+   "title": "One own report: samples aren't picked",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "1 own report and 2 sample reports.",
+   "steps": [
+    "Look at the default pair"
+   ],
+   "expected": [
+    "Nothing picked (before 3.19 the two samples were compared and your own report was left out)"
+   ]
+  },
+  "CMP-067": {
+   "title": "Tick boxes, newest two ticked",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Three own reports: vitamin D 40, 12, 34 (range 30–100); the newest also has LDL; the oldest two have iron.",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "Each report has a tick box; the newest two are ticked; button 'Compare (2)'"
+   ]
+  },
+  "CMP-068": {
+   "title": "Ticking is instant",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Three own reports: vitamin D 40, 12, 34 (range 30–100); the newest also has LDL; the oldest two have iron.",
+   "steps": [
+    "Tick the oldest report"
+   ],
+   "expected": [
+    "'Compare (3)'; Results isn't redrawn (it is slow on a phone)"
+   ]
+  },
+  "CMP-069": {
+   "title": "3 reports: a column per date",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Three own reports: vitamin D 40, 12, 34 (range 30–100); the newest also has LDL; the oldest two have iron.",
+   "steps": [
+    "Tick all 3",
+    "Tap Compare (3)"
+   ],
+   "expected": [
+    "3 date columns, oldest first; '3 reports'; no sideways scroll"
+   ]
+  },
+  "CMP-070": {
+   "title": "3 reports: values and verdict",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Three own reports: vitamin D 40, 12, 34 (range 30–100); the newest also has LDL; the oldest two have iron.",
+   "steps": [
+    "Read the vitamin D row"
+   ],
+   "expected": [
+    "40, 12, 34; 12 in blue (low); 'In range both times' (first 40 and last 34 both in range)"
+   ]
+  },
+  "CMP-071": {
+   "title": "3 reports: new and missing tests",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Three own reports: vitamin D 40, 12, 34 (range 30–100); the newest also has LDL; the oldest two have iron.",
+   "steps": [
+    "Read LDL and iron"
+   ],
+   "expected": [
+    "LDL 'New test'; iron 'Not in the latest report'"
+   ]
+  },
+  "CMP-072": {
+   "title": "Change reports",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Three own reports: vitamin D 40, 12, 34 (range 30–100); the newest also has LDL; the oldest two have iron.",
+   "steps": [
+    "Tap 'Change reports'"
+   ],
+   "expected": [
+    "The comparison closes, Results → Tests opens, your 3 ticks are kept"
+   ]
+  },
+  "CMP-073": {
+   "title": "Fewer than 2 ticked",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Three own reports: vitamin D 40, 12, 34 (range 30–100); the newest also has LDL; the oldest two have iron.",
+   "steps": [
+    "Untick until 1 is left"
+   ],
+   "expected": [
+    "Button off; 'Tick 2 to 4 reports to compare.'"
+   ]
+  },
+  "CMP-074": {
+   "title": "At most 4",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "6 own reports.",
+   "steps": [
+    "Tick all"
+   ],
+   "expected": [
+    "Only 4 stay ticked; 'You can compare up to 4 reports.'"
+   ]
+  },
+  "CMP-075": {
+   "title": "4 reports fit the screen",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "As above.",
+   "steps": [
+    "Tap Compare (4)"
+   ],
+   "expected": [
+    "4 columns, no sideways scroll"
+   ]
+  },
+  "CMP-076": {
+   "title": "Own and sample can't be mixed",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "1 own report and 2 sample reports.",
+   "steps": [
+    "Tick your report and a sample"
+   ],
+   "expected": [
+    "Nothing ticked at first; button off; 'Sample reports can't be compared with your own reports.'"
+   ]
+  },
+  "CMP-077": {
+   "title": "One report",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "1 report.",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "No tick boxes; 'Upload one more report to compare them.'"
    ]
   }
  },

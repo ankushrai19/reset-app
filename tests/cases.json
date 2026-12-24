@@ -915,10 +915,11 @@
    "suite": "compare-check",
    "name": "with only one own report, the two sample reports are compared",
    "added": "3.16",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-24",
-   "ver": "3.18"
+   "ver": "3.18",
+   "removed": "next"
   },
   {
    "id": "CMP-017",
@@ -1035,20 +1036,22 @@
    "suite": "compare-check",
    "name": "changing the earlier report compares the new pair",
    "added": "3.16",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-24",
-   "ver": "3.18"
+   "ver": "3.18",
+   "removed": "next"
   },
   {
    "id": "CMP-029",
    "suite": "compare-check",
    "name": "picking the same report twice says 'Pick two different reports.'",
    "added": "3.16",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-24",
-   "ver": "3.18"
+   "ver": "3.18",
+   "removed": "next"
   },
   {
    "id": "CMP-030",
@@ -1405,6 +1408,126 @@
    "suite": "compare-check",
    "name": "the picture's column names have Hindi",
    "added": "3.18",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-066",
+   "suite": "compare-check",
+   "name": "with only one own report and two sample reports, nothing is picked to compare (your own report isn't hidden behind the samples)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-067",
+   "suite": "compare-check",
+   "name": "Results -> Tests: each report has a tick box, the newest two are ticked, the button says 'Compare (2)'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-068",
+   "suite": "compare-check",
+   "name": "ticking a third report: 'Compare (3)', without redrawing Results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-069",
+   "suite": "compare-check",
+   "name": "3 reports: a column per report date, oldest first, '3 reports' in the summary",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-070",
+   "suite": "compare-check",
+   "name": "3 reports: vitamin D shows 40, 12, 34 (12 in blue as low) and 'In range both times' (first and last both in range)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-071",
+   "suite": "compare-check",
+   "name": "3 reports: a test only in the newest report is a 'New test'; one missing from the newest is 'Not in the latest report'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-072",
+   "suite": "compare-check",
+   "name": "'Change reports' closes the comparison, opens Results -> Tests and keeps your ticks",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-073",
+   "suite": "compare-check",
+   "name": "with fewer than 2 ticked the button is off and says 'Tick 2 to 4 reports to compare.'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-074",
+   "suite": "compare-check",
+   "name": "a 5th tick is refused: 'You can compare up to 4 reports.'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-075",
+   "suite": "compare-check",
+   "name": "4 reports: 4 columns, no sideways scroll",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-076",
+   "suite": "compare-check",
+   "name": "1 own report + 2 samples: nothing ticked at first; ticking own and sample says they can't be compared",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.18"
+  },
+  {
+   "id": "CMP-077",
+   "suite": "compare-check",
+   "name": "one report: no tick boxes, 'Upload one more report to compare them.'",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-24",

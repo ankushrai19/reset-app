@@ -64,7 +64,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   check("two reports with the same test date: the one saved later is the later report", r.sameDate.join() === "s2,s1,out", r.sameDate);
   check("a sample report is never compared with your own report", r.sample === "sample", r.sample);
   check("by default your own newest two reports are compared, not sample reports", r.pair && r.pair.join() === "a,b", r.pair);
-  check("with only one own report, the two sample reports are compared", r.pairSamples && r.pairSamples.join() === "x,y", r.pairSamples);
+  check("with only one own report and two sample reports, nothing is picked to compare (your own report isn't hidden behind the samples)", r.pairSamples === null, r.pairSamples);
   check("a deleted report or the same report twice gives a message, not a crash", r.missing === "missing" && r.same === "same", [r.missing, r.same]);
   check("pregnant or breastfeeding: numbers only, no verdicts", r.paused[0] === "paused" && r.paused[1] === 22 && r.paused[2] === 0, r.paused);
   check("a report that lists a test twice: the first value counts", r.twice === 12, r.twice);
@@ -84,7 +84,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   await seed(R1, { days: {} });
   await p.evaluate(() => { for (const d of [-40, -30, -20]) state.days[add(TODAY, d)] = scored(add(TODAY, d)).map(h => h.id); persist(); render(); });
   r = await p.evaluate(() => { document.querySelector("[data-cmp]").click(); const s = document.getElementById("sheetIn");
-    return { open: !document.getElementById("sheet").hidden, a: s.querySelector("#cmpA").value, b: s.querySelector("#cmpB").value, sum: s.querySelector(".cmpsum").innerText.replace(/\s+/g, " "), ctx: (s.querySelector(".cmpctx") || {}).innerText || "",
+    return { open: !document.getElementById("sheet").hidden, a: ResetCompare.current()[0], b: ResetCompare.current()[1], sum: s.querySelector(".cmpsum").innerText.replace(/\s+/g, " "), ctx: (s.querySelector(".cmpctx") || {}).innerText || "",
       rows: [...s.querySelectorAll(".cmprow")].map(e => [e.dataset.k, e.querySelector(".cmpk").innerText]) }; });
   check("'Compare reports' opens the newest report against the one before it", r.open && r.a === "r1" && r.b === "r2", [r.a, r.b]);
   check("the summary gives the dates, days apart and counts: 1 back in range, 1 still out of range", /45 days apart/.test(r.sum) && /1 back in range/.test(r.sum) && /1 still out of range/.test(r.sum) && !/improv|better|worse/i.test(r.sum), r.sum);
@@ -97,13 +97,43 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   check("no row or note on the screen says a result improved or got worse", !(await p.evaluate(() => /improv|better|worse/i.test(document.getElementById("sheetIn").innerText))), "");
   // pick another pair
   await seed([{ id: "r0", date: -80, lab: "Lab Zero", tests: [T("vitd", 40, "ng/mL", 30, 100)] }, ...R1]);
-  r = await p.evaluate(() => { ResetCompare.open(); const a = document.getElementById("cmpA"); a.value = "r0"; a.dispatchEvent(new Event("change", { bubbles: true }));
-    const one = document.querySelector(".cmpsum b").innerText; const b2 = document.getElementById("cmpB"); b2.value = "r0"; b2.dispatchEvent(new Event("change", { bubbles: true }));
-    return { one, msg: document.getElementById("sheetIn").innerText }; });
-  check("changing the earlier report compares the new pair", /→/.test(r.one) && r.one.startsWith(await p.evaluate(() => HealthUI.fmtDate(add(TODAY, -80)))), r.one);
-  check("picking the same report twice says 'Pick two different reports.'", /Pick two different reports\./.test(r.msg), r.msg.slice(0, 200));
+  // tick boxes (3.19): newest two ticked to start; tick another for 3 reports; a 5th is refused
+  const ticks = () => p.evaluate(() => ({ on: [...document.querySelectorAll("#hBody [data-pick]")].filter(c => c.checked).map(c => c.dataset.pick).sort(), n: document.querySelectorAll("#hBody [data-pick]").length,
+    btn: document.querySelector("#hBody [data-cmp]").innerText, dis: document.querySelector("#hBody [data-cmp]").disabled, hint: document.querySelector("#hBody [data-cmphint]").innerText }));
+  await p.evaluate(() => { const x = document.querySelector('#sheet [data-x="close"]'); if (x && !document.getElementById("sheet").hidden) x.click(); show("health"); HealthUI.showPane("tests"); });
+  r = await ticks();
+  check("Results -> Tests: each report has a tick box, the newest two are ticked, the button says 'Compare (2)'", r.n === 3 && r.on.join() === "r1,r2" && r.btn === "Compare (2)" && !r.dis, r);
+  await p.evaluate(() => { document.querySelector('#hBody [data-pane="tests"]').dataset.mark = "kept"; });
+  await p.click('#hBody [data-pick="r0"]'); r = await ticks();
+  check("ticking a third report: 'Compare (3)', without redrawing Results", r.on.join() === "r0,r1,r2" && r.btn === "Compare (3)" && await p.evaluate(() => document.querySelector('#hBody [data-pane="tests"]').dataset.mark === "kept"), r);
+  await p.click('#hBody [data-cmp]');
+  r = await p.evaluate(() => { const s = document.getElementById("sheetIn"); return { cur: ResetCompare.current(), head: [...s.querySelectorAll(".cmphead span")].map(x => x.innerText), sum: s.querySelector(".cmpsum").innerText.replace(/\s+/g, " "),
+    vitd: (s.querySelector('.cmprow[data-k="vitd"]') || {}).innerText.replace(/\s+/g, " "), cells: [...s.querySelectorAll('.cmprow[data-k="vitd"] .cmpc')].map(c => [c.innerText, c.className]), overflow: document.getElementById("sheet").scrollWidth > innerWidth }; });
+  check("3 reports: a column per report date, oldest first, '3 reports' in the summary", r.cur.join() === "r0,r1,r2" && r.head.length === 3 && /3 reports/.test(r.sum) && !r.overflow, r);
+  check("3 reports: vitamin D shows 40, 12, 34 (12 in blue as low) and 'In range both times' (first and last both in range)", r.cells.map(c => c[0]).join() === "40,12,34" && /lo/.test(r.cells[1][1]) && /In range both times/.test(r.vitd), r);
+  check("3 reports: a test only in the newest report is a 'New test'; one missing from the newest is 'Not in the latest report'", await p.evaluate(() => /New test/.test(document.querySelector('.cmprow[data-k="ldl"]').innerText) && /Not in the latest report/.test(document.querySelector('.cmprow[data-k="iron"]').innerText)), "");
+  r = await p.evaluate(() => { document.querySelector("[data-cmp-change]").click(); return { sheet: document.getElementById("sheet").hidden, pane: !!document.querySelector('#hBody [data-pane="tests"]:not([hidden])') && document.querySelector('#hBody [data-pane="tests"]').offsetParent !== null, on: [...document.querySelectorAll("#hBody [data-pick]:checked")].length }; });
+  check("'Change reports' closes the comparison, opens Results -> Tests and keeps your ticks", r.sheet && r.pane && r.on === 3, r);
+  await p.click('#hBody [data-pick="r1"]'); await p.click('#hBody [data-pick="r2"]'); r = await ticks();
+  check("with fewer than 2 ticked the button is off and says 'Tick 2 to 4 reports to compare.'", r.dis && r.hint === "Tick 2 to 4 reports to compare.", r);
+  r = await p.evaluate(() => { const T = (key, value, low, high) => ({ key, name: key, value, unit: "", low, high });
+    for (let i = 3; i < 6; i++) state.reports.push({ id: "r" + i, date: add(TODAY, -4 + i * 0), added: add(TODAY, -4), lab: "Sample Lab", tests: [T("vitd", 30 + i, 30, 100)] });
+    persist(); render(); show("health"); HealthUI.showPane("tests"); let msg = ""; const t = resetApp.toast; resetApp.toast = m => { msg = m; };
+    const boxes = [...document.querySelectorAll("#hBody [data-pick]")]; boxes.forEach(b => { if (!b.checked) b.click(); });
+    resetApp.toast = t; return { on: boxes.filter(b => b.checked).length, msg, btn: document.querySelector("#hBody [data-cmp]").innerText }; });
+  check("a 5th tick is refused: 'You can compare up to 4 reports.'", r.on === 4 && r.btn === "Compare (4)" && /up to 4 reports/.test(r.msg), r);
+  r = await p.evaluate(() => { document.querySelector("#hBody [data-cmp]").click(); return { n: document.querySelectorAll("#sheetIn .cmphead span").length, overflow: document.getElementById("sheet").scrollWidth > innerWidth }; });
+  check("4 reports: 4 columns, no sideways scroll", r.n === 4 && !r.overflow, r);
+  r = await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); state.reports = state.reports.filter(x => x.id === "r2"); state.reports.push({ id: "smp1", sample: true, date: add(TODAY, -100), added: add(TODAY, -1), lab: "Sample Lab", tests: [] }, { id: "smp2", sample: true, date: add(TODAY, -50), added: add(TODAY, -1), lab: "Sample Lab", tests: [] });
+    persist(); render(); show("health"); HealthUI.showPane("tests"); const before = [...document.querySelectorAll("#hBody [data-pick]:checked")].length;
+    document.querySelector('#hBody [data-pick="r2"]').click(); document.querySelector('#hBody [data-pick="smp1"]').click();
+    return { before, dis: document.querySelector("#hBody [data-cmp]").disabled, hint: document.querySelector("#hBody [data-cmphint]").innerText }; });
+  check("1 own report + 2 samples: nothing ticked at first; ticking own and sample says they can't be compared", r.before === 0 && r.dis && /can't be compared with your own/.test(r.hint), r);
+  r = await p.evaluate(() => { state.reports = state.reports.filter(x => x.id === "r2"); persist(); render(); return { box: document.querySelectorAll("#hBody [data-pick]").length, t: document.querySelector('#hBody [data-pane="tests"]').innerText }; });
+  check("one report: no tick boxes, 'Upload one more report to compare them.'", r.box === 0 && /Upload one more report to compare them\./.test(r.t), r.box);
   // share
-  r = await p.evaluate(async () => { document.querySelector('#sheet [data-x="close"]').click(); ResetCompare.open("r1", "r2"); let sent = null; navigator.canShare = () => false; navigator.share = async x => { sent = x.text; };
+  await seed(R1);
+  r = await p.evaluate(async () => { ResetCompare.open("r1", "r2"); let sent = null; navigator.canShare = () => false; navigator.share = async x => { sent = x.text; };
     document.querySelector("[data-cmp-share]").click(); for (let i = 0; i < 50 && !sent; i++) await new Promise(r => setTimeout(r, 100)); return sent; });
   check("Share sends the title, the dates and one line per test", r && /^\*What changed\*\n/.test(r) && /\*Vitamin D\*: 12 → 34 ng\/mL \(\+22\) - Back in range/.test(r) && /doesn't diagnose/.test(r), r);
   // pregnant
@@ -117,7 +147,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(200);
   r = await p.evaluate(() => { const bn = document.querySelector(".banner"); return { t: bn ? bn.innerText.replace(/\s+/g, " ") : "", btn: !!document.querySelector("[data-cmp-new]") }; });
   check("after saving a second report the banner counts 1 back in range, 1 still out of range (not 'improved')", /1 back in range/.test(r.t) && /1 still out of range/.test(r.t) && !/improved/.test(r.t), r.t);
-  r = await p.evaluate(() => { document.querySelector("[data-cmp-new]").click(); return [document.getElementById("cmpA").value, document.getElementById("cmpB").value, state.reports.find(x => x.lab === "Lab Two").id]; });
+  r = await p.evaluate(() => { document.querySelector("[data-cmp-new]").click(); return [ResetCompare.current()[0], ResetCompare.current()[1], state.reports.find(x => x.lab === "Lab Two").id]; });
   check("'Compare with your earlier report' on the banner compares the new report with the one before it", r[0] === "r1" && r[1] === r[2], r);
 
   // ---------- trend lines elsewhere ----------
