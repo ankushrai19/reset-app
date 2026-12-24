@@ -805,6 +805,140 @@
     "MAN-05",
     "MAN-10"
    ]
+  },
+  {
+   "id": "SC-WGT-01",
+   "area": "Weight goal",
+   "title": "Setting a healthy goal",
+   "why": "A goal below a healthy weight, or in the wrong direction, could push someone to lose too much. The app only accepts a target within a healthy weight for the height.",
+   "cases": [
+    "WGT-004",
+    "WGT-005",
+    "WGT-006",
+    "WGT-007",
+    "WGT-008",
+    "WGT-009",
+    "WGT-010",
+    "WGT-011",
+    "WGT-012",
+    "WGT-013",
+    "WGT-014",
+    "WGT-015",
+    "WGT-036",
+    "WGT-037",
+    "WGT-038",
+    "WGT-039",
+    "WGT-040",
+    "WGT-046",
+    "WGT-056",
+    "WGT-057",
+    "WGT-058",
+    "WGT-059",
+    "WGT-060",
+    "WGT-066"
+   ],
+   "gaps": [
+    "A target from the doctor can't be entered in Doctor visit yet; the note says to use the doctor's target"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-WGT-02",
+   "area": "Weight goal",
+   "title": "Progress and speed",
+   "why": "Progress should be honest and smoothed, and fast loss must be flagged (ICMR–NIN: about half a kilogram a week is safe).",
+   "cases": [
+    "WGT-016",
+    "WGT-017",
+    "WGT-018",
+    "WGT-019",
+    "WGT-020",
+    "WGT-021",
+    "WGT-022",
+    "WGT-023",
+    "WGT-024",
+    "WGT-025",
+    "WGT-026",
+    "WGT-027",
+    "WGT-028",
+    "WGT-041",
+    "WGT-043",
+    "WGT-044",
+    "WGT-045",
+    "WGT-053",
+    "WGT-061",
+    "WGT-063",
+    "WGT-064",
+    "WGT-065",
+    "WGT-073"
+   ],
+   "gaps": [
+    "No checked source gives a safe rate for gaining weight, so a gain goal has no speed advice",
+    "The average of the last 3 weigh-ins lags a little behind the latest weigh-in"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-WGT-03",
+   "area": "Weight goal",
+   "title": "Weight loss you didn't plan",
+   "why": "Unexplained weight loss is a reason to see a doctor (MedlinePlus: 4.5 kg or 5% in 6 to 12 months).",
+   "cases": [
+    "WGT-029",
+    "WGT-030",
+    "WGT-031",
+    "WGT-032",
+    "WGT-033",
+    "WGT-034",
+    "WGT-048",
+    "WGT-049",
+    "WGT-050",
+    "WGT-068",
+    "WGT-069",
+    "WGT-070"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-WGT-04",
+   "area": "Weight goal",
+   "title": "BMI for Indians and sources",
+   "why": "Indians have more body fat at the same BMI, so the app uses the ICMR–NIN Asian cut-offs (18.5 to 23 healthy).",
+   "cases": [
+    "WGT-001",
+    "WGT-002",
+    "WGT-003",
+    "WGT-042",
+    "WGT-062",
+    "WGT-075",
+    "WGT-076"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-WGT-05",
+   "area": "Weight goal",
+   "title": "Pregnancy, two phones, Hindi and small screens",
+   "why": "Weight goals don't apply in pregnancy; the goal must survive sync and read well everywhere.",
+   "cases": [
+    "WGT-035",
+    "WGT-047",
+    "WGT-051",
+    "WGT-052",
+    "WGT-054",
+    "WGT-055",
+    "WGT-067",
+    "WGT-071",
+    "WGT-072",
+    "WGT-074"
+   ],
+   "gaps": [
+    "Two phones setting different goals before syncing: the phone that syncs keeps its own goal (profile merge, this phone wins)",
+    "Real phone: the goal card on Today on a real weigh-in day"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -5339,6 +5473,950 @@
    ],
    "expected": [
     "The app reports no errors"
+   ]
+  },
+  "WGT-001": {
+   "title": "BMI 80 kg at 170 cm is 27.7, in the obesity range for Indians (over 27.5)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the BMI rule directly.",
+   "steps": [
+    "Work out BMI for 80 kg at 170 cm"
+   ],
+   "expected": [
+    "27.7",
+    "Obesity range for Indians (ICMR–NIN: over 27.5)"
+   ]
+  },
+  "WGT-002": {
+   "title": "BMI bands for Indians: 18 under, 22.5 healthy, 23 overweight, 27.5 overweight",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the BMI rule directly.",
+   "steps": [
+    "Check BMI 18, 22.5, 23 and 27.5"
+   ],
+   "expected": [
+    "Under, healthy, overweight, overweight (23 to 27.5 is overweight, ICMR–NIN Asian cut-offs)"
+   ]
+  },
+  "WGT-003": {
+   "title": "A healthy weight at 170 cm is 53.5 to 66.4 kg (BMI 18.5 to 23)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None.",
+   "steps": [
+    "Work out a healthy weight for 170 cm"
+   ],
+   "expected": [
+    "53.5 to 66.4 kg"
+   ]
+  },
+  "WGT-004": {
+   "title": "Lose: a target below a healthy weight is refused (50 kg at 170 cm)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Height 170 cm, weight 80 kg.",
+   "steps": [
+    "Choose Lose weight, target 50 kg"
+   ],
+   "expected": [
+    "Refused: choose 53.5 kg or more"
+   ]
+  },
+  "WGT-005": {
+   "title": "Lose: a target above your weight now is refused",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Height 170 cm, weight 80 kg.",
+   "steps": [
+    "Choose Lose weight, target 85 kg"
+   ],
+   "expected": [
+    "Refused: choose a target below 80 kg"
+   ]
+  },
+  "WGT-006": {
+   "title": "Lose: 65 kg from 80 kg at 170 cm is accepted",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg.",
+   "steps": [
+    "Choose Lose weight, target 65 kg"
+   ],
+   "expected": [
+    "Accepted"
+   ]
+  },
+  "WGT-007": {
+   "title": "Gain: a target above a healthy weight is refused",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Height 170 cm, weight 55 kg.",
+   "steps": [
+    "Choose Gain weight, target 70 kg"
+   ],
+   "expected": [
+    "Refused: choose 66.4 kg or less"
+   ]
+  },
+  "WGT-008": {
+   "title": "Gain: a target below your weight now is refused",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Height 170 cm, weight 55 kg.",
+   "steps": [
+    "Choose Gain weight, target 50 kg"
+   ],
+   "expected": [
+    "Refused: choose a target above 55 kg"
+   ]
+  },
+  "WGT-009": {
+   "title": "Lose or gain needs your height first",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Weight 80 kg, no height.",
+   "steps": [
+    "Choose Lose weight, target 65 kg"
+   ],
+   "expected": [
+    "Refused: add your height first"
+   ]
+  },
+  "WGT-010": {
+   "title": "Any goal needs your weight first",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Height 170 cm, no weight.",
+   "steps": [
+    "Choose Keep my weight"
+   ],
+   "expected": [
+    "Refused: add your weight first"
+   ]
+  },
+  "WGT-011": {
+   "title": "Keep my weight needs no height or target",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Weight 80 kg, no height.",
+   "steps": [
+    "Choose Keep my weight"
+   ],
+   "expected": [
+    "Accepted"
+   ]
+  },
+  "WGT-012": {
+   "title": "The latest weigh-in counts as your weight now, not the profile's",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Profile weight 80 kg; weigh-in a week ago 78 kg.",
+   "steps": [
+    "Read your weight now"
+   ],
+   "expected": [
+    "78 kg"
+   ]
+  },
+  "WGT-013": {
+   "title": "A new goal starts from your weight now and today's date",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg.",
+   "steps": [
+    "Save Lose weight, target 65 kg"
+   ],
+   "expected": [
+    "Saved with start 80 kg and the date it was set"
+   ]
+  },
+  "WGT-014": {
+   "title": "A new target for the same goal keeps where you started",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Goal: lose weight from 80 kg to 65 kg, set 5 weeks ago; weekly weigh-ins.",
+   "steps": [
+    "Change the target to 68 kg"
+   ],
+   "expected": [
+    "The start (80 kg, its date) stays; only the target changes"
+   ]
+  },
+  "WGT-015": {
+   "title": "Keep my weight keeps your weight now",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg.",
+   "steps": [
+    "Choose Keep my weight"
+   ],
+   "expected": [
+    "Target is 80 kg"
+   ]
+  },
+  "WGT-016": {
+   "title": "Progress: now is the average of the last 3 weigh-ins (77.6 kg), 2.4 kg lost, 12.6 left",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Goal: lose weight from 80 kg to 65 kg, set 5 weeks ago; weekly weigh-ins. Weights 80, 79.4, 78.8, 78.2, 77.6, 77.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "Now 77.6 kg (average of last 3)",
+    "2.4 kg lost",
+    "12.6 kg left"
+   ]
+  },
+  "WGT-017": {
+   "title": "Losing 0.6 kg a week says 'steady'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Goal: lose weight from 80 kg to 65 kg, set 5 weeks ago; weekly weigh-ins. Losing 0.6 kg a week.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "'Losing about 0.6 kg a week. Slow and steady is the safe way.'"
+   ]
+  },
+  "WGT-018": {
+   "title": "Losing 1.5 kg a week warns: gradual, about half a kilogram a week is safe",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Goal: lose weight from 80 kg to 65 kg, set 5 weeks ago; weekly weigh-ins. Losing 1.5 kg a week.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "Warning: about half a kilogram a week is considered safe; talk to your doctor if it keeps up (ICMR–NIN)"
+   ]
+  },
+  "WGT-019": {
+   "title": "No change for 4 weeks points to the habits that help most",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Goal: lose weight from 80 kg to 65 kg, set 5 weeks ago; weekly weigh-ins. Weight stays about 80 kg.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "'No change in the last 4 weeks' with plate, walk, less fried food and sugar"
+   ]
+  },
+  "WGT-020": {
+   "title": "Target reached suggests changing the goal to keep your weight",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Goal: lose weight from 80 kg to 65 kg, set 5 weeks ago; weekly weigh-ins. Now about 64.6 kg.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "Target reached",
+    "Bar full",
+    "Suggests Keep my weight"
+   ]
+  },
+  "WGT-021": {
+   "title": "With no weigh-in since the start, progress waits for one",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Goal set 5 weeks ago; only the weigh-in on that day.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "Now 80 kg, nothing lost yet"
+   ]
+  },
+  "WGT-022": {
+   "title": "With no weigh-ins at all, the start weight is used",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Goal set from the profile weight; no weigh-ins.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "Now 80 kg (the start)"
+   ]
+  },
+  "WGT-023": {
+   "title": "Gain: 53.5 kg (average) is 1.5 kg gained, 2.5 kg to go, no speed advice",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Height 165 cm. Gain from 52 to 56 kg; weights 52, 52.6, 53, 53.4, 54.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "1.5 kg gained, 2.5 kg left",
+    "No speed advice (no checked source for a safe gain rate)"
+   ]
+  },
+  "WGT-024": {
+   "title": "Keep: within 2 kg says 'keeping steady'",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Keep 60 kg; now about 61 kg.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "'Keeping steady: within 2 kg of 60 kg.'"
+   ]
+  },
+  "WGT-025": {
+   "title": "Keep: more than 2 kg above says so",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Keep 60 kg; now about 63 kg.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "'3 kg above the weight you want to keep'"
+   ]
+  },
+  "WGT-026": {
+   "title": "Keep: more than 2 kg below asks you to talk to your doctor if not trying",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Keep 60 kg; now about 56 kg.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "Below by more than 2 kg, with 'talk to your doctor'"
+   ]
+  },
+  "WGT-027": {
+   "title": "Keep with a weight under a healthy weight asks you to see your doctor",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Height 170 cm; keep 52 kg (BMI 18).",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "'Below a healthy weight… talk to your doctor'"
+   ]
+  },
+  "WGT-028": {
+   "title": "Lose on diabetes medicines: talk to your doctor first",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg. Medicines for diabetes: yes. Goal: lose.",
+   "steps": [
+    "Look at progress"
+   ],
+   "expected": [
+    "'Talk to your doctor before trying to lose weight'"
+   ]
+  },
+  "WGT-029": {
+   "title": "Unplanned: 70 to 66.4 kg in 7 months (5%) without a goal is flagged",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "No goal. 70 kg 7 months ago, 66.4 kg today.",
+   "steps": [
+    "Check for weight loss you didn't plan"
+   ],
+   "expected": [
+    "Flagged (5% within a year, MedlinePlus)"
+   ]
+  },
+  "WGT-030": {
+   "title": "Unplanned: 100 to 95.5 kg (4.5 kg, 4.5%) is flagged",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "No goal. 100 kg 3 months ago, 95.5 kg today.",
+   "steps": [
+    "Check"
+   ],
+   "expected": [
+    "Flagged (4.5 kg)"
+   ]
+  },
+  "WGT-031": {
+   "title": "Unplanned: 70 to 68 kg (3%) is not flagged",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "No goal. 70 kg, then 68 kg.",
+   "steps": [
+    "Check"
+   ],
+   "expected": [
+    "Not flagged"
+   ]
+  },
+  "WGT-032": {
+   "title": "Unplanned: a drop over more than a year is not flagged",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "No goal. 70 kg 400 days ago, 66 kg today.",
+   "steps": [
+    "Check"
+   ],
+   "expected": [
+    "Not flagged"
+   ]
+  },
+  "WGT-033": {
+   "title": "Unplanned: not flagged when the goal is to lose weight",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Goal: lose weight. 70 to 66 kg.",
+   "steps": [
+    "Check"
+   ],
+   "expected": [
+    "Not flagged"
+   ]
+  },
+  "WGT-034": {
+   "title": "Unplanned: flagged with a goal to keep the weight",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Goal: keep 70 kg. 70 to 66 kg.",
+   "steps": [
+    "Check"
+   ],
+   "expected": [
+    "Flagged"
+   ]
+  },
+  "WGT-035": {
+   "title": "Sync keeps the goal set on this phone",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "This phone has a goal; the cloud copy has a newer weight but no goal.",
+   "steps": [
+    "Merge the two"
+   ],
+   "expected": [
+    "The goal is kept, with the cloud's weight"
+   ]
+  },
+  "WGT-036": {
+   "title": "Settings shows your weight, BMI and a healthy weight for your height (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Settings → Weight goal"
+   ],
+   "expected": [
+    "'80 kg (BMI 27.7)' and '53.5 to 66.4 kg'"
+   ]
+  },
+  "WGT-037": {
+   "title": "Choosing 'Lose weight' asks for a target (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Pixel 7, light.",
+   "steps": [
+    "Choose Lose weight"
+   ],
+   "expected": [
+    "The target box appears"
+   ]
+  },
+  "WGT-038": {
+   "title": "A target below a healthy weight shows why and isn't saved (Pixel 7, light)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Pixel 7, light.",
+   "steps": [
+    "Target 50 kg",
+    "Save goal"
+   ],
+   "expected": [
+    "'Below a healthy weight… Choose 53.5 kg or more'",
+    "Nothing saved"
+   ]
+  },
+  "WGT-039": {
+   "title": "A healthy target is saved (on this phone too) (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Pixel 7, light.",
+   "steps": [
+    "Target 68 kg",
+    "Save goal"
+   ],
+   "expected": [
+    "Saved in the profile and on the phone; message cleared"
+   ]
+  },
+  "WGT-040": {
+   "title": "Setting a goal changes no habits, on past or later days (Pixel 7, light)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Day 41 of the plan. Phone: Pixel 7, light.",
+   "steps": [
+    "Set a goal",
+    "Compare habits on all 84 days"
+   ],
+   "expected": [
+    "Every day's habits are the same as before"
+   ]
+  },
+  "WGT-041": {
+   "title": "Trends: goal card with start, target, kg lost, kg left, BMI and a progress bar (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Lose 80 to 68 kg; weights 80, 79.4, 78.8, 78.2, 77.6. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "'Lose weight: from 80 kg to 68 kg'",
+    "1.8 kg lost",
+    "10.2 kg left",
+    "BMI 27.1 overweight",
+    "bar 15%"
+   ]
+  },
+  "WGT-042": {
+   "title": "Trends: the goal card links ICMR–NIN and MedlinePlus (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above. Phone: Pixel 7, light.",
+   "steps": [
+    "Look at the card's sources"
+   ],
+   "expected": [
+    "ICMR–NIN guidelines and MedlinePlus weight-loss page"
+   ]
+  },
+  "WGT-043": {
+   "title": "Trends: steady loss of 0.6 kg a week (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above. Phone: Pixel 7, light.",
+   "steps": [
+    "Read the card"
+   ],
+   "expected": [
+    "'Losing about 0.6 kg a week'"
+   ]
+  },
+  "WGT-044": {
+   "title": "Today: the goal card shows only on weigh-in days (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A goal is set; no weight logged today. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The card shows if today has the weigh-in habit, and not otherwise"
+   ]
+  },
+  "WGT-045": {
+   "title": "Today: the goal card shows the day you log a weight (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A goal is set. Phone: Pixel 7, light.",
+   "steps": [
+    "Log today's weight",
+    "Open Today"
+   ],
+   "expected": [
+    "The card shows"
+   ]
+  },
+  "WGT-046": {
+   "title": "'Not set' removes the goal and its card (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A goal is set. Phone: Pixel 7, light.",
+   "steps": [
+    "Choose Not set",
+    "Save goal"
+   ],
+   "expected": [
+    "The goal and the Trends card are gone"
+   ]
+  },
+  "WGT-047": {
+   "title": "Pregnant or breastfeeding: goals are off, no goal card, no weight-loss note (Pixel 7, light)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Woman, pregnant: yes; a goal is set; 75 to 69 kg. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Settings, Trends and Today"
+   ],
+   "expected": [
+    "Form hidden with 'off during pregnancy'",
+    "No goal card",
+    "No weight-loss note"
+   ]
+  },
+  "WGT-048": {
+   "title": "Today: 5 kg lost without a goal shows 'Weight loss you didn't plan' with MedlinePlus (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "No goal. 75 kg in June, 70 kg today. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "Note with 75 kg, 70 kg, 5 kg less, and a MedlinePlus link"
+   ]
+  },
+  "WGT-049": {
+   "title": "'I've talked to my doctor' hides it until a later weigh-in (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above. Phone: Pixel 7, light.",
+   "steps": [
+    "Tap 'I've talked to my doctor'"
+   ],
+   "expected": [
+    "The note goes; the date is saved"
+   ]
+  },
+  "WGT-050": {
+   "title": "A note dismissed before the latest weigh-in shows again (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The note was dismissed yesterday; weight logged today. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The note shows again"
+   ]
+  },
+  "WGT-051": {
+   "title": "No sideways scroll on settings with the goal card (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Goal with every note showing. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Settings"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "WGT-052": {
+   "title": "No sideways scroll on trends with the goal card (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Goal with every note showing. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "WGT-053": {
+   "title": "Trends: losing 1.5 kg a week warns, and diabetes medicines say talk to your doctor (Pixel 7, light)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Medicines for diabetes: yes. Lose 1.5 kg a week. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "Speed warning",
+    "Diabetes note"
+   ]
+  },
+  "WGT-054": {
+   "title": "Hindi: the goal card is in Hindi",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Goal set. Language: Hindi.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "Card in Hindi; no English left"
+   ]
+  },
+  "WGT-055": {
+   "title": "Hindi: the Settings goal card is in Hindi",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Language: Hindi.",
+   "steps": [
+    "Open Settings"
+   ],
+   "expected": [
+    "Goal card in Hindi; no English left"
+   ]
+  },
+  "WGT-056": {
+   "title": "Settings shows your weight, BMI and a healthy weight for your height (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Settings → Weight goal"
+   ],
+   "expected": [
+    "'80 kg (BMI 27.7)' and '53.5 to 66.4 kg'"
+   ]
+  },
+  "WGT-057": {
+   "title": "Choosing 'Lose weight' asks for a target (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Choose Lose weight"
+   ],
+   "expected": [
+    "The target box appears"
+   ]
+  },
+  "WGT-058": {
+   "title": "A target below a healthy weight shows why and isn't saved (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Target 50 kg",
+    "Save goal"
+   ],
+   "expected": [
+    "'Below a healthy weight… Choose 53.5 kg or more'",
+    "Nothing saved"
+   ]
+  },
+  "WGT-059": {
+   "title": "A healthy target is saved (on this phone too) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Height 170 cm, weight 80 kg. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Target 68 kg",
+    "Save goal"
+   ],
+   "expected": [
+    "Saved in the profile and on the phone; message cleared"
+   ]
+  },
+  "WGT-060": {
+   "title": "Setting a goal changes no habits, on past or later days (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Day 41 of the plan. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Set a goal",
+    "Compare habits on all 84 days"
+   ],
+   "expected": [
+    "Every day's habits are the same as before"
+   ]
+  },
+  "WGT-061": {
+   "title": "Trends: goal card with start, target, kg lost, kg left, BMI and a progress bar (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Lose 80 to 68 kg; weights 80, 79.4, 78.8, 78.2, 77.6. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "'Lose weight: from 80 kg to 68 kg'",
+    "1.8 kg lost",
+    "10.2 kg left",
+    "BMI 27.1 overweight",
+    "bar 15%"
+   ]
+  },
+  "WGT-062": {
+   "title": "Trends: the goal card links ICMR–NIN and MedlinePlus (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Look at the card's sources"
+   ],
+   "expected": [
+    "ICMR–NIN guidelines and MedlinePlus weight-loss page"
+   ]
+  },
+  "WGT-063": {
+   "title": "Trends: steady loss of 0.6 kg a week (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Read the card"
+   ],
+   "expected": [
+    "'Losing about 0.6 kg a week'"
+   ]
+  },
+  "WGT-064": {
+   "title": "Today: the goal card shows only on weigh-in days (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A goal is set; no weight logged today. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The card shows if today has the weigh-in habit, and not otherwise"
+   ]
+  },
+  "WGT-065": {
+   "title": "Today: the goal card shows the day you log a weight (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A goal is set. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Log today's weight",
+    "Open Today"
+   ],
+   "expected": [
+    "The card shows"
+   ]
+  },
+  "WGT-066": {
+   "title": "'Not set' removes the goal and its card (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A goal is set. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Choose Not set",
+    "Save goal"
+   ],
+   "expected": [
+    "The goal and the Trends card are gone"
+   ]
+  },
+  "WGT-067": {
+   "title": "Pregnant or breastfeeding: goals are off, no goal card, no weight-loss note (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Woman, pregnant: yes; a goal is set; 75 to 69 kg. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Settings, Trends and Today"
+   ],
+   "expected": [
+    "Form hidden with 'off during pregnancy'",
+    "No goal card",
+    "No weight-loss note"
+   ]
+  },
+  "WGT-068": {
+   "title": "Today: 5 kg lost without a goal shows 'Weight loss you didn't plan' with MedlinePlus (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "No goal. 75 kg in June, 70 kg today. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "Note with 75 kg, 70 kg, 5 kg less, and a MedlinePlus link"
+   ]
+  },
+  "WGT-069": {
+   "title": "'I've talked to my doctor' hides it until a later weigh-in (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Tap 'I've talked to my doctor'"
+   ],
+   "expected": [
+    "The note goes; the date is saved"
+   ]
+  },
+  "WGT-070": {
+   "title": "A note dismissed before the latest weigh-in shows again (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The note was dismissed yesterday; weight logged today. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "The note shows again"
+   ]
+  },
+  "WGT-071": {
+   "title": "No sideways scroll on settings with the goal card (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Goal with every note showing. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Settings"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "WGT-072": {
+   "title": "No sideways scroll on trends with the goal card (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Goal with every note showing. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "WGT-073": {
+   "title": "Trends: losing 1.5 kg a week warns, and diabetes medicines say talk to your doctor (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Medicines for diabetes: yes. Lose 1.5 kg a week. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "Speed warning",
+    "Diabetes note"
+   ]
+  },
+  "WGT-074": {
+   "title": "No page errors",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All the weight goal checks.",
+   "steps": [
+    "Run them"
+   ],
+   "expected": [
+    "No page errors"
+   ]
+  },
+  "WGT-075": {
+   "title": "Settings → sources lists the MedlinePlus page on weight loss (Pixel 7, light)",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "None. Phone: Pixel 7, light.",
+   "steps": [
+    "Open Settings → Medical disclaimer and sources"
+   ],
+   "expected": [
+    "The MedlinePlus 'Weight loss - unintentional' page is listed"
+   ]
+  },
+  "WGT-076": {
+   "title": "Settings → sources lists the MedlinePlus page on weight loss (Galaxy S8, dark)",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "None. Phone: Galaxy S8, dark.",
+   "steps": [
+    "Open Settings → Medical disclaimer and sources"
+   ],
+   "expected": [
+    "The MedlinePlus 'Weight loss - unintentional' page is listed"
    ]
   }
  },

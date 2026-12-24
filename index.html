@@ -527,6 +527,11 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .safe{background:var(--sun-soft);border:1px solid var(--sun);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
 .safe h3{font-size:1rem}
 .safe p{font-size:.92rem}
+.wgoal{display:flex;flex-direction:column;gap:8px}.wgoal .lead{font-weight:600;color:var(--ink)}
+.wbar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}.wbar span{display:block;height:100%;background:var(--done);border-radius:999px}
+.wnum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.wnum span{color:var(--muted)}
+.wnote{font-size:.92rem;padding:8px 12px;border-radius:12px;background:var(--soft)}.wnote.good{background:var(--done-soft)}.wnote.warn{background:var(--sun-soft);border:1px solid var(--sun)}
+.note.warn:empty{display:none}.note.warn{color:var(--ink);font-weight:600}
 .safe .btn{align-self:flex-start;margin-top:4px}
 .list.opt .item,.list.opt .item:first-child{padding:9px 14px;background:var(--soft)}
 .list.opt .item .t{font-weight:500}
@@ -732,6 +737,19 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
           <label class="f" for="pfSex">Sex<select id="pfSex"><option value="">Choose</option><option value="m">Male</option><option value="f">Female</option></select></label>
           <label class="f" for="pfDiab">Medicines for diabetes?<select id="pfDiab"><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></label>
           <label class="f" for="pfPreg" id="pfPregWrap">Pregnant or breastfeeding?<select id="pfPreg"><option value="">No</option><option value="yes">Yes</option></select></label>
+        </div>
+      </div>
+      <div class="card acct" id="goalCard">
+        <h3>Weight goal</h3>
+        <p class="note" id="goalHint"></p>
+        <div id="goalFields">
+          <div class="fields">
+            <label class="f" for="goalKind">Goal<select id="goalKind"><option value="">Not set</option><option value="lose">Lose weight</option><option value="gain">Gain weight</option><option value="keep">Keep my weight</option></select></label>
+            <label class="f" for="goalW" id="goalWWrap" hidden>Target weight (kg)<input type="number" inputmode="decimal" id="goalW" min="25" max="250" step="0.1"></label>
+          </div>
+          <div class="row"><button class="btn primary" type="button" id="goalSave">Save goal</button></div>
+          <p class="note warn" id="goalMsg" role="alert"></p>
+          <p class="note">If your doctor gave you a target weight, use that. The app shows your progress; it doesn't set calories or diets.</p>
         </div>
       </div>
       <div class="card acct">
@@ -988,7 +1006,7 @@ function renderToday(){
   document.getElementById("arc").style.opacity=c?1:0;
   document.getElementById("ringTxt").textContent=c+"/"+sc.length;
   document.getElementById("safety").innerHTML=safetyHTML(true);
-  document.getElementById("offer").innerHTML=isToday?offerHTML()+(window.ResetDoctor?ResetDoctor.todayHTML():""):"";
+  document.getElementById("offer").innerHTML=isToday?offerHTML()+(window.ResetWeight?ResetWeight.todayHTML():"")+(window.ResetDoctor?ResetDoctor.todayHTML():""):"";
 
   // Next up (today only)
   const card=document.getElementById("nextCard");
@@ -1150,7 +1168,7 @@ function renderSources(){const R=window.ResetRules;if(!R)return;const seen=new S
     tests=[R.REF.mplab,R.REF.msd,R.REF.whohb,R.REF.msdms,R.REF.msdlip],
     retest=Object.values(R.SRC);
   const g=(h,list)=>{const items=list.map(li).join("");return items?`<h4>${esc(T(h))}</h4>${items}`:""};
-  const html=g("Daily habits",hab)+g("Healthy ranges and what each test means",tests)+g("When to test again",retest);
+  const html=g("Daily habits",hab)+g("Healthy ranges and what each test means",tests)+g("Weight goal",[R.REF.nin,R.REF.mpwtloss])+g("When to test again",retest);
   document.getElementById("srcList").innerHTML=html;
   document.getElementById("srcSum").textContent=T("All sources ({n})").replace("{n}",seen.size)}
 const AGREE="reset84agree",consent=document.getElementById("consent");
@@ -1197,6 +1215,7 @@ function renderPlan(){
   document.getElementById("start").value=state.start;
   const pf=state.profile||{};PF.forEach(([id,k])=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=pf[k]??""});
   document.getElementById("pfPregWrap").hidden=pf.sex!=="f";
+  if(window.ResetWeight)ResetWeight.renderForm();
 }
 function render(){if(window.ResetRules)ResetRules.setSex((state.profile||{}).sex);MILE=computeMile();document.getElementById("hSafety").innerHTML=paused()?safetyHTML(false,true):"";renderToday();renderProgress();if(window.ResetCharts)ResetCharts.render();renderPlan();if(window.HealthUI)HealthUI.render()}
 
@@ -1284,6 +1303,7 @@ function safetyHTML(withButtons,pregOnly){const pf=profile(),ack=state.plan.ack|
   if(pregOnly)return out.join("");
   if(pf.diab==="yes"&&!ack.diab)out.push(card("You take medicines for diabetes",["Talk to your doctor before changing your diet or exercise. More walking and less sugar can lower your blood sugar too far.","Signs of low sugar: shaking, sweating, sudden hunger or confusion."],"diab"));
   else if(pf.diab!=="yes"&&sugarHigh()&&!ack.sugar)out.push(card("Your sugar is in the diabetes range",["Please see your doctor soon about this result. If you start medicines for diabetes, set it in Settings, under Your profile."],"sugar"));
+  if(window.ResetWeight)out.push(ResetWeight.unplannedHTML(withButtons));
   if(pf.age&&pf.age<18)out.push(card("Made for adults",["The ranges and plan in this app are for adults (18 and over). Please use it only with guidance from a doctor."]));
   return out.join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ack]");if(!b)return;state.plan={...state.plan,ack:{...(state.plan.ack||{}),[b.dataset.ack]:TODAY}};save({plan:true});render()});
@@ -1356,6 +1376,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 render();
 document.getElementById("appVer").textContent="App version "+APP_VERSION;
 </script>
+<script src="weight.js"></script>
 <script src="charts.js"></script>
 <script src="summary.js"></script>
 <script src="bodymap.js"></script>

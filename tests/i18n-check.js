@@ -6,7 +6,7 @@ const { chromium, devices } = require("playwright");
 const path = require("path"), fs = require("fs"), os = require("os");
 const URL = process.env.URL || "http://localhost:8790/";
 // Words that stay as they are in Hindi too: test codes, units, brands, the sample lab's name, week labels
-const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|mmol|µmol|umol|nmol|pmol|mol|mIU|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report)$/;
+const KEEP = /^(HbA1c|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|BMI|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|mmol|µmol|umol|nmol|pmol|mol|mIU|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report)$/;
 // Not checked: source titles on links (citations stay in their original language), the file name, user-typed lab names
 const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.steps + p.note,#sheetIn > p.note:first-of-type";
 // one English phrase must have one Hindi meaning (a later entry would silently replace an earlier one)
@@ -65,6 +65,25 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.evaluate(() => { state.reports = []; state.start = add(TODAY, -20); for (let i = 0; i < 20; i++) state.days[add(TODAY, -20 + i)] = i % 3 ? ["water", "walk", "meds", "sun"] : ["water"]; state.water[add(TODAY, -2)] = 6; state.steps[add(TODAY, -1)] = 6400; persist(); render(); show("health"); });
   await p.click("#hSample"); await p.waitForTimeout(150);
   await views("samples");
+  // 3.13 weight goal: each goal kind with its notes, the Settings form and its messages, and weight loss you didn't plan
+  for (const [goal, body, pf] of [
+    [{ kind: "lose", target: 68, startW: 80 }, [80, 79.4, 78.8, 78.2, 77.6, 77], {}], [{ kind: "lose", target: 68, startW: 80 }, [80, 78.5, 77, 75.5, 74, 72.5], { diab: "yes" }],
+    [{ kind: "lose", target: 78, startW: 80 }, [80, 80, 80.1, 79.9, 80, 80], {}], [{ kind: "lose", target: 78, startW: 80 }, [80, 79, 78, 77.5, 77.2, 77], {}],
+    [{ kind: "gain", target: 56, startW: 52 }, [52, 52.6, 53, 53.4, 54, 54], {}], [{ kind: "keep", target: 60, startW: 60 }, [60, 60, 61, 61, 60.5, 61], {}],
+    [{ kind: "keep", target: 60, startW: 60 }, [60, 61, 62, 63, 63, 64], {}], [{ kind: "keep", target: 52, startW: 52 }, [52, 51, 50, 49.5, 49, 48], {}]]) {
+    await p.evaluate(([goal, body, pf]) => { state.profile = { height: 170, ...pf, goal: { ...goal, from: add(TODAY, -35) } }; state.body = Object.fromEntries(body.map((w, i) => [add(TODAY, -35 + 7 * i), { w }])); render(); show("trends"); }, [goal, body, pf]);
+    await grab("weight goal: " + goal.kind + " " + body.join("/"));
+  }
+  await p.evaluate(() => { state.profile = { height: 170, goal: { kind: "lose", target: 68, startW: 80, from: TODAY } }; state.body = {}; render(); show("trends"); }); await grab("weight goal: just set");
+  await p.evaluate(() => { state.profile = { height: 170, weight: 80 }; render(); show("settings"); document.getElementById("goalKind").value = "lose"; document.getElementById("goalKind").dispatchEvent(new Event("change")); });
+  for (const v of ["50", "85", "", "68"]) { await p.fill("#goalW", v); await p.click("#goalSave"); await p.waitForTimeout(60); await grab("goal form: " + (v || "empty")); }
+  await p.evaluate(() => { state.profile = { height: 165, weight: 55 }; render(); show("settings"); document.getElementById("goalKind").value = "gain"; document.getElementById("goalKind").dispatchEvent(new Event("change")); });
+  for (const v of ["70", "50"]) { await p.fill("#goalW", v); await p.click("#goalSave"); await p.waitForTimeout(60); await grab("goal form gain: " + v); }
+  await p.evaluate(() => { state.profile = { weight: 80 }; render(); document.getElementById("goalKind").value = "lose"; document.getElementById("goalW").value = "70"; document.getElementById("goalSave").click(); }); await grab("goal form: no height");
+  await p.evaluate(() => { state.profile = {}; state.body = {}; render(); document.getElementById("goalKind").value = "keep"; document.getElementById("goalSave").click(); }); await grab("goal form: no weight");
+  await p.evaluate(() => { state.profile = { sex: "f", preg: "yes" }; render(); show("settings"); }); await grab("goal form: pregnant");
+  await p.evaluate(() => { state.profile = { height: 170 }; state.body = { [add(TODAY, -100)]: { w: 75 }, [TODAY]: { w: 70 } }; render(); show("today"); }); await grab("weight loss you didn't plan");
+  await p.evaluate(() => { state.profile = {}; state.body = {}; render(); });
   // body map: each system on the card, every tour stop, the doctor questions
   await p.evaluate(() => show("health"));
   for (const id of ["thyroid", "kidney", "whole"]) { await p.evaluate(id => document.querySelector(`#bmCard [data-bm="${id}"]`).click(), id); await grab("body map: " + id); }

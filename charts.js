@@ -211,7 +211,7 @@
   function render() {
     const host = $("charts"); if (!host) return;
     const days = daysIn(range);
-    host.innerHTML = weekly() + body() +
+    host.innerHTML = weekly() + (window.ResetWeight ? ResetWeight.cardHTML() : "") + body() +
       `<div class="seg" role="group" aria-label="Range for the graphs below">${[["2w", "2 weeks"], ["4w", "4 weeks"], ["all", "All days"]].map(([k, l]) => `<button type="button" data-r="${k}" aria-pressed="${range === k}">${l}</button>`).join("")}</div>` +
       daily(days) + steps(days) + calories(days) + byHabit(days) + medicines(days) + timeOfDay(days) + water(days) +
       `<p class="note">Result trends from your blood reports are on the Results tab.</p>`;

@@ -3469,6 +3469,766 @@
    "info": "",
    "last": "2026-12-24",
    "ver": "3.12"
+  },
+  {
+   "id": "WGT-001",
+   "suite": "weight-check",
+   "name": "BMI 80 kg at 170 cm is 27.7, in the obesity range for Indians (over 27.5)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-002",
+   "suite": "weight-check",
+   "name": "BMI bands for Indians: 18 under, 22.5 healthy, 23 overweight, 27.5 overweight",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-003",
+   "suite": "weight-check",
+   "name": "a healthy weight at 170 cm is 53.5 to 66.4 kg (BMI 18.5 to 23)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-004",
+   "suite": "weight-check",
+   "name": "lose: a target below a healthy weight is refused (50 kg at 170 cm)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-005",
+   "suite": "weight-check",
+   "name": "lose: a target above your weight now is refused",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-006",
+   "suite": "weight-check",
+   "name": "lose: 65 kg from 80 kg at 170 cm is accepted",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-007",
+   "suite": "weight-check",
+   "name": "gain: a target above a healthy weight is refused",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-008",
+   "suite": "weight-check",
+   "name": "gain: a target below your weight now is refused",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-009",
+   "suite": "weight-check",
+   "name": "lose or gain needs your height first",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-010",
+   "suite": "weight-check",
+   "name": "any goal needs your weight first",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-011",
+   "suite": "weight-check",
+   "name": "keep my weight needs no height or target",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-012",
+   "suite": "weight-check",
+   "name": "the latest weigh-in counts as your weight now, not the profile's",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-013",
+   "suite": "weight-check",
+   "name": "a new goal starts from your weight now and today's date",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-014",
+   "suite": "weight-check",
+   "name": "a new target for the same goal keeps where you started",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-015",
+   "suite": "weight-check",
+   "name": "keep my weight keeps your weight now",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-016",
+   "suite": "weight-check",
+   "name": "progress: now is the average of the last 3 weigh-ins (77.6 kg), 2.4 kg lost, 12.6 left",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-017",
+   "suite": "weight-check",
+   "name": "losing 0.6 kg a week says 'steady'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-018",
+   "suite": "weight-check",
+   "name": "losing 1.5 kg a week warns: gradual, about half a kilogram a week is safe",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-019",
+   "suite": "weight-check",
+   "name": "no change for 4 weeks points to the habits that help most",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-020",
+   "suite": "weight-check",
+   "name": "target reached suggests changing the goal to keep your weight",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-021",
+   "suite": "weight-check",
+   "name": "with no weigh-in since the start, progress waits for one",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-022",
+   "suite": "weight-check",
+   "name": "with no weigh-ins at all, the start weight is used",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-023",
+   "suite": "weight-check",
+   "name": "gain: 53.5 kg (average) is 1.5 kg gained, 2.5 kg to go, no speed advice",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-024",
+   "suite": "weight-check",
+   "name": "keep: within 2 kg says 'keeping steady'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-025",
+   "suite": "weight-check",
+   "name": "keep: more than 2 kg above says so",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-026",
+   "suite": "weight-check",
+   "name": "keep: more than 2 kg below asks you to talk to your doctor if not trying",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-027",
+   "suite": "weight-check",
+   "name": "keep with a weight under a healthy weight asks you to see your doctor",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-028",
+   "suite": "weight-check",
+   "name": "lose on diabetes medicines: talk to your doctor first",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-029",
+   "suite": "weight-check",
+   "name": "unplanned: 70 to 66.4 kg in 7 months (5%) without a goal is flagged",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-030",
+   "suite": "weight-check",
+   "name": "unplanned: 100 to 95.5 kg (4.5 kg, 4.5%) is flagged",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-031",
+   "suite": "weight-check",
+   "name": "unplanned: 70 to 68 kg (3%) is not flagged",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-032",
+   "suite": "weight-check",
+   "name": "unplanned: a drop over more than a year is not flagged",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-033",
+   "suite": "weight-check",
+   "name": "unplanned: not flagged when the goal is to lose weight",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-034",
+   "suite": "weight-check",
+   "name": "unplanned: flagged with a goal to keep the weight",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-035",
+   "suite": "weight-check",
+   "name": "sync keeps the goal set on this phone",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-036",
+   "suite": "weight-check",
+   "name": "Settings shows your weight, BMI and a healthy weight for your height (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-037",
+   "suite": "weight-check",
+   "name": "choosing 'Lose weight' asks for a target (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-038",
+   "suite": "weight-check",
+   "name": "a target below a healthy weight shows why and isn't saved (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-039",
+   "suite": "weight-check",
+   "name": "a healthy target is saved (on this phone too) (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-040",
+   "suite": "weight-check",
+   "name": "setting a goal changes no habits, on past or later days (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-041",
+   "suite": "weight-check",
+   "name": "Trends: goal card with start, target, kg lost, kg left, BMI and a progress bar (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-042",
+   "suite": "weight-check",
+   "name": "Trends: the goal card links ICMR–NIN and MedlinePlus (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-043",
+   "suite": "weight-check",
+   "name": "Trends: steady loss of 0.6 kg a week (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-044",
+   "suite": "weight-check",
+   "name": "Today: the goal card shows only on weigh-in days (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-045",
+   "suite": "weight-check",
+   "name": "Today: the goal card shows the day you log a weight (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-046",
+   "suite": "weight-check",
+   "name": "'Not set' removes the goal and its card (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-047",
+   "suite": "weight-check",
+   "name": "pregnant or breastfeeding: goals are off, no goal card, no weight-loss note (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-048",
+   "suite": "weight-check",
+   "name": "Today: 5 kg lost without a goal shows 'Weight loss you didn't plan' with MedlinePlus (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-049",
+   "suite": "weight-check",
+   "name": "'I've talked to my doctor' hides it until a later weigh-in (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-050",
+   "suite": "weight-check",
+   "name": "a note dismissed before the latest weigh-in shows again (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-051",
+   "suite": "weight-check",
+   "name": "no sideways scroll on settings with the goal card (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-052",
+   "suite": "weight-check",
+   "name": "no sideways scroll on trends with the goal card (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-053",
+   "suite": "weight-check",
+   "name": "Trends: losing 1.5 kg a week warns, and diabetes medicines say talk to your doctor (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-054",
+   "suite": "weight-check",
+   "name": "Hindi: the goal card is in Hindi",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-055",
+   "suite": "weight-check",
+   "name": "Hindi: the Settings goal card is in Hindi",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-056",
+   "suite": "weight-check",
+   "name": "Settings shows your weight, BMI and a healthy weight for your height (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-057",
+   "suite": "weight-check",
+   "name": "choosing 'Lose weight' asks for a target (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-058",
+   "suite": "weight-check",
+   "name": "a target below a healthy weight shows why and isn't saved (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-059",
+   "suite": "weight-check",
+   "name": "a healthy target is saved (on this phone too) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-060",
+   "suite": "weight-check",
+   "name": "setting a goal changes no habits, on past or later days (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-061",
+   "suite": "weight-check",
+   "name": "Trends: goal card with start, target, kg lost, kg left, BMI and a progress bar (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-062",
+   "suite": "weight-check",
+   "name": "Trends: the goal card links ICMR–NIN and MedlinePlus (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-063",
+   "suite": "weight-check",
+   "name": "Trends: steady loss of 0.6 kg a week (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-064",
+   "suite": "weight-check",
+   "name": "Today: the goal card shows only on weigh-in days (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-065",
+   "suite": "weight-check",
+   "name": "Today: the goal card shows the day you log a weight (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-066",
+   "suite": "weight-check",
+   "name": "'Not set' removes the goal and its card (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-067",
+   "suite": "weight-check",
+   "name": "pregnant or breastfeeding: goals are off, no goal card, no weight-loss note (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-068",
+   "suite": "weight-check",
+   "name": "Today: 5 kg lost without a goal shows 'Weight loss you didn't plan' with MedlinePlus (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-069",
+   "suite": "weight-check",
+   "name": "'I've talked to my doctor' hides it until a later weigh-in (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-070",
+   "suite": "weight-check",
+   "name": "a note dismissed before the latest weigh-in shows again (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-071",
+   "suite": "weight-check",
+   "name": "no sideways scroll on settings with the goal card (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-072",
+   "suite": "weight-check",
+   "name": "no sideways scroll on trends with the goal card (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-073",
+   "suite": "weight-check",
+   "name": "Trends: losing 1.5 kg a week warns, and diabetes medicines say talk to your doctor (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-074",
+   "suite": "weight-check",
+   "name": "no page errors",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-075",
+   "suite": "weight-check",
+   "name": "Settings → sources lists the MedlinePlus page on weight loss (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
+  },
+  {
+   "id": "WGT-076",
+   "suite": "weight-check",
+   "name": "Settings → sources lists the MedlinePlus page on weight loss (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.12"
   }
  ],
  "history": [

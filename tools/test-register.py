@@ -20,6 +20,7 @@ AREAS = {  # suite: (ID prefix, area, what it covers)
     "steps-check": ("STP", "Step counting", "Steps counted from simulated phone movement"),
     "plan-sync-check": ("PLN", "Plan and Today", "Plan and Today show the same habits; past days keep their plan"),
     "safety-check": ("SAF", "Safety, habits and body map", "Safety notes, focus habits, repeat week, weight, calendar, sources, notice, body map"),
+    "weight-check": ("WGT", "Weight goal", "Weight goal: BMI for Indians, healthy target, progress, speed, unplanned weight loss"),
     "doctor-check": ("DOC", "Doctor visit", "Medicines, advice, tests, visits, editing, sync"),
     "ask-screen-check": ("ASK", "Ask (search)", "The Ask screen: open, type, tap a result, close"),
     "units-check": ("RUL", "Report reading and plan rules", "Results in other units on screen: review, save, panel, notes"),

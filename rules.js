@@ -347,6 +347,7 @@
     mptg: { name: "MedlinePlus: Triglycerides", short: "MedlinePlus", url: "https://medlineplus.gov/triglycerides.html" },
     msdms: { name: "MSD Manual: Metabolic syndrome", short: "MSD Manual", url: "https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/obesity-and-the-metabolic-syndrome/metabolic-syndrome" },
     msdlip: { name: "MSD Manual: Desirable lipid levels in adults", short: "MSD Manual", url: "https://www.msdmanuals.com/home/multimedia/table/desirable-lipid-levels-in-adults" },
+    mpwtloss: { name: "MedlinePlus: Weight loss - unintentional", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003107.htm" },
     mplab: { name: "MedlinePlus Lab Tests", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" },
     msd: { name: "MSD Manual, Consumer Version", short: "MSD Manual", url: "https://www.msdmanuals.com/home" }
   };
