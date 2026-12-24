@@ -4834,6 +4834,26 @@
    "ver": "3.21"
   },
   {
+   "id": "UPD-009",
+   "suite": "update-check",
+   "name": "opening the preview copy doesn't replace the app's offline copy",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.21"
+  },
+  {
+   "id": "UPD-010",
+   "suite": "update-check",
+   "name": "an app update keeps the preview copy's own cache",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.21"
+  },
+  {
    "id": "WGT-001",
    "suite": "weight-check",
    "name": "BMI 80 kg at 170 cm is 27.7, in the obesity range for Indians (over 27.5)",

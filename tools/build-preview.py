@@ -65,7 +65,7 @@ edit("index.html", idx)
 # 3. service worker: own caches only
 def sw(s):
     s = re.sub(r'const CACHE = "reset-v(\d+)";', r'const CACHE = "reset-preview-v\1";', s)
-    s = s.replace("keys.filter(k => k !== CACHE)", 'keys.filter(k => k !== CACHE && k.startsWith("reset-preview-"))')
+    s = s.replace('keys.filter(k => k !== CACHE && !k.startsWith("reset-preview-"))', 'keys.filter(k => k !== CACHE && k.startsWith("reset-preview-"))')
     s = s.replace('"./sync.js", "./firebase.js", ', "")
     assert "reset-preview-v" in s and 'k.startsWith("reset-preview-")' in s
     return s
