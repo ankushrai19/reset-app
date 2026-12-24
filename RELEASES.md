@@ -2,6 +2,13 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.16 · 24 Dec 2026
+- New **Compare reports** (Results → Tests, or "Compare with your earlier report" after an upload): each test's before and after, the change, and whether it came back into range, left it, stayed out or stayed in. Pick any two reports; Share sends it to your doctor.
+- Fair comparisons: different lab ranges are checked on one yardstick, HbA1c retested within 8 weeks is "Too soon to judge", unknown units are never compared, sample reports never mix with yours, numbers only while pregnant or breastfeeding.
+- Shows the plan days you kept and any medicine started between the two tests, as context only.
+- Small changes are no longer called "improving" or "getting worse" anywhere (banner, result panel, report summary, Ask); only crossing the healthy range counts.
+- Fixed: some Hindi doctor questions (Free T3 and T4) stayed in English.
+
 ## 3.15 · 24 Dec 2026
 - Results shows "Questions for your doctor" once: the body map card no longer has its own Questions button, since the card further down shows the same list with Share. The guided tour still ends with the questions.
 
