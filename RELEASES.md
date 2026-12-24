@@ -2,6 +2,13 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.13 · 24 Dec 2026
+- New: **weight goal** in Settings. Choose lose, gain or keep your weight, with a target. The app only accepts a target within a healthy weight for your height (BMI 18.5 to 23 for Indians, ICMR–NIN).
+- Trends shows your progress: start, kg lost or gained, kg left, and your BMI. Today shows it on weigh-in days.
+- Losing faster than about 1 kg a week shows a gentle warning (about half a kilogram a week is safe). No change for 4 weeks points to the habits that help most.
+- If you lose 4.5 kg or 5% of your weight in a year without a goal to lose it, Today suggests seeing your doctor (MedlinePlus).
+- Off during pregnancy and breastfeeding. No calories or diets; your doctor's target comes first.
+
 ## 3.12 · 24 Dec 2026
 - Results in other units are now read correctly. A report that gives glucose, cholesterol, HbA1c, vitamin D, B12, creatinine, haemoglobin and others in units like mmol/L, mmol/mol, nmol/L, µmol/L or g/L is converted to the app's units, with the lab's own range. Before, 7.5 mmol/L glucose could look normal.
 - Reports you saved earlier are fixed when the app opens. Nothing to re-upload.
