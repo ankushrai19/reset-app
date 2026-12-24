@@ -928,4 +928,6 @@ I18N.load({
   "What changed compares your first and last report with each result.": "\"क्या बदला\" हर नतीजे की पहली और आख़िरी रिपोर्ट की तुलना करता है।",
   // 3.20: updates while the app stays open
   "Updated to version {v}": "वर्ज़न {v} पर अपडेट हो गया",
+  // 3.21: Compare on Overview
+  "Your last two reports": "आपकी पिछली दो रिपोर्ट", "Your two sample reports": "आपकी दो सैंपल रिपोर्ट",
 });

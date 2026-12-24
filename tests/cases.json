@@ -1534,6 +1534,56 @@
    "ver": "3.20"
   },
   {
+   "id": "CMP-078",
+   "suite": "compare-check",
+   "name": "after a second upload the banner has a real 'Compare with your earlier report' button, and no second Compare card",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.20"
+  },
+  {
+   "id": "CMP-079",
+   "suite": "compare-check",
+   "name": "after closing the banner, Overview keeps 'Your last two reports' with the counts and a Compare button",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.20"
+  },
+  {
+   "id": "CMP-080",
+   "suite": "compare-check",
+   "name": "the Overview Compare button opens your newest two reports",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.20"
+  },
+  {
+   "id": "CMP-081",
+   "suite": "compare-check",
+   "name": "the card is still there after the app is opened again (no banner then)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.20"
+  },
+  {
+   "id": "CMP-082",
+   "suite": "compare-check",
+   "name": "no card with one report, or one own report plus samples; two sample reports say 'Your two sample reports'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-24",
+   "ver": "3.20"
+  },
+  {
    "id": "DOC-001",
    "suite": "doctor-check",
    "name": "+ opens the Doctor visit screen",

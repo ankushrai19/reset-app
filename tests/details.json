@@ -1151,6 +1151,21 @@
     "Hourly check while the app stays on screen (only the check on return is tested)"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-CMP-09",
+   "area": "Compare reports",
+   "title": "Compare is easy to find on Overview",
+   "why": "After a second report, comparing should be one tap: a clear button in the 'New report saved' message, and a card on Overview that stays after the message is closed or the app is reopened.",
+   "cases": [
+    "CMP-078",
+    "CMP-079",
+    "CMP-080",
+    "CMP-081",
+    "CMP-082"
+   ],
+   "gaps": [],
+   "manual": []
   }
  ],
  "cases": {
@@ -7796,6 +7811,67 @@
    ],
    "expected": [
     "None"
+   ]
+  },
+  "CMP-078": {
+   "title": "Banner: a real Compare button",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "One report saved earlier (vitamin D 12, fasting glucose 118, iron 50); a second report is saved (vitamin D 34 → back in range, fasting glucose 112 → still out of range).",
+   "steps": [
+    "Save the second report",
+    "Look at the 'New report saved' message"
+   ],
+   "expected": [
+    "A green 'Compare with your earlier report' button (before 3.21 a small text link); no second Compare card while the message is shown"
+   ]
+  },
+  "CMP-079": {
+   "title": "Overview keeps a Compare card",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "One report saved earlier (vitamin D 12, fasting glucose 118, iron 50); a second report is saved (vitamin D 34 → back in range, fasting glucose 112 → still out of range).",
+   "steps": [
+    "Close the message"
+   ],
+   "expected": [
+    "'Your last two reports' with the dates, '1 back in range, 1 still out of range' and a Compare button"
+   ]
+  },
+  "CMP-080": {
+   "title": "Card opens the newest two",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Tap Compare on the card"
+   ],
+   "expected": [
+    "The comparison of your newest two reports"
+   ]
+  },
+  "CMP-081": {
+   "title": "Card after reopening",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Open the app again (no message then)"
+   ],
+   "expected": [
+    "The card is still on Overview"
+   ]
+  },
+  "CMP-082": {
+   "title": "When there is no card",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "1 report; then 1 own report and 2 samples; then 2 samples only.",
+   "steps": [
+    "Look at Overview"
+   ],
+   "expected": [
+    "No card with 1 report or 1 own + samples; 'Your two sample reports' with samples only"
    ]
   }
  },

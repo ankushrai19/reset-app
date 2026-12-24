@@ -290,7 +290,18 @@
       if (!parts.length) parts.push("No big changes");
     }
     const T = x => (window.I18N ? I18N.t(x) : x);
-    return `<div class="banner" role="status"><div><b>New report saved (${esc(fmtDate(b.date))}).</b> ${esc(b.first ? T(parts[0]) : parts.map(T).join(", ") + T(". Your plan was updated."))}${!b.first && b.id && window.ResetCompare ? `<div><button class="linkbtn" type="button" data-cmp-new="${b.id}">Compare with your earlier report</button></div>` : ""}</div><button class="x" type="button" data-x="banner" aria-label="Close">×</button></div>`;
+    return `<div class="banner" role="status"><div><b>New report saved (${esc(fmtDate(b.date))}).</b> ${esc(b.first ? T(parts[0]) : parts.map(T).join(", ") + T(". Your plan was updated."))}${!b.first && b.id && window.ResetCompare ? `<div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-cmp-new="${b.id}">Compare with your earlier report</button></div>` : ""}</div><button class="x" type="button" data-x="banner" aria-label="Close">×</button></div>`;
+  }
+  // 3.21: Overview keeps a way to compare your newest two reports (the banner above goes away once closed)
+  function compareCardHTML(reports) {
+    if (banner || !window.ResetCompare) return "";
+    const pr = ResetCompare.pair(reports); if (!pr) return "";
+    const res = ResetCompare.compare(reports, pr[0], pr[1], { paused: typeof paused === "function" && paused() }); if (res.error) return "";
+    const k = res.counts, num = res.rows.some(r => r.kind === "paused");
+    const sum = num ? [] : [k.back && `${k.back} back in range`, k.out && `${k.out} now out of range`, k.still && `${k.still} still out of range`, k.ok && `${k.ok} in range both times`].filter(Boolean);
+    return `<div class="card cmpcard"><div><b>${res.a.sample ? "Your two sample reports" : "Your last two reports"}</b> <span class="note">· ${esc(fmtDate(res.a.date))} → ${esc(fmtDate(res.b.date))}</span></div>
+      ${sum.length ? `<p class="cmpcount">${sum.map(x => `<span>${x}</span>`).join(", ")}</p>` : ""}
+      <div class="row"><button class="btn primary" type="button" data-cmp-ov>Compare</button></div></div>`;
   }
   function row(k, t) {
     const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status;
@@ -322,7 +333,7 @@
     const group = (title, ks, openIt) => ks.length ? `<details class="rgroup"${openIt ? " open" : ""}><summary><span class="eyebrow">${title}</span><span class="note">${ks.length}</span></summary><div class="card rlist">${ks.map(k => row(k, L[k])).join("")}</div></details>` : "";
     const rtFull = window.ReportSummary.retestHTML(rt, today, "");
     const ov = `
-      ${bannerHTML()}${banner && window.ResetDoctor ? ResetDoctor.askHTML(banner.id) : ""}
+      ${bannerHTML()}${compareCardHTML(reports)}${banner && window.ResetDoctor ? ResetDoctor.askHTML(banner.id) : ""}
       <div class="glance">
         <div class="stat"><b class="c-bad">${active.length}</b><span>need attention</span></div>
         <div class="stat"><b class="c-good">${maint.length}</b><span>back in range</span></div>
@@ -391,6 +402,7 @@
     if (x && x.dataset.x === "plan") { app.show("plan"); return; }
     if (sum) { showSummary(sum.dataset.sum); return; }
     if (e.target.closest("[data-cmp]")) { const reports = app.getState().reports || []; ResetCompare.open([...picked].sort((a, b) => { const x = reports.find(r => r.id === a), y = reports.find(r => r.id === b); return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; })); return; }
+    if (e.target.closest("[data-cmp-ov]")) { ResetCompare.open(); return; }
     const cn = e.target.closest("[data-cmp-new]"); if (cn) { ResetCompare.open(null, cn.dataset.cmpNew); return; }
     const m = e.target.closest("[data-m]"), del = e.target.closest("[data-del]"), yes = e.target.closest("[data-del-yes]"), no = e.target.closest("[data-del-no]");
     if (del) { confirmDel = del.dataset.del; render(); return; }

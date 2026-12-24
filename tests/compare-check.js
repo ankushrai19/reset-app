@@ -150,8 +150,25 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   r = await p.evaluate(() => { document.querySelector("[data-cmp-new]").click(); return [ResetCompare.current()[0], ResetCompare.current()[1], state.reports.find(x => x.lab === "Lab Two").id]; });
   check("'Compare with your earlier report' on the banner compares the new report with the one before it", r[0] === "r1" && r[1] === r[2], r);
 
+  // ---------- 3.21: Compare on Overview ----------
+  r = await p.evaluate(() => { const bt = document.querySelector("[data-cmp-new]"); return { cls: bt ? bt.className : "", card: !!document.querySelector('#hBody [data-pane="ov"] .cmpcard') }; });
+  check("after a second upload the banner has a real 'Compare with your earlier report' button, and no second Compare card", /btn primary/.test(r.cls) && !r.card, r);
+  r = await p.evaluate(() => { const x = document.querySelector('#sheet [data-x="close"]'); if (x && !document.getElementById("sheet").hidden) x.click();
+    document.querySelector('[data-x="banner"]').click(); HealthUI.showPane("ov"); const c = document.querySelector('#hBody [data-pane="ov"] .cmpcard');
+    return c ? c.innerText.replace(/\s+/g, " ") : ""; });
+  check("after closing the banner, Overview keeps 'Your last two reports' with the counts and a Compare button", /Your last two reports/.test(r) && /1 back in range/.test(r) && /1 still out of range/.test(r) && /Compare/.test(r), r);
+  r = await p.evaluate(() => { document.querySelector("[data-cmp-ov]").click(); const cur = ResetCompare.current(), s = [...state.reports].sort((a, b) => a.date < b.date ? -1 : 1).map(x => x.id).slice(-2);
+    document.querySelector('#sheet [data-x="close"]').click(); return [cur.join(), s.join()]; });
+  check("the Overview Compare button opens your newest two reports", r[0] === r[1], r);
+  r = await p.evaluate(() => { resetApp.applyRemote({ ...state }); HealthUI.showPane("ov"); return !!document.querySelector('#hBody [data-pane="ov"] .cmpcard'); });
+  check("the card is still there after the app is opened again (no banner then)", r, "");
+  r = await p.evaluate(() => { const own = state.reports.filter(x => !x.sample)[0]; state.reports = [own]; persist(); render(); const one = !!document.querySelector(".cmpcard");
+    document.getElementById("hSample").click(); const withS = !!document.querySelector(".cmpcard");
+    state.reports = state.reports.filter(x => x.sample); persist(); render(); const c = document.querySelector(".cmpcard"); return { one, withS, samples: c ? c.innerText : "" }; });
+  check("no card with one report, or one own report plus samples; two sample reports say 'Your two sample reports'", !r.one && !r.withS && /Your two sample reports/.test(r.samples), r);
+
   // ---------- trend lines elsewhere ----------
-  await p.evaluate(() => document.querySelector('#sheet [data-x="close"]').click());
+  await p.evaluate(() => { if (!document.getElementById("sheet").hidden) document.querySelector('#sheet [data-x="close"]').click(); });
   await seed(R1);
   r = await p.evaluate(() => { HealthUI.openPanel("glucose"); const g = document.getElementById("panelIn").innerText; document.querySelector("[data-x=pclose]").click();
     HealthUI.openPanel("vitd"); const v = document.getElementById("panelIn").innerText; document.querySelector("[data-x=pclose]").click();
