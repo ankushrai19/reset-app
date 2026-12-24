@@ -2,6 +2,10 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.17 · 24 Dec 2026
+- A habit a new report adds in the middle of the 12 weeks now starts easy for its first week: 10 minutes of sun, and chai sugar cut down over a week (half, a quarter, then none). The 12 weeks carry on; nothing restarts. Plan shows the easy start.
+- Compare reports now says what happens next when the later report is your newest: what changed in your plan (added, lighter, back to full, left out), when to test each changed result again, and, for a result out of range on 2 or more tests in a row, to ask your doctor what it means (MedlinePlus).
+
 ## 3.16 · 24 Dec 2026
 - New **Compare reports** (Results → Tests, or "Compare with your earlier report" after an upload): each test's before and after, the change, and whether it came back into range, left it, stayed out or stayed in. Pick any two reports; Share sends it to your doctor.
 - Fair comparisons: different lab ranges are checked on one yardstick, HbA1c retested within 8 weeks is "Too soon to judge", unknown units are never compared, sample reports never mix with yours, numbers only while pregnant or breastfeeding.
