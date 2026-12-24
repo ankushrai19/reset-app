@@ -1,15 +1,18 @@
 # Downloads the official Jan Aushadhi (PMBI) product list with MRPs, as the public website does
-# (a guest token, then the product list), for the medicines preview. Prints a compressed copy in the log.
+# (a guest token, then the product list), for the medicines preview. Commits the raw list to data/ on the branch.
 name: Jan Aushadhi list
 on:
   workflow_dispatch:
   push:
     branches: [claude/medicines-preview]
     paths: [.github/workflows/janaushadhi.yml]
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Download the product list
         run: |
           B=https://janaushadhi.gov.in:8443
@@ -20,4 +23,9 @@ jobs:
             -d '{"pageIndex":0,"pageSize":1000000,"searchText":"","orderBy":"asc","columnName":"drug_code"}' \
             "$B/api/v1/website/getAllProductForWeb" -o janaushadhi.json -w '%{http_code}\n'
           ls -la janaushadhi.json; head -c 1200 janaushadhi.json; echo
-          echo "BEGIN-DATA"; gzip -9c janaushadhi.json | base64 -w 0; echo; echo "END-DATA"
+      - name: Save it to the branch (raw download, as the government serves it)
+        run: |
+          mkdir -p data && mv janaushadhi.json data/janaushadhi-raw.json
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/janaushadhi-raw.json
+          git diff --cached --quiet || (git commit -m "Jan Aushadhi product list, downloaded $(date -u +%Y-%m-%d)" && git push)
