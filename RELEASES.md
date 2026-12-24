@@ -2,6 +2,9 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.18 · 24 Dec 2026
+- Compare reports: Share now sends a picture of the comparison as a table (test, earlier to later, what changed, with the notes and plan changes), so it looks the same in WhatsApp as in the app. In English or Hindi, always on a white background. Phones that can't share pictures get tidier text, one line per test.
+
 ## 3.17 · 24 Dec 2026
 - A habit a new report adds in the middle of the 12 weeks now starts easy for its first week: 10 minutes of sun, and chai sugar cut down over a week (half, a quarter, then none). The 12 weeks carry on; nothing restarts. Plan shows the easy start.
 - Compare reports now says what happens next when the later report is your newest: what changed in your plan (added, lighter, back to full, left out), when to test each changed result again, and, for a result out of range on 2 or more tests in a row, to ask your doctor what it means (MedlinePlus).
