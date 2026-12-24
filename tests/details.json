@@ -1144,7 +1144,9 @@
     "UPD-005",
     "UPD-006",
     "UPD-007",
-    "UPD-008"
+    "UPD-008",
+    "UPD-009",
+    "UPD-010"
    ],
    "gaps": [
     "The update on a real phone (checked by hand): open the app after a release and see 'Updated to version …'",
@@ -7872,6 +7874,32 @@
    ],
    "expected": [
     "No card with 1 report or 1 own + samples; 'Your two sample reports' with samples only"
+   ]
+  },
+  "UPD-009": {
+   "title": "Preview copy doesn't replace the offline copy",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app is installed; a preview copy exists in ./preview/.",
+   "steps": [
+    "Open ./preview/",
+    "Look at the app's offline copy of index.html"
+   ],
+   "expected": [
+    "Still the app's own page (before 3.22 it became the preview page until the app was opened online again)"
+   ]
+  },
+  "UPD-010": {
+   "title": "App update keeps the preview's cache",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A preview cache 'reset-preview-v1' exists.",
+   "steps": [
+    "Publish a new app version",
+    "Come back to the app"
+   ],
+   "expected": [
+    "The app updates (9.97); its old cache is deleted, 'reset-preview-v1' stays"
    ]
   }
  },

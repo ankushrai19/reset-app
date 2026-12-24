@@ -63,6 +63,20 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { timer = null; });
     v = null; for (let i = 0; i < 40; i++) { await wait(250); v = await p.evaluate(() => APP_VERSION).catch(() => null); if (v === "9.98 (test)") break; }
     check("when the timer stops the app updates", v === "9.98 (test)", v);
+    // 3.22: a preview copy in ./preview/ never replaces the app's offline copy, and an app update leaves its caches alone
+    fs.mkdirSync(path.join(dir, "preview"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "preview", "index.html"), "<!doctype html><title>Preview</title><p class=pvbar>Preview page</p>");
+    await p.goto(URL + "preview/"); await p.waitForTimeout(800);
+    const off = await p.evaluate(async () => { const out = []; for (const k of (await caches.keys()).filter(k => k.startsWith("reset-v"))) { const r = await (await caches.open(k)).match(new URL("../index.html", location).href); out.push(r ? (await r.text()).includes("Preview page") : null); } return out; });
+    check("opening the preview copy doesn't replace the app's offline copy", off.length > 0 && off.every(x => x === false), off);
+    await p.evaluate(() => caches.open("reset-preview-v1").then(c => c.put("/x", new Response("x"))));
+    await p.goto(URL); await p.waitForTimeout(800);
+    fs.writeFileSync(sw, fs.readFileSync(sw, "utf8").replace('const CACHE = "reset-vtest2";', 'const CACHE = "reset-vtest3";'));
+    fs.writeFileSync(ix, fs.readFileSync(ix, "utf8").replace('const APP_VERSION="9.98 (test)";', 'const APP_VERSION="9.97 (test)";'));
+    await back();
+    v = null; for (let i = 0; i < 40; i++) { await wait(250); v = await p.evaluate(() => APP_VERSION).catch(() => null); if (v === "9.97 (test)") break; }
+    const keys = await p.evaluate(() => caches.keys());
+    check("an app update keeps the preview copy's own cache", v === "9.97 (test)" && keys.includes("reset-preview-v1") && !keys.includes("reset-vtest2"), [v, keys]);
     check("no page errors", errs.length === 0, errs);
   } finally {
     await b.close(); server.kill(); fs.rmSync(dir, { recursive: true, force: true });
