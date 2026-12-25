@@ -13,7 +13,7 @@ import os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "preview"))
 LABEL = sys.argv[2] if len(sys.argv) > 2 else "Medicines: salt and Jan Aushadhi prices"
-SKIP = {".git", ".github", "tests", "tools", "node_modules", "preview", "tests.html", "RELEASES.md", "CLAUDE.md", "README.md"}
+SKIP = {".git", ".github", "tests", "tools", "node_modules", "preview", "functions", "firebase.json", ".firebaserc", "tests.html", "RELEASES.md", "CLAUDE.md", "README.md"}
 
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
@@ -65,9 +65,10 @@ edit("index.html", idx)
 # 3. service worker: own caches only
 def sw(s):
     s = re.sub(r'const CACHE = "reset-v(\d+)";', r'const CACHE = "reset-preview-v\1";', s)
-    s = s.replace('keys.filter(k => k !== CACHE && !k.startsWith("reset-preview-"))', 'keys.filter(k => k !== CACHE && k.startsWith("reset-preview-"))')
+    s = s.replace('const OCR = "reset-ocr-', 'const OCR = "reset-preview-ocr-')
+    s = s.replace('keys.filter(k => k !== CACHE && k !== OCR && !k.startsWith("reset-preview-"))', 'keys.filter(k => k !== CACHE && k !== OCR && k.startsWith("reset-preview-"))')
     s = s.replace('"./sync.js", "./firebase.js", ', "")
-    assert "reset-preview-v" in s and 'k.startsWith("reset-preview-")' in s
+    assert "reset-preview-v" in s and 'k.startsWith("reset-preview-")' in s and "reset-preview-ocr-" in s
     return s
 edit("sw.js", sw)
 

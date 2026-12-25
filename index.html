@@ -271,6 +271,7 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 .mval{white-space:nowrap;font-variant-numeric:tabular-nums}
 .mval b{font-size:1.15rem}
 .pill2{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.pill2:empty{display:none}
 .st-low .pill2{background:var(--sky-soft);color:var(--sky)}
 .st-high .pill2{background:var(--bad-soft);color:var(--bad)}
 .st-ok .pill2{background:var(--done-soft);color:var(--done)}
@@ -334,6 +335,7 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 @keyframes spin{to{transform:rotate(360deg)}}
 .thumb{max-height:160px;border-radius:12px;border:1px solid var(--line);align-self:flex-start}
 .testmode{background:var(--sky-soft);color:var(--sky);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.rv.doubt{background:var(--sun-soft);margin:0 -14px;padding:10px 14px}.doubtw{color:var(--ink);font-weight:600;margin-top:2px}.warnline{background:var(--sun-soft);border-radius:10px;padding:8px 12px;color:var(--ink)}.rvpics summary{cursor:pointer;font-weight:600;color:var(--acc-fg)}.rvpics img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px}ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .rv{display:grid;grid-template-columns:1fr 92px 30px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .rv:first-child{border-top:0}
 .rv>div{min-width:0}
@@ -667,7 +669,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
       <button type="button" role="tab" data-pane="all" aria-selected="false">All results</button>
       <button type="button" role="tab" data-pane="tests" aria-selected="false">Tests</button>
     </div>
-    <input type="file" id="hFile" accept="application/pdf,image/*" hidden>
+    <input type="file" id="hFile" accept="application/pdf,image/*" multiple hidden>
     <div id="hSafety" class="view" style="gap:10px"></div>
     <div id="hBody" class="view"></div>
     <button class="btn" id="hSample" type="button" style="align-self:flex-start">Try sample reports</button>
@@ -1452,6 +1454,8 @@ document.getElementById("appVer").textContent="App version "+APP_VERSION;
 <script src="medicines.js"></script>
 <script src="doctor.js"></script>
 <script src="medspage.js"></script>
+<script src="reportparse.js"></script>
+<script src="ocr.js"></script>
 <script src="health.js"></script>
 <script src="compare.js"></script>
 <script src="search.js"></script>

@@ -6,7 +6,7 @@ const { chromium, devices } = require("playwright");
 const path = require("path"), fs = require("fs"), os = require("os");
 const URL = process.env.URL || "http://localhost:8790/";
 // Words that stay as they are in Hindi too: test codes, units, brands, the sample lab's name, week labels
-const KEEP = /^(HbA1c|SR|ER|MRP|metformin|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|BMI|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|mmol|µmol|umol|nmol|pmol|mol|mIU|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report)$/;
+const KEEP = /^(HbA1c|SR|ER|MRP|metformin|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|BMI|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|mmol|µmol|umol|nmol|pmol|mol|mIU|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report|Claude|Anthropic|SAMPLE|DIAGNOSTICS|LABORATORY)$/;
 // Not checked: source titles on links (citations stay in their original language), the file name, user-typed lab names
 const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.steps + p.note,#sheetIn > p.note:first-of-type";
 // one English phrase must have one Hindi meaning (a later entry would silently replace an earlier one)
@@ -45,15 +45,27 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   await p.evaluate(() => showConsent(true)); await grab("first-time notice"); await p.evaluate(() => { document.getElementById("consent").hidden = true; });
   await p.evaluate(() => { document.getElementById("addSheet").hidden = false; }); await grab("add"); await p.evaluate(() => { document.getElementById("addSheet").hidden = true; });
   await ask(["vitamin d", "thyroid", "what does my report say", "kidney"]);
-  // upload a (made-up) photo: in test mode the app shows sample results to review
-  const img = path.join(os.tmpdir(), "i18n-check-photo.png");
-  fs.writeFileSync(img, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"));
-  await p.evaluate(() => show("health"));
-  await p.setInputFiles("#hFile", img); await p.waitForTimeout(500); await grab("upload: reading");
-  await p.waitForTimeout(1800); await grab("upload: review");
+  // upload a (made-up) report picture: read on the phone (3.26), then reviewed
+  const pics = await p.evaluate(require("./fixtures/draw-report.js")), dir = fs.mkdtempSync(path.join(os.tmpdir(), "i18n-read-"));
+  for (const k of ["clear", "rough", "selfie"]) fs.writeFileSync(path.join(dir, k + ".img"), Buffer.from(pics[k].split(",")[1], "base64"));
+  const up = async (k, wait) => { await p.evaluate(() => { const s = document.getElementById("sheet"); if (!s.hidden) s.querySelector('[data-x="close"]').click(); document.getElementById("hFile").value = ""; show("health"); });
+    await p.setInputFiles("#hFile", { name: k + (k === "clear" ? ".png" : ".jpg"), mimeType: k === "clear" ? "image/png" : "image/jpeg", buffer: fs.readFileSync(path.join(dir, k + ".img")) });
+    if (wait) await p.waitForSelector(wait, { timeout: 90000 }); await p.waitForTimeout(250); };
+  await up("clear"); await p.waitForTimeout(150); await grab("upload: reading");
+  await p.waitForSelector("#rvList", { timeout: 90000 }); await p.waitForTimeout(200); await grab("upload: review");
+  await p.evaluate(() => { document.querySelectorAll("#rvList input[data-i]").forEach(i => { if (!i.value) { i.value = "30"; i.dispatchEvent(new Event("input", { bubbles: true })); } }); });
   await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(200); await grab("after save: banner");
-  await p.evaluate(() => { document.getElementById("hFile").value = ""; });
-  await p.setInputFiles("#hFile", img); await p.waitForTimeout(2300); await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(150); await grab("upload: duplicate");
+  await up("clear", "#rvList"); await p.evaluate(() => { document.querySelectorAll("#rvList input[data-i]").forEach(i => { if (!i.value) { i.value = "30"; i.dispatchEvent(new Event("input", { bubbles: true })); } }); });
+  await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(150); await grab("upload: duplicate");
+  await up("rough", '#sheet [data-x="better"]'); await grab("upload: needs a closer look");
+  await p.click('#sheet [data-x="better"]'); await p.waitForTimeout(150); await grab("better read: sign in first");
+  await up("selfie", '#sheet [data-x="again"]'); await grab("upload: no results found");
+  await p.evaluate(() => { window.ResetAuth = { signedIn: () => true, token: async () => "t" }; localStorage.removeItem("reset84aiok"); });
+  await p.route("**/readReport", r => r.fulfill({ status: 404, body: "{}" }));
+  await p.click('#sheet [data-x="better"]'); await p.waitForTimeout(150); await grab("better read: notice");
+  await p.click('#sheet [data-x="betterok"]'); await p.waitForFunction(() => !document.getElementById("st-send"), null, { timeout: 15000 }); await p.waitForTimeout(150); await grab("better read: not set up yet");
+  await p.unroute("**/readReport"); await p.evaluate(() => { delete window.ResetAuth; localStorage.removeItem("reset84aiok"); });
+  fs.rmSync(dir, { recursive: true, force: true });
   await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]').click(); });
   // 3.12: results in other units on the review screen (with and without the lab's range, and an unknown unit)
   await p.evaluate(() => HealthUI.review({ date: TODAY, lab: "Sample Lab", tests: [

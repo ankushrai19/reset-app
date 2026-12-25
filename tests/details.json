@@ -1330,6 +1330,132 @@
     "Two phones: deleting an entry on one and seeing it gone on the other (only the merge is tested)"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-RDP-01",
+   "area": "Reading photos and screenshots",
+   "title": "Reading the lines of a report: values, units, ranges, names, dates",
+   "why": "A wrong number would change the plan, so every value is either read right or marked for you to check.",
+   "cases": [
+    "RDP-001",
+    "RDP-002",
+    "RDP-003",
+    "RDP-004",
+    "RDP-005",
+    "RDP-006",
+    "RDP-007",
+    "RDP-008",
+    "RDP-009",
+    "RDP-010",
+    "RDP-011",
+    "RDP-012",
+    "RDP-013",
+    "RDP-014",
+    "RDP-015",
+    "RDP-016",
+    "RDP-017",
+    "RDP-018",
+    "RDP-019",
+    "RDP-020",
+    "RDP-021",
+    "RDP-022",
+    "RDP-023",
+    "RDP-024",
+    "RDP-025",
+    "RDP-026"
+   ],
+   "gaps": [
+    "Real lab report layouts from many Indian labs (only made-up layouts are tested)",
+    "Reports in Hindi or other scripts"
+   ]
+  },
+  {
+   "id": "SC-RDP-02",
+   "area": "Reading photos and screenshots",
+   "title": "A better read with Claude: what is sent, what comes back, limits",
+   "why": "Pictures leave the phone only after sign-in and your OK; only checked numbers come back.",
+   "cases": [
+    "RDP-027",
+    "RDP-028",
+    "RDP-029",
+    "RDP-030",
+    "RDP-031",
+    "RDP-032",
+    "RDP-033",
+    "RDP-034",
+    "RDP-035",
+    "RDP-036",
+    "RDP-037",
+    "RDP-038",
+    "RDP-049",
+    "RDP-050",
+    "RDP-051",
+    "RDP-052",
+    "RDP-053",
+    "RDP-054",
+    "RDP-055",
+    "RDP-056",
+    "RDP-057",
+    "RDP-058",
+    "RDP-059",
+    "RDP-071",
+    "RDP-072",
+    "RDP-073",
+    "RDP-074",
+    "RDP-075",
+    "RDP-076",
+    "RDP-077",
+    "RDP-078",
+    "RDP-079",
+    "RDP-080",
+    "RDP-081",
+    "MAN-16"
+   ],
+   "gaps": [
+    "A real call to Claude (needs the API key; tested with a stand-in)",
+    "Real Google sign-in token check on the server",
+    "The daily limit in real Firestore",
+    "Deploying the Cloud Function"
+   ]
+  },
+  {
+   "id": "SC-RDP-03",
+   "area": "Reading photos and screenshots",
+   "title": "Upload screens: screenshots, several pages, PDFs, rough photos, offline",
+   "why": "The whole path from picking a picture to a saved report, on small and large phones.",
+   "cases": [
+    "RDP-039",
+    "RDP-040",
+    "RDP-041",
+    "RDP-042",
+    "RDP-043",
+    "RDP-044",
+    "RDP-045",
+    "RDP-046",
+    "RDP-047",
+    "RDP-048",
+    "RDP-060",
+    "RDP-061",
+    "RDP-062",
+    "RDP-063",
+    "RDP-064",
+    "RDP-065",
+    "RDP-066",
+    "RDP-067",
+    "RDP-068",
+    "RDP-069",
+    "RDP-070",
+    "RDP-082",
+    "RDP-083",
+    "MAN-15",
+    "RDP-084",
+    "RDP-085"
+   ],
+   "gaps": [
+    "Real camera photos on the owner's phone (light, angle, shadows)",
+    "How long reading takes on a slower Android phone",
+    "The first download of the reader (about 7 MB) on mobile data"
+   ]
   }
  ],
  "cases": {
@@ -9448,6 +9574,1084 @@
     "10 Dec stays removed",
     "3 Dec 79 kg and 17 Dec 77 kg kept"
    ]
+  },
+  "RDP-001": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"HbA1c (Glycated Haemoglobin) 5.6 % 4.0 - 5.6\""
+   ],
+   "expected": [
+    "Test: HbA1c",
+    "Value 5.6, unit %",
+    "Range 4 to 5.6",
+    "Not marked to check"
+   ],
+   "title": "'HbA1c 5.6 % 4.0 - 5.6' reads as HbA1c 5.6 %, range 4 to 5.6"
+  },
+  "RDP-002": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"Total Cholesterol 212 H mg/dL < 200\""
+   ],
+   "expected": [
+    "Total cholesterol 212 mg/dL",
+    "Range: under 200 (no lower limit)",
+    "The H flag is not taken as part of the value"
+   ],
+   "title": "A result with an H flag and a '< 200' range: 212 mg/dL, under 200"
+  },
+  "RDP-003": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"HDL Cholesterol 38 L mg/dL > 40\""
+   ],
+   "expected": [
+    "HDL 38",
+    "Range: from 40 (no upper limit)"
+   ],
+   "title": "A '> 40' range: HDL 38, healthy from 40"
+  },
+  "RDP-004": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"SGPT (ALT) 58 U/L Up to 45\""
+   ],
+   "expected": [
+    "ALT 58 U/L",
+    "Range: up to 45"
+   ],
+   "title": "'Up to 45' is a range with a top only"
+  },
+  "RDP-005": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"Glucose Fasting 1,020 mg/dL 70 - 100\""
+   ],
+   "expected": [
+    "Value 1020 (comma as thousands)",
+    "Marked to check: it looks unusual for this test"
+   ],
+   "title": "'1,020' is one thousand and twenty (and is marked to check: too high to be likely)"
+  },
+  "RDP-006": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"C-Reactive Protein (hs-CRP) <0.5 mg/L 0 - 3\""
+   ],
+   "expected": [
+    "hs-CRP 0.5",
+    "Marked to check, since the report says 'less than'"
+   ],
+   "title": "'<0.5' keeps the number 0.5 and is marked to check"
+  },
+  "RDP-007": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"Haemoglobin 13.5H g/dL 13.0 - 17.0\""
+   ],
+   "expected": [
+    "Value 13.5 (not 135 or a range number)",
+    "Range 13 to 17"
+   ],
+   "title": "A flag stuck to the number ('13.5H') is split off"
+  },
+  "RDP-008": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read \"S.G.P.T 40 U/L\", \"SGPT 40 U/L\" and \"ALT 40 U/L\""
+   ],
+   "expected": [
+    "All three are the ALT test"
+   ],
+   "title": "S.G.P.T, SGPT and ALT are the same test"
+  },
+  "RDP-009": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read lines for MCHC, VLDL cholesterol, total cholesterol/HDL ratio and eAG"
+   ],
+   "expected": [
+    "None of them is taken as a tracked test (not haemoglobin, cholesterol or glucose)"
+   ],
+   "title": "Look-alike tests are ignored: MCHC, VLDL, the cholesterol ratio, eAG"
+  },
+  "RDP-010": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"Haemoglobin 13.5 g/dL 13.0 - 17.0 Platelet Count 2.5 lakh/cumm\""
+   ],
+   "expected": [
+    "Haemoglobin 13.5 g/dL, range 13 to 17",
+    "The second column's numbers are not mixed in"
+   ],
+   "title": "Two columns on one line: the first test keeps only its own unit and range"
+  },
+  "RDP-011": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"Vitamin D (25-OH) 30 - 100 ng/mL\""
+   ],
+   "expected": [
+    "Vitamin D found, value empty",
+    "Marked: Couldn't read this value. Type it from your report."
+   ],
+   "title": "A line with only the range (the result unread) asks you to type the value"
+  },
+  "RDP-012": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"TSH 2.30 plU/mL 0.54 - 5.30\""
+   ],
+   "expected": [
+    "TSH 2.3",
+    "Unit read as µIU/mL"
+   ],
+   "title": "A misread unit 'plU/mL' is read as µIU/mL"
+  },
+  "RDP-013": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"HbAlc 6.2 % 4.0 - 5.6\""
+   ],
+   "expected": [
+    "Read as HbA1c 6.2"
+   ],
+   "title": "'HbAlc' (l for 1) is read as HbA1c"
+  },
+  "RDP-014": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"Creatinine 0.9O mg/dL 0.70 - 1.20\""
+   ],
+   "expected": [
+    "Creatinine 0.9"
+   ],
+   "title": "A letter O at the end of a number is read as 0"
+  },
+  "RDP-015": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values). The phone was only 41% sure of the number 112.",
+   "steps": [
+    "Read \"Vitamin D (25-OH) 112 ng/mL 30 - 100\""
+   ],
+   "expected": [
+    "Marked: Check this value: it was hard to read."
+   ],
+   "title": "A number the phone wasn't sure of (missed decimal point) is marked to check"
+  },
+  "RDP-016": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"HbA1c 6.2 % 40 - 56\""
+   ],
+   "expected": [
+    "The range 40 to 56 is dropped (far off HbA1c's usual range)",
+    "The app's healthy range is used, with a note saying so"
+   ],
+   "title": "A lab range far off the usual one is dropped (the app's range is used) and marked"
+  },
+  "RDP-017": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read the line \"Glucose Fasting 5.4 mmol/L 3.9 - 5.5\""
+   ],
+   "expected": [
+    "Kept as 5.4 mmol/L with its range",
+    "Converted to mg/dL when saved (as in 3.12)"
+   ],
+   "title": "A result in mmol/L is kept as read (converted on save, as in 3.12)"
+  },
+  "RDP-018": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app has a line of text read from a report (made-up values). The phone was 55% sure of the whole line.",
+   "steps": [
+    "Read \"Haemoglobin 13.5 g/dL 13.0 - 17.0\""
+   ],
+   "expected": [
+    "Marked: Check this value: it was hard to read."
+   ],
+   "title": "A line the phone read with low confidence is marked to check"
+  },
+  "RDP-019": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A made-up report with a date of birth (01/01/1986), Sample Collected On 12/11/2026 and Reported On 13/11/2026.",
+   "steps": [
+    "Read the report"
+   ],
+   "expected": [
+    "Test date 12 Nov 2026 (the collection date)"
+   ],
+   "title": "The collection date is found (12 Nov 2026), not the birth date or report date"
+  },
+  "RDP-020": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The same made-up report, lab name on the first line.",
+   "steps": [
+    "Read the report"
+   ],
+   "expected": [
+    "Lab: SAMPLE DIAGNOSTICS LABORATORY"
+   ],
+   "title": "The lab's name is found at the top"
+  },
+  "RDP-021": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Haemoglobin is listed twice: 13.5, then 9.9.",
+   "steps": [
+    "Read the report"
+   ],
+   "expected": [
+    "One haemoglobin, 13.5"
+   ],
+   "title": "A test listed twice: the first value counts"
+  },
+  "RDP-022": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "\"Vitamin B12\" on one line, \"236 pg/mL 197 - 771\" on the next.",
+   "steps": [
+    "Read the report"
+   ],
+   "expected": [
+    "B12 236"
+   ],
+   "title": "A name on one line and its result on the next are joined (B12 236)"
+  },
+  "RDP-023": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same made-up report with 6 tracked results, all clear.",
+   "steps": [
+    "Read the report"
+   ],
+   "expected": [
+    "6 results, none to check",
+    "The review opens straight away (no \"closer look\" step)"
+   ],
+   "title": "6 results found, none to check, so the review opens straight away"
+  },
+  "RDP-024": {
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "A report dated 12/11/2030; today is 25 Dec 2026.",
+   "steps": [
+    "Read the report"
+   ],
+   "expected": [
+    "No test date is filled in (you are asked to check it)"
+   ],
+   "title": "A date in the future is never used"
+  },
+  "RDP-025": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Counts of what the phone read.",
+   "steps": [
+    "4 results, none doubtful",
+    "5 results, 2 doubtful",
+    "6 results, 4 doubtful"
+   ],
+   "expected": [
+    "4: not sure, offers a better read",
+    "5 with 2: sure enough, opens the review",
+    "6 with 4 (more than half): not sure"
+   ],
+   "title": "Fewer than 5 results: the phone isn't sure, and offers a better read"
+  },
+  "RDP-026": {
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Lines with no test results.",
+   "steps": [
+    "Read \"Happy birthday\", a phone number and \"Thank you\""
+   ],
+   "expected": [
+    "0 results"
+   ],
+   "title": "A page with no results gives nothing"
+  },
+  "RDP-027": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A stand-in better read returns HbA1c 6.2, MCHC 33, HbA1c 9.9, vitamin D \"abc\", TSH 2300.",
+   "steps": [
+    "Check what came back"
+   ],
+   "expected": [
+    "3 results: HbA1c 6.2 (the first), vitamin D with no value, TSH",
+    "MCHC left out"
+   ],
+   "title": "Better read: only tracked tests, the first of each, numbers only"
+  },
+  "RDP-028": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The same stand-in answer.",
+   "steps": [
+    "Look at TSH 2300"
+   ],
+   "expected": [
+    "Marked to check: it looks unusual for this test"
+   ],
+   "title": "Better read: a value that can't be right (TSH 2300) is still marked to check"
+  },
+  "RDP-029": {
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The lab name comes back as \"Lab <script>\".",
+   "steps": [
+    "Check the lab name"
+   ],
+   "expected": [
+    "No < or > left"
+   ],
+   "title": "Better read: no HTML gets through in the lab's name"
+  },
+  "RDP-030": {
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Dates 2031-01-01 and \"12/11/2026\" come back; today is 25 Dec 2026.",
+   "steps": [
+    "Check the date"
+   ],
+   "expected": [
+    "Both dropped: you fill in the date"
+   ],
+   "title": "Better read: a date in the future or not a date is dropped"
+  },
+  "RDP-031": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The Cloud Function's request check (functions/read.js).",
+   "steps": [
+    "Send 1 picture, 4 pictures, a PDF's text"
+   ],
+   "expected": [
+    "All accepted"
+   ],
+   "title": "Server: 1 to 4 JPEG or PNG pictures, or a PDF's text, are accepted"
+  },
+  "RDP-032": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The Cloud Function's request check.",
+   "steps": [
+    "Send 5 pictures, a 2 MB picture, a GIF, an empty request"
+   ],
+   "expected": [
+    "All refused (bad request)"
+   ],
+   "title": "Server: 5 pictures, a picture too big, another file type or nothing are refused"
+  },
+  "RDP-033": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The daily limit.",
+   "steps": [
+    "3 pictures; a PDF's text"
+   ],
+   "expected": [
+    "3 pictures count 3, the text counts 1, limit 10 a day"
+   ],
+   "title": "Server: each picture counts toward the daily limit of 10; a PDF's text counts as 1"
+  },
+  "RDP-034": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Claude's answer includes an extra field and a value as text.",
+   "steps": [
+    "Clean the answer on the server"
+   ],
+   "expected": [
+    "Only date, lab and tests go back",
+    "Only tests with a number value",
+    "No HTML"
+   ],
+   "title": "Server: only date, lab and tests go back, numbers as numbers, no HTML"
+  },
+  "RDP-035": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The instructions sent with the report.",
+   "steps": [
+    "Read them"
+   ],
+   "expected": [
+    "They tell Claude to leave out the patient's name, age, ID, doctor and address"
+   ],
+   "title": "Server: Claude is told to leave out the patient's name, age, ID, doctor and address"
+  },
+  "RDP-036": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The Cloud Function code (functions/index.js).",
+   "steps": [
+    "Read the code"
+   ],
+   "expected": [
+    "The sign-in token is checked",
+    "The key comes from the Firebase secret ANTHROPIC_API_KEY",
+    "The daily count is taken before Claude is called"
+   ],
+   "title": "Server: needs a signed-in user, the key comes from Firebase secrets, limit counted before the call"
+  },
+  "RDP-037": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The Cloud Function code.",
+   "steps": [
+    "Read the code"
+   ],
+   "expected": [
+    "Server-side fallback to another model if a request is declined",
+    "Only a finished answer (end_turn) is used"
+   ],
+   "title": "Server: refused answers fall back to another model, and anything but a finished answer is dropped"
+  },
+  "RDP-038": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "All files in the repo (not vendor or node_modules).",
+   "steps": [
+    "Search for an Anthropic key (sk-ant-…)"
+   ],
+   "expected": [
+    "None found"
+   ],
+   "title": "No Anthropic API key is written in any file of the repo"
+  },
+  "RDP-039": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A clear made-up report picture with 12 results (drawn by the test).",
+   "steps": [
+    "Results → Upload → choose the picture"
+   ],
+   "expected": [
+    "Review shows 12 results",
+    "Test date 12 Nov 2026",
+    "Lab SAMPLE DIAGNOSTICS LABORATORY"
+   ],
+   "title": "A clear screenshot: all 12 results read, the date and the lab found"
+  },
+  "RDP-040": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same picture.",
+   "steps": [
+    "Compare each value on the review with the report"
+   ],
+   "expected": [
+    "Every value matches the report, or the row is marked to check (never a wrong value unmarked)"
+   ],
+   "title": "A clear screenshot: every value shown matches the report, or is marked to check"
+  },
+  "RDP-041": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The review after a picture.",
+   "steps": [
+    "Look above the date"
+   ],
+   "expected": [
+    "\"See your photo\" opens the picture to compare"
+   ],
+   "title": "The review shows 'See your photo' to compare against"
+  },
+  "RDP-042": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The review after a picture.",
+   "steps": [
+    "Check the page width"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ],
+   "title": "No sideways scroll on the review"
+  },
+  "RDP-043": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A row marked \"Check this value\".",
+   "steps": [
+    "Type the value"
+   ],
+   "expected": [
+    "The note goes away"
+   ],
+   "title": "Typing a value yourself clears its 'check this value' note"
+  },
+  "RDP-044": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The review after the clear picture; any empty value filled in.",
+   "steps": [
+    "Save report"
+   ],
+   "expected": [
+    "One report with 12 results, dated 12 Nov 2026",
+    "No picture stored in the app's data"
+   ],
+   "title": "Saved as one report of 12 results, and no picture is kept"
+  },
+  "RDP-045": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The made-up report split into two screenshots (6 results each, the date on the first).",
+   "steps": [
+    "Upload both together"
+   ],
+   "expected": [
+    "One review with all 12 results, dated 12 Nov 2026"
+   ],
+   "title": "Two screenshots of one report make one report with all 12 results"
+  },
+  "RDP-046": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A text PDF of the made-up report (8 results).",
+   "steps": [
+    "Upload the PDF"
+   ],
+   "expected": [
+    "8 results, none to check, dated 12 Nov 2026"
+   ],
+   "title": "A text PDF: 8 results read from its own text, the same values"
+  },
+  "RDP-047": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A tilted, blurred, noisy copy of the report (like a poor photo).",
+   "steps": [
+    "Upload it"
+   ],
+   "expected": [
+    "\"Some results need a closer look\"",
+    "Buttons: Check what was read, Get a better read",
+    "Tips for a clearer photo"
+   ],
+   "title": "A rough photo: the phone says some results need a closer look and offers a better read"
+  },
+  "RDP-048": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A picture with no report (a face drawing).",
+   "steps": [
+    "Upload it"
+   ],
+   "expected": [
+    "\"No results found\"",
+    "Try another photo, Get a better read"
+   ],
+   "title": "A picture with no results: 'No results found', try another photo or a better read"
+  },
+  "RDP-049": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Not signed in.",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Sign in first\"",
+    "Nothing sent"
+   ],
+   "title": "Better read when not signed in: asks you to sign in, nothing is sent"
+  },
+  "RDP-050": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The \"Sign in first\" message.",
+   "steps": [
+    "Check what the phone read"
+   ],
+   "expected": [
+    "The review opens with what the phone read"
+   ],
+   "title": "'Check what the phone read' opens the review with what the phone found"
+  },
+  "RDP-051": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Signed in (stand-in), first time.",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Before a better read\": sent to Claude by Anthropic, only results come back, the app keeps no pictures, Anthropic up to 30 days, crop your name",
+    "Nothing sent yet"
+   ],
+   "title": "The first time, a notice says what is sent to Claude (Anthropic) and what is kept"
+  },
+  "RDP-052": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The notice.",
+   "steps": [
+    "Not now"
+   ],
+   "expected": [
+    "Nothing sent",
+    "The choice is not saved"
+   ],
+   "title": "'Not now' sends nothing"
+  },
+  "RDP-053": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Signed in (stand-in), the stand-in function returns 5 results.",
+   "steps": [
+    "Get a better read → Send for a better read"
+   ],
+   "expected": [
+    "One request sent",
+    "The review opens with 4 tracked results, dated 12 Nov 2026"
+   ],
+   "title": "After you agree, the better read's results open in the same review screen"
+  },
+  "RDP-054": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The stand-in returns MCHC and TSH \"2.3x\".",
+   "steps": [
+    "Look at the review"
+   ],
+   "expected": [
+    "No MCHC row",
+    "TSH empty, to be typed"
+   ],
+   "title": "Better read: tests the app doesn't track (MCHC) are left out, a value that isn't a number must be typed"
+  },
+  "RDP-055": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Agreed once before.",
+   "steps": [
+    "Get a better read again"
+   ],
+   "expected": [
+    "No notice; sent straight away"
+   ],
+   "title": "The notice is shown only once"
+  },
+  "RDP-056": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The Cloud Function is not deployed (404).",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Not set up yet\"",
+    "Check what the phone read still works"
+   ],
+   "title": "Better read before the Cloud Function is set up: 'Not set up yet'"
+  },
+  "RDP-057": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The function answers 429 (limit 10).",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Today's limit reached\" (10 pictures)"
+   ],
+   "title": "Better read over the daily limit: 'Today's limit reached'"
+  },
+  "RDP-058": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The function fails (500).",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Couldn't get a better read\"",
+    "What the phone read can still be checked"
+   ],
+   "title": "Better read if it fails: says so, and what the phone read can still be checked"
+  },
+  "RDP-059": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The function finds no results.",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"No results found\""
+   ],
+   "title": "Better read if it finds nothing: 'No results found'"
+  },
+  "RDP-060": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "All of the above.",
+   "steps": [
+    "Watch for page errors"
+   ],
+   "expected": [
+    "None"
+   ],
+   "title": "No page errors"
+  },
+  "RDP-083": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A picture read once while online (the reader downloaded).",
+   "steps": [
+    "Go offline",
+    "Reload and upload the picture again"
+   ],
+   "expected": [
+    "The reader's files are in their own cache (reset-ocr-1)",
+    "All 12 results read offline"
+   ],
+   "title": "The reader is kept in its own cache and works offline the second time"
+  },
+  "RDP-061": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. A clear made-up report picture with 12 results (drawn by the test).",
+   "steps": [
+    "Results → Upload → choose the picture"
+   ],
+   "expected": [
+    "Review shows 12 results",
+    "Test date 12 Nov 2026",
+    "Lab SAMPLE DIAGNOSTICS LABORATORY"
+   ],
+   "title": "A clear screenshot: all 12 results read, the date and the lab found (Galaxy S8, dark)"
+  },
+  "RDP-062": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. The same picture.",
+   "steps": [
+    "Compare each value on the review with the report"
+   ],
+   "expected": [
+    "Every value matches the report, or the row is marked to check (never a wrong value unmarked)"
+   ],
+   "title": "A clear screenshot: every value shown matches the report, or is marked to check (Galaxy S8, dark)"
+  },
+  "RDP-063": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. The review after a picture.",
+   "steps": [
+    "Look above the date"
+   ],
+   "expected": [
+    "\"See your photo\" opens the picture to compare"
+   ],
+   "title": "The review shows 'See your photo' to compare against (Galaxy S8, dark)"
+  },
+  "RDP-064": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. The review after a picture.",
+   "steps": [
+    "Check the page width"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ],
+   "title": "No sideways scroll on the review (Galaxy S8, dark)"
+  },
+  "RDP-065": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. A row marked \"Check this value\".",
+   "steps": [
+    "Type the value"
+   ],
+   "expected": [
+    "The note goes away"
+   ],
+   "title": "Typing a value yourself clears its 'check this value' note (Galaxy S8, dark)"
+  },
+  "RDP-066": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. The review after the clear picture; any empty value filled in.",
+   "steps": [
+    "Save report"
+   ],
+   "expected": [
+    "One report with 12 results, dated 12 Nov 2026",
+    "No picture stored in the app's data"
+   ],
+   "title": "Saved as one report of 12 results, and no picture is kept (Galaxy S8, dark)"
+  },
+  "RDP-067": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. The made-up report split into two screenshots (6 results each, the date on the first).",
+   "steps": [
+    "Upload both together"
+   ],
+   "expected": [
+    "One review with all 12 results, dated 12 Nov 2026"
+   ],
+   "title": "Two screenshots of one report make one report with all 12 results (Galaxy S8, dark)"
+  },
+  "RDP-068": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. A text PDF of the made-up report (8 results).",
+   "steps": [
+    "Upload the PDF"
+   ],
+   "expected": [
+    "8 results, none to check, dated 12 Nov 2026"
+   ],
+   "title": "A text PDF: 8 results read from its own text, the same values (Galaxy S8, dark)"
+  },
+  "RDP-069": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. A tilted, blurred, noisy copy of the report (like a poor photo).",
+   "steps": [
+    "Upload it"
+   ],
+   "expected": [
+    "\"Some results need a closer look\"",
+    "Buttons: Check what was read, Get a better read",
+    "Tips for a clearer photo"
+   ],
+   "title": "A rough photo: the phone says some results need a closer look and offers a better read (Galaxy S8, dark)"
+  },
+  "RDP-070": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Galaxy S8 (narrow), dark mode. A picture with no report (a face drawing).",
+   "steps": [
+    "Upload it"
+   ],
+   "expected": [
+    "\"No results found\"",
+    "Try another photo, Get a better read"
+   ],
+   "title": "A picture with no results: 'No results found', try another photo or a better read (Galaxy S8, dark)"
+  },
+  "RDP-071": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Galaxy S8 (narrow), dark mode. Not signed in.",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Sign in first\"",
+    "Nothing sent"
+   ],
+   "title": "Better read when not signed in: asks you to sign in, nothing is sent (Galaxy S8, dark)"
+  },
+  "RDP-072": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. The \"Sign in first\" message.",
+   "steps": [
+    "Check what the phone read"
+   ],
+   "expected": [
+    "The review opens with what the phone read"
+   ],
+   "title": "'Check what the phone read' opens the review with what the phone found (Galaxy S8, dark)"
+  },
+  "RDP-073": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. Signed in (stand-in), first time.",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Before a better read\": sent to Claude by Anthropic, only results come back, the app keeps no pictures, Anthropic up to 30 days, crop your name",
+    "Nothing sent yet"
+   ],
+   "title": "The first time, a notice says what is sent to Claude (Anthropic) and what is kept (Galaxy S8, dark)"
+  },
+  "RDP-074": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Galaxy S8 (narrow), dark mode. The notice.",
+   "steps": [
+    "Not now"
+   ],
+   "expected": [
+    "Nothing sent",
+    "The choice is not saved"
+   ],
+   "title": "'Not now' sends nothing (Galaxy S8, dark)"
+  },
+  "RDP-075": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. Signed in (stand-in), the stand-in function returns 5 results.",
+   "steps": [
+    "Get a better read → Send for a better read"
+   ],
+   "expected": [
+    "One request sent",
+    "The review opens with 4 tracked results, dated 12 Nov 2026"
+   ],
+   "title": "After you agree, the better read's results open in the same review screen (Galaxy S8, dark)"
+  },
+  "RDP-076": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Galaxy S8 (narrow), dark mode. The stand-in returns MCHC and TSH \"2.3x\".",
+   "steps": [
+    "Look at the review"
+   ],
+   "expected": [
+    "No MCHC row",
+    "TSH empty, to be typed"
+   ],
+   "title": "Better read: tests the app doesn't track (MCHC) are left out, a value that isn't a number must be typed (Galaxy S8, dark)"
+  },
+  "RDP-077": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. Agreed once before.",
+   "steps": [
+    "Get a better read again"
+   ],
+   "expected": [
+    "No notice; sent straight away"
+   ],
+   "title": "The notice is shown only once (Galaxy S8, dark)"
+  },
+  "RDP-078": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Galaxy S8 (narrow), dark mode. The Cloud Function is not deployed (404).",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Not set up yet\"",
+    "Check what the phone read still works"
+   ],
+   "title": "Better read before the Cloud Function is set up: 'Not set up yet' (Galaxy S8, dark)"
+  },
+  "RDP-079": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Galaxy S8 (narrow), dark mode. The function answers 429 (limit 10).",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Today's limit reached\" (10 pictures)"
+   ],
+   "title": "Better read over the daily limit: 'Today's limit reached' (Galaxy S8, dark)"
+  },
+  "RDP-080": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Galaxy S8 (narrow), dark mode. The function fails (500).",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"Couldn't get a better read\"",
+    "What the phone read can still be checked"
+   ],
+   "title": "Better read if it fails: says so, and what the phone read can still be checked (Galaxy S8, dark)"
+  },
+  "RDP-081": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Galaxy S8 (narrow), dark mode. The function finds no results.",
+   "steps": [
+    "Get a better read"
+   ],
+   "expected": [
+    "\"No results found\""
+   ],
+   "title": "Better read if it finds nothing: 'No results found' (Galaxy S8, dark)"
+  },
+  "RDP-082": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8 (narrow), dark mode. All of the above.",
+   "steps": [
+    "Watch for page errors"
+   ],
+   "expected": [
+    "None"
+   ],
+   "title": "No page errors (Galaxy S8, dark)"
+  },
+  "RDP-084": {
+   "title": "A value the phone couldn't read shows no High or Low label until you type it",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "A rough photo where the phone couldn't read some values.",
+   "steps": [
+    "Upload it",
+    "Check what was read"
+   ],
+   "expected": [
+    "Rows with an empty value show no High, Low or OK label",
+    "The label appears once you type the value"
+   ]
+  },
+  "RDP-085": {
+   "title": "A value the phone couldn't read shows no High or Low label until you type it (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Galaxy S8 (narrow), dark mode. A rough photo where the phone couldn't read some values.",
+   "steps": [
+    "Upload it",
+    "Check what was read"
+   ],
+   "expected": [
+    "Rows with an empty value show no High, Low or OK label",
+    "The label appears once you type the value"
+   ]
   }
  },
  "manual": {
@@ -9672,6 +10876,39 @@
      "note": "All 50 links open (run on GitHub, where every site is reachable; PubMed answers with code 203, which is a success)."
     }
    ]
+  },
+  "MAN-15": {
+   "title": "A photo of a real report is read on the phone",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "Your Android phone, the preview (or the app after release), a paper report and a screenshot of a lab PDF.",
+   "steps": [
+    "Results → Upload → take a photo of the results page",
+    "Check each value against the paper",
+    "Do the same with a screenshot of the lab's PDF, and with 2 photos of a 2-page report"
+   ],
+   "expected": [
+    "Values are right or marked 'Check this value'",
+    "The test date and lab are filled in, or you're asked to check the date",
+    "A poor photo offers 'Get a better read'"
+   ],
+   "runs": []
+  },
+  "MAN-16": {
+   "title": "Get a better read with Claude, after the Cloud Function is set up",
+   "priority": "High",
+   "type": "Manual",
+   "pre": "Signed in on the live app; the Anthropic key saved in Firebase and the function deployed.",
+   "steps": [
+    "Upload a rough photo → Get a better read → Send for a better read",
+    "Check the values",
+    "Try 11 pictures in one day"
+   ],
+   "expected": [
+    "Results come back in under a minute and open in the review",
+    "The 11th picture says today's limit is reached"
+   ],
+   "runs": []
   }
  }
 }
