@@ -555,6 +555,9 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .wgoal{display:flex;flex-direction:column;gap:8px}.wgoal .lead{font-weight:600;color:var(--ink)}
 .wbar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}.wbar span{display:block;height:100%;background:var(--done);border-radius:999px}
 .wnum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.wnum span{color:var(--muted)}
+.wtsum{width:100%;border-collapse:collapse}.wtsum th{text-align:left;font-weight:500;color:var(--muted);padding:7px 0}.wtsum td{text-align:right;font-weight:600;padding:7px 0}.wtsum tr+tr>*{border-top:1px solid var(--line)}
+.wtform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wtform label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted);min-width:0}.wtform label.full{grid-column:1/-1}.wtform input{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;min-height:42px}.wtsum th{text-transform:none;letter-spacing:0;font-size:.92rem}.wtform .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.wtlog{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.wtlog th{font-size:.8rem;font-weight:500;color:var(--muted);text-align:right;padding:6px 4px}.wtlog td{text-align:right;padding:8px 4px;border-top:1px solid var(--line)}.wtlog th:first-child,.wtlog td:first-child{text-align:left}.wtlog .dn{color:var(--done)}.wtlog .up{color:var(--muted)}.wtlog button{background:none;border:0;color:var(--acc-fg);font:inherit;font-weight:600;padding:4px 0 4px 6px;cursor:pointer}
 .wnote{font-size:.92rem;padding:8px 12px;border-radius:12px;background:var(--soft)}.wnote.good{background:var(--done-soft)}.wnote.warn{background:var(--sun-soft);border:1px solid var(--sun)}
 .note.warn:empty{display:none}.note.warn{color:var(--ink);font-weight:600}
 .safe .btn{align-self:flex-start;margin-top:4px}
@@ -738,6 +741,12 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
     <div id="mdBody" class="view" style="gap:12px"></div>
   </section>
 
+  <!-- WEIGHT PROGRESS (3.25; from + and the Weight goal and Weight and waist cards) -->
+  <section class="view" id="v-wt" hidden>
+    <div class="top"><button class="iconbtn" id="wtBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 style="flex:1">Weight progress</h1></div>
+    <div id="wtBody" class="view" style="gap:12px"></div>
+  </section>
+
   <!-- SETTINGS (opened from the profile button) -->
   <section class="view" id="v-settings" hidden>
     <div class="top"><button class="iconbtn" id="setBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 style="flex:1">Settings</h1></div>
@@ -877,7 +886,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
       <button type="button" data-add="walk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M10 22l2-8 3 3v6M9 12l3-4 4 2 2 3"/></svg><b>Start a walk</b><span>Counts steps</span></button>
       <button type="button" data-add="steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="4"/><path d="M9 2h6M9 22h6M12 9v3l2 1"/></svg><b>Watch steps</b><span>Enter today's total</span></button>
       <button type="button" data-add="water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.5 17a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M7.5 9h9"/></svg><b>Glass of water</b><span id="addWater">Add one</span></button>
-      <button type="button" data-add="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9.5a4 4 0 0 1 6 0l-2 2.5"/></svg><b>Weight and waist</b><span>Log today's numbers</span></button>
+      <button type="button" data-add="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9.5a4 4 0 0 1 6 0l-2 2.5"/></svg><b>Weight and waist</b><span>Log and see your progress</span></button>
       <button type="button" data-add="doctor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg><b>Doctor visit</b><span>Advice, tests, visits</span></button>
       <button type="button" data-add="meds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg><b>Medicines</b><span>Yours, and search by salt</span></button>
       <button type="button" data-add="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><b>Ask</b><span>About your results</span></button>
@@ -1166,6 +1175,7 @@ document.getElementById("avatarBtn").onclick=()=>show("settings");
 document.getElementById("setBack").onclick=()=>show(lastTab);
 document.getElementById("drBack").onclick=()=>show(lastTab);
 document.getElementById("mdBack").onclick=()=>show(lastTab);
+document.getElementById("wtBack").onclick=()=>show(lastTab);
 document.getElementById("doneBar").onclick=()=>{showDone=!showDone;renderToday()};
 // daily steps: a total entered from the watch wins; otherwise the sum of walks counted by the app
 function daySteps(d){const man=state.steps&&state.steps[d];const walked=(state.walks||[]).filter(w=>w.date===d).reduce((a,w)=>a+w.steps,0);
@@ -1260,7 +1270,8 @@ function renderPlan(){
   document.getElementById("pfPregWrap").hidden=pf.sex!=="f";
   if(window.ResetWeight)ResetWeight.renderForm();
 }
-function render(){if(window.ResetRules)ResetRules.setSex((state.profile||{}).sex);MILE=computeMile();document.getElementById("hSafety").innerHTML=paused()?safetyHTML(false,true):"";renderToday();renderProgress();if(window.ResetCharts)ResetCharts.render();renderPlan();if(window.HealthUI)HealthUI.render()}
+function render(){if(window.ResetRules)ResetRules.setSex((state.profile||{}).sex);MILE=computeMile();document.getElementById("hSafety").innerHTML=paused()?safetyHTML(false,true):"";renderToday();renderProgress();if(window.ResetCharts)ResetCharts.render();renderPlan();if(window.HealthUI)HealthUI.render();
+  const wt=document.getElementById("v-wt");if(window.ResetWeight&&wt&&!wt.hidden&&!wt.contains(document.activeElement))ResetWeight.renderPage()}
 
 ["list","optList","doneList"].forEach(id=>{const el=document.getElementById(id);
   el.addEventListener("click",e=>{const li=e.target.closest(".item");if(li)tick(li)});
@@ -1283,14 +1294,19 @@ function openBody(d){bodyDay=d||TODAY;const e=(state.body||{})[bodyDay]||{};
   document.getElementById("bodyW").value=e.w??"";document.getElementById("bodyWaist").value=e.waist??"";bodySheet.hidden=false;document.getElementById("bodyW").focus()}
 bodySheet.addEventListener("click",e=>{if(e.target.closest("[data-body='close']"))bodySheet.hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!bodySheet.hidden)bodySheet.hidden=true});
-document.getElementById("bodyForm").addEventListener("submit",e=>{e.preventDefault();
-  const num=(v,lo,hi)=>{v=String(v).trim();if(v==="")return null;const n=Number(v);return n>=lo&&n<=hi?Math.round(n*10)/10:NaN};
-  const w=num(document.getElementById("bodyW").value,25,250),waist=num(document.getElementById("bodyWaist").value,40,200);
-  if(Number.isNaN(w)||Number.isNaN(waist)){toast("Check the numbers: weight 25–250 kg, waist 40–200 cm");return}
-  const b={...(state.body||{})};if(w==null&&waist==null)delete b[bodyDay];else b[bodyDay]={w,waist};state.body=b;save({body:bodyDay});
+// saves one day's weight and waist (used by this sheet and the Weight progress page); false if a number is out of range.
+// Both empty removes the day: it is kept as null (not deleted) so sync sends the removal and a merge can't bring it back (3.25).
+function setBody(d,wv,cv){
+  const num=(v,lo,hi)=>{v=String(v??"").trim();if(v==="")return null;const n=Number(v);return n>=lo&&n<=hi?Math.round(n*10)/10:NaN};
+  const w=num(wv,25,250),waist=num(cv,40,200);
+  if(Number.isNaN(w)||Number.isNaN(waist)){toast("Check the numbers: weight 25–250 kg, waist 40–200 cm");return false}
+  const b={...(state.body||{})};if(w==null&&waist==null){if(!b[d])return true;b[d]=null}else b[d]={w,waist};state.body=b;save({body:d});
   // the latest weight also updates the profile (used for calorie estimates)
-  const latest=Object.keys(b).filter(d=>b[d].w!=null).sort().pop();
+  const latest=Object.keys(b).filter(x=>b[x]&&b[x].w!=null).sort().pop();
   if(latest&&b[latest].w!==profile().weight){state.profile={...profile(),weight:b[latest].w};save({profile:true})}
+  return true}
+document.getElementById("bodyForm").addEventListener("submit",e=>{e.preventDefault();
+  if(!setBody(bodyDay,document.getElementById("bodyW").value,document.getElementById("bodyWaist").value))return;
   bodySheet.hidden=true;render();toast("Weight and waist saved")});
 
 // ---------- "Repeat last week?" after a week under 60% (offered in the first 3 days of the next week) ----------
@@ -1354,9 +1370,9 @@ document.getElementById("start").addEventListener("change",e=>{if(e.target.value
 
 // Trends lives under the Progress tab; Settings opens from the profile button and goes back to where you were.
 const TAB_OF={today:"today",health:"health",progress:"progress",trends:"progress",plan:"plan"};let lastTab="today";
-function show(v){["today","health","progress","trends","plan","settings","doctor","meds"].forEach(x=>{document.getElementById("v-"+x).hidden=x!==v});
+function show(v){["today","health","progress","trends","plan","settings","doctor","meds","wt"].forEach(x=>{document.getElementById("v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs [data-v]").forEach(b=>b.dataset.v===TAB_OF[v]?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  if(v!=="settings"&&v!=="doctor"&&v!=="meds")lastTab=v;
+  if(v!=="settings"&&v!=="doctor"&&v!=="meds"&&v!=="wt")lastTab=v;
   if(v==="settings"){document.getElementById("backup").value=JSON.stringify(state);renderTheme();renderCal();renderSources()}window.scrollTo(0,0)}
 document.querySelectorAll("nav.tabs [data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
 
@@ -1368,7 +1384,7 @@ document.getElementById("addBtn").onclick=openAdd;
 addSheet.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const a=b.dataset.add;closeAdd();
   if(a==="upload"){document.getElementById("hUpload").click()}
   else if(a==="ask"){if(window.ResetSearch&&ResetSearch.open)ResetSearch.open()}
-  else if(a==="body"){openBody(TODAY)}
+  else if(a==="body"){if(window.ResetWeight&&ResetWeight.openPage)ResetWeight.openPage(true);else openBody(TODAY)}
   else if(a==="doctor"){if(window.ResetDoctor)ResetDoctor.open()}
   else if(a==="meds"){if(window.MedsPage)MedsPage.open()}
   else if(a==="water"){if(view!==TODAY)view=TODAY;setWater(1);toast(`Water: ${state.water[TODAY]} of ${WATER_GOAL} glasses`)}

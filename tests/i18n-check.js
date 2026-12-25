@@ -178,6 +178,16 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   for (const q of ["metformin 500", "metformin 500 sr", "metformin", "atorva", "calcium 500", "amlodipine", "thyroxine", "Sample", "dolo 650", "cough syrup", "pa"]) { await p.evaluate(q => { MedsPage.open("search"); const i = document.getElementById("mdQ"); i.value = q; i.dispatchEvent(new Event("input", { bubbles: true })); }, q); await p.waitForTimeout(400); await grab("medicines: search " + q); }
   await p.evaluate(() => { document.querySelector("#addBtn").click(); }); await grab("medicines: + sheet"); await p.evaluate(() => document.querySelector('#addSheet [data-add="close"]').click());
   await p.evaluate(() => { state.plan.doctor = undefined; delete state.plan.doctor; persist(); render(); });
+  // 3.25: the Weight progress page: lose, keep, gain, no goal, editing and deleting an entry
+  for (const [name, goal] of [["lose", { kind: "lose", target: 68, startW: 80 }], ["keep", { kind: "keep", target: 78, startW: 80 }], ["gain", { kind: "gain", target: 82, startW: 76 }], ["no goal", null]]) {
+    await p.evaluate(goal => { const B = {}; [80, 79.4, 78.8, 78.2, 77.6].forEach((w, i) => B[add(TODAY, -35 + 7 * i)] = { w, waist: 96 - i }); state.body = B;
+      state.profile = { ...(state.profile || {}), height: 170 }; if (goal) state.profile.goal = { ...goal, from: add(TODAY, -35) }; else delete state.profile.goal; persist(); render(); ResetWeight.openPage(false); }, goal);
+    await grab("weight progress: " + name);
+  }
+  await p.evaluate(() => document.querySelector(`#wtBody [data-wt-day="${add(TODAY, -7)}"]`).click()); await grab("weight progress: edit");
+  await p.evaluate(() => document.querySelector("[data-wt-del]").click()); await grab("weight progress: delete?");
+  await p.evaluate(() => { state.body = {}; delete state.profile.goal; persist(); render(); ResetWeight.openPage(false); }); await grab("weight progress: empty");
+  await p.evaluate(() => { document.querySelector("#addBtn").click(); }); await grab("weight progress: + sheet"); await p.evaluate(() => document.querySelector('#addSheet [data-add="close"]').click());
   // Ask answers, typed in English, Hindi and Hinglish
   await ask(["what is my vitamin results", "do i have thyroid", "heamoglobin range", "do i have anemia", "what does my report say", "which tests haven't I done", "folate", "which vitamin d tablet should i take", "hello there", "cholesterol", "liver", "kidney", "bones",
     "क्या मुझे थायरॉइड की समस्या है?", "मेरे विटामिन के नतीजे?", "हीमोग्लोबिन की सीमा", "मेरी रिपोर्ट क्या कहती है?", "कौन से टेस्ट नहीं हुए?", "vitamin ki kami hai kya", "khoon ki kami", "sugar kitni hai"]);

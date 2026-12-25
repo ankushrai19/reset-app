@@ -112,7 +112,7 @@
     h += P(o.n === 0 ? `Weigh yourself each week to see your progress. Started on ${D(o.from)}.` : o.n === 1 ? `Now ${fmt(o.now)} kg (your last weigh-in). Started on ${D(o.from)}.` : `Now ${fmt(o.now)} kg (average of your last ${o.n} weigh-ins). Started on ${D(o.from)}.`);
     if (o.bmi != null) h += P(BAND[o.band].replace("{b}", fmt(o.bmi)));
     for (const k of o.notes) { const [t, c] = NOTE[k](o); h += `<p class="wnote ${c}">${E(T(t))}</p>`; }
-    return h + `<p class="note">${srcs(["nin", "mpwtloss"])}</p></div>`;
+    return h + `<p class="note">${srcs(["nin", "mpwtloss"])}</p><button class="btn" type="button" data-wt-open>${E(T("See progress and entries"))}</button></div>`;
   }
   // Today: on weigh-in days, and the day a weight is logged
   function todayHTML() {
@@ -131,6 +131,109 @@
       `<p>${srcs(["mpwtloss"])}</p>` +
       (withButtons ? `<button class="btn" type="button" data-ack="wloss">I've talked to my doctor</button>` : "") + "</div>";
   }
+
+  // ---- Weight progress page (3.25): summary table, add or change an entry for any day, every entry ----
+  let wtDay = null, wtAsk = false;   // the day the form is on; asking "Delete?"
+  const entries = s => { const b = s.body || {}; return Object.keys(b).filter(d => b[d] && (b[d].w != null || b[d].waist != null)).sort(); };
+  const sgn = x => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x));
+  function summaryHTML(today) {
+    const off = typeof paused === "function" && paused(), o = off ? null : progress(state, today);
+    const rows = [], w = weighins(state.body).filter(p => p.d <= today), hcm = (state.profile || {}).height;
+    const row = (k, v) => rows.push(`<tr><th scope="row">${E(T(k))}</th><td>${E(T(v))}</td></tr>`);
+    let h = "";
+    if (o) {
+      if (o.kind === "keep") {
+        h += P(`Keep my weight: around ${fmt(o.target)} kg`, "lead");
+        row("Weight to keep", `${fmt(o.target)} kg`);
+        row("Now", o.n ? `${fmt(o.now)} kg` : "No weigh-in yet");
+        if (o.n) row("Difference", `${sgn(o.off)} kg`);
+      } else {
+        h += P(o.kind === "lose" ? `Lose weight: from ${fmt(o.startW)} kg to ${fmt(o.target)} kg` : `Gain weight: from ${fmt(o.startW)} kg to ${fmt(o.target)} kg`, "lead");
+        row("Start", `${fmt(o.startW)} kg on ${D(o.from)}`);
+        row("Now", o.n ? `${fmt(o.now)} kg` : "No weigh-in yet");
+        row("Target", `${fmt(o.target)} kg`);
+        row(o.kind === "lose" ? "Lost so far" : "Gained so far", `${fmt(Math.max(0, o.done))} kg`);
+        row("Left", `${fmt(o.left)} kg`);
+        // pace over the last 4 weeks, once there are 2 weeks of weigh-ins (the same number the notes use)
+        const pace = o.rate == null ? "After 2 weeks of weigh-ins" : o.kind === "lose" ? (o.rate > 0 ? `${fmt(o.rate)} kg a week lost` : o.rate < 0 ? `${fmt(-o.rate)} kg a week gained` : "No change") : (o.rate < 0 ? `${fmt(-o.rate)} kg a week gained` : o.rate > 0 ? `${fmt(o.rate)} kg a week lost` : "No change");
+        row("Pace, last 4 weeks", pace);
+      }
+      if (o.bmi != null) row("BMI now", fmt(o.bmi));
+      h += `<table class="wtsum">${rows.join("")}</table>`;
+      if (o.kind !== "keep") h += `<div class="wbar" role="img" aria-label="${E(T(`${Math.round(o.pct * 100)}% of the way`))}"><span style="width:${Math.round(o.pct * 100)}%"></span></div>`;
+      if (o.n > 1) h += P(`"Now" is the average of your last ${o.n} weigh-ins, so one day's change doesn't move it much.`);
+      for (const k of o.notes) { const [t, c] = NOTE[k](o); h += `<p class="wnote ${c}">${E(T(t))}</p>`; }
+      h += `<p class="note">${srcs(["nin", "mpwtloss"])}</p>`;
+    } else {
+      if (w.length) {
+        row("Latest", `${fmt(w.at(-1).w)} kg on ${D(w.at(-1).d)}`);
+        if (w.length > 1) { row("First entry", `${fmt(w[0].w)} kg on ${D(w[0].d)}`); row("Change", `${sgn(w.at(-1).w - w[0].w)} kg`); }
+        const b = off ? null : bmi(w.at(-1).w, hcm); if (b != null) row("BMI now", fmt(b));   // BMI means little in pregnancy
+        h += `<table class="wtsum">${rows.join("")}</table>`;
+      } else h += P("No entries yet. Add your weight below.");
+      if (off) h += P("Weight goals are off during pregnancy and breastfeeding.");
+      else h += P("Set a weight goal to see how far you've come and how much is left.") + `<button class="btn" type="button" data-wt-goal>${E(T("Set a weight goal"))}</button>`;
+    }
+    return `<div class="card wgoal"><h3>${E(T(o ? "Weight goal" : "Your weight"))}</h3>${h}</div>`;
+  }
+  function formHTML(today) {
+    const d = wtDay || today, e = (state.body || {})[d] || {}, has = e.w != null || e.waist != null;
+    const min = plus(today, -730);
+    return `<div class="card" id="wtFormCard"><h3>${E(T(has ? "Change an entry" : "Add an entry"))}</h3>
+      <form class="wtform" id="wtForm" novalidate>
+        <label class="full">${E(T("Date"))}<input type="date" id="wtDate" value="${d}" min="${min}" max="${today}" required></label>
+        <label>${E(T("Weight (kg)"))}<input type="number" id="wtW" inputmode="decimal" step="0.1" min="25" max="250" value="${e.w ?? ""}"></label>
+        <label>${E(T("Waist (cm)"))}<input type="number" id="wtWaist" inputmode="decimal" step="0.1" min="40" max="200" value="${e.waist ?? ""}"></label>
+        <div class="row"><button class="btn primary" type="submit">${E(T(has ? "Save changes" : "Save"))}</button>${has ? (wtAsk ? `<button class="btn" type="button" data-wt-keep>${E(T("Keep"))}</button><button class="btn danger" type="button" data-wt-del-yes>${E(T("Delete"))}</button>` : `<button class="btn" type="button" data-wt-del>${E(T("Delete this entry"))}</button>`) : ""}${wtDay && wtDay !== today ? `<button class="btn" type="button" data-wt-day="${today}">${E(T("Back to today"))}</button>` : ""}</div>
+      </form>
+      <p class="note">${E(T(wtAsk ? `Delete the entry for ${D(d)}?` : has ? "This day already has an entry. Saving replaces it." : "Pick an earlier date to add a weigh-in you forgot."))}</p></div>`;
+  }
+  function logHTML() {
+    const ds = entries(state).reverse(), b = state.body || {};
+    if (!ds.length) return "";
+    const prevW = {}; let last = null;
+    for (const d of [...ds].reverse()) { if (b[d].w != null) { if (last != null) prevW[d] = b[d].w - last; last = b[d].w; } }
+    const rows = ds.map(d => { const c = prevW[d]; return `<tr><td>${E(D(d))}</td><td>${b[d].w != null ? fmt(b[d].w) : "–"}</td><td class="${c < 0 ? "dn" : c > 0 ? "up" : ""}">${c == null ? "–" : sgn(c)}</td><td>${b[d].waist != null ? fmt(b[d].waist) : "–"}</td><td><button type="button" data-wt-day="${d}" aria-label="${E(T(`Change the entry for ${D(d)}`))}">${E(T("Edit"))}</button></td></tr>`; });
+    return `<div class="card"><h3>${E(T("Your entries"))}</h3><table class="wtlog"><thead><tr><th scope="col">${E(T("Date"))}</th><th scope="col">${E(T("kg"))}</th><th scope="col">${E(T("Change"))}</th><th scope="col">${E(T("Waist (cm)"))}</th><th><span class="sr">${E(T("Edit"))}</span></th></tr></thead><tbody>${rows.join("")}</tbody></table>
+      <p class="note">${E(T("Change is from the weigh-in before. Weigh yourself at the same time of day, once a week, for numbers you can compare."))}</p></div>`;
+  }
+  function renderPage() {
+    const el = $("wtBody"); if (!el) return;
+    el.innerHTML = summaryHTML(TODAY) + formHTML(TODAY) + logHTML();
+  }
+  function openPage(focus, day) {
+    wtDay = day || null; wtAsk = false; show("wt"); renderPage();
+    if (focus) { const i = $("wtW"); if (i) i.focus(); }
+  }
+  function wirePage() {
+    const el = $("wtBody"); if (!el) return;
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-wt-open]")) { openPage(false); return; }
+      if (!el.contains(e.target)) return;
+      const day = e.target.closest("[data-wt-day]");
+      if (day) { wtAsk = false; wtDay = day.dataset.wtDay === TODAY ? null : day.dataset.wtDay; renderPage(); const c = $("wtFormCard"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "start", behavior: "smooth" }); $("wtW").focus({ preventScroll: true }); return; }
+      if (e.target.closest("[data-wt-del]")) { wtAsk = true; renderPage(); return; }
+      if (e.target.closest("[data-wt-keep]")) { wtAsk = false; renderPage(); return; }
+      if (e.target.closest("[data-wt-del-yes]")) {
+        const d = wtDay || TODAY; wtAsk = false;
+        if (setBody(d, "", "")) { wtDay = null; render(); renderPage(); toast("Entry deleted"); }
+        return;
+      }
+      if (e.target.closest("[data-wt-goal]")) { show("settings"); const g = $("goalKind"); if (g) { g.scrollIntoView({ block: "center" }); g.focus(); } }
+    });
+    window.addEventListener("langchange", () => { if (el.innerHTML) renderPage(); });   // also while hidden, so no old language is left
+    el.addEventListener("change", e => { if (e.target.id === "wtDate") { const v = e.target.value; if (v && v <= TODAY) { wtAsk = false; wtDay = v === TODAY ? null : v; renderPage(); } } });
+    el.addEventListener("submit", e => {
+      if (e.target.id !== "wtForm") return; e.preventDefault();
+      const d = $("wtDate").value;
+      if (!d || d > TODAY || d < plus(TODAY, -730)) { toast("Choose a date in the last two years, not in the future"); return; }
+      const w = $("wtW").value, c = $("wtWaist").value;
+      if (String(w).trim() === "" && String(c).trim() === "") { toast("Enter your weight or waist"); return; }
+      if (!setBody(d, w, c)) return;
+      wtDay = null; render(); renderPage(); toast("Weight and waist saved");
+    });
+  }
+  if (typeof document !== "undefined") { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wirePage); else wirePage(); }
 
   // Settings: the goal form
   const $ = id => document.getElementById(id);
@@ -173,7 +276,7 @@
   }
   if (typeof document !== "undefined") { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire(); }
 
-  const api = { bmi, band, healthy, weighins, current, check, make, progress, unplanned, cardHTML, todayHTML, unplannedHTML, renderForm, plus };
+  const api = { bmi, band, healthy, weighins, current, check, make, progress, unplanned, cardHTML, todayHTML, unplannedHTML, renderForm, plus, openPage, renderPage };
   if (typeof window !== "undefined") window.ResetWeight = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

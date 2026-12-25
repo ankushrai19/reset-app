@@ -141,8 +141,95 @@ check("sync keeps the goal set on this phone", JSON.stringify(m.profile.goal) ==
       check("Hindi: the Settings goal card is in Hindi", /वज़न का लक्ष्य/.test(r) && /स्वस्थ वज़न/.test(r) && !/healthy weight|Save goal|Lose weight/.test(r), r.slice(0, 300));
       await p.evaluate(() => I18N.setLang("en"));
     }
+    // ---- Weight progress page (3.25) ----
+    const TD = await p.evaluate(() => TODAY), wk = i => W.plus(TD, -35 + 7 * i);
+    const B0 = Object.fromEntries([80, 79.4, 78.8, 78.2, 77.6].map((w, i) => [wk(i), { w, waist: 96 - i * 0.5 }]));
+    await set({ profile: { sex: "m", goal: { kind: "lose", target: 68, from: wk(0), startW: 80 } }, body: B0 });
+    const hab0 = await p.evaluate(() => { const o = []; for (let i = -40; i < 44; i++) o.push(habits(add(TODAY, i)).list.map(h => h.id).join()); return o; });
+    await p.evaluate(() => show("trends"));
+    await p.click("#addBtn"); await p.click('[data-add="body"]'); await p.waitForTimeout(100);
+    r = await p.evaluate(() => ({ page: !document.getElementById("v-wt").hidden, sheet: !document.getElementById("bodySheet").hidden, focus: document.activeElement && document.activeElement.id }));
+    check("+ → Weight and waist opens the Weight progress page with the weight box ready" + tag, r.page && !r.sheet && r.focus === "wtW", r);
+    r = await p.evaluate(() => [...document.querySelectorAll("#wtBody .wtsum tr")].map(t => t.innerText.replace(/\s+/g, " ").trim()));
+    check("summary table: start 80 kg, now 78.2 kg (average of the last 3), target 68, lost 1.8, left 10.2, pace 0.6 kg a week, BMI 27.1" + tag,
+      /^Start 80 kg on /.test(r[0]) && r[1] === "Now 78.2 kg" && r[2] === "Target 68 kg" && r[3] === "Lost so far 1.8 kg" && r[4] === "Left 10.2 kg" && r[5] === "Pace, last 4 weeks 0.6 kg a week lost" && r[6] === "BMI now 27.1", r);
+    r = await p.evaluate(() => [...document.querySelectorAll("#wtBody .wtlog tbody tr")].map(t => [...t.cells].slice(1, 4).map(c => c.innerText).join(" ")));
+    check("entries table: newest first, with the change from the weigh-in before (−0.6) and waist" + tag, r.length === 5 && r[0] === "77.6 −0.6 94" && r[4] === "80 – 96", r);
+    // a weigh-in you forgot: an earlier date
+    await p.fill("#wtDate", wk(4) < W.plus(TD, -3) ? W.plus(TD, -3) : W.plus(TD, -1)); await p.dispatchEvent("#wtDate", "change");
+    const dForgot = await p.inputValue("#wtDate");
+    await p.fill("#wtW", "77.2"); await p.fill("#wtWaist", "93.5"); await p.click("#wtForm [type=submit]"); await p.waitForTimeout(100);
+    r = await p.evaluate(d => ({ e: state.body[d], ls: JSON.parse(localStorage.getItem("reset84")).body[d], rows: document.querySelectorAll("#wtBody .wtlog tbody tr").length, pw: state.profile.weight, date: document.getElementById("wtDate").value }), dForgot);
+    check("an entry for an earlier day you forgot is saved for that day, listed, and becomes your weight now" + tag, r.e && r.e.w === 77.2 && r.e.waist === 93.5 && r.ls && r.ls.w === 77.2 && r.rows === 6 && r.pw === 77.2 && r.date === TD, r);
+    r = await p.evaluate(() => { const o = []; for (let i = -40; i < 44; i++) o.push(habits(add(TODAY, i)).list.map(h => h.id).join()); return o; });
+    check("adding or changing weights changes no habits, on past or later days" + tag, r.every((x, i) => x === hab0[i]), r.findIndex((x, i) => x !== hab0[i]));
+    // edit an older entry
+    await p.click(`#wtBody [data-wt-day="${wk(1)}"]`); await p.waitForTimeout(50);
+    r = await p.evaluate(() => ({ d: document.getElementById("wtDate").value, w: document.getElementById("wtW").value, c: document.getElementById("wtWaist").value, h: document.querySelector("#wtFormCard h3").innerText, note: document.querySelector("#wtFormCard .note").innerText }));
+    check("Edit on a row fills the form with that day's numbers and says saving replaces it" + tag, r.d === wk(1) && r.w === "79.4" && r.c === "95.5" && r.h === "Change an entry" && /Saving replaces it/.test(r.note), r);
+    await p.fill("#wtW", "79.1"); await p.click("#wtForm [type=submit]"); await p.waitForTimeout(50);
+    r = await p.evaluate(d => state.body[d], wk(1));
+    check("Save changes replaces that day's weight and keeps its waist" + tag, r.w === 79.1 && r.waist === 95.5, r);
+    // wrong numbers and dates
+    await p.fill("#wtW", "300"); await p.click("#wtForm [type=submit]"); await p.waitForTimeout(50);
+    r = await p.evaluate(() => ({ t: (document.getElementById("toast") || {}).innerText || "", today: state.body[TODAY] }));
+    check("a weight of 300 kg is refused with the allowed range, nothing saved" + tag, /weight 25–250 kg/.test(r.t) && !r.today, r);
+    r = await p.evaluate(() => { document.getElementById("wtDate").value = add(TODAY, 3); document.getElementById("wtW").value = "77"; document.getElementById("wtForm").requestSubmit(); return { e: state.body[add(TODAY, 3)], t: (document.getElementById("toast") || {}).innerText || "" }; });
+    check("a date in the future is refused" + tag, !r.e && /not in the future/.test(r.t), r);
+    await p.evaluate(() => { ResetWeight.openPage(false); });
+    await p.click("#wtForm [type=submit]"); await p.waitForTimeout(50);
+    r = await p.evaluate(() => ({ e: state.body[TODAY], t: (document.getElementById("toast") || {}).innerText || "" }));
+    check("Save with both boxes empty asks for a weight or waist and saves nothing" + tag, !r.e && /Enter your weight or waist/.test(r.t), r);
+    // delete: asks first
+    await p.click(`#wtBody [data-wt-day="${dForgot}"]`); await p.click("[data-wt-del]");
+    r = await p.evaluate(() => ({ q: document.querySelector("#wtFormCard .note").innerText, keep: !!document.querySelector("[data-wt-keep]") }));
+    check("Delete this entry asks first, with Keep and Delete" + tag, /^Delete the entry for /.test(r.q) && r.keep, r);
+    await p.click("[data-wt-keep]");
+    r = await p.evaluate(d => !!state.body[d], dForgot); check("Keep leaves the entry as it was" + tag, r, r);
+    await p.click(`#wtBody [data-wt-day="${dForgot}"]`); await p.click("[data-wt-del]"); await p.click("[data-wt-del-yes]"); await p.waitForTimeout(50);
+    r = await p.evaluate(d => ({ has: d in state.body, v: state.body[d], ls: JSON.parse(localStorage.getItem("reset84")).body[d], rows: document.querySelectorAll("#wtBody .wtlog tbody tr").length, pw: state.profile.weight }), dForgot);
+    check("Delete removes the entry from the list, keeps it as removed for sync, and your weight goes back to the one before (77.6 kg)" + tag, r.has && r.v === null && r.ls === null && r.rows === 5 && r.pw === 77.6, r);
+    r = await p.evaluate(() => { show("trends"); render(); return { t: document.body.innerText.includes("Weight and waist"), btn: !!document.querySelector("#v-trends [data-wt-open]") }; });
+    check("Trends still shows the weight graph after a delete (an old bug: a removed day synced from the other phone broke it)" + tag, r.t && r.btn, r);
+    // the buttons that open it, and Back
+    await p.click("#v-trends #wGoal [data-wt-open]"); r = await p.evaluate(() => !document.getElementById("v-wt").hidden);
+    check("the Weight goal card has 'See progress and entries', which opens the page" + tag, r, r);
+    await p.click("#wtBack"); r = await p.evaluate(() => !document.getElementById("v-trends").hidden);
+    check("Back returns to the screen you came from (Trends)" + tag, r, r);
+    // no goal
+    await set({ body: B0 });
+    await p.evaluate(() => ResetWeight.openPage(false));
+    r = await p.evaluate(() => ({ rows: [...document.querySelectorAll("#wtBody .wtsum tr")].map(t => t.innerText.replace(/\s+/g, " ").trim()), btn: !!document.querySelector("[data-wt-goal]") }));
+    check("without a goal: latest, first entry, change (−2.4 kg), BMI and 'Set a weight goal'" + tag, /^Latest 77\.6 kg on /.test(r.rows[0]) && /^First entry 80 kg on /.test(r.rows[1]) && r.rows[2] === "Change −2.4 kg" && r.rows[3] === "BMI now 26.9" && r.btn, r);
+    await p.click("[data-wt-goal]"); r = await p.evaluate(() => ({ s: !document.getElementById("v-settings").hidden, f: document.activeElement.id }));
+    check("'Set a weight goal' opens Settings at the goal form" + tag, r.s && r.f === "goalKind", r);
+    await set({}); await p.evaluate(() => ResetWeight.openPage(false));
+    r = await p.evaluate(() => ({ t: document.getElementById("wtBody").innerText, log: !!document.querySelector(".wtlog") }));
+    check("with no entries: 'No entries yet' and no empty table" + tag, /No entries yet/.test(r.t) && !r.log, r);
+    await set({ profile: { sex: "f", preg: "yes", goal: { kind: "lose", target: 60, from: wk(0), startW: 70 } }, body: B0 });
+    await p.evaluate(() => ResetWeight.openPage(false));
+    r = await p.evaluate(() => document.getElementById("wtBody").innerText);
+    check("pregnant or breastfeeding: numbers only, no BMI, goals off, no goal button" + tag, /Latest\s+77\.6 kg/.test(r) && /off during pregnancy/.test(r) && !/Set a weight goal|Lost so far|BMI/.test(r), r.slice(0, 200));
+    await set({ profile: { goal: { kind: "keep", target: 78, from: wk(0), startW: 80 } }, body: B0 });
+    await p.evaluate(() => ResetWeight.openPage(false));
+    r = await p.evaluate(() => [...document.querySelectorAll("#wtBody .wtsum tr")].map(t => t.innerText.replace(/\s+/g, " ").trim()));
+    check("keep my weight: weight to keep, now and the difference (+0.2 kg)" + tag, r[0] === "Weight to keep 78 kg" && r[1] === "Now 78.2 kg" && r[2] === "Difference +0.2 kg", r);
+    r = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    check("no sideways scroll on the Weight progress page" + tag, !r, r);
+    // the weekly weigh-in tick still opens the quick sheet
+    r = await p.evaluate(() => { show("today"); openBody(TODAY); const o = !document.getElementById("bodySheet").hidden; document.getElementById("bodySheet").hidden = true; return o; });
+    check("the quick Weight and waist sheet still works (weekly weigh-in)" + tag, r, r);
+    if (dev === "Pixel 7") {
+      await p.evaluate(() => I18N.setLang("hi")); await p.evaluate(() => ResetWeight.openPage(false)); await p.waitForTimeout(150);
+      r = await p.evaluate(() => document.getElementById("v-wt").innerText);
+      check("Hindi: the Weight progress page is in Hindi", /वज़न की प्रगति/.test(r) && /जो वज़न बनाए रखना है/.test(r) && /आपके लिखे वज़न/.test(r) && !/Weight|Now|Edit|Change|entr/.test(r), r.slice(0, 400));
+      await p.evaluate(() => I18N.setLang("en"));
+    }
     await ctx.close();
   }
+  // sync: a removed day is kept as null, so a phone with unsent changes doesn't bring it back
+  const mm = merge({ start: "2026-12-01", days: {}, body: { "2026-12-10": null, "2026-12-17": { w: 77 } } }, { start: "2026-12-01", days: {}, body: { "2026-12-10": { w: 78 }, "2026-12-03": { w: 79 } } });
+  check("sync: a weight deleted on this phone stays deleted when merged with the cloud copy", mm.body["2026-12-10"] === null && mm.body["2026-12-03"].w === 79 && mm.body["2026-12-17"].w === 77, mm.body);
   check("no page errors", !errs.length, errs);
   await b.close(); process.exit(fail ? 1 : 0);
 })();

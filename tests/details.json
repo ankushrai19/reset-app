@@ -1269,6 +1269,67 @@
     "On a real phone: typing in the search box with the Android keyboard"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-WGT-06",
+   "area": "Weight goal",
+   "title": "Weight progress page: summary, add, change and delete entries",
+   "why": "One place to see how far you've come and to fix or add a weigh-in, without changing the plan.",
+   "cases": [
+    "WGT-077",
+    "WGT-078",
+    "WGT-079",
+    "WGT-080",
+    "WGT-081",
+    "WGT-082",
+    "WGT-083",
+    "WGT-084",
+    "WGT-085",
+    "WGT-086",
+    "WGT-087",
+    "WGT-088",
+    "WGT-089",
+    "WGT-090",
+    "WGT-091",
+    "WGT-092",
+    "WGT-093",
+    "WGT-094",
+    "WGT-095",
+    "WGT-096",
+    "WGT-097",
+    "WGT-098",
+    "WGT-099",
+    "WGT-100",
+    "WGT-101",
+    "WGT-102",
+    "WGT-103",
+    "WGT-104",
+    "WGT-105",
+    "WGT-106",
+    "WGT-107",
+    "WGT-108",
+    "WGT-109",
+    "WGT-110",
+    "WGT-111",
+    "WGT-112",
+    "WGT-113",
+    "WGT-114",
+    "WGT-115",
+    "WGT-116",
+    "WGT-117",
+    "WGT-118",
+    "WGT-119",
+    "WGT-120",
+    "WGT-121",
+    "WGT-122",
+    "WGT-123",
+    "WGT-124"
+   ],
+   "gaps": [
+    "On a real phone: the date picker and the number keyboard",
+    "Two phones: deleting an entry on one and seeing it gone on the other (only the merge is tested)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -8733,6 +8794,659 @@
    ],
    "expected": [
     "No sideways scroll"
+   ]
+  },
+  "WGT-077": {
+   "title": "+ → Weight and waist opens the Weight progress page with the weight box ready (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Tap +",
+    "Tap Weight and waist"
+   ],
+   "expected": [
+    "The Weight progress page opens",
+    "The weight box is ready to type in",
+    "The quick sheet does not open"
+   ]
+  },
+  "WGT-078": {
+   "title": "Summary table: start 80 kg, now 78.2 kg (average of the last 3), target 68, lost 1.8, left 10.2, pace 0.6 kg a week, BMI 27.1 (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Start 80 kg on the goal's date",
+    "Now 78.2 kg (average of the last 3)",
+    "Target 68 kg, Lost so far 1.8 kg, Left 10.2 kg",
+    "Pace, last 4 weeks: 0.6 kg a week lost",
+    "BMI now 27.1"
+   ]
+  },
+  "WGT-079": {
+   "title": "Entries table: newest first, with the change from the weigh-in before (−0.6) and waist (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Weight progress",
+    "Read Your entries"
+   ],
+   "expected": [
+    "5 rows, newest first",
+    "Newest row: 77.6, change −0.6, waist 94",
+    "Oldest row: 80, change –, waist 96"
+   ]
+  },
+  "WGT-080": {
+   "title": "An entry for an earlier day you forgot is saved for that day, listed, and becomes your weight now (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Pick an earlier date (a day without an entry)",
+    "Type 77.2 kg and 93.5 cm",
+    "Save"
+   ],
+   "expected": [
+    "Saved for that day, on this phone too",
+    "6 rows in the list",
+    "Profile weight becomes 77.2 kg",
+    "The form goes back to today"
+   ]
+  },
+  "WGT-081": {
+   "title": "Adding or changing weights changes no habits, on past or later days (Pixel 7, light)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Note the habits of all 84 days",
+    "Add and change weights"
+   ],
+   "expected": [
+    "Every day's habits are the same as before"
+   ]
+  },
+  "WGT-082": {
+   "title": "Edit on a row fills the form with that day's numbers and says saving replaces it (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Tap Edit on the 79.4 kg row"
+   ],
+   "expected": [
+    "The form shows that date, 79.4 and 95.5",
+    "Heading 'Change an entry'",
+    "Note: saving replaces it"
+   ]
+  },
+  "WGT-083": {
+   "title": "Save changes replaces that day's weight and keeps its waist (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Edit the 79.4 kg row",
+    "Change to 79.1",
+    "Save changes"
+   ],
+   "expected": [
+    "That day is 79.1 kg, waist still 95.5 cm"
+   ]
+  },
+  "WGT-084": {
+   "title": "A weight of 300 kg is refused with the allowed range, nothing saved (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Type 300 in Weight",
+    "Save"
+   ],
+   "expected": [
+    "Message: weight 25–250 kg",
+    "Nothing saved for today"
+   ]
+  },
+  "WGT-085": {
+   "title": "A date in the future is refused (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Set the date 3 days ahead, weight 77",
+    "Save"
+   ],
+   "expected": [
+    "Message: not in the future",
+    "Nothing saved"
+   ]
+  },
+  "WGT-086": {
+   "title": "Save with both boxes empty asks for a weight or waist and saves nothing (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Leave weight and waist empty",
+    "Save"
+   ],
+   "expected": [
+    "Message: Enter your weight or waist",
+    "Nothing saved"
+   ]
+  },
+  "WGT-087": {
+   "title": "Delete this entry asks first, with Keep and Delete (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Edit an entry",
+    "Tap Delete this entry"
+   ],
+   "expected": [
+    "Question 'Delete the entry for …?' with Keep and Delete"
+   ]
+  },
+  "WGT-088": {
+   "title": "Keep leaves the entry as it was (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Delete this entry",
+    "Keep"
+   ],
+   "expected": [
+    "The entry is still there"
+   ]
+  },
+  "WGT-089": {
+   "title": "Delete removes the entry from the list, keeps it as removed for sync, and your weight goes back to the one before (77.6 kg) (Pixel 7, light)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg. Plus 77.2 kg on an earlier day.",
+   "steps": [
+    "Edit the 77.2 kg entry",
+    "Delete this entry",
+    "Delete"
+   ],
+   "expected": [
+    "Gone from the list (5 rows)",
+    "Kept as removed (null) so sync sends the removal",
+    "Profile weight goes back to 77.6 kg"
+   ]
+  },
+  "WGT-090": {
+   "title": "Trends still shows the weight graph after a delete (an old bug: a removed day synced from the other phone broke it) (Pixel 7, light)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg. One day removed (null).",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "Weight and waist card shows with its 'Add or change entries' button",
+    "No page error (before 3.25 a removed day from the other phone broke the card)"
+   ]
+  },
+  "WGT-091": {
+   "title": "The Weight goal card has 'See progress and entries', which opens the page (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Trends",
+    "Tap See progress and entries"
+   ],
+   "expected": [
+    "The Weight progress page opens"
+   ]
+  },
+  "WGT-092": {
+   "title": "Back returns to the screen you came from (Trends) (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "From Trends, open Weight progress",
+    "Tap Back"
+   ],
+   "expected": [
+    "Trends shows again"
+   ]
+  },
+  "WGT-093": {
+   "title": "Without a goal: latest, first entry, change (−2.4 kg), BMI and 'Set a weight goal' (Pixel 7, light)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Same weigh-ins, no goal.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Latest 77.6 kg, First entry 80 kg, Change −2.4 kg, BMI now 26.9",
+    "Button Set a weight goal"
+   ]
+  },
+  "WGT-094": {
+   "title": "'Set a weight goal' opens Settings at the goal form (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "No goal.",
+   "steps": [
+    "Tap Set a weight goal"
+   ],
+   "expected": [
+    "Settings opens with the goal choice focused"
+   ]
+  },
+  "WGT-095": {
+   "title": "With no entries: 'No entries yet' and no empty table (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "No weigh-ins, no goal.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "'No entries yet', no empty table"
+   ]
+  },
+  "WGT-096": {
+   "title": "Pregnant or breastfeeding: numbers only, no BMI, goals off, no goal button (Pixel 7, light)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Woman, pregnant, a goal set earlier, same weigh-ins.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Latest, first entry and change only",
+    "No BMI, no goal numbers, no Set a weight goal",
+    "Note: goals are off during pregnancy and breastfeeding"
+   ]
+  },
+  "WGT-097": {
+   "title": "Keep my weight: weight to keep, now and the difference (+0.2 kg) (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Goal: keep 78 kg, same weigh-ins.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Weight to keep 78 kg, Now 78.2 kg, Difference +0.2 kg"
+   ]
+  },
+  "WGT-098": {
+   "title": "No sideways scroll on the Weight progress page (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Page no wider than the screen"
+   ]
+  },
+  "WGT-099": {
+   "title": "The quick Weight and waist sheet still works (weekly weigh-in) (Pixel 7, light)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Tick the weekly weigh-in (or open the sheet)"
+   ],
+   "expected": [
+    "The quick sheet opens as before"
+   ]
+  },
+  "WGT-100": {
+   "title": "Hindi: the Weight progress page is in Hindi",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg. Hindi on.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Title वज़न की प्रगति, table and list in Hindi, no English words left"
+   ]
+  },
+  "WGT-101": {
+   "title": "+ → Weight and waist opens the Weight progress page with the weight box ready (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Tap +",
+    "Tap Weight and waist"
+   ],
+   "expected": [
+    "The Weight progress page opens",
+    "The weight box is ready to type in",
+    "The quick sheet does not open"
+   ]
+  },
+  "WGT-102": {
+   "title": "Summary table: start 80 kg, now 78.2 kg (average of the last 3), target 68, lost 1.8, left 10.2, pace 0.6 kg a week, BMI 27.1 (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Start 80 kg on the goal's date",
+    "Now 78.2 kg (average of the last 3)",
+    "Target 68 kg, Lost so far 1.8 kg, Left 10.2 kg",
+    "Pace, last 4 weeks: 0.6 kg a week lost",
+    "BMI now 27.1"
+   ]
+  },
+  "WGT-103": {
+   "title": "Entries table: newest first, with the change from the weigh-in before (−0.6) and waist (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Weight progress",
+    "Read Your entries"
+   ],
+   "expected": [
+    "5 rows, newest first",
+    "Newest row: 77.6, change −0.6, waist 94",
+    "Oldest row: 80, change –, waist 96"
+   ]
+  },
+  "WGT-104": {
+   "title": "An entry for an earlier day you forgot is saved for that day, listed, and becomes your weight now (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Pick an earlier date (a day without an entry)",
+    "Type 77.2 kg and 93.5 cm",
+    "Save"
+   ],
+   "expected": [
+    "Saved for that day, on this phone too",
+    "6 rows in the list",
+    "Profile weight becomes 77.2 kg",
+    "The form goes back to today"
+   ]
+  },
+  "WGT-105": {
+   "title": "Adding or changing weights changes no habits, on past or later days (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Note the habits of all 84 days",
+    "Add and change weights"
+   ],
+   "expected": [
+    "Every day's habits are the same as before"
+   ]
+  },
+  "WGT-106": {
+   "title": "Edit on a row fills the form with that day's numbers and says saving replaces it (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Tap Edit on the 79.4 kg row"
+   ],
+   "expected": [
+    "The form shows that date, 79.4 and 95.5",
+    "Heading 'Change an entry'",
+    "Note: saving replaces it"
+   ]
+  },
+  "WGT-107": {
+   "title": "Save changes replaces that day's weight and keeps its waist (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Edit the 79.4 kg row",
+    "Change to 79.1",
+    "Save changes"
+   ],
+   "expected": [
+    "That day is 79.1 kg, waist still 95.5 cm"
+   ]
+  },
+  "WGT-108": {
+   "title": "A weight of 300 kg is refused with the allowed range, nothing saved (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Type 300 in Weight",
+    "Save"
+   ],
+   "expected": [
+    "Message: weight 25–250 kg",
+    "Nothing saved for today"
+   ]
+  },
+  "WGT-109": {
+   "title": "A date in the future is refused (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Set the date 3 days ahead, weight 77",
+    "Save"
+   ],
+   "expected": [
+    "Message: not in the future",
+    "Nothing saved"
+   ]
+  },
+  "WGT-110": {
+   "title": "Save with both boxes empty asks for a weight or waist and saves nothing (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Leave weight and waist empty",
+    "Save"
+   ],
+   "expected": [
+    "Message: Enter your weight or waist",
+    "Nothing saved"
+   ]
+  },
+  "WGT-111": {
+   "title": "Delete this entry asks first, with Keep and Delete (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Edit an entry",
+    "Tap Delete this entry"
+   ],
+   "expected": [
+    "Question 'Delete the entry for …?' with Keep and Delete"
+   ]
+  },
+  "WGT-112": {
+   "title": "Keep leaves the entry as it was (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Delete this entry",
+    "Keep"
+   ],
+   "expected": [
+    "The entry is still there"
+   ]
+  },
+  "WGT-113": {
+   "title": "Delete removes the entry from the list, keeps it as removed for sync, and your weight goes back to the one before (77.6 kg) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg. Plus 77.2 kg on an earlier day.",
+   "steps": [
+    "Edit the 77.2 kg entry",
+    "Delete this entry",
+    "Delete"
+   ],
+   "expected": [
+    "Gone from the list (5 rows)",
+    "Kept as removed (null) so sync sends the removal",
+    "Profile weight goes back to 77.6 kg"
+   ]
+  },
+  "WGT-114": {
+   "title": "Trends still shows the weight graph after a delete (an old bug: a removed day synced from the other phone broke it) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg. One day removed (null).",
+   "steps": [
+    "Open Trends"
+   ],
+   "expected": [
+    "Weight and waist card shows with its 'Add or change entries' button",
+    "No page error (before 3.25 a removed day from the other phone broke the card)"
+   ]
+  },
+  "WGT-115": {
+   "title": "The Weight goal card has 'See progress and entries', which opens the page (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Trends",
+    "Tap See progress and entries"
+   ],
+   "expected": [
+    "The Weight progress page opens"
+   ]
+  },
+  "WGT-116": {
+   "title": "Back returns to the screen you came from (Trends) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "From Trends, open Weight progress",
+    "Tap Back"
+   ],
+   "expected": [
+    "Trends shows again"
+   ]
+  },
+  "WGT-117": {
+   "title": "Without a goal: latest, first entry, change (−2.4 kg), BMI and 'Set a weight goal' (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Same weigh-ins, no goal.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Latest 77.6 kg, First entry 80 kg, Change −2.4 kg, BMI now 26.9",
+    "Button Set a weight goal"
+   ]
+  },
+  "WGT-118": {
+   "title": "'Set a weight goal' opens Settings at the goal form (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "No goal.",
+   "steps": [
+    "Tap Set a weight goal"
+   ],
+   "expected": [
+    "Settings opens with the goal choice focused"
+   ]
+  },
+  "WGT-119": {
+   "title": "With no entries: 'No entries yet' and no empty table (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "No weigh-ins, no goal.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "'No entries yet', no empty table"
+   ]
+  },
+  "WGT-120": {
+   "title": "Pregnant or breastfeeding: numbers only, no BMI, goals off, no goal button (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Woman, pregnant, a goal set earlier, same weigh-ins.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Latest, first entry and change only",
+    "No BMI, no goal numbers, no Set a weight goal",
+    "Note: goals are off during pregnancy and breastfeeding"
+   ]
+  },
+  "WGT-121": {
+   "title": "Keep my weight: weight to keep, now and the difference (+0.2 kg) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Goal: keep 78 kg, same weigh-ins.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Weight to keep 78 kg, Now 78.2 kg, Difference +0.2 kg"
+   ]
+  },
+  "WGT-122": {
+   "title": "No sideways scroll on the Weight progress page (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Open Weight progress"
+   ],
+   "expected": [
+    "Page no wider than the screen"
+   ]
+  },
+  "WGT-123": {
+   "title": "The quick Weight and waist sheet still works (weekly weigh-in) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up data: height 170 cm, weigh-ins 80, 79.4, 78.8, 78.2, 77.6 kg a week apart (waist 96 to 94 cm), goal: lose to 68 kg from 80 kg.",
+   "steps": [
+    "Tick the weekly weigh-in (or open the sheet)"
+   ],
+   "expected": [
+    "The quick sheet opens as before"
+   ]
+  },
+  "WGT-124": {
+   "title": "Sync: a weight deleted on this phone stays deleted when merged with the cloud copy",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "This phone: 10 Dec removed (null), 17 Dec 77 kg. Cloud: 10 Dec 78 kg, 3 Dec 79 kg.",
+   "steps": [
+    "Merge"
+   ],
+   "expected": [
+    "10 Dec stays removed",
+    "3 Dec 79 kg and 17 Dec 77 kg kept"
    ]
   }
  },
