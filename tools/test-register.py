@@ -26,6 +26,7 @@ AREAS = {  # suite: (ID prefix, area, what it covers)
     "units-check": ("RUL", "Report reading and plan rules", "Results in other units on screen: review, save, panel, notes"),
     "compare-check": ("CMP", "Compare reports", "Two reports side by side: what counts as a change, lab ranges, units, banner, trend lines"),
     "meds-check": ("MED", "Medicines", "What's in each medicine, the same salt twice, and the Jan Aushadhi medicine with the same salts and its price"),
+    "read-check": ("RDP", "Reading photos and screenshots", "Reports read from photos, screenshots and PDFs on the phone; a better read with Claude when the phone isn't sure"),
     "update-check": ("UPD", "App updates", "A new version reaches a phone that keeps the app open; never reloads in the middle of something"),
     "i18n-check": ("HIN", "Hindi", "No English left on any screen; switching back is clean"),
 }

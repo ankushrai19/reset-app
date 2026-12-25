@@ -1,8 +1,8 @@
 // Health tab: upload a report, review the extracted results, save, and see trends.
-// READER_MODE "test" returns sample results instead of calling the AI (no cost).
-// Stage 2 switches it to "live", which sends the trimmed report to the Cloud Function.
+// 3.26: reports are read on the phone (reportparse.js, ocr.js); "Get a better read" sends them to the Cloud Function.
 (function () {
-  const READER_MODE = "test";
+  // the app's Cloud Function that asks Claude for the numbers (functions/index.js); answers 404 until it is deployed
+  const BETTER_URL = "https://asia-south1-reset-app-17bdb.cloudfunctions.net/readReport";
   const R = window.ResetRules, app = window.resetApp;
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -25,86 +25,174 @@
     ["Haemoglobin", 14.4, "g/dL", 13, 17], ["TSH", 2.1, "µIU/mL", 0.54, 5.3], ["Calcium", 9.1, "mg/dL", 8.8, 10.6], ["eGFR", 104, "mL/min", 90, null]] };
   const toTests = s => s.tests.map(([name, value, unit, low, high]) => ({ key: R.keyFor(name), name, value, unit, low, high }));
 
-  // ---------- reading ----------
-  async function prepare(file, onStep) {
-    if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
-      onStep("open", "ok");
-      onStep("pages", "run");
+  // ---------- reading (3.26) ----------
+  // On the phone first (free, nothing sent): a PDF's own text, or the text the phone reads in photos and screenshots
+  // (ocr.js), then fixed rules (reportparse.js) find the results. When the phone isn't sure, "Get a better read" can send
+  // the pictures to Claude through the app's Cloud Function (needs sign-in and a one-time consent).
+  const MAXP = 4;   // pages (photos) in one report
+  const isPdf = f => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+  async function canvasOf(file) {
+    const bmp = await createImageBitmap(file);
+    const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0); return c;
+  }
+  // a smaller copy: for the thumbnail and for the better read (keeps the cost down)
+  function small(c, max) {
+    const f = Math.min(1, max / Math.max(c.width, c.height)), d = document.createElement("canvas");
+    d.width = Math.round(c.width * f); d.height = Math.round(c.height * f); d.getContext("2d").drawImage(c, 0, 0, d.width, d.height);
+    return d.toDataURL("image/jpeg", 0.85);
+  }
+  async function prepare(files, onStep) {
+    const pdf = files.find(isPdf), imgs = files.filter(f => f.type.startsWith("image/")).slice(0, MAXP);
+    if (pdf) {
+      onStep("open", "ok"); onStep("pages", "run");
       const pdfjs = await import("./vendor/pdf.min.mjs");
       pdfjs.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
+      const data = new Uint8Array(await pdf.arrayBuffer());
       const { extractResults } = await import("./pdftext.js");
-      const r = await extractResults(new Uint8Array(await file.arrayBuffer()), pdfjs);
-      if (!r.kept.length) throw new Error("no-text");
-      onStep("pages", "ok", `Found results on ${r.kept.length} of ${r.pages} page${r.pages > 1 ? "s" : ""}`);
-      return { kind: "pdf", text: r.text, pages: r.pages, kept: r.kept };
+      const r = await extractResults(data.slice(), pdfjs);
+      if (r.kept.length) {
+        onStep("pages", "ok", `Found results on ${r.kept.length} of ${r.pages} page${r.pages > 1 ? "s" : ""}`);
+        return { kind: "pdf", text: r.text, lines: r.text.split("\n").filter(l => !/^--- page \d+ ---$/.test(l)) };
+      }
+      // a scanned PDF (pictures of pages): read its pages like photos
+      const doc = await pdfjs.getDocument({ data, isEvalSupported: false }).promise, pages = [];
+      for (let i = 1; i <= Math.min(doc.numPages, MAXP); i++) {
+        const pg = await doc.getPage(i), vp = pg.getViewport({ scale: 2 }), c = document.createElement("canvas");
+        c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; pages.push(c);
+      }
+      if (!pages.length) throw new Error("no-text");
+      onStep("pages", "ok", pages.length > 1 ? `${pages.length} scanned pages prepared` : "Scanned page prepared", small(pages[0], 600));
+      return { kind: "image", pages };
     }
-    if (file.type.startsWith("image/")) {
-      onStep("open", "ok");
-      onStep("pages", "run");
-      const bmp = await createImageBitmap(file);
-      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
-      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-      const dataUrl = c.toDataURL("image/jpeg", 0.85);
-      onStep("pages", "ok", "Photo prepared", dataUrl);
-      return { kind: "image", dataUrl };
+    if (imgs.length) {
+      onStep("open", "ok"); onStep("pages", "run");
+      const pages = [];
+      for (const f of imgs) pages.push(await canvasOf(f));
+      onStep("pages", "ok", pages.length > 1 ? `${pages.length} photos prepared` : "Photo prepared", small(pages[0], 600));
+      return { kind: "image", pages };
     }
     throw new Error("type");
   }
-
-  async function readReport(payload) {
-    if (READER_MODE === "test") {
-      await new Promise(r => setTimeout(r, 1400));
-      return { date: isoToday(), lab: "Sample Lab", tests: toTests(SAMPLE_B), test: true };
-    }
-    throw new Error("live-off");
+  async function readOnPhone(payload, onStep) {
+    if (payload.kind === "pdf") return ResetParse.parse(payload.lines, { today: isoToday() });
+    onStep("read", "run", "Getting the reader ready (the first time only, about 7 MB)");
+    const lines = await ResetOCR.read(payload.pages, (pg, of, f) => onStep("read", "run", of > 1 ? `Reading page ${pg} of ${of}: ${Math.round(f * 100)}%` : `Reading your results: ${Math.round(f * 100)}%`));
+    return ResetParse.parse(lines, { today: isoToday() });
   }
 
   // ---------- upload sheet ----------
-  let draft = null;
+  let draft = null, last = null;   // last: what was picked and what the phone read (for "Get a better read")
   function openSheet(html) { $("sheetIn").innerHTML = html; $("sheet").hidden = false; document.body.style.overflow = "hidden"; }
   function closeSheet() { $("sheet").hidden = true; $("sheetIn").innerHTML = ""; document.body.style.overflow = ""; draft = null; }
 
-  async function startUpload(file) {
-    const steps = { open: "Opening file", pages: file.type.startsWith("image/") ? "Preparing photo" : "Finding the pages with results", read: "Reading your results" };
+  async function startUpload(files) {
+    files = [...files];
+    const many = files.filter(f => f.type.startsWith("image/")).length, extra = !files.some(isPdf) && many > MAXP;
+    const steps = { open: "Opening file", pages: isPdf(files[0]) ? "Finding the pages with results" : many > 1 ? "Preparing photos" : "Preparing photo", read: "Reading your results on this phone" };
     openSheet(`<div class="shead"><h2 id="sheetTitle">Reading your report</h2><button class="btn" type="button" data-x="close">Cancel</button></div>
-      <p class="note">${esc(file.name)}</p>
-      <ul class="steps">${Object.entries(steps).map(([k, t]) => `<li id="st-${k}"><i></i><span>${t}</span></li>`).join("")}</ul>
+      <p class="note">${files.length > 1 ? esc(T(`${Math.min(files.length, MAXP)} files`)) : esc(files[0].name)}</p>
+      <ul class="steps">${Object.entries(steps).map(([k, t]) => `<li id="st-${k}"><i></i><span>${esc(T(t))}</span></li>`).join("")}</ul>
       <div id="thumbWrap"></div>
-      ${READER_MODE === "test" ? `<p class="testmode">Test mode: the app reads your file on this phone, then shows <b>sample results</b> instead of calling the AI. Nothing is sent anywhere and no credits are used.</p>` : ""}`);
+      <p class="note">${esc(T("Read on this phone: nothing is sent anywhere."))}${extra ? " " + esc(T(`Only the first ${MAXP} photos are read.`)) : ""}</p>`);
     const step = (k, st, label, img) => {
       const li = $("st-" + k); if (!li) return;
-      li.className = st; if (label) li.querySelector("span").textContent = label;
-      if (img) $("thumbWrap").innerHTML = `<img class="thumb" src="${img}" alt="Your report photo">`;
+      li.className = st; if (label) li.querySelector("span").textContent = T(label);
+      if (img) $("thumbWrap").innerHTML = `<img class="thumb" src="${img}" alt="${esc(T("Your report photo"))}">`;
     };
     try {
       step("open", "run");
-      const payload = await prepare(file, step);
+      const payload = await prepare(files, step);
       if ($("sheet").hidden) return;
       step("read", "run");
-      const res = await readReport(payload);
+      const res = await readOnPhone(payload, step);
       if ($("sheet").hidden) return;
-      step("read", "ok");
-      setTimeout(() => review(res), 350);
+      step("read", "ok", res.count === 1 ? "Found 1 result" : `Found ${res.count} results`);
+      last = { payload, res };
+      setTimeout(() => afterRead(res), 350);
     } catch (e) {
       const msg = e.message === "type" ? "That file type isn't supported. Choose a PDF or a photo (JPG or PNG)."
         : e.message === "no-text" ? "This PDF has no readable text (it may be a scan). Try taking a clear photo of the results page instead."
-        : e.message === "live-off" ? "Report reading isn't switched on yet."
+        : e.message === "ocr-load" ? "The reader couldn't be downloaded. Connect to the internet once and try again; after that it works offline."
         : "Something went wrong reading this file. Please try again, or try a photo of the results page.";
-      openSheet(`<div class="shead"><h2 id="sheetTitle">Couldn't read the report</h2></div><p>${msg}</p><div class="sfoot"><button class="btn primary" type="button" data-x="close">Close</button></div>`);
+      openSheet(`<div class="shead"><h2 id="sheetTitle">Couldn't read the report</h2></div><p>${esc(T(msg))}</p><div class="sfoot"><button class="btn primary" type="button" data-x="close">Close</button></div>`);
     }
   }
+  const TIPS = "For a clearer read: lay the page flat in good light, hold the phone straight above it, and fit the whole table in the photo. A screenshot of the lab's PDF reads best.";
+  // what the phone read decides the next screen: the review, or a choice to check it or get a better read
+  function afterRead(res) {
+    if (!res.count) {
+      openSheet(`<div class="shead"><h2 id="sheetTitle">No results found</h2></div>
+        <p>${esc(T("The phone couldn't find any test results on this picture."))}</p><p class="note">${esc(T(TIPS))}</p>
+        <div class="sfoot"><button class="btn" type="button" data-x="again">Try another photo</button><button class="btn primary" type="button" data-x="better">Get a better read</button></div>`);
+      return;
+    }
+    if (ResetParse.unsure(res)) {
+      openSheet(`<div class="shead"><h2 id="sheetTitle">Some results need a closer look</h2></div>
+        <p>${esc(T(res.count === 1 ? (res.doubtful ? "The phone read only 1 result, and it needs checking." : "The phone read only 1 result.") : res.doubtful === 1 ? `The phone read ${res.count} results, and 1 of them needs checking.` : res.doubtful ? `The phone read ${res.count} results, and ${res.doubtful} of them need checking.` : `The phone read only ${res.count} results.`))}</p>
+        <p class="note">${esc(T("You can check them yourself against your report, or get a better read."))}</p><p class="note">${esc(T(TIPS))}</p>
+        <div class="sfoot"><button class="btn" type="button" data-x="check">Check what was read</button><button class="btn primary" type="button" data-x="better">Get a better read</button></div>`);
+      return;
+    }
+    review(res);
+  }
+  // ---------- a better read with Claude (3.26) ----------
+  function msgSheet(title, text, back) {
+    openSheet(`<div class="shead"><h2 id="sheetTitle">${esc(T(title))}</h2></div><p>${esc(T(text))}</p>
+      <div class="sfoot">${back && last && last.res.count ? `<button class="btn" type="button" data-x="check">Check what the phone read</button>` : ""}<button class="btn primary" type="button" data-x="close">Close</button></div>`);
+  }
+  async function betterRead() {
+    if (!last) return;
+    const A = window.ResetAuth;
+    if (!A) return msgSheet("Get a better read", "This copy of the app can't sign in, so a better read isn't available here.", true);
+    if (!A.signedIn()) return msgSheet("Sign in first", "A better read needs Google sign-in, so only you can use it and there is a daily limit. Sign in from Settings, then try again.", true);
+    if (!navigator.onLine) return msgSheet("You're offline", "A better read needs the internet. Try again when you're connected.", true);
+    let ok = false; try { ok = localStorage.getItem("reset84aiok") === "1"; } catch (e) {}
+    if (!ok) {
+      openSheet(`<div class="shead"><h2 id="sheetTitle">Before a better read</h2></div>
+        <p>${esc(T("To read it better, your report pictures (or the PDF's text) are sent through the app's server to Claude, an AI made by Anthropic."))}</p>
+        <ul class="plain"><li>${esc(T("Only the test results come back. You check every value before anything is saved."))}</li>
+        <li>${esc(T("The app doesn't keep your pictures. Anthropic may keep them for up to 30 days, then deletes them."))}</li>
+        <li>${esc(T("Your name and other details on the report are sent too, as they are on the page. You can crop them out first."))}</li></ul>
+        <div class="sfoot"><button class="btn" type="button" data-x="close">Not now</button><button class="btn primary" type="button" data-x="betterok">Send for a better read</button></div>`);
+      return;
+    }
+    openSheet(`<div class="shead"><h2 id="sheetTitle">Getting a better read</h2><button class="btn" type="button" data-x="close">Cancel</button></div>
+      <ul class="steps"><li id="st-send" class="run"><i></i><span>${esc(T("Sending your report"))}</span></li><li id="st-claude"><i></i><span>${esc(T("Reading your results"))}</span></li></ul>`);
+    const p = last.payload, body = p.kind === "pdf" ? { text: p.text } : { images: p.pages.map(c => small(c, 1600)) };
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 120000);
+    let res;
+    try {
+      const token = await A.token();
+      const set = (id, c) => { const li = $(id); if (li) li.className = c; };
+      set("st-send", "ok"); set("st-claude", "run");
+      const r = await fetch(BETTER_URL, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify(body), signal: ctl.signal });
+      if ($("sheet").hidden) return;
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 404 || j.error === "not-configured") return msgSheet("Not set up yet", "Getting a better read isn't switched on yet. For now, check what the phone read, or type the values in.", true);
+      if (r.status === 429 || j.error === "limit") return msgSheet("Today's limit reached", `You've used today's better reads (${j.limit || 10} pictures). Try again tomorrow.`, true);
+      if (!r.ok) throw new Error("http");
+      res = ResetParse.fromRead(j, isoToday());
+    } catch (e) {
+      if ($("sheet").hidden) return;
+      return msgSheet("Couldn't get a better read", e.name === "AbortError" ? "It took too long. Please try again." : "Something went wrong. Please try again in a while.", true);
+    } finally { clearTimeout(timer); }
+    if (!res.count) return msgSheet("No results found", "The better read didn't find any test results either. Check that the picture shows the results table.", true);
+    res.by = "claude";
+    review(res);
+  }
 
-  function statusOf(t) { return R.status({ ...t, value: num(t.value) }); }
+  function statusOf(t) { return num(t.value) == null ? "none" : R.status({ ...t, value: num(t.value) }); }   // no value yet: no status
   // the review screen for what the reader returned: { date, lab, tests:[{ key, name, value, unit, low, high }], test? }
   function review(res) {
-    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test };
+    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date };
     showReview();
   }
   function showReview() {
     const d = draft;
     openSheet(`<div class="shead"><h2 id="sheetTitle">Check your results</h2><button class="btn" type="button" data-x="close">Cancel</button></div>
       ${d.test ? `<p class="testmode">Test mode: these are <b>sample results</b>, not read from your file.</p>` : `<p class="note">Compare these with your report and fix anything that was read wrongly before saving.</p>`}
+      ${!d.test && d.noDate ? `<p class="note warnline">${esc(T("The test date wasn't found. Check it below."))}</p>` : ""}
+      ${!d.test && last && last.payload.kind === "image" ? `<details class="rvpics"><summary>${esc(T("See your photo"))}</summary>${last.payload.pages.map((c, n) => `<img src="${small(c, 1400)}" alt="${esc(T(`Page ${n + 1} of your report`))}">`).join("")}</details>` : ""}
       <div class="fields">
         <label class="f" for="rvDate">Test date<input type="date" id="rvDate" value="${esc(d.date)}" max="${isoToday()}"></label>
         <label class="f" for="rvLab">Lab<input type="text" id="rvLab" value="${esc(d.lab)}" placeholder="e.g. Thyrocare"></label>
@@ -122,13 +210,21 @@
       // in the report's own units when it gave a range; else the app's range, with its unit when the units differ
       const conv = !!R.std({ key: t.key, value: 1, unit: t.unit }).orig, labRange = t.low != null || t.high != null;
       const range = conv && labRange ? rangeText(t, true) : rangeText(t) + (conv ? " " + c.unit : "");
-      return `<div class="rv st-${st}"><div><div style="font-weight:700">${esc(c.name)}<span class="pill2">${st === "ok" ? "OK" : st}</span></div>
-        <div class="sm">${esc(t.unit || c.unit)} · healthy ${esc(range)}</div>${unitNote(t)}</div>
+      return `<div class="rv st-${st}${t.doubt ? " doubt" : ""}"><div><div style="font-weight:700">${esc(c.name)}<span class="pill2">${st === "ok" ? "OK" : st === "none" ? "" : st}</span></div>
+        <div class="sm">${esc(t.unit || c.unit)} · healthy ${esc(range)}</div>${unitNote(t)}${doubtNote(t)}</div>
         <input type="number" inputmode="decimal" step="any" id="rv-${i}" data-i="${i}" value="${esc(t.value)}" aria-label="${esc(c.name)} value">
         <button class="x" type="button" data-rm="${i}" aria-label="Remove ${esc(c.name)}">×</button></div>`;
     }).join("") || `<p class="note" style="padding:10px 0">No results left. Cancel and try again.</p>`;
-    const other = draft.tests.length - known.length;
-    $("rvCount").textContent = `${known.length} result${known.length === 1 ? "" : "s"} the app tracks` + (other ? `. ${other} other line${other > 1 ? "s" : ""} on the report aren't tracked yet.` : ".");
+    const other = draft.tests.length - known.length, check = known.filter(t => t.doubt).length;
+    $("rvCount").innerHTML = `<span>${esc(`${known.length} result${known.length === 1 ? "" : "s"} the app tracks` + (other ? `. ${other} other line${other > 1 ? "s" : ""} on the report aren't tracked yet.` : "."))}</span>` + (check ? ` <span>${esc(check === 1 ? "1 value is marked to check." : `${check} values are marked to check.`)}</span>` : "");
+  }
+  // why a value the phone read should be checked (3.26)
+  const DOUBT = { unread: "Couldn't read this value. Type it from your report.", unsure: "Check this value: it was hard to read.", range: "Check this value: it looks unusual for this test.", unit: "", lab: "" };
+  function doubtNote(t) {
+    if (!t.doubt) return "";
+    let h = DOUBT[t.doubt] ? `<div class="sm doubtw">${esc(T(DOUBT[t.doubt]))}</div>` : "";
+    if (t.rangeDropped) h += `<div class="sm doubtw">${esc(T("The range on the report couldn't be read, so the app's healthy range is used."))}</div>`;
+    return h;
   }
   // other units: show what the app will use; a unit it doesn't know: ask the person to check
   function unitNote(t) {
@@ -152,12 +248,17 @@
     if (x.dataset.x === "close") closeSheet();
     if (x.dataset.x === "save") saveDraft();
     if (x.dataset.x === "dupsave") { draft.dupOk = true; saveDraft(); }
+    if (x.dataset.x === "check" && last) review(last.res);
+    if (x.dataset.x === "again") { closeSheet(); $("hFile").value = ""; $("hFile").click(); }
+    if (x.dataset.x === "better") betterRead();
+    if (x.dataset.x === "betterok") { try { localStorage.setItem("reset84aiok", "1"); } catch (e) {} betterRead(); }
   });
   $("sheet").addEventListener("input", e => {
     if (e.target.dataset.i != null) {
       const t = draft.tests[+e.target.dataset.i]; t.value = e.target.value;
+      if (t.doubt && t.doubt !== "unit") { delete t.doubt; delete t.rangeDropped; const w = e.target.closest(".rv").querySelectorAll(".doubtw"); w.forEach(x => x.remove()); }
       const row = e.target.closest(".rv"), st = statusOf(t);
-      row.className = "rv st-" + st; row.querySelector(".pill2").textContent = st === "ok" ? "OK" : st;
+      row.className = "rv st-" + st; row.querySelector(".pill2").textContent = st === "ok" ? "OK" : st === "none" ? "" : st;
       const n = row.querySelector(".unitc"); if (n) n.outerHTML = unitNote(t);
     }
   });
@@ -317,7 +418,7 @@
     if (!reports.length) {
       $("hSub").textContent = "";
       $("hBody").innerHTML = `<div class="card empty"><h2>Read your blood report</h2>
-        <p class="note">Upload a PDF or a photo of a lab report. The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.</p>
+        <p class="note">Upload a PDF, photo or screenshot of a lab report (up to 4 pages). The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.</p>
         <p class="note">Want to see how it works first? Tap <b>Try sample reports</b> for two made-up reports.</p></div>`;
       return;
     }
@@ -357,7 +458,7 @@
         ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div>`).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
-      <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF or photo. You check every number before it's saved.</span></button>`;
+      <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 4 pages. You check every number before it's saved.</span></button>`;
     $("hBody").innerHTML = `<div class="view" data-pane="ov">${ov}</div><div class="view" data-pane="all">${all}</div><div class="view" data-pane="tests">${tests}</div>`;
     showPane(pane); pickState();
   }
@@ -420,7 +521,7 @@
     pickState();
   });
   $("hUpload").onclick = () => { $("hFile").value = ""; $("hFile").click(); };
-  $("hFile").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; if (f) startUpload(f); });
+  $("hFile").addEventListener("change", e => { const f = e.target.files; if (f && f.length) startUpload(f); });
   $("hSample").onclick = () => {
     const st = app.getState();
     if ((st.reports || []).some(r => r.sample)) { st.reports = st.reports.filter(r => !r.sample); app.save({ reports: true }); app.render(); app.toast("Sample reports removed"); return; }

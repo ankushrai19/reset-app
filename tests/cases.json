@@ -3114,6 +3114,856 @@
    "ver": "3.25"
   },
   {
+   "id": "RDP-001",
+   "suite": "read-check",
+   "name": "'HbA1c 5.6 % 4.0 - 5.6' reads as HbA1c 5.6 %, range 4 to 5.6",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-002",
+   "suite": "read-check",
+   "name": "a result with an H flag and a '< 200' range: 212 mg/dL, under 200",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-003",
+   "suite": "read-check",
+   "name": "a '> 40' range: HDL 38, healthy from 40",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-004",
+   "suite": "read-check",
+   "name": "'Up to 45' is a range with a top only",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-005",
+   "suite": "read-check",
+   "name": "'1,020' is one thousand and twenty (and is marked to check: too high to be likely)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-006",
+   "suite": "read-check",
+   "name": "'<0.5' keeps the number 0.5 and is marked to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-007",
+   "suite": "read-check",
+   "name": "a flag stuck to the number ('13.5H') is split off",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-008",
+   "suite": "read-check",
+   "name": "S.G.P.T, SGPT and ALT are the same test",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-009",
+   "suite": "read-check",
+   "name": "look-alike tests are ignored: MCHC, VLDL, the cholesterol ratio, eAG",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-010",
+   "suite": "read-check",
+   "name": "two columns on one line: the first test keeps only its own unit and range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-011",
+   "suite": "read-check",
+   "name": "a line with only the range (the result unread) asks you to type the value",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-012",
+   "suite": "read-check",
+   "name": "a misread unit 'plU/mL' is read as µIU/mL",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-013",
+   "suite": "read-check",
+   "name": "'HbAlc' (l for 1) is read as HbA1c",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-014",
+   "suite": "read-check",
+   "name": "a letter O at the end of a number is read as 0",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-015",
+   "suite": "read-check",
+   "name": "a number the phone wasn't sure of (missed decimal point) is marked to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-016",
+   "suite": "read-check",
+   "name": "a lab range far off the usual one is dropped (the app's range is used) and marked",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-017",
+   "suite": "read-check",
+   "name": "a result in mmol/L is kept as read (converted on save, as in 3.12)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-018",
+   "suite": "read-check",
+   "name": "a line the phone read with low confidence is marked to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-019",
+   "suite": "read-check",
+   "name": "the collection date is found (12 Nov 2026), not the birth date or report date",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-020",
+   "suite": "read-check",
+   "name": "the lab's name is found at the top",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-021",
+   "suite": "read-check",
+   "name": "a test listed twice: the first value counts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-022",
+   "suite": "read-check",
+   "name": "a name on one line and its result on the next are joined (B12 236)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-023",
+   "suite": "read-check",
+   "name": "6 results found, none to check, so the review opens straight away",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-024",
+   "suite": "read-check",
+   "name": "a date in the future is never used",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-025",
+   "suite": "read-check",
+   "name": "fewer than 5 results: the phone isn't sure, and offers a better read",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-026",
+   "suite": "read-check",
+   "name": "a page with no results gives nothing",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-027",
+   "suite": "read-check",
+   "name": "better read: only tracked tests, the first of each, numbers only",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-028",
+   "suite": "read-check",
+   "name": "better read: a value that can't be right (TSH 2300) is still marked to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-029",
+   "suite": "read-check",
+   "name": "better read: no HTML gets through in the lab's name",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-030",
+   "suite": "read-check",
+   "name": "better read: a date in the future or not a date is dropped",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-031",
+   "suite": "read-check",
+   "name": "server: 1 to 4 JPEG or PNG pictures, or a PDF's text, are accepted",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-032",
+   "suite": "read-check",
+   "name": "server: 5 pictures, a picture too big, another file type or nothing are refused",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-033",
+   "suite": "read-check",
+   "name": "server: each picture counts toward the daily limit of 10; a PDF's text counts as 1",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-034",
+   "suite": "read-check",
+   "name": "server: only date, lab and tests go back, numbers as numbers, no HTML",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-035",
+   "suite": "read-check",
+   "name": "server: Claude is told to leave out the patient's name, age, ID, doctor and address",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-036",
+   "suite": "read-check",
+   "name": "server: needs a signed-in user, the key comes from Firebase secrets, limit counted before the call",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-037",
+   "suite": "read-check",
+   "name": "server: refused answers fall back to another model, and anything but a finished answer is dropped",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-038",
+   "suite": "read-check",
+   "name": "no Anthropic API key is written in any file of the repo",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-039",
+   "suite": "read-check",
+   "name": "a clear screenshot: all 12 results read, the date and the lab found",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-040",
+   "suite": "read-check",
+   "name": "a clear screenshot: every value shown matches the report, or is marked to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-041",
+   "suite": "read-check",
+   "name": "the review shows 'See your photo' to compare against",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-042",
+   "suite": "read-check",
+   "name": "no sideways scroll on the review",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-043",
+   "suite": "read-check",
+   "name": "typing a value yourself clears its 'check this value' note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-044",
+   "suite": "read-check",
+   "name": "saved as one report of 12 results, and no picture is kept",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-045",
+   "suite": "read-check",
+   "name": "two screenshots of one report make one report with all 12 results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-046",
+   "suite": "read-check",
+   "name": "a text PDF: 8 results read from its own text, the same values",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-047",
+   "suite": "read-check",
+   "name": "a rough photo: the phone says some results need a closer look and offers a better read",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-048",
+   "suite": "read-check",
+   "name": "a picture with no results: 'No results found', try another photo or a better read",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-049",
+   "suite": "read-check",
+   "name": "better read when not signed in: asks you to sign in, nothing is sent",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-050",
+   "suite": "read-check",
+   "name": "'Check what the phone read' opens the review with what the phone found",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-051",
+   "suite": "read-check",
+   "name": "the first time, a notice says what is sent to Claude (Anthropic) and what is kept",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-052",
+   "suite": "read-check",
+   "name": "'Not now' sends nothing",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-053",
+   "suite": "read-check",
+   "name": "after you agree, the better read's results open in the same review screen",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-054",
+   "suite": "read-check",
+   "name": "better read: tests the app doesn't track (MCHC) are left out, a value that isn't a number must be typed",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-055",
+   "suite": "read-check",
+   "name": "the notice is shown only once",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-056",
+   "suite": "read-check",
+   "name": "better read before the Cloud Function is set up: 'Not set up yet'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-057",
+   "suite": "read-check",
+   "name": "better read over the daily limit: 'Today's limit reached'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-058",
+   "suite": "read-check",
+   "name": "better read if it fails: says so, and what the phone read can still be checked",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-059",
+   "suite": "read-check",
+   "name": "better read if it finds nothing: 'No results found'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-060",
+   "suite": "read-check",
+   "name": "no page errors",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-061",
+   "suite": "read-check",
+   "name": "a clear screenshot: all 12 results read, the date and the lab found (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-062",
+   "suite": "read-check",
+   "name": "a clear screenshot: every value shown matches the report, or is marked to check (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-063",
+   "suite": "read-check",
+   "name": "the review shows 'See your photo' to compare against (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-064",
+   "suite": "read-check",
+   "name": "no sideways scroll on the review (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-065",
+   "suite": "read-check",
+   "name": "typing a value yourself clears its 'check this value' note (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-066",
+   "suite": "read-check",
+   "name": "saved as one report of 12 results, and no picture is kept (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-067",
+   "suite": "read-check",
+   "name": "two screenshots of one report make one report with all 12 results (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-068",
+   "suite": "read-check",
+   "name": "a text PDF: 8 results read from its own text, the same values (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-069",
+   "suite": "read-check",
+   "name": "a rough photo: the phone says some results need a closer look and offers a better read (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-070",
+   "suite": "read-check",
+   "name": "a picture with no results: 'No results found', try another photo or a better read (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-071",
+   "suite": "read-check",
+   "name": "better read when not signed in: asks you to sign in, nothing is sent (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-072",
+   "suite": "read-check",
+   "name": "'Check what the phone read' opens the review with what the phone found (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-073",
+   "suite": "read-check",
+   "name": "the first time, a notice says what is sent to Claude (Anthropic) and what is kept (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-074",
+   "suite": "read-check",
+   "name": "'Not now' sends nothing (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-075",
+   "suite": "read-check",
+   "name": "after you agree, the better read's results open in the same review screen (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-076",
+   "suite": "read-check",
+   "name": "better read: tests the app doesn't track (MCHC) are left out, a value that isn't a number must be typed (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-077",
+   "suite": "read-check",
+   "name": "the notice is shown only once (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-078",
+   "suite": "read-check",
+   "name": "better read before the Cloud Function is set up: 'Not set up yet' (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-079",
+   "suite": "read-check",
+   "name": "better read over the daily limit: 'Today's limit reached' (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-080",
+   "suite": "read-check",
+   "name": "better read if it fails: says so, and what the phone read can still be checked (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-081",
+   "suite": "read-check",
+   "name": "better read if it finds nothing: 'No results found' (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-082",
+   "suite": "read-check",
+   "name": "no page errors (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-083",
+   "suite": "read-check",
+   "name": "the reader is kept in its own cache and works offline the second time",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-084",
+   "suite": "read-check",
+   "name": "a value the phone couldn't read shows no High or Low label until you type it",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
+   "id": "RDP-085",
+   "suite": "read-check",
+   "name": "a value the phone couldn't read shows no High or Low label until you type it (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.25"
+  },
+  {
    "id": "RUL-001",
    "suite": "rules-check",
    "name": "name: Haemoglobin",
