@@ -340,26 +340,32 @@ if os.path.exists(fp):
                    f'<td class="{"okc" if free(f["cost"]) else "amc"}">{e(f["cost"])}</td><td>{e(f["leaves"])}</td><td>{e(f["upkeep"])}</td><td>{tests_of(f)}</td></tr>' for f in F["features"])
     prow = "".join(f'<tr><td><b>{e(f["name"])}</b></td><td>{e(f["stage"])}</td><td>{e(f["runs"])}</td><td>{e(f["service"])}</td><td class="{"okc" if free(f["cost"]) else "amc"}">{e(f["cost"])}</td><td>{e(f["leaves"])}</td><td>{e(f["setup"])}</td></tr>' for f in F["planned"])
     srow = "".join(f'<tr><td><b>{e(x["name"])}</b></td><td>{e(x["for"])}</td><td>{e(x["free"])}</td><td>{e(x["now"])}</td><td>{e(x["when"])}</td></tr>' for x in F["services"])
+    order = ["Waiting on you", "Before going public"]
+    ideas = sorted(F.get("ideas", []), key=lambda x: (order.index(x["status"]) if x["status"] in order else 2, x["added"]), reverse=False)
+    irow = "".join(f'<div class="idea"><div class="ih"><b>{e(x["name"])}</b><span class="chip{" wait" if x["status"] == "Waiting on you" else ""}">{e(x["status"])}</span></div><p>{e(x["note"])}</p><p class="mut">Cost: {e(x["cost"])} · added {e(x["added"])}</p></div>' for x in ideas)
     paid = [f for f in F["features"] if not free(f["cost"])]
     extra = f"""<section id="features"><h2>Features</h2>
 <p class="sub">{len(F["features"])} features in the app, {len(paid)} with a cost per use. As of {e(F["asOf"])}. Each feature links to its tests above.</p>
 <div class="tw"><table><thead><tr><th>Feature</th><th>Version</th><th>Runs on</th><th>Outside service</th><th>Cost per use</th><th>Leaves the phone</th><th>Upkeep</th><th>Tests</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h3>Planned</h3>
 <div class="tw"><table><thead><tr><th>Feature</th><th>Stage</th><th>Runs on</th><th>Outside service</th><th>Cost</th><th>Leaves the phone</th><th>Your setup</th></tr></thead><tbody>{prow}</tbody></table></div></section>
+<section id="ideas"><h2>Open ideas and to-dos</h2>
+<p class="sub">Everything discussed and not built yet, and what is waiting on you. Newest first within each status.</p>
+<div class="ideas">{irow}</div></section>
 <section id="costs"><h2>Running costs</h2>
 <p class="sub">Every outside service. Free allowances are approximate: check the Firebase and Claude pricing pages. Keep a Google Cloud budget alert at ₹200 a month.</p>
 <div class="tw"><table><thead><tr><th>Service</th><th>Used for</th><th>Free allowance</th><th>You pay now</th><th>Starts costing when</th></tr></thead><tbody>{srow}</tbody></table></div></section>
 """
-    nav = ('<div class="bar jump"><a href="#tests">Tests</a><a href="#features">Features</a><a href="#costs">Running costs</a></div>'
+    nav = ('<div class="bar jump"><a href="#tests">Tests</a><a href="#features">Features</a><a href="#ideas">Open ideas</a><a href="#costs">Running costs</a></div>'
            f'<p class="sub">Private page: only you can open it. Paid features: {len(paid)} of {len(F["features"])}.</p>')
-    full = (page.replace("<title>12-Week Reset · Test register</title>", "<title>12-Week Reset · Tests, features and costs</title><meta name=\"claude:search\" content=\"A register page for a habit app: every automated and manual test case grouped by area and scenario, then a table of the app's features with where each runs and what it costs, and a table of running costs per outside service. Search and filter the tests; tables scroll sideways on a phone. Also called a test register, QA dashboard or cost sheet.\">")
+    full = (page.replace("<title>12-Week Reset · Test register</title>", "<title>12-Week Reset · Tests, features and costs</title><meta name=\"claude:search\" content=\"A register page for a habit app: every automated and manual test case grouped by area and scenario, then a table of the app's features with where each runs and what it costs, a list of open ideas and to-dos, and a table of running costs per outside service. Search and filter the tests; tables scroll sideways on a phone. Also called a test register, QA dashboard or cost sheet.\">")
                 .replace("<h1>Test register</h1>", '<h1 id="tests">Tests, features and costs</h1>')
                 .replace('<div class="top">', nav + '<div class="top">', 1)
                 .replace('<h2>History</h2>', extra + '<h2>History</h2>', 1)
                 .replace('<a href="tests/register.xlsx" download>Download Excel</a>', '')
                 .replace("</style>", ".tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}.tw table{border:0;min-width:760px}td small{display:block;color:var(--am)}"
                          "td{vertical-align:top;font-size:.9rem}.okc{color:var(--ok);font-weight:600}.amc{color:var(--am);font-weight:600}td a{color:inherit}td a.bad{color:var(--bad)}"
-                         "h3{font-size:1rem;margin:18px 0 8px}#features h2,#costs h2{font-size:1.15rem;margin:26px 0 6px}.jump a{font-weight:600}</style>", 1))
+                         "h3{font-size:1rem;margin:18px 0 8px}#features h2,#costs h2{font-size:1.15rem;margin:26px 0 6px}.jump a{font-weight:600}.ideas{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.idea p{margin:6px 0 0}.ih{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.chip{flex:none;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--ink)}.chip.wait{background:var(--ambg);color:var(--am)}</style>", 1))
     open(P("tests", "register-full.html"), "w", encoding="utf8").write(full)
-    print(f"Private page: tests/register-full.html ({len(F['features'])} features, {len(F['planned'])} planned, {len(F['services'])} services)")
+    print(f"Private page: tests/register-full.html ({len(F['features'])} features, {len(F['planned'])} planned, {len(ideas)} ideas, {len(F['services'])} services)")
 print(f"Test register: {len(SCN)} scenarios, {len(live)} automated cases ({npass} pass, {nfail} fail), {nman} manual ({nman_run} run), {ngaps} gaps" + (f" (recorded for {ver})" if RELEASE else ""))
