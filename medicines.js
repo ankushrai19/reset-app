@@ -1,4 +1,4 @@
-// ResetMeds (preview): what is in a prescribed medicine, and the Jan Aushadhi generic with the same salts.
+// ResetMeds (3.23): what is in a prescribed medicine, and the Jan Aushadhi generic with the same salts.
 // Pure rules (parse, same, match, course), also usable in node; the Jan Aushadhi list loads on demand.
 // The app never suggests, switches or doses a medicine: it shows the salt the user typed from the strip,
 // warns when two medicines share a salt, and shows the government's generic price for exactly the same thing.

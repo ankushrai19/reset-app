@@ -1,11 +1,8 @@
 # Downloads the official Jan Aushadhi (PMBI) product list with MRPs, as the public website does
-# (a guest token, then the product list), for the medicines preview. Commits the raw list to data/ on the branch.
+# (a guest token, then the product list), for the medicine prices in Doctor visit. Run it by hand (Actions → Jan Aushadhi list); it commits the raw list to data/ on the branch it ran on.
 name: Jan Aushadhi list
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/medicines-preview]
-    paths: [.github/workflows/janaushadhi.yml]
 permissions:
   contents: write
 jobs:

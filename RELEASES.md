@@ -2,6 +2,12 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.23 · 25 Dec 2026
+- Doctor visit → each medicine can now have "What's in it" (the salt and strength printed on the strip, for example "Metformin 500 mg SR"), the price on the strip and the number of tablets in it. All three are optional.
+- The app then shows what the medicine contains, and warns when two of your medicines contain the same salt ("Ask your doctor whether you should take both").
+- It also shows the Jan Aushadhi medicine with exactly the same salts, strength and type (slow release stays slow release), its price, and about what your course costs there and with your brand. Prices are the official Jan Aushadhi MRPs as of 24 Dec 2026; links to the price list and the Kendra finder.
+- Thyroid tablets (levothyroxine), phenytoin and digoxin never show another brand: "Ask your doctor before changing the brand". Always ask your doctor or pharmacist before you switch; your plan and reminders don't change.
+
 ## 3.22 · 25 Dec 2026
 - Behind the scenes: the app now leaves a separate preview copy (ankushrai19.github.io/reset-app/preview/, used to try new features before they reach the app) alone, so opening a preview never changes the app's offline copy or its data. Nothing changes on screen.
 

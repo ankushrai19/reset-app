@@ -930,7 +930,7 @@ I18N.load({
   "Updated to version {v}": "वर्ज़न {v} पर अपडेट हो गया",
   // 3.21: Compare on Overview
   "Your last two reports": "आपकी पिछली दो रिपोर्ट", "Your two sample reports": "आपकी दो सैंपल रिपोर्ट",
-  // Medicines preview (M1, M2)
+  // Medicines: salt and Jan Aushadhi prices (3.23)
   "What's in it (optional)": "इसमें क्या है (ज़रूरी नहीं)",
   "Copy the salt and strength printed on the strip or box, with letters like SR or ER. The app then shows the Jan Aushadhi medicine with exactly the same salts, and its price.": "पत्ते या डिब्बे पर छपा सॉल्ट और उसकी मात्रा लिखें, SR या ER जैसे अक्षरों के साथ। तब ऐप जन औषधि की वही दवा दिखाता है जिसमें बिल्कुल यही सॉल्ट हों, और उसकी कीमत।",
   "Price on the strip, ₹ (optional)": "पत्ते पर कीमत, ₹ (ज़रूरी नहीं)",
