@@ -4,8 +4,10 @@ The app reads report photos on the phone first, for free. When the phone isn't s
 pictures to Claude through this small server program (a Firebase Cloud Function). Until you do the steps below, the
 button says "Not set up yet". Everything else works without it.
 
-About the cost: each picture costs roughly ₹2 to ₹4 (Claude Opus 5.6). The app allows at most 10 pictures a day for each
-signed-in person.
+About the cost (estimate, Claude Opus 5.6 at 4 dollars per million tokens read and 20 per million written, about ₹86 a
+dollar): a report costs roughly ₹3 to ₹6 for one photo, ₹5 to ₹7 for two photos, and ₹3 to ₹5 for PDF text. 5 dollars of
+credit covers about 70 to 140 reports. The app allows at most 10 pictures a day for each signed-in person. The Google side
+(sign-in, the function, Firestore) stays within the free allowance at this size.
 
 ## 1. Anthropic account, credit and key (in a browser, about 10 minutes)
 
