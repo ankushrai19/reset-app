@@ -20,6 +20,7 @@ Always act as the app's tester, not only its builder:
 - **Before building:** list the test cases for the change, including edge cases (past days, a change made today, two phones, Hindi, narrow screens, empty data, removed items) and what must not change. For a big change, show the owner this list with the plan.
 - **While building:** write the checks with the code, as plain sentences the owner can read; each goes into the register.
 - **After every change, not just at release:** run `node tests/run-all.js`, check light and dark, Pixel 7 and Galaxy S8, English and Hindi, no page errors, no sideways scroll, and look at the screenshots.
+- **Cost and impact box (owner's standing rule, 25 Dec 2026):** every plan for a new feature starts with a short box, next to the test cases: (1) where it runs (on the phone, or which outside service); (2) money: one-time cost and cost per user or per use in rupees, and at 100 and 1,000 users; (3) setup only the owner can do (accounts, keys, settings); (4) data and privacy: does anything leave the phone, does it need a consent notice; (5) upkeep: what can break or go out of date later; (6) phone cost: download size, battery. If it costs money or sends data out, say so at the top and let the owner decide before building. After each release, update the "Running costs" section of the roadmap doc (link below).
 - **Look for regressions:** re-test the features the change touches, not only the new one.
 - **Report honestly:** say what was tested and what wasn't, and name any bug found, including old ones and my own mistakes. Never call something done or ask for a release while a case fails.
 - **Not covered by automated tests** (check by hand or say so): real Google sign-in and Firestore sync between two phones (only the merge is tested), the service worker update on a real phone, calendar files opening in Samsung Calendar, the 3D body on a real phone's GPU, motion sensors on a real walk, sharing and read aloud.
@@ -213,7 +214,7 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 
 ## Related documents (owner's private Claude artifacts; ask the owner if you can't open them)
 
-- Roadmap and open items (Claude Doc): https://claude.ai/artifact/9boCjr8UVbqqUaQkzCMwiq
+- Roadmap and open items (Claude Doc): https://claude.ai/artifact/9boCjr8UVbqqUaQkzCMwiq (has a "Running costs" section: every outside service, its free allowance, what the owner pays; update it with each release)
 - Today screen design options; option A was chosen (design canvas): https://claude.ai/artifact/FWssz4vkqHy6usY2nmChyu
 - History: the app was built in one long claude.ai chat (13 Nov 2026) in the owner's "Personal" project. This file replaces that chat as the source of truth.
 
