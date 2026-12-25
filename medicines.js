@@ -17,7 +17,7 @@
   const KEEP = { levothyroxine: "levo", phenytoin: "phen", digoxin: "dig" };
   // Same medicine, different names.
   const ALIAS = { "thyroxine": "levothyroxine", "levo thyroxine": "levothyroxine", "l thyroxine": "levothyroxine", "acetaminophen": "paracetamol",
-    "vitamin d3": "cholecalciferol", "vit d3": "cholecalciferol", "salicylic acid acetyl": "aspirin", "acetylsalicylic acid": "aspirin" };
+    "vitamin d3": "cholecalciferol", "vit d3": "cholecalciferol", "salicylic acid acetyl": "aspirin", "acetylsalicylic acid": "aspirin", "acetylsalicylic acid aspirin": "aspirin" };
   // Words that name the salt form or the product, not the medicine (removed from a salt's name).
   const SALTFORM = /\b(hydrochloride|hcl|hydrobromide|sodium|potassium|besylate|besilate|mesylate|dihydrate|monohydrate|trihydrate|anhydrous)\b/g;
   const FORMWORDS = /\b(tablets?|tabs?|capsules?|caps?|film[- ]?coated|uncoated|chewable|dispersible|soft gelatin|hard gelatin|ip|bp|usp|i\.p\.?|b\.p\.?|and|with|plus|each|contains?|per)\b/g;
@@ -109,7 +109,61 @@
     const days = m.days || 30, n = m.pat === "week" ? Math.ceil(days / 7) : (PERDAY[m.pat] || 1) * days;
     return { n, days, month: !m.days };
   }
+  // Search medicine (3.24): what the user typed (a salt, with or without its strength, or a brand they added) →
+  // the user's own medicines that match, and the Jan Aushadhi medicines grouped by what is in them
+  // (same salts and strengths, same release type), cheapest per tablet first. Tablets and capsules only (prices per tablet).
+  // A medicine whose brand should not be changed (levothyroxine, phenytoin, digoxin) gets a note, never other brands.
+  // Indian market only: the Jan Aushadhi list and the user's own strips; other brands are not in the app.
+  const groupKey = p => key(p) + (p.slow ? "|slow" : "") + (p.gr ? "|gr" : "");
+  function groupsOf(items) {
+    const g = new Map();
+    items.forEach(x => { const k = groupKey(x.p); if (!g.has(k)) g.set(k, { key: k, salts: x.p.salts, slow: x.p.slow, gr: x.p.gr, items: [] }); g.get(k).items.push({ ...x, each: x.mrp / x.n }); });
+    return [...g.values()].map(G => ({ ...G, items: G.items.sort((a, b) => a.each - b.each) }))
+      .sort((a, b) => a.salts.length - b.salts.length || (a.salts.map(s => s.n).join() < b.salts.map(s => s.n).join() ? -1 : a.salts.map(s => s.n).join() > b.salts.map(s => s.n).join() ? 1 : 0)
+        || a.salts.reduce((t, s) => t + s.amt, 0) - b.salts.reduce((t, s) => t + s.amt, 0) || a.slow - b.slow || a.gr - b.gr);
+  }
+  const words = q => saltName(q).split(" ").filter(w => w.length >= 2 && !/^\d/.test(w));
+  // every word typed starts a salt's name, or a later word of it ("metformin", "atorva", "d3" in "vitamin d3"); never the middle of another medicine's name
+  const hasWords = (p, ws) => ws.length && ws.every((w, i) => p.salts.some(s => s.n.startsWith(w) || (i > 0 && s.n.split(" ").some(x => x.startsWith(w)))));
+  const MAXG = 15;
+  const BARE = /(?<![a-z\d.,])(\d[\d,]*(?:\.\d+)?)(?!\d|[.,]\d|\s*(?:mg|mcg|µg|ug|gm|g|iu|i\.u|ml|%|'s|’s)\b)/gi;
+  const unsure = x => /\d\s*\/\s*\d/.test(x.name); // "Amlodipine and Enalapril 5/5 mg": strengths the reader can't pair with salts
+  function search(q, own, list) {
+    list = list || LIST; own = own || [];
+    const text = String(q || "").trim(), low = norm(text);
+    if (low.replace(/[^a-z0-9]/g, "").length < 3) return { kind: "short" };
+    // "metformin 500" (no unit) is read as 500 mg, as people type it; "vit d3 60000" as IU when mg finds nothing
+    const bare = BARE.test(text); BARE.lastIndex = 0;
+    const pMg = parse(text.replace(BARE, "$1 mg")), pIu = parse(text.replace(BARE, "$1 iu")), ws = words(text);
+    const mine = own.filter(m => norm(m.name).includes(low) || (m.salt && (norm(m.salt).includes(low) || (pMg.salts.length ? key(parse(m.salt)) === key(pMg) || key(parse(m.salt)) === key(pIu) : hasWords(parse(m.salt), ws)))))
+      .map(m => ({ id: m.id, name: m.name, str: m.str || "", salt: m.salt || "", p: m.salt ? parse(m.salt) : null, each: m.mrp && m.pack ? m.mrp / m.pack : null, mrp: m.mrp || null, pack: m.pack || null }));
+    // a brand the user added stands for its salt
+    const byBrand = mine.find(m => m.p && m.p.salts.length && norm(m.name).includes(low));
+    if (!list) return { kind: "wait", mine };
+    const ok = x => x.n && x.p.solid && !x.p.liquid;
+    const exact = w => w.salts.length ? list.filter(x => ok(x) && !unsure(x) && key(x.p) === key(w)) : [];
+    let want = byBrand ? byBrand.p : pMg, hits = exact(want), how = "exact";
+    if (!hits.length && !byBrand && bare && pIu.salts.length) { const h = exact(pIu); if (h.length) { want = pIu; hits = h; } }
+    let others = [];
+    if (!hits.length) {
+      // no strength, or nothing with exactly this salt and strength: medicines with a salt named like the words typed
+      const w2 = byBrand ? [] : ws, all = w2.length ? list.filter(x => ok(x) && hasWords(x.p, w2)) : [];
+      hits = all.filter(x => !unsure(x)); others = all.filter(unsure).map(x => ({ ...x, each: x.mrp / x.n }));
+      how = want.salts.length ? "near" : "word";
+      // a word that is only the start of a salt's name ("atorva", "pan"): say so
+      if (how === "word" && hits.concat(others).some(x => !w2.every(w => x.p.salts.some(s => s.n === w || s.n.split(" ").includes(w))))) how = "start";
+    }
+    let groups = groupsOf(hits);
+    if (how === "exact" && (want.slow || want.gr)) groups = [...groups.filter(G => G.slow === want.slow && (!want.gr || G.gr)), ...groups.filter(G => !(G.slow === want.slow && (!want.gr || G.gr)))];
+    if (how === "exact") groups.forEach(G => { G.same = G.slow === want.slow && (!want.gr || G.gr); });
+    const keepSrc = [...new Set(groups.concat(others.map(x => ({ salts: x.p.salts }))).flatMap(G => G.salts.map(s => KEEP[s.n]).filter(Boolean))
+      .concat(want.salts.map(s => KEEP[s.n]).filter(Boolean)).concat(ws.map(w => Object.keys(KEEP).find(k => w.length >= 4 && k.startsWith(w))).filter(Boolean).map(k => KEEP[k])))];
+    groups = groups.filter(G => !G.salts.some(s => KEEP[s.n])); others = others.filter(x => !x.p.salts.some(s => KEEP[s.n]) && !Object.keys(KEEP).some(k => norm(x.name).includes(k)));
+    const liquid = want.liquid || /\b(syrup|drops?|injection|cream|gel|ointment|suspension)\b/.test(low), total = groups.length;
+    return { kind: groups.length || others.length || mine.length || keepSrc.length ? "found" : (liquid ? "form" : "none"), how, mine, groups: groups.slice(0, MAXG), total, more: total > MAXG,
+      others: others.slice(0, 10), brand: byBrand ? byBrand.name : null, keep: keepSrc, want: want.salts.length ? want : null, liquid };
+  }
   const rupees = v => "₹" + (v >= 100 ? Math.round(v).toLocaleString("en-IN") : (Math.round(v * 100) / 100).toFixed(2));
-  root.ResetMeds = { parse, key, same, match, course, count, load, setList, amtText, rupees, keep, SRC, KEEP, asOf: () => ASOF, loaded: () => !!LIST };
+  root.ResetMeds = { parse, key, same, match, search, course, count, load, setList, amtText, rupees, keep, SRC, KEEP, asOf: () => ASOF, loaded: () => !!LIST };
   if (typeof module !== "undefined") module.exports = root.ResetMeds;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -6,7 +6,7 @@ const { chromium, devices } = require("playwright");
 const path = require("path"), fs = require("fs"), os = require("os");
 const URL = process.env.URL || "http://localhost:8790/";
 // Words that stay as they are in Hindi too: test codes, units, brands, the sample lab's name, week labels
-const KEEP = /^(HbA1c|SR|ER|MRP|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|BMI|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|mmol|µmol|umol|nmol|pmol|mol|mIU|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report)$/;
+const KEEP = /^(HbA1c|SR|ER|MRP|metformin|HDL|LDL|ALT|AST|GGT|TSH|SGPT|SGOT|B12|eGFR|hs-CRP|CRP|ESR|PTH|HOMA|BMI|IR|hs|LFT|KFT|CBC|PSA|T3|T4|OH|PDF|JPG|PNG|AI|Google|Samsung|Calendar|Galaxy|Watch|Android|Chrome|Firebase|Thyrocare|kcal|km|cm|kg|ng|pg|mg|µg|mL|dL|µIU|min|U|L|mmol|µmol|umol|nmol|pmol|mol|mIU|English|Week|Reset|ICMR|NIN|WHO|MedlinePlus|MSD|Manual|am|pm|AM|PM|Sample|Lab|BodyParts3D|DBCLS|CC|BY|SA|BY-SA|IU|OD|BD|TDS|HS|SOS|W\d+|report)$/;
 // Not checked: source titles on links (citations stay in their original language), the file name, user-typed lab names
 const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.steps + p.note,#sheetIn > p.note:first-of-type";
 // one English phrase must have one Hindi meaning (a later entry would silently replace an earlier one)
@@ -172,7 +172,12 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   for (const k of ["walk", "custom", "avoid"]) { await p.check(`input[name=drAdv][value=${k}]`); await grab("doctor: advice form " + k); }
   await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); document.querySelector('[data-dr="addtest"]').click(); });
   await p.selectOption("#drTest", ""); await grab("doctor: test form");
-  await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); state.plan.doctor = undefined; delete state.plan.doctor; persist(); render(); });
+  // 3.24: the Medicines page: My medicines, and Search medicine with each kind of answer
+  await p.evaluate(() => { document.querySelector('#drSheet [data-dr="close"]').click(); state.plan.doctor.meds.push({ id: "ms1", name: "Sample", str: "", salt: "Metformin 500 mg SR", mrp: 30, pack: 10, pat: "101", food: "after", from: TODAY, days: 30, added: TODAY }, { id: "ms2", name: "Sample", str: "2", salt: "Thyroxine 50 mcg", pat: "100", food: "before", from: TODAY, days: null, added: TODAY }); persist(); MedsPage.open(); });
+  await p.waitForTimeout(600); await grab("medicines: my medicines");
+  for (const q of ["metformin 500", "metformin 500 sr", "metformin", "atorva", "calcium 500", "amlodipine", "thyroxine", "Sample", "dolo 650", "cough syrup", "pa"]) { await p.evaluate(q => { MedsPage.open("search"); const i = document.getElementById("mdQ"); i.value = q; i.dispatchEvent(new Event("input", { bubbles: true })); }, q); await p.waitForTimeout(400); await grab("medicines: search " + q); }
+  await p.evaluate(() => { document.querySelector("#addBtn").click(); }); await grab("medicines: + sheet"); await p.evaluate(() => document.querySelector('#addSheet [data-add="close"]').click());
+  await p.evaluate(() => { state.plan.doctor = undefined; delete state.plan.doctor; persist(); render(); });
   // Ask answers, typed in English, Hindi and Hinglish
   await ask(["what is my vitamin results", "do i have thyroid", "heamoglobin range", "do i have anemia", "what does my report say", "which tests haven't I done", "folate", "which vitamin d tablet should i take", "hello there", "cholesterol", "liver", "kidney", "bones",
     "क्या मुझे थायरॉइड की समस्या है?", "मेरे विटामिन के नतीजे?", "हीमोग्लोबिन की सीमा", "मेरी रिपोर्ट क्या कहती है?", "कौन से टेस्ट नहीं हुए?", "vitamin ki kami hai kya", "khoon ki kami", "sugar kitni hai"]);

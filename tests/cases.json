@@ -2734,6 +2734,266 @@
    "ver": "3.23"
   },
   {
+   "id": "MED-036",
+   "suite": "meds-check",
+   "name": "search 'metformin 500' (no mg) finds exactly metformin 500 mg: plain one 'same type', slow-release one 'different type'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-037",
+   "suite": "meds-check",
+   "name": "search 'metformin 500 sr' puts the slow-release one first, marked 'same type'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-038",
+   "suite": "meds-check",
+   "name": "a brand you added (Glycomet SR, metformin 500 mg SR) finds the Jan Aushadhi ones with the same salt and strength",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-039",
+   "suite": "meds-check",
+   "name": "search by salt also lists your own medicines with it, with your strip price (₹3.45 each)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-040",
+   "suite": "meds-check",
+   "name": "a salt alone ('metformin') lists every Jan Aushadhi medicine with it by what is in them: first 15 of 67",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-041",
+   "suite": "meds-check",
+   "name": "each group holds only medicines with exactly the same salts, strengths and release type, cheapest per tablet first",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-042",
+   "suite": "meds-check",
+   "name": "'calcium 500' never calls another calcium medicine the same (calcium dobesilate is shown as 'may be a different medicine')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-043",
+   "suite": "meds-check",
+   "name": "combination tablets written '5/5 mg' are listed by their own name, never grouped as understood",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-044",
+   "suite": "meds-check",
+   "name": "levothyroxine, phenytoin, digoxin: 'ask your doctor' only, no other brands (also by your own brand Thyronorm)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-045",
+   "suite": "meds-check",
+   "name": "'vit d3 60000' is read as 60,000 IU (cholecalciferol), two medicines",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-046",
+   "suite": "meds-check",
+   "name": "a brand not in the app ('dolo 650') says so and asks for the salt on the strip",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-047",
+   "suite": "meds-check",
+   "name": "syrups: 'tablets and capsules only'; fewer than 3 letters: nothing searched",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-048",
+   "suite": "meds-check",
+   "name": "'Acetylsalicylic Acid (Aspirin)' is read as aspirin (also fixes the Doctor visit match for aspirin 325 mg)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-049",
+   "suite": "meds-check",
+   "name": "the search is Indian market only: Jan Aushadhi prices in ₹ and your own strips",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-050",
+   "suite": "meds-check",
+   "name": "+ → Medicines opens the page on 'My medicines' with the same medicines as Doctor visit, salt and Jan Aushadhi price",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-051",
+   "suite": "meds-check",
+   "name": "Remove on the Medicines page ends the medicine today (kept for past days), as on Doctor visit",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-052",
+   "suite": "meds-check",
+   "name": "Search medicine 'glimepiride 2 metformin 500 sr' shows your Brand B and the Jan Aushadhi tablet with both salts (code 34)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-053",
+   "suite": "meds-check",
+   "name": "searching your brand 'Brand A' (now metformin 1000 mg SR) shows its price and the Jan Aushadhi ones with the same salt",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-054",
+   "suite": "meds-check",
+   "name": "a brand not in the app says 'Not found… type the salt printed on the strip'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-055",
+   "suite": "meds-check",
+   "name": "the search text is never saved with your data",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-056",
+   "suite": "meds-check",
+   "name": "while typing in the search box the app doesn't reload for an update",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-057",
+   "suite": "meds-check",
+   "name": "Medicines page in Hindi: no English left (medicine names and sources stay as printed)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-058",
+   "suite": "meds-check",
+   "name": "Back returns to where you were (Today)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-059",
+   "suite": "meds-check",
+   "name": "Doctor visit has 'Search medicine' that opens the search",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-060",
+   "suite": "meds-check",
+   "name": "Pixel 7: no sideways scroll on the Medicines page (both sections)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
+   "id": "MED-061",
+   "suite": "meds-check",
+   "name": "Galaxy S8: no sideways scroll on the Medicines page (both sections)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.23"
+  },
+  {
    "id": "PLN-001",
    "suite": "plan-sync-check",
    "name": "Plan, Today and past days agree: none",

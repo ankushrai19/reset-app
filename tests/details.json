@@ -1217,6 +1217,58 @@
     "Whether a Jan Aushadhi Kendra has the medicine in stock (not public)"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-MED-02",
+   "area": "Medicines",
+   "title": "Search medicine: by salt or your own brand, Jan Aushadhi prices",
+   "why": "People compare by salt; only exactly the same salts, strength and release type are the same medicine, and three medicines must not change brand without the doctor.",
+   "cases": [
+    "MED-036",
+    "MED-037",
+    "MED-038",
+    "MED-039",
+    "MED-040",
+    "MED-041",
+    "MED-042",
+    "MED-043",
+    "MED-044",
+    "MED-045",
+    "MED-046",
+    "MED-047",
+    "MED-048",
+    "MED-049"
+   ],
+   "gaps": [
+    "Brands in the Indian market other than Jan Aushadhi and your own (needs NPPA data or a licensed database)",
+    "Prices change: the list is as of 24 Dec 2026",
+    "Salt names typed with spelling mistakes"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-MED-03",
+   "area": "Medicines",
+   "title": "Medicines page: My medicines and Search medicine",
+   "why": "One place for your medicines and price checks, without changing the plan or storing anything new.",
+   "cases": [
+    "MED-050",
+    "MED-051",
+    "MED-052",
+    "MED-053",
+    "MED-054",
+    "MED-055",
+    "MED-056",
+    "MED-057",
+    "MED-058",
+    "MED-059",
+    "MED-060",
+    "MED-061"
+   ],
+   "gaps": [
+    "On a real phone: typing in the search box with the Android keyboard"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -8369,6 +8421,318 @@
    ],
    "expected": [
     "The app updates (9.97); its old cache is deleted, 'reset-preview-v1' stays"
+   ]
+  },
+  "MED-036": {
+   "title": "'metformin 500' without mg",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'metformin 500'"
+   ],
+   "expected": [
+    "Exactly metformin 500 mg: plain (Same type) then slow release (Different type)"
+   ]
+  },
+  "MED-037": {
+   "title": "Slow release typed",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'metformin 500 sr'"
+   ],
+   "expected": [
+    "Slow-release one (code 372) first, Same type"
+   ]
+  },
+  "MED-038": {
+   "title": "Search by your brand",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price). Glycomet SR added with 'Metformin 500 mg SR'.",
+   "steps": [
+    "Search 'glycomet'"
+   ],
+   "expected": [
+    "Your Glycomet SR, then Jan Aushadhi metformin 500 mg SR (Same type)"
+   ]
+  },
+  "MED-039": {
+   "title": "Your medicines in the results",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "As above.",
+   "steps": [
+    "Search 'metformin'"
+   ],
+   "expected": [
+    "Glycomet SR listed with ₹3.45 each"
+   ]
+  },
+  "MED-040": {
+   "title": "Salt alone",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'metformin'"
+   ],
+   "expected": [
+    "67 groups by what is in them, first 15 shown with 'Showing 15 of 67'"
+   ]
+  },
+  "MED-041": {
+   "title": "Groups are exact",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search metformin, amlodipine, telmisartan, atorvastatin, paracetamol"
+   ],
+   "expected": [
+    "Each group: same salts, strengths and release type; cheapest per tablet first"
+   ]
+  },
+  "MED-042": {
+   "title": "No look-alike salts",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'calcium 500'"
+   ],
+   "expected": [
+    "No exact match; others shown as 'may be a different medicine', none marked Same type"
+   ]
+  },
+  "MED-043": {
+   "title": "Unreadable combinations",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'amlodipine'"
+   ],
+   "expected": [
+    "Names like 'Amlodipine + Enalapril 5/5 mg' only under 'Other medicines with this salt'"
+   ]
+  },
+  "MED-044": {
+   "title": "Keep your brand",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price). Thyronorm added with 'Thyroxine 50 mcg'.",
+   "steps": [
+    "Search thyroxine, levothyroxine 50 mcg, phenytoin, digoxin 0.25, thyronorm"
+   ],
+   "expected": [
+    "'Ask your doctor before changing the brand' with source; no other medicines"
+   ]
+  },
+  "MED-045": {
+   "title": "D3 in IU",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'vit d3 60000'"
+   ],
+   "expected": [
+    "Cholecalciferol 60,000 IU, 2 medicines"
+   ]
+  },
+  "MED-046": {
+   "title": "Unknown brand",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'dolo 650'"
+   ],
+   "expected": [
+    "Not found, type the salt on the strip"
+   ]
+  },
+  "MED-047": {
+   "title": "Syrups and short text",
+   "priority": "Low",
+   "type": "Negative",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'cough syrup', then 'pa'"
+   ],
+   "expected": [
+    "Tablets and capsules only; 'Type at least 3 letters'"
+   ]
+  },
+  "MED-048": {
+   "title": "Aspirin name",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'aspirin 325'; match 'Aspirin 325 mg EC'"
+   ],
+   "expected": [
+    "Found (before 3.24 the name 'Acetylsalicylic Acid (Aspirin)' wasn't read as aspirin)"
+   ]
+  },
+  "MED-049": {
+   "title": "India only",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "The Jan Aushadhi product list of 24 Dec 2026 (2,100 medicines with a price).",
+   "steps": [
+    "Search 'telmisartan 40'"
+   ],
+   "expected": [
+    "Every result is a Jan Aushadhi product with an MRP in ₹"
+   ]
+  },
+  "MED-050": {
+   "title": "Open from +",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "+ → Medicines"
+   ],
+   "expected": [
+    "My medicines shows Brand B, C with salt, Jan Aushadhi price (about ₹54 a month) and the thyroid note"
+   ]
+  },
+  "MED-051": {
+   "title": "Remove from the page",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Remove Brand D, confirm"
+   ],
+   "expected": [
+    "Ends today (removed = today), gone from the list; past days keep it"
+   ]
+  },
+  "MED-052": {
+   "title": "Search two salts",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Search 'glimepiride 2 metformin 500 sr'"
+   ],
+   "expected": [
+    "Your Brand B; Jan Aushadhi 'Metformin Hydrochloride Prolonged-release 500mg and Glimepiride 2mg Tablets IP', 15 for ₹27.23, Same type"
+   ]
+  },
+  "MED-053": {
+   "title": "Search your brand",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt. Brand A corrected to 'Metformin 1000 mg SR'.",
+   "steps": [
+    "Search 'Brand A'"
+   ],
+   "expected": [
+    "10 for ₹34.50 (₹3.45 each); Jan Aushadhi with the same salts and strength as Brand A (1,000 mg)"
+   ]
+  },
+  "MED-054": {
+   "title": "Unknown brand on screen",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Search 'dolo 650'"
+   ],
+   "expected": [
+    "'Not found. The app knows Jan Aushadhi medicines by their salt…'"
+   ]
+  },
+  "MED-055": {
+   "title": "Search not saved",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Search 'dolo 650', read saved data"
+   ],
+   "expected": [
+    "'dolo' is not in the saved data"
+   ]
+  },
+  "MED-056": {
+   "title": "No reload while typing",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Focus the search box"
+   ],
+   "expected": [
+    "appBusy() is true, so an update waits"
+   ]
+  },
+  "MED-057": {
+   "title": "Hindi",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt. Hindi on.",
+   "steps": [
+    "Search 'metformin 500'"
+   ],
+   "expected": [
+    "No English left (medicine names and sources as printed)"
+   ]
+  },
+  "MED-058": {
+   "title": "Back",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Opened from Today.",
+   "steps": [
+    "Tap Back"
+   ],
+   "expected": [
+    "Today shows"
+   ]
+  },
+  "MED-059": {
+   "title": "From Doctor visit",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Doctor visit → Search medicine"
+   ],
+   "expected": [
+    "Medicines page opens on the search box"
+   ]
+  },
+  "MED-060": {
+   "title": "Pixel 7 width",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Both sections"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "MED-061": {
+   "title": "Galaxy S8 width",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up medicines: Brand A 'Metformin 500 mg SR' ₹34.50 for 10; Brand B 'Glimepiride 2 mg + Metformin 500 mg SR'; Brand C 'Thyroxine 50 mcg'; Brand D without a salt.",
+   "steps": [
+    "Search 'metformin'"
+   ],
+   "expected": [
+    "No sideways scroll"
    ]
   }
  },

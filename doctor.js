@@ -220,25 +220,33 @@
   const fromVisit = x => { const v = x.visit && visitById(x.visit); return v ? T(`From the visit on ${fmtD(v.date)}`) : ""; };
   const sumBtn = id => `<button class="btn" type="button" data-dr-sum="${esc(id)}">${esc(T("Summary"))}</button>`;
   const repName = r => T(`Report of ${fmtD(r.date, true)}`);
+  // the medicines card: on Doctor visit and on the Medicines page (3.24)
+  const curMeds = () => { const d = today(); return (D().meds || []).filter(m => on(m, d) && (!medEnd(m) || d < medEnd(m))); };
+  function medsCard() {
+    const d = today(), dd = D(), meds = curMeds();
+    const done = (dd.meds || []).filter(m => on(m, d) && medEnd(m) && d >= medEnd(m) && diff(medEnd(m), d) <= 30);
+    const sub = (x, line) => esc([line, fromVisit(x)].filter(Boolean).join(" · "));
+    const twins = window.ResetMeds ? ResetMeds.same(meds.filter(m => m.salt)) : {};
+    if (window.ResetMeds && meds.some(m => m.salt) && !ResetMeds.loaded()) ResetMeds.load().then(render).catch(() => {});
+    return `<div class="card drcard"><h3>Medicines</h3>
+        ${meds.length ? meds.map(m => `<div class="rep"><div><b>${esc(medLabel(m))}</b><div class="note">${sub(m, medLine(m))}</div></div><div class="row">${rowBtns("meds", m.id)}</div>${medInfo(m, twins)}</div>`).join("") + medNote(meds) : `<p class="note">No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.</p>`}
+        ${done.length ? `<p class="note"><b>${esc(T("Finished:"))}</b> <span translate="no">${done.map(m => esc(medLabel(m))).join(", ")}</span></p>` : ""}
+        <button class="btn primary" type="button" data-dr="addmed">Add a medicine</button></div>`;
+  }
   function render() {
+    if (window.MedsPage) MedsPage.render();
     const el = document.getElementById("drBody"); if (!el) return;
     const d = today(), dd = D();
-    const meds = (dd.meds || []).filter(m => on(m, d) && (!medEnd(m) || d < medEnd(m)));
-    const done = (dd.meds || []).filter(m => on(m, d) && medEnd(m) && d >= medEnd(m) && diff(medEnd(m), d) <= 30);
     const adv = (dd.advice || []).filter(a => advOn(a, d));
     const tests = (dd.tests || []).filter(t => on(t, d)).sort((a, b) => a.due < b.due ? -1 : 1);
     const up = upcoming(), past = visits().filter(v => v.date < d || (v.date === d && v !== up));
     const sub = (x, line) => esc([line, fromVisit(x)].filter(Boolean).join(" · "));
-    const twins = window.ResetMeds ? ResetMeds.same(meds.filter(m => m.salt)) : {};
-    if (window.ResetMeds && meds.some(m => m.salt) && !ResetMeds.loaded()) ResetMeds.load().then(render).catch(() => {});
     el.innerHTML = `
       <p class="note">Add what your doctor told you. Your plan follows your doctor's advice over the app's own. The app never suggests or changes medicines or doses.</p>
       ${up ? upcomingCard(up) : ""}
       <button class="btn primary drwide" type="button" data-dr="addvisit">Add a visit</button>
-      <div class="card drcard"><h3>Medicines</h3>
-        ${meds.length ? meds.map(m => `<div class="rep"><div><b>${esc(medLabel(m))}</b><div class="note">${sub(m, medLine(m))}</div></div><div class="row">${rowBtns("meds", m.id)}</div>${medInfo(m, twins)}</div>`).join("") + medNote(meds) : `<p class="note">No medicines added. Each one you add shows on Today at the right meal, to tick like your other habits.</p>`}
-        ${done.length ? `<p class="note"><b>${esc(T("Finished:"))}</b> <span translate="no">${done.map(m => esc(medLabel(m))).join(", ")}</span></p>` : ""}
-        <button class="btn primary" type="button" data-dr="addmed">Add a medicine</button></div>
+      ${medsCard()}
+      <button class="btn drwide" type="button" data-meds-open="search">Search medicine: salt and Jan Aushadhi price</button>
       <div class="card drcard"><h3>Your doctor's advice</h3>
         ${adv.length ? adv.map(a => `<div class="rep"><div><b>${esc(advLabel(a))}</b><div class="note">${sub(a, advLine(a))}</div></div><div class="row">${rowBtns("advice", a.id)}</div></div>`).join("") : `<p class="note">No advice added. Advice changes your daily habits, for example less salt, or no exercise for now.</p>`}
         <button class="btn primary" type="button" data-dr="addadv">Add advice</button></div>
@@ -573,5 +581,5 @@
 
   window.addEventListener("langchange", () => { render(); if (!sheet.hidden) close(); });
 
-  window.ResetDoctor = { visits, reportLinks, reportLinksHTML, phaseExtras, calTests, foodHTML, courses, courseLi, medLabel, name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
+  window.ResetDoctor = { medsCard, curMeds, visits, reportLinks, reportLinksHTML, phaseExtras, calTests, foodHTML, courses, courseLi, medLabel, name, apply, advice, medHabits, open, render, todayHTML, testsHTML, askHTML, planHTML, PAT, ADV, testDone };
 })();

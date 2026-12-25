@@ -1,5 +1,6 @@
 // node tests/meds-check.js (needs: python3 -m http.server 8790)
-// Medicines preview: the salt typed from the strip (M1) and the Jan Aushadhi medicine with the same salts and its price (M2).
+// Medicines: the salt typed from the strip and the Jan Aushadhi medicine with the same salts and its price (3.23),
+// and the Medicines page with My medicines and Search medicine (3.24).
 // Uses the real Jan Aushadhi list in data/ and made-up medicines.
 const { chromium, devices } = require("playwright");
 const M = require("../medicines.js"), DATA = require("../data/janaushadhi.json");
@@ -35,6 +36,33 @@ check("course: twice a day for 30 days = 60 tablets; once a week for 56 days = 8
 check("course: 'only when needed' has no course", M.course({ pat: "sos" }) === null, "");
 const tw = M.same([{ id: "a", salt: "Metformin 500 mg SR" }, { id: "b", salt: "Glimepiride 2 mg + Metformin 500 mg" }, { id: "c", salt: "Atorvastatin 10 mg" }]);
 check("two medicines with metformin warn each other, the third doesn't", tw.a && tw.b && !tw.c && tw.a[0].salts[0] === "metformin", tw);
+
+// ---------- Search medicine (3.24) ----------
+const S = (q, own) => M.search(q, own || []);
+const gl = r => (r.groups || []).map(G => G.salts.map(M.amtText).join(" + ") + (G.slow ? " SR" : "") + (G.gr ? " GR" : "") + (G.same ? " same" : ""));
+const OWN = [{ id: "a", name: "Glycomet SR", salt: "Metformin 500 mg SR", mrp: 34.5, pack: 10 }, { id: "b", name: "Thyronorm", salt: "Thyroxine 50 mcg" }];
+let r = S("metformin 500");
+check("search 'metformin 500' (no mg) finds exactly metformin 500 mg: plain one 'same type', slow-release one 'different type'", r.how === "exact" && gl(r).join("|") === "metformin 500 mg same|metformin 500 mg SR", gl(r));
+r = S("metformin 500 sr");
+check("search 'metformin 500 sr' puts the slow-release one first, marked 'same type'", gl(r)[0] === "metformin 500 mg SR same" && r.groups[0].items[0].code === 372, gl(r));
+r = S("glycomet", OWN);
+check("a brand you added (Glycomet SR, metformin 500 mg SR) finds the Jan Aushadhi ones with the same salt and strength", r.brand === "Glycomet SR" && r.mine.length === 1 && r.how === "exact" && gl(r)[0] === "metformin 500 mg SR same", [r.brand, gl(r)]);
+r = S("metformin", OWN);
+check("search by salt also lists your own medicines with it, with your strip price (₹3.45 each)", r.mine.length === 1 && r.mine[0].name === "Glycomet SR" && Math.abs(r.mine[0].each - 3.45) < 1e-9, r.mine);
+check("a salt alone ('metformin') lists every Jan Aushadhi medicine with it by what is in them: first 15 of 67", r.how === "word" && r.groups.length === 15 && r.total === 67 && r.more && gl(r)[0] === "metformin 250 mg", [r.total, gl(r).slice(0, 3)]);
+const sameG = ["metformin", "amlodipine", "telmisartan", "atorvastatin", "paracetamol"].every(q => S(q).groups.every(G => G.items.every(x => M.key(x.p) === M.key({ salts: G.salts }) && x.p.slow === G.slow) && G.items.every((x, i, a) => !i || a[i - 1].each <= x.each)));
+check("each group holds only medicines with exactly the same salts, strengths and release type, cheapest per tablet first", sameG, "");
+r = S("calcium 500");
+check("'calcium 500' never calls another calcium medicine the same (calcium dobesilate is shown as 'may be a different medicine')", r.how === "near" && r.groups.every(G => !G.same), [r.how, gl(r).slice(0, 3)]);
+r = S("amlodipine");
+check("combination tablets written '5/5 mg' are listed by their own name, never grouped as understood", r.others.length > 0 && r.others.every(x => /\d\s*\/\s*\d/.test(x.name)) && r.groups.every(G => G.items.every(x => !/\d\s*\/\s*\d/.test(x.name))), r.others.map(x => x.name));
+check("levothyroxine, phenytoin, digoxin: 'ask your doctor' only, no other brands (also by your own brand Thyronorm)", ["thyroxine", "levothyroxine 50 mcg", "phenytoin", "digoxin 0.25"].every(q => S(q).keep.length && !S(q).groups.length && !S(q).others.length) && S("thyronorm", OWN).keep[0] === "levo" && !S("thyronorm", OWN).groups.length, ["thyroxine", "phenytoin", "digoxin"].map(q => [S(q).keep, S(q).total]));
+r = S("vit d3 60000");
+check("'vit d3 60000' is read as 60,000 IU (cholecalciferol), two medicines", gl(r)[0] === "cholecalciferol 60,000 IU same" && r.groups[0].items.length === 2, gl(r));
+check("a brand not in the app ('dolo 650') says so and asks for the salt on the strip", S("dolo 650").kind === "none", S("dolo 650").kind);
+check("syrups: 'tablets and capsules only'; fewer than 3 letters: nothing searched", S("cough syrup").kind === "form" && S("pa").kind === "short", [S("cough syrup").kind, S("pa").kind]);
+check("'Acetylsalicylic Acid (Aspirin)' is read as aspirin (also fixes the Doctor visit match for aspirin 325 mg)", M.match("Aspirin 325 mg EC").kind === "match" && gl(S("aspirin 325"))[0] === "aspirin 325 mg GR same", [M.match("Aspirin 325 mg EC").kind, gl(S("aspirin 325"))]);
+check("the search is Indian market only: Jan Aushadhi prices in ₹ and your own strips", S("telmisartan 40").groups[0].items.every(x => typeof x.mrp === "number" && x.code), "");
 
 (async () => {
   const b = await chromium.launch(), errs = [];
@@ -82,6 +110,35 @@ check("two medicines with metformin warn each other, the third doesn't", tw.a &&
       await p.evaluate(() => I18N.setLang("en"));
     }
     check(`${dev}: no sideways scroll on the Doctor visit screen`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "");
+    // ---------- the Medicines page (3.24) ----------
+    await p.evaluate(() => show("today")); await p.click("#addBtn"); await p.click("[data-add=meds]"); await p.waitForTimeout(300);
+    const pg = () => p.evaluate(() => document.querySelector("#v-meds").innerText.replace(/\s+/g, " "));
+    const mine = await pg();
+    if (dev === "Pixel 7") {
+      check("+ → Medicines opens the page on 'My medicines' with the same medicines as Doctor visit, salt and Jan Aushadhi price", !(await p.evaluate(() => document.getElementById("v-meds").hidden)) && /My medicines/.test(mine) && /Brand B/.test(mine) && /Brand C/.test(mine) && /Ask your doctor before changing the brand/.test(mine) && /about ₹54 at Jan Aushadhi/.test(mine), mine.slice(0, 300));
+      await p.evaluate(() => document.querySelector('#mdBody [data-dr-ask="meds:m4"]').click()); await p.waitForTimeout(100);
+      await p.evaluate(() => document.querySelector('#mdBody [data-dr-del="meds:m4"]').click()); await p.waitForTimeout(200);
+      const m4 = await p.evaluate(() => state.plan.doctor.meds.find(m => m.id === "m4"));
+      check("Remove on the Medicines page ends the medicine today (kept for past days), as on Doctor visit", m4.removed === await p.evaluate(() => TODAY) && !/Brand D/.test(await pg()), m4);
+      await p.click("[data-md=search]"); await p.fill("#mdQ", "glimepiride 2 metformin 500 sr"); await p.waitForTimeout(500);
+      const s1 = await pg();
+      check("Search medicine 'glimepiride 2 metformin 500 sr' shows your Brand B and the Jan Aushadhi tablet with both salts (code 34)", /Your medicines/.test(s1) && /Brand B/.test(s1) && /Same type/.test(s1) && /Metformin Hydrochloride Prolonged-release 500mg and Glimepiride 2mg Tablets IP/.test(s1) && /15 for ₹27\.23/.test(s1), s1.slice(0, 400));
+      await p.fill("#mdQ", "Brand A"); await p.waitForTimeout(400);
+      const s2 = await pg();
+      check("searching your brand 'Brand A' (now metformin 1000 mg SR) shows its price and the Jan Aushadhi ones with the same salt", /Brand A/.test(s2) && /10 for ₹34\.50 \(₹3\.45 each\)/.test(s2) && /exactly the same salts and strength as Brand A/.test(s2) && /1,000 mg/.test(s2), s2.slice(0, 400));
+      await p.fill("#mdQ", "dolo 650"); await p.waitForTimeout(400);
+      check("a brand not in the app says 'Not found… type the salt printed on the strip'", /Not found\. The app knows Jan Aushadhi medicines by their salt/.test(await pg()), "");
+      check("the search text is never saved with your data", !(await p.evaluate(() => (localStorage.getItem("reset84") || "").includes("dolo"))), "");
+      check("while typing in the search box the app doesn't reload for an update", await p.evaluate(() => { document.getElementById("mdQ").focus(); return appBusy(); }), "");
+      await p.fill("#mdQ", "metformin 500"); await p.evaluate(() => I18N.setLang("hi")); await p.waitForTimeout(500);
+      const hi = await pg(), leftE = ["My medicines", "Search medicine", "Your medicines", "Same type", "Different type", "Slow release", "exactly this salt", "Ask your doctor or pharmacist", " each)", "Search by salt"].filter(x => hi.includes(x));
+      check("Medicines page in Hindi: no English left (medicine names and sources stay as printed)", !leftE.length, leftE);
+      await p.evaluate(() => I18N.setLang("en")); await p.click("#mdBack"); await p.waitForTimeout(200);
+      check("Back returns to where you were (Today)", !(await p.evaluate(() => document.getElementById("v-today").hidden)), "");
+      await p.evaluate(() => ResetDoctor.open()); await p.evaluate(() => document.querySelector("[data-meds-open=search]").click()); await p.waitForTimeout(300);
+      check("Doctor visit has 'Search medicine' that opens the search", !(await p.evaluate(() => document.getElementById("v-meds").hidden)) && await p.evaluate(() => !!document.getElementById("mdQ")), "");
+    } else { await p.click("[data-md=search]"); await p.fill("#mdQ", "metformin"); await p.waitForTimeout(500); }
+    check(`${dev}: no sideways scroll on the Medicines page (both sections)`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "");
     await ctx.close();
   }
   check("no page errors", !errs.length, errs);
