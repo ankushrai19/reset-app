@@ -20,7 +20,7 @@ Always act as the app's tester, not only its builder:
 - **Before building:** list the test cases for the change, including edge cases (past days, a change made today, two phones, Hindi, narrow screens, empty data, removed items) and what must not change. For a big change, show the owner this list with the plan.
 - **While building:** write the checks with the code, as plain sentences the owner can read; each goes into the register.
 - **After every change, not just at release:** run `node tests/run-all.js`, check light and dark, Pixel 7 and Galaxy S8, English and Hindi, no page errors, no sideways scroll, and look at the screenshots.
-- **Cost and impact box (owner's standing rule, 25 Dec 2026):** every plan for a new feature starts with a short box, next to the test cases: (1) where it runs (on the phone, or which outside service); (2) money: one-time cost and cost per user or per use in rupees, and at 100 and 1,000 users; (3) setup only the owner can do (accounts, keys, settings); (4) data and privacy: does anything leave the phone, does it need a consent notice; (5) upkeep: what can break or go out of date later; (6) phone cost: download size, battery. If it costs money or sends data out, say so at the top and let the owner decide before building. After each release, update the "Running costs" section of the roadmap doc (link below).
+- **Cost and impact box (owner's standing rule, 25 Dec 2026):** every plan for a new feature starts with a short box, next to the test cases: (1) where it runs (on the phone, or which outside service); (2) money: one-time cost and cost per user or per use in rupees, and at 100 and 1,000 users; (3) setup only the owner can do (accounts, keys, settings); (4) data and privacy: does anything leave the phone, does it need a consent notice; (5) upkeep: what can break or go out of date later; (6) phone cost: download size, battery. If it costs money or sends data out, say so at the top and let the owner decide before building. After each release, update the roadmap doc's "Features and costs" tab and "Running costs" section (release step 4b).
 - **Look for regressions:** re-test the features the change touches, not only the new one.
 - **Report honestly:** say what was tested and what wasn't, and name any bug found, including old ones and my own mistakes. Never call something done or ask for a release while a case fails.
 - **Not covered by automated tests** (check by hand or say so): real Google sign-in and Firestore sync between two phones (only the merge is tested), the service worker update on a real phone, calendar files opening in Samsung Calendar, the 3D body on a real phone's GPU, motion sensors on a real walk, sharing and read aloud.
@@ -54,6 +54,7 @@ Also `python3 tools/check-links.py` opens every source link (not in run-all, sin
 2. Bump `CACHE` in `sw.js` (`reset-vNN`), and add any new file to its `FILES` list.
 3. Run `node tests/run-all.js --release` (after the version bump): records the run in the test register (`tests/cases.json`, `tests.html`, `tests/register.xlsx`; new cases get this version, missing ones are marked removed). Commit those three files (and `tests/details.json` if changed).
 4. Add the version to `RELEASES.md` (newest first, plain language, a few lines). Keep screenshots out of the repo.
+4b. Update the owner's private roadmap doc (link under Related documents): the "Features and costs" tab (one row per feature: version, runs on, outside service, cost per use, what leaves the phone, upkeep; planned features below) and the "Running costs" section on the first tab. Kept private, not in the repo, because the repo and site are public; never put the owner's bills or account details in the repo.
 5. Commit and push to `main`. Commit trailer:
    ```
    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -214,7 +215,7 @@ Firebase project: `reset-app-17bdb`, Blaze plan, Firestore in asia-south1, Googl
 
 ## Related documents (owner's private Claude artifacts; ask the owner if you can't open them)
 
-- Roadmap and open items (Claude Doc): https://claude.ai/artifact/9boCjr8UVbqqUaQkzCMwiq (has a "Running costs" section: every outside service, its free allowance, what the owner pays; update it with each release)
+- Roadmap and open items (Claude Doc): https://claude.ai/artifact/9boCjr8UVbqqUaQkzCMwiq (first tab has a "Running costs" section: every outside service, its free allowance, what the owner pays; second tab "Features and costs": every feature, where it runs, cost per use, what leaves the phone, upkeep; update both with each release, release step 4b)
 - Today screen design options; option A was chosen (design canvas): https://claude.ai/artifact/FWssz4vkqHy6usY2nmChyu
 - History: the app was built in one long claude.ai chat (13 Nov 2026) in the owner's "Personal" project. This file replaces that chat as the source of truth.
 
