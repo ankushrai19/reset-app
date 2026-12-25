@@ -1,0 +1,13 @@
+body.glb: 3D anatomy for the body map
+
+Source: BodyParts3D, (c) The Database Center for Life Science (DBCLS), Japan.
+Licence: Creative Commons Attribution-Share Alike 2.1 Japan (CC BY-SA 2.1 JP)
+https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+Credit line required by the licence:
+"BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan"
+
+Changes made for this app: parts merged into groups (skin, heart, liver, pancreas, kidneys, lungs,
+skeleton, thyroid cartilage, arteries, veins), simplified to about 110,000 triangles, turned to a
+Y-up metre scale, and compressed with gltfpack (meshopt). Script: tools/build-anatomy.py.
+This file (body.glb) is shared under the same licence, CC BY-SA 2.1 JP.
+The app's own code is not part of this licence.
