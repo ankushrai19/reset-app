@@ -2,6 +2,14 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.25 · 25 Dec 2026
+- New Weight progress page (+ → Weight and waist, or from the Weight goal and Weight and waist cards):
+  - a summary table: start, now, target, lost or gained so far, left, pace over the last 4 weeks and BMI (with a keep goal: the weight to keep and the difference; with no goal: latest, first entry and change);
+  - add an entry for any day, including a weigh-in you forgot, and edit or delete any entry (Delete asks first);
+  - every entry in a list, newest first, with the change from the weigh-in before.
+- During pregnancy or breastfeeding the page shows the weights only, with no BMI or goal.
+- Fixed: a weight cleared on one phone could stop the Trends weight card working on the other. A deleted entry now stays deleted after a sync.
+
 ## 3.24 · 25 Dec 2026
 - New Medicines page (+ → Medicines, or Doctor visit → Search medicine) with two parts:
   - My medicines: your prescribed medicines in one place, with what's in each, the same-salt warning and Jan Aushadhi prices. Add, edit and remove work as in Doctor visit.
