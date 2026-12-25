@@ -1367,7 +1367,8 @@
    "gaps": [
     "Real lab report layouts from many Indian labs (only made-up layouts are tested)",
     "Reports in Hindi or other scripts"
-   ]
+   ],
+   "manual": []
   },
   {
    "id": "SC-RDP-02",
@@ -1408,14 +1409,16 @@
     "RDP-078",
     "RDP-079",
     "RDP-080",
-    "RDP-081",
-    "MAN-16"
+    "RDP-081"
    ],
    "gaps": [
     "A real call to Claude (needs the API key; tested with a stand-in)",
     "Real Google sign-in token check on the server",
     "The daily limit in real Firestore",
     "Deploying the Cloud Function"
+   ],
+   "manual": [
+    "MAN-16"
    ]
   },
   {
@@ -1447,7 +1450,6 @@
     "RDP-070",
     "RDP-082",
     "RDP-083",
-    "MAN-15",
     "RDP-084",
     "RDP-085"
    ],
@@ -1455,6 +1457,9 @@
     "Real camera photos on the owner's phone (light, angle, shadows)",
     "How long reading takes on a slower Android phone",
     "The first download of the reader (about 7 MB) on mobile data"
+   ],
+   "manual": [
+    "MAN-15"
    ]
   }
  ],
