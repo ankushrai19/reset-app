@@ -343,9 +343,9 @@ if os.path.exists(fp):
     order = ["Waiting on you", "Before going public"]
     allideas = F.get("ideas", [])
     ideas = sorted([x for x in allideas if x.get("state") != "Done"], key=lambda x: (order.index(x["status"]) if x["status"] in order else 2, x["added"]))
-    done_ideas = [x for x in allideas if x.get("state") == "Done"]
-    irow = "".join(f'<div class="idea"><div class="ih"><b>{e(x["name"])}</b><span class="chip{" wait" if x["status"] == "Waiting on you" else ""}">{e(x["status"])}</span></div><p>{e(x["note"])}</p><p class="mut">Cost: {e(x["cost"])} · added {e(x["added"])}</p></div>' for x in ideas)
-    drow = "".join(f'<div class="idea done"><div class="ih"><b>{e(x["name"])}</b><span class="chip ok">Done{(" · " + e(x["done"])) if x.get("done") else ""}</span></div><p>{e(x["note"])}</p><p class="mut">Raised {e(x["added"])}</p></div>' for x in done_ideas)
+    done_ideas = sorted([x for x in allideas if x.get("state") == "Done"], key=lambda x: x["id"])
+    irow = "".join(f'<div class="idea" id="idea-{x["id"]}"><div class="ih"><b><span class="num">Idea {x["id"]}</span>{e(x["name"])}</b><span class="chip{" wait" if x["status"] == "Waiting on you" else ""}">{e(x["status"])}</span></div><p>{e(x["note"])}</p><p class="mut">Cost: {e(x["cost"])} · added {e(x["added"])}</p></div>' for x in ideas)
+    drow = "".join(f'<div class="idea done" id="idea-{x["id"]}"><div class="ih"><b><span class="num">Idea {x["id"]}</span>{e(x["name"])}</b><span class="chip ok">Done{(" · " + e(x["done"])) if x.get("done") else ""}</span></div><p>{e(x["note"])}</p><p class="mut">Raised {e(x["added"])}</p></div>' for x in done_ideas)
     paid = [f for f in F["features"] if not free(f["cost"])]
     extra = f"""<section id="features"><h2>Features</h2>
 <p class="sub">{len(F["features"])} features in the app, {len(paid)} with a cost per use. As of {e(F["asOf"])}. Each feature links to its tests above.</p>
@@ -353,7 +353,7 @@ if os.path.exists(fp):
 <h3>Planned</h3>
 <div class="tw"><table><thead><tr><th>Feature</th><th>Stage</th><th>Runs on</th><th>Outside service</th><th>Cost</th><th>Leaves the phone</th><th>Your setup</th></tr></thead><tbody>{prow}</tbody></table></div></section>
 <section id="ideas"><h2>Open ideas and to-dos</h2>
-<p class="sub">Everything you raised: pending (waiting on you first) and done. Nothing is removed; a built idea moves to Done.</p>
+<p class="sub">Everything you raised: pending (waiting on you first) and done. Nothing is removed; a built idea moves to Done. Each idea keeps its number for good: tell Claude "idea 7".</p>
 <h3>Pending ({len(ideas)})</h3><div class="ideas">{irow}</div>
 <h3>Done ({len(done_ideas)})</h3><div class="ideas">{drow or '<p class="mut">None yet.</p>'}</div></section>
 <section id="costs"><h2>Running costs</h2>
@@ -369,7 +369,7 @@ if os.path.exists(fp):
                 .replace('<a href="tests/register.xlsx" download>Download Excel</a>', '')
                 .replace("</style>", ".tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}.tw table{border:0;min-width:760px}td small{display:block;color:var(--am)}"
                          "td{vertical-align:top;font-size:.9rem}.okc{color:var(--ok);font-weight:600}.amc{color:var(--am);font-weight:600}td a{color:inherit}td a.bad{color:var(--bad)}"
-                         "h3{font-size:1rem;margin:18px 0 8px}#features h2,#costs h2{font-size:1.15rem;margin:26px 0 6px}.jump a{font-weight:600}.ideas{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.idea p{margin:6px 0 0}.ih{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.chip{flex:none;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--ink)}.chip.wait{background:var(--ambg);color:var(--am)}.chip.ok{background:var(--okbg);color:var(--ok)}</style>", 1))
+                         "h3{font-size:1rem;margin:18px 0 8px}#features h2,#costs h2{font-size:1.15rem;margin:26px 0 6px}.jump a{font-weight:600}.ideas{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.idea p{margin:6px 0 0}.ih{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.chip{flex:none;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--ink)}.chip.wait{background:var(--ambg);color:var(--am)}.num{display:block;font-size:.78rem;font-weight:700;color:var(--mut)}.chip.ok{background:var(--okbg);color:var(--ok)}</style>", 1))
     open(P("tests", "register-full.html"), "w", encoding="utf8").write(full)
     print(f"Private page: tests/register-full.html ({len(F['features'])} features, {len(F['planned'])} planned, {len(ideas)} pending and {len(done_ideas)} done ideas, {len(F['services'])} services)")
 print(f"Test register: {len(SCN)} scenarios, {len(live)} automated cases ({npass} pass, {nfail} fail), {nman} manual ({nman_run} run), {ngaps} gaps" + (f" (recorded for {ver})" if RELEASE else ""))
