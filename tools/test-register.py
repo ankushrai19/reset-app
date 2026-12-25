@@ -234,6 +234,8 @@ def man_li(i):
     return (f'<li class="case {k}" data-st="manual"><details><summary><span class="st">{e("Manual" if st == "Not run yet" else st)}</span>'
             f'<span class="ct"><b>{e(mm["title"])}</b><span class="meta">{e(i)} <span class="tag">Manual</span><span class="tag">{e(mm["priority"])}</span>{(" · last run " + e(when)) if when else " · not run yet"}</span></span></summary>{detail(mm, extra)}</details></li>')
 
+slug = lambda a: 'a-' + re.sub(r'[^a-z0-9]+', '-', a.lower()).strip('-')
+area_stat = {}
 blocks = []
 for a in areas:
     ss = [s for s in SCN if s["area"] == a]
@@ -251,7 +253,8 @@ for a in areas:
         inner.append(f'<details class="scn"{" open" if f else ""}><summary><span><b>{e(s["title"])}</b><small>{e(s["id"])} · {e(s["why"])}</small></span>'
                      f'<span class="cnt{" bad" if f else ""}">{cnt}{("<small>" + e(extra) + "</small>") if extra else ""}</span></summary>'
                      f'<ul>{"".join(case_li(c) for c in cs)}{"".join(man_li(i) for i in s["manual"])}{gaps}</ul></details>')
-    blocks.append(f'<section class="area"><h2>{e(a)} <span class="cnt{" bad" if af else ""}">{len(acs) - af}/{len(acs)}</span></h2>{"".join(inner)}</section>')
+    area_stat[a] = (len(acs) - af, len(acs))
+    blocks.append(f'<section class="area" id="{slug(a)}"><h2>{e(a)} <span class="cnt{" bad" if af else ""}">{len(acs) - af}/{len(acs)}</span></h2>{"".join(inner)}</section>')
 removed = [c for c in reg["cases"] if c.get("removed")]
 if removed:
     blocks.append(f'<section class="area"><h2>Removed test cases</h2><details class="scn"><summary><span><b>No longer run</b><small>Kept so you can see what changed</small></span><span class="cnt">{len(removed)}</span></summary><ul>{"".join(case_li(c) for c in removed)}</ul></details></section>')
@@ -312,4 +315,51 @@ q.oninput=apply;apply();
 </script></body></html>
 """
 open(P("tests.html"), "w", encoding="utf8").write(page)
+
+# ---------- private full page: tests + features + costs ----------
+# tests/features.json is private (gitignored; its saved copy is a file in the owner's private Claude artifact).
+# When it is here, tests/register-full.html (gitignored) adds Features and Costs; it is published only as that private artifact.
+fp = P("tests", "features.json")
+if os.path.exists(fp):
+    F = json.load(open(fp, encoding="utf8"))
+    known = {x for f in F["features"] for x in f.get("areas", [])}
+    missing = [a for a in areas if a not in known]
+    if missing:
+        print("Test areas with no feature in tests/features.json:", ", ".join(missing))
+        if RELEASE:
+            print("Add them to tests/features.json before releasing."); sys.exit(1)
+    def tests_of(f):
+        out = []
+        for a in f.get("areas", []):
+            if a in area_stat:
+                ok_, n_ = area_stat[a]
+                out.append(f'<a href="#{slug(a)}" class="{"" if ok_ == n_ else "bad"}">{e(a)}: {ok_}/{n_}</a>')
+        return "<br>".join(out) or '<span class="mut">None</span>'
+    free = lambda c: str(c).strip().startswith("₹0")
+    rows = "".join(f'<tr><td><b>{e(f["name"])}</b>{("<small>" + e(f["status"]) + "</small>") if f.get("status") else ""}</td><td>{e(f["version"])}</td><td>{e(f["runs"])}</td><td>{e(f["service"])}</td>'
+                   f'<td class="{"okc" if free(f["cost"]) else "amc"}">{e(f["cost"])}</td><td>{e(f["leaves"])}</td><td>{e(f["upkeep"])}</td><td>{tests_of(f)}</td></tr>' for f in F["features"])
+    prow = "".join(f'<tr><td><b>{e(f["name"])}</b></td><td>{e(f["stage"])}</td><td>{e(f["runs"])}</td><td>{e(f["service"])}</td><td class="{"okc" if free(f["cost"]) else "amc"}">{e(f["cost"])}</td><td>{e(f["leaves"])}</td><td>{e(f["setup"])}</td></tr>' for f in F["planned"])
+    srow = "".join(f'<tr><td><b>{e(x["name"])}</b></td><td>{e(x["for"])}</td><td>{e(x["free"])}</td><td>{e(x["now"])}</td><td>{e(x["when"])}</td></tr>' for x in F["services"])
+    paid = [f for f in F["features"] if not free(f["cost"])]
+    extra = f"""<section id="features"><h2>Features</h2>
+<p class="sub">{len(F["features"])} features in the app, {len(paid)} with a cost per use. As of {e(F["asOf"])}. Each feature links to its tests above.</p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Version</th><th>Runs on</th><th>Outside service</th><th>Cost per use</th><th>Leaves the phone</th><th>Upkeep</th><th>Tests</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h3>Planned</h3>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Stage</th><th>Runs on</th><th>Outside service</th><th>Cost</th><th>Leaves the phone</th><th>Your setup</th></tr></thead><tbody>{prow}</tbody></table></div></section>
+<section id="costs"><h2>Running costs</h2>
+<p class="sub">Every outside service. Free allowances are approximate: check the Firebase and Claude pricing pages. Keep a Google Cloud budget alert at ₹200 a month.</p>
+<div class="tw"><table><thead><tr><th>Service</th><th>Used for</th><th>Free allowance</th><th>You pay now</th><th>Starts costing when</th></tr></thead><tbody>{srow}</tbody></table></div></section>
+"""
+    nav = ('<div class="bar jump"><a href="#tests">Tests</a><a href="#features">Features</a><a href="#costs">Running costs</a></div>'
+           f'<p class="sub">Private page: only you can open it. Paid features: {len(paid)} of {len(F["features"])}.</p>')
+    full = (page.replace("<title>12-Week Reset · Test register</title>", "<title>12-Week Reset · Tests, features and costs</title><meta name=\"claude:search\" content=\"A register page for a habit app: every automated and manual test case grouped by area and scenario, then a table of the app's features with where each runs and what it costs, and a table of running costs per outside service. Search and filter the tests; tables scroll sideways on a phone. Also called a test register, QA dashboard or cost sheet.\">")
+                .replace("<h1>Test register</h1>", '<h1 id="tests">Tests, features and costs</h1>')
+                .replace('<div class="top">', nav + '<div class="top">', 1)
+                .replace('<h2>History</h2>', extra + '<h2>History</h2>', 1)
+                .replace('<a href="tests/register.xlsx" download>Download Excel</a>', '')
+                .replace("</style>", ".tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}.tw table{border:0;min-width:760px}td small{display:block;color:var(--am)}"
+                         "td{vertical-align:top;font-size:.9rem}.okc{color:var(--ok);font-weight:600}.amc{color:var(--am);font-weight:600}td a{color:inherit}td a.bad{color:var(--bad)}"
+                         "h3{font-size:1rem;margin:18px 0 8px}#features h2,#costs h2{font-size:1.15rem;margin:26px 0 6px}.jump a{font-weight:600}</style>", 1))
+    open(P("tests", "register-full.html"), "w", encoding="utf8").write(full)
+    print(f"Private page: tests/register-full.html ({len(F['features'])} features, {len(F['planned'])} planned, {len(F['services'])} services)")
 print(f"Test register: {len(SCN)} scenarios, {len(live)} automated cases ({npass} pass, {nfail} fail), {nman} manual ({nman_run} run), {ngaps} gaps" + (f" (recorded for {ver})" if RELEASE else ""))

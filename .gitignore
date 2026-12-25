@@ -6,3 +6,6 @@
 /*-en.png
 /*-hi.png
 /functions/node_modules/
+# private: features and costs (copy kept in the owner private Claude artifact)
+/tests/features.json
+/tests/register-full.html
