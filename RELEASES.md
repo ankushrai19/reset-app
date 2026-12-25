@@ -2,6 +2,9 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.22 · 25 Dec 2026
+- Behind the scenes: the app now leaves a separate preview copy (ankushrai19.github.io/reset-app/preview/, used to try new features before they reach the app) alone, so opening a preview never changes the app's offline copy or its data. Nothing changes on screen.
+
 ## 3.21 · 24 Dec 2026
 - Compare is easier to find: after you save a report, the "New report saved" message has a Compare button, and Results → Overview keeps a "Your last two reports" card with what changed and a Compare button, also after you close the message or open the app again.
 
