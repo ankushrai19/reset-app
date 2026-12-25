@@ -2,6 +2,13 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.24 · 25 Dec 2026
+- New Medicines page (+ → Medicines, or Doctor visit → Search medicine) with two parts:
+  - My medicines: your prescribed medicines in one place, with what's in each, the same-salt warning and Jan Aushadhi prices. Add, edit and remove work as in Doctor visit.
+  - Search medicine: type a salt ("metformin 500") or a brand you've added, and see the Jan Aushadhi medicines with exactly that salt and strength, marked same type or different type (slow release), cheapest per tablet first, next to your own strip price. Only Indian prices: Jan Aushadhi MRPs and your own strips; other brands aren't in the app yet.
+- Thyroid tablets, phenytoin and digoxin still show only "Ask your doctor before changing the brand".
+- Fixed: aspirin sold as "Acetylsalicylic Acid (Aspirin)" now matches aspirin.
+
 ## 3.23 · 25 Dec 2026
 - Doctor visit → each medicine can now have "What's in it" (the salt and strength printed on the strip, for example "Metformin 500 mg SR"), the price on the strip and the number of tablets in it. All three are optional.
 - The app then shows what the medicine contains, and warns when two of your medicines contain the same salt ("Ask your doctor whether you should take both").
