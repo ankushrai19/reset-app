@@ -5872,6 +5872,486 @@
    "info": "",
    "last": "2026-12-25",
    "ver": "3.24"
+  },
+  {
+   "id": "WGT-077",
+   "suite": "weight-check",
+   "name": "+ → Weight and waist opens the Weight progress page with the weight box ready (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-078",
+   "suite": "weight-check",
+   "name": "summary table: start 80 kg, now 78.2 kg (average of the last 3), target 68, lost 1.8, left 10.2, pace 0.6 kg a week, BMI 27.1 (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-079",
+   "suite": "weight-check",
+   "name": "entries table: newest first, with the change from the weigh-in before (−0.6) and waist (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-080",
+   "suite": "weight-check",
+   "name": "an entry for an earlier day you forgot is saved for that day, listed, and becomes your weight now (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-081",
+   "suite": "weight-check",
+   "name": "adding or changing weights changes no habits, on past or later days (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-082",
+   "suite": "weight-check",
+   "name": "Edit on a row fills the form with that day's numbers and says saving replaces it (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-083",
+   "suite": "weight-check",
+   "name": "Save changes replaces that day's weight and keeps its waist (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-084",
+   "suite": "weight-check",
+   "name": "a weight of 300 kg is refused with the allowed range, nothing saved (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-085",
+   "suite": "weight-check",
+   "name": "a date in the future is refused (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-086",
+   "suite": "weight-check",
+   "name": "Save with both boxes empty asks for a weight or waist and saves nothing (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-087",
+   "suite": "weight-check",
+   "name": "Delete this entry asks first, with Keep and Delete (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-088",
+   "suite": "weight-check",
+   "name": "Keep leaves the entry as it was (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-089",
+   "suite": "weight-check",
+   "name": "Delete removes the entry from the list, keeps it as removed for sync, and your weight goes back to the one before (77.6 kg) (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-090",
+   "suite": "weight-check",
+   "name": "Trends still shows the weight graph after a delete (an old bug: a removed day synced from the other phone broke it) (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-091",
+   "suite": "weight-check",
+   "name": "the Weight goal card has 'See progress and entries', which opens the page (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-092",
+   "suite": "weight-check",
+   "name": "Back returns to the screen you came from (Trends) (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-093",
+   "suite": "weight-check",
+   "name": "without a goal: latest, first entry, change (−2.4 kg), BMI and 'Set a weight goal' (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-094",
+   "suite": "weight-check",
+   "name": "'Set a weight goal' opens Settings at the goal form (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-095",
+   "suite": "weight-check",
+   "name": "with no entries: 'No entries yet' and no empty table (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-096",
+   "suite": "weight-check",
+   "name": "pregnant or breastfeeding: numbers only, no BMI, goals off, no goal button (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-097",
+   "suite": "weight-check",
+   "name": "keep my weight: weight to keep, now and the difference (+0.2 kg) (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-098",
+   "suite": "weight-check",
+   "name": "no sideways scroll on the Weight progress page (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-099",
+   "suite": "weight-check",
+   "name": "the quick Weight and waist sheet still works (weekly weigh-in) (Pixel 7, light)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-100",
+   "suite": "weight-check",
+   "name": "Hindi: the Weight progress page is in Hindi",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-101",
+   "suite": "weight-check",
+   "name": "+ → Weight and waist opens the Weight progress page with the weight box ready (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-102",
+   "suite": "weight-check",
+   "name": "summary table: start 80 kg, now 78.2 kg (average of the last 3), target 68, lost 1.8, left 10.2, pace 0.6 kg a week, BMI 27.1 (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-103",
+   "suite": "weight-check",
+   "name": "entries table: newest first, with the change from the weigh-in before (−0.6) and waist (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-104",
+   "suite": "weight-check",
+   "name": "an entry for an earlier day you forgot is saved for that day, listed, and becomes your weight now (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-105",
+   "suite": "weight-check",
+   "name": "adding or changing weights changes no habits, on past or later days (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-106",
+   "suite": "weight-check",
+   "name": "Edit on a row fills the form with that day's numbers and says saving replaces it (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-107",
+   "suite": "weight-check",
+   "name": "Save changes replaces that day's weight and keeps its waist (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-108",
+   "suite": "weight-check",
+   "name": "a weight of 300 kg is refused with the allowed range, nothing saved (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-109",
+   "suite": "weight-check",
+   "name": "a date in the future is refused (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-110",
+   "suite": "weight-check",
+   "name": "Save with both boxes empty asks for a weight or waist and saves nothing (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-111",
+   "suite": "weight-check",
+   "name": "Delete this entry asks first, with Keep and Delete (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-112",
+   "suite": "weight-check",
+   "name": "Keep leaves the entry as it was (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-113",
+   "suite": "weight-check",
+   "name": "Delete removes the entry from the list, keeps it as removed for sync, and your weight goes back to the one before (77.6 kg) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-114",
+   "suite": "weight-check",
+   "name": "Trends still shows the weight graph after a delete (an old bug: a removed day synced from the other phone broke it) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-115",
+   "suite": "weight-check",
+   "name": "the Weight goal card has 'See progress and entries', which opens the page (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-116",
+   "suite": "weight-check",
+   "name": "Back returns to the screen you came from (Trends) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-117",
+   "suite": "weight-check",
+   "name": "without a goal: latest, first entry, change (−2.4 kg), BMI and 'Set a weight goal' (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-118",
+   "suite": "weight-check",
+   "name": "'Set a weight goal' opens Settings at the goal form (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-119",
+   "suite": "weight-check",
+   "name": "with no entries: 'No entries yet' and no empty table (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-120",
+   "suite": "weight-check",
+   "name": "pregnant or breastfeeding: numbers only, no BMI, goals off, no goal button (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-121",
+   "suite": "weight-check",
+   "name": "keep my weight: weight to keep, now and the difference (+0.2 kg) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-122",
+   "suite": "weight-check",
+   "name": "no sideways scroll on the Weight progress page (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-123",
+   "suite": "weight-check",
+   "name": "the quick Weight and waist sheet still works (weekly weigh-in) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
+  },
+  {
+   "id": "WGT-124",
+   "suite": "weight-check",
+   "name": "sync: a weight deleted on this phone stays deleted when merged with the cloud copy",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-25",
+   "ver": "3.24"
   }
  ],
  "history": [

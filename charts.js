@@ -191,7 +191,7 @@
 
   // Weight and waist, from the weekly weigh-in or the + button. Waist target by sex (Asian cut-offs, IDF): men under 90 cm, women under 80 cm.
   function body() {
-    const b = state.body || {}, ds = Object.keys(b).sort(), sex = (state.profile || {}).sex;
+    const b = state.body || {}, ds = Object.keys(b).filter(d => b[d]).sort(), sex = (state.profile || {}).sex;
     const wd = ds.filter(d => b[d].w != null), cd = ds.filter(d => b[d].waist != null), target = sex === "f" ? 80 : sex === "m" ? 90 : null;
     if (!wd.length && !cd.length) return card("Weight and waist", "Log your weight and waist from the + button, or when you tick the weekly weigh-in.", "", "");
     const ch = (a, z, u) => { const d = Math.round((z - a) * 10) / 10; return (d > 0 ? "+" : "") + d + " " + u; };
@@ -205,6 +205,7 @@
     if (wd.length) bodyHTML += `<p class="note"><b>Weight (kg)</b></p>` + line({ values: wd.map(d => b[d].w), labels: wd.map(shortD), tips: wd.map(d => `${shortD(d)}: ${b[d].w} kg`), unit: "" });
     if (cd.length) bodyHTML += `<p class="note"><b>Waist (cm)</b></p>` + line({ values: cd.map(d => b[d].waist), labels: cd.map(shortD), tips: cd.map(d => `${shortD(d)}: ${b[d].waist} cm`), ref: target, refLabel: target ? `Target under ${target} cm` : "", unit: "" });
     if (!target) bodyHTML += `<p class="note">Set your sex in Settings to see your waist target (men under 90 cm, women under 80 cm).</p>`;
+    bodyHTML += `<button class="btn" type="button" data-wt-open>${T("Add or change entries")}</button>`;
     return card("Weight and waist", lead, bodyHTML, table(["Date", "Weight (kg)", "Waist (cm)"], ds.map(d => [shortD(d), b[d].w ?? "–", b[d].waist ?? "–"])));
   }
 
