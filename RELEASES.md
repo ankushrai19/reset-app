@@ -2,6 +2,14 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## 3.26 · 25 Dec 2026
+- Upload now reads photos, screenshots and PDFs of your report on the phone itself. Nothing is sent anywhere. Pick up to 4 photos or screenshots of one report; they become one report.
+- The review fills in the test date and lab, and marks any value the phone wasn't sure of: "Check this value". "See your photo" lets you compare.
+- A poor photo says "Some results need a closer look": check them yourself or tap "Get a better read". A picture with no report says "No results found", with tips for a clearer photo.
+- "Get a better read" sends the pictures to Claude (by Anthropic) through the app's own server, only after sign-in and a one-time notice; only the numbers come back, at most 10 pictures a day. It says "Not set up yet" until the owner switches the server on (steps in functions/README.md).
+- The reader (about 7 MB) downloads the first time a photo is read, then works offline.
+- Upload wording now says "PDF, photo or screenshot. Up to 4 pages."
+
 ## 3.25 · 25 Dec 2026
 - New Weight progress page (+ → Weight and waist, or from the Weight goal and Weight and waist cards):
   - a summary table: start, now, target, lost or gained so far, left, pace over the last 4 weeks and BMI (with a keep goal: the weight to keep and the difference; with no goal: latest, first entry and change);
