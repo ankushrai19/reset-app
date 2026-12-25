@@ -418,7 +418,7 @@
     if (!reports.length) {
       $("hSub").textContent = "";
       $("hBody").innerHTML = `<div class="card empty"><h2>Read your blood report</h2>
-        <p class="note">Upload a PDF or a photo of a lab report. The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.</p>
+        <p class="note">Upload a PDF, photo or screenshot of a lab report (up to 4 pages). The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.</p>
         <p class="note">Want to see how it works first? Tap <b>Try sample reports</b> for two made-up reports.</p></div>`;
       return;
     }
@@ -458,7 +458,7 @@
         ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div>`).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
-      <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF or photo. You check every number before it's saved.</span></button>`;
+      <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 4 pages. You check every number before it's saved.</span></button>`;
     $("hBody").innerHTML = `<div class="view" data-pane="ov">${ov}</div><div class="view" data-pane="all">${all}</div><div class="view" data-pane="tests">${tests}</div>`;
     showPane(pane); pickState();
   }

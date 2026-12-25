@@ -123,7 +123,7 @@ I18N.load({
   "{name} was {v}.": "{name} {v} था।",
 
   // ---------- + quick add ----------
-  "Upload a blood report": "ब्लड रिपोर्ट अपलोड करें", "PDF or photo · your plan updates": "PDF या फ़ोटो · आपका प्लान अपडेट होगा",
+  "Upload a blood report": "ब्लड रिपोर्ट अपलोड करें", "PDF, photo or screenshot · your plan updates": "PDF, फ़ोटो या स्क्रीनशॉट · आपका प्लान अपडेट होगा",
   "Start a walk": "वॉक शुरू करें", "Counts steps": "कदम गिनता है", "Watch steps": "घड़ी के कदम", "Enter today's total": "आज का कुल डालें",
   "Glass of water": "एक गिलास पानी", "Add one": "एक जोड़ें", "{n} of {m} today": "आज {m} में से {n}",
   "About your results": "अपने नतीजों के बारे में",
@@ -149,7 +149,7 @@ I18N.load({
   "Try sample reports": "सैंपल रिपोर्ट देखें", "Remove sample reports": "सैंपल रिपोर्ट हटाएँ",
   "The app reads numbers from your report and compares them with healthy ranges. It doesn't diagnose anything. Please discuss your results with your doctor.": "ऐप आपकी रिपोर्ट से नंबर पढ़कर उन्हें सामान्य सीमा से मिलाता है। यह कोई बीमारी तय नहीं करता। अपने नतीजों पर डॉक्टर से बात करें।",
   "Read your blood report": "अपनी ब्लड रिपोर्ट पढ़ें",
-  "Upload a PDF or a photo of a lab report. The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.": "लैब रिपोर्ट की PDF या फ़ोटो अपलोड करें। ऐप हर नतीजा निकालता है, बताता है कौन से सीमा से बाहर हैं, और उसी हिसाब से आपकी रोज़ की आदतें बदलता है। सेव करने से पहले आप हर नंबर जाँच और ठीक कर सकते हैं।",
+  "Upload a PDF, photo or screenshot of a lab report (up to 4 pages). The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.": "लैब रिपोर्ट की PDF, फ़ोटो या स्क्रीनशॉट अपलोड करें (4 पन्नों तक)। ऐप हर नतीजा निकालता है, बताता है कौन से सीमा से बाहर हैं, और उसी हिसाब से आपकी रोज़ की आदतें बदलता है। सेव करने से पहले आप हर नंबर जाँच और ठीक कर सकते हैं।",
   "Want to see how it works first? Tap": "पहले देखना है कि यह कैसे काम करता है? दबाएँ", "for two made-up reports.": "(दो काल्पनिक रिपोर्ट)।",
   "need attention": "ध्यान चाहिए", "back in range": "फिर सामान्य", "normal": "सामान्य", "low": "कम", "high": "ज़्यादा", "OK": "ठीक",
   "Needs attention": "ध्यान चाहिए", "Back in range": "फिर सामान्य", "Normal": "सामान्य",
@@ -167,7 +167,7 @@ I18N.load({
   "Your reports": "आपकी रिपोर्ट", "sample": "सैंपल", "Lab not named": "लैब का नाम नहीं", "{lab} · {n} results": "{lab} · {n} नतीजे",
   "Delete report from {d}": "{d} की रिपोर्ट हटाएँ",
   "Each report's summary shows it as it was on that date.": "हर रिपोर्ट का सारांश उसी तारीख के हिसाब से दिखता है।",
-  "Upload a new report": "नई रिपोर्ट अपलोड करें", "PDF or photo. You check every number before it's saved.": "PDF या फ़ोटो। सेव करने से पहले आप हर नंबर जाँचते हैं।",
+  "Upload a new report": "नई रिपोर्ट अपलोड करें", "PDF, photo or screenshot. Up to 4 pages. You check every number before it's saved.": "PDF, फ़ोटो या स्क्रीनशॉट। 4 पन्नों तक। सेव करने से पहले आप हर नंबर जाँचते हैं।",
   "New report saved ({d}).": "नई रिपोर्ट सेव हुई ({d})।",
   // overview headings (the explanations under them come in the next round)
   "If you read only one thing": "अगर एक ही बात पढ़ें", "What to fix, in order": "क्या सुधारें, क्रम से", "Show all {n}": "सभी {n} दिखाएँ", "Show top 3": "सिर्फ़ ऊपर के 3",
