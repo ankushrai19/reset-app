@@ -2,6 +2,54 @@
 
 What changed in each version of 12-Week Reset, newest first. The version shows in Plan → Settings.
 
+## Going back to a version
+
+Every version below is one saved point in the code history. To go back, ask Claude to "restore version 3.24": it restores that version's files as a new change, so newer work stays in the history and can come back. Phone data is not touched. (Versions before 1.4 had no version number.)
+
+<details><summary>Version and its saved point</summary>
+
+| Version | Saved point (commit) | Date |
+|---|---|---|
+| 3.26 | `b46883e` | 2026-12-25 |
+| 3.25 | `f7206b5` | 2026-12-25 |
+| 3.24 | `39d6e5d` | 2026-12-25 |
+| 3.23 | `d0bc001` | 2026-12-25 |
+| 3.22 | `37375a7` | 2026-12-25 |
+| 3.21 | `f1208f4` | 2026-12-24 |
+| 3.20 | `8bf72ad` | 2026-12-24 |
+| 3.19 | `65f9ece` | 2026-12-24 |
+| 3.18 | `c10f1f6` | 2026-12-24 |
+| 3.17 | `f78feec` | 2026-12-24 |
+| 3.16 | `969fc61` | 2026-12-24 |
+| 3.15 | `fab6d12` | 2026-12-24 |
+| 3.14 | `958e1b3` | 2026-12-24 |
+| 3.13 | `ce560ca` | 2026-12-24 |
+| 3.12 | `8bdd3fb` | 2026-12-24 |
+| 3.11 | `57ea814` | 2026-12-23 |
+| 3.10 | `b5abf06` | 2026-12-23 |
+| 3.9 | `42845d1` | 2026-12-23 |
+| 3.8 | `1319dc8` | 2026-12-23 |
+| 3.7 | `f4f6d80` | 2026-12-23 |
+| 3.6 | `a6c847b` | 2026-12-23 |
+| 3.5 | `022e832` | 2026-12-23 |
+| 3.4 | `6b181a6` | 2026-12-23 |
+| 3.3 | `853afb3` | 2026-11-14 |
+| 3.2 | `af8e4e9` | 2026-11-14 |
+| 3.1 | `fad45a5` | 2026-11-14 |
+| 3.0 | `9d73e8c` | 2026-11-14 |
+| 2.3 | `5eceb56` | 2026-11-14 |
+| 2.2 | `2749482` | 2026-11-13 |
+| 2.1 | `b917888` | 2026-11-13 |
+| 2.0 | `21a38b1` | 2026-11-13 |
+| 1.9 | `981069c` | 2026-11-13 |
+| 1.8 | `94876c4` | 2026-11-13 |
+| 1.7 | `fa6d2e8` | 2026-11-13 |
+| 1.6 | `0141de1` | 2026-11-13 |
+| 1.5 | `4e56d56` | 2026-11-13 |
+| 1.4 | `a62486e` | 2026-11-13 |
+
+</details>
+
 ## 3.26 · 25 Dec 2026
 - Upload now reads photos, screenshots and PDFs of your report on the phone itself. Nothing is sent anywhere. Pick up to 4 photos or screenshots of one report; they become one report.
 - The review fills in the test date and lab, and marks any value the phone wasn't sure of: "Check this value". "See your photo" lets you compare.
