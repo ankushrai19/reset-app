@@ -53,6 +53,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.30 · 26 Dec 2026
+
+- **Phase cards on Progress:** four cards at the top (Easy start, Build, Strengthen, Lifestyle) with their colours; the phase you're in is highlighted; tap one to jump to its weeks. The "Less … More habits done" key uses your phase's colour.
+- **Fewer line breaks:** on Next up, "Your report" sits above its sentence so the sentence uses the full width; the Results tiles keep "need attention" on one line, also with larger text on Samsung phones; "1 day left in phase" instead of "1 days".
+
 ## 3.29 · 26 Dec 2026
 
 - **Colour by habit:** each kind of habit on Today has its own colour and icon (water, move, sleep, sun, food, medicine, weigh-in); a ticked habit's box pops and its row is tinted. Results opens with three tiles; high and low results are tinted with an up or down arrow.
