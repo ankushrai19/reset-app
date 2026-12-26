@@ -197,7 +197,9 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .glance .gbad{background:linear-gradient(160deg,var(--bad-soft),color-mix(in srgb,var(--bad-soft) 70%,var(--paper)));border-color:color-mix(in srgb,var(--bad) 35%,transparent);color:var(--bad)}
 .glance .ggood{background:linear-gradient(160deg,var(--done-soft),color-mix(in srgb,var(--done-soft) 70%,var(--paper)));border-color:color-mix(in srgb,var(--done) 35%,transparent);color:var(--done)}
 .glance .gok{color:var(--acc-fg)}
-.glance .gt span{color:var(--ink);font-weight:600}
+.glance .gt{container-type:inline-size}
+.glance .gt span{color:var(--ink);font-weight:600;white-space:nowrap;font-size:min(.8rem,12.5cqi)}
+:root[data-lang="hi"] .glance .gt span{font-size:min(.88rem,15cqi)}
 .rrow.st-high,.rrow.st-low{border-radius:14px;padding:12px 10px;margin:4px 0;border-top-color:transparent}
 .rrow.st-high{background:var(--bad-soft)}.rrow.st-low{background:var(--sky-soft)}
 .rrow.st-high+.rrow,.rrow.st-low+.rrow{border-top-color:transparent}
@@ -302,8 +304,9 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 .dup{background:var(--sun-soft);border:1px solid var(--sun);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 /* report-linked reasons */
 .mk{display:inline-block;margin-top:3px;font-size:.7rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--sky-soft);color:var(--sky)}
-.next .pw{display:flex;gap:8px;align-items:flex-start;background:var(--nx-pw);border-radius:12px;padding:8px 10px;font-size:.88rem;color:var(--nx-pwi)}
-.next .pw b{color:var(--nx-pwb);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding-top:2px}
+.next .pw{display:flex;flex-direction:column;gap:2px;align-items:flex-start;background:var(--nx-pw);border-radius:12px;padding:8px 10px;font-size:.88rem;color:var(--nx-pwi)}
+.next .pw b{color:var(--nx-pwb);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.next p,.next .pw span{text-wrap:pretty}.next h2{text-wrap:balance}
 /* health */
 .hsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .notice{display:flex;gap:10px;align-items:flex-start;background:var(--sun-soft);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:.9rem}
@@ -1235,7 +1238,7 @@ function renderToday(){
   sb.style.width=(st?Math.max(4,Math.min(1,st/42)*100):0)+"%";
   sb.style.background=st>=21?"linear-gradient(90deg,var(--ph1),var(--ph2) 45%,var(--ph3))":st>=7?"linear-gradient(90deg,var(--ph1),var(--ph2))":"var(--ph1)"}
   document.getElementById("dayOf").textContent=n<1?"Not started yet":view>endDate()?"All 84 days done":"Day "+n+" of "+TOTAL;
-  document.getElementById("phaseOf").textContent=`${p.to-Math.max(n,p.from)+1} days left in phase ${p.n}`;
+  {const dl=p.to-Math.max(n,p.from)+1;document.getElementById("phaseOf").textContent=`${dl} ${dl===1?"day":"days"} left in phase ${p.n}`}
   document.getElementById("prev").disabled=diff(state.start,view)<=0;
   document.getElementById("next").disabled=diff(state.start,view)>=calLen()-1;
 }

@@ -1639,7 +1639,12 @@
     "LOK-022",
     "LOK-023",
     "LOK-024",
-    "LOK-025"
+    "LOK-025",
+    "LOK-026",
+    "LOK-027",
+    "LOK-028",
+    "LOK-029",
+    "LOK-030"
    ],
    "gaps": [
     "How it feels on a real phone (animation smoothness, colours on an AMOLED screen) needs a check by hand"
@@ -11566,6 +11571,69 @@
    ],
    "expected": [
     "No page errors"
+   ]
+  },
+  "LOK-026": {
+   "title": "Galaxy S8 with larger text: each Results tile label stays on one line and inside its tile",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Make text 15% larger, like Samsung's default",
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "'need attention', 'back in range', 'normal' each on one line, inside the tile"
+   ]
+  },
+  "LOK-027": {
+   "title": "Galaxy S8: on Next up, \"Your report\" sits above its sentence so the sentence uses the full width",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "On Next up, 'Your report' sits above the sentence (column), so the sentence uses the full card width"
+   ]
+  },
+  "LOK-028": {
+   "title": "Galaxy S8 with larger text, Hindi: each Results tile label stays on one line and inside its tile",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Make text 15% larger, like Samsung's default",
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "'need attention', 'back in range', 'normal' each on one line, inside the tile"
+   ]
+  },
+  "LOK-029": {
+   "title": "Galaxy S8, Hindi: on Next up, \"Your report\" sits above its sentence so the sentence uses the full width",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "On Next up, 'Your report' sits above the sentence (column), so the sentence uses the full card width"
+   ]
+  },
+  "LOK-030": {
+   "title": "One day left in a phase says '1 day left in phase 2' (not '1 days')",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Plan on day 21 (last day of Build)",
+    "Open Today"
+   ],
+   "expected": [
+    "Streak card says '1 day left in phase 2', not '1 days'"
    ]
   }
  },

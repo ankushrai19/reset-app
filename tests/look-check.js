@@ -92,12 +92,23 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
     const views = ["today", "progress", "health"]; const over = [];
     for (const v of views) { await p.evaluate(v => show(v), v); await p.waitForTimeout(80); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) over.push(v); }
     check(`Galaxy S8 ${o.scheme}${o.lang ? ", Hindi" : ""}: no sideways scroll on Today, Progress or Results`, !over.length, over);
+    await p.addStyleTag({ content: "html{font-size:115%}" });   // Samsung's larger default text
+    await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); });
+    const one = await p.evaluate(() => [...document.querySelectorAll(".glance .gt span")].map(s => ({ t: s.textContent, one: s.getBoundingClientRect().height < parseFloat(getComputedStyle(s).fontSize) * 1.8, fits: s.parentElement.scrollWidth <= s.parentElement.clientWidth + 1 })));
+    check(`Galaxy S8 with larger text${o.lang ? ", Hindi" : ""}: each Results tile label stays on one line and inside its tile`, one.length === 3 && one.every(x => x.one && x.fits), one);
+    await p.evaluate(() => { state.start = add(TODAY, -20); persist(); render(); show("today"); });
+    const pw = await p.evaluate(() => { let b = document.querySelector("#nextCard .pw"), made = !b; if (made) { b = document.createElement("div"); b.className = "pw"; document.getElementById("nextCard").appendChild(b); } const d = getComputedStyle(b).flexDirection; if (made) b.remove(); return d; });
+    check(`Galaxy S8${o.lang ? ", Hindi" : ""}: on Next up, "Your report" sits above its sentence so the sentence uses the full width`, pw === "column", pw);
     if (o.lang) {
       const t = await p.evaluate(() => { show("today"); const s = document.querySelector(".sbarl").innerText; show("progress"); return s + " | " + document.querySelector(".hkey").innerText; });
       check("Hindi: the streak bar and Progress key are in Hindi", /हफ़्ता/.test(t) && /कम/.test(t) && /ज़्यादा आदतें पूरी/.test(t) && !/week|Less|More habits/.test(t), t);
     }
     await ctx.close();
   }
+  ({ ctx, p } = await open({ start: -20 }));
+  const left = await p.evaluate(() => document.getElementById("phaseOf").textContent);
+  check("one day left in a phase says '1 day left in phase 2' (not '1 days')", left === "1 day left in phase 2", left);
+  await ctx.close();
   check("no page errors", !errs.length, errs);
   await b.close(); process.exit(fail ? 1 : 0);
 })();
