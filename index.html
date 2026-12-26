@@ -110,11 +110,12 @@ button,input,textarea{font:inherit;color:inherit}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cell{aspect-ratio:1;border-radius:8px;background:var(--c0);border:2px solid transparent;font-family:var(--mono);font-size:.68rem;color:var(--muted);padding:0;cursor:pointer}
-.cell.l1{background:color-mix(in srgb,var(--pc,var(--c3)) 35%,var(--c0));color:var(--ink)}.cell.l2{background:color-mix(in srgb,var(--pc,var(--c3)) 68%,var(--c0));color:var(--acc-ink)}.cell.l3{background:var(--pc,var(--c3));color:var(--acc-ink)}
+.cell.s1,.hkey i.s1{background:color-mix(in srgb,var(--pc) 20%,var(--c0))}.cell.s2,.hkey i.s2{background:color-mix(in srgb,var(--pc) 38%,var(--c0))}.cell.s3,.hkey i.s3{background:color-mix(in srgb,var(--pc) 56%,var(--c0))}.cell.s4,.hkey i.s4{background:color-mix(in srgb,var(--pc) 76%,var(--c0))}.cell.s5,.hkey i.s5{background:var(--pc)}
+.cell.s1,.cell.s2,.cell.s3,.cell.s4,.cell.s5{color:var(--ink)}:root[data-theme="dark"] .cell.s4,:root[data-theme="dark"] .cell.s5,:root[data-theme="dark"] .cell.p2.s3{color:var(--acc-ink)}:root[data-theme="dark"] .cell.s3:not(.p2){background:color-mix(in srgb,var(--pc) 48%,var(--c0))}
 .cell.p1{--pc:var(--ph1)}.cell.p2{--pc:var(--ph2)}.cell.p3{--pc:var(--ph3)}.cell.p4{--pc:var(--ph4)}
 .pb i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 .hkey{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);margin-top:10px}.hkey i{width:14px;height:14px;border-radius:4px;background:var(--c0)}
-.hkey{--kc:var(--ph2)}.hkey i.a{background:color-mix(in srgb,var(--kc) 35%,var(--c0))}.hkey i.b{background:color-mix(in srgb,var(--kc) 68%,var(--c0))}.hkey i.c{background:var(--kc)}
+.hkey{--pc:var(--ph2);flex-wrap:wrap}.hkey .due{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.hkey .due i{box-shadow:inset 0 0 0 2px var(--sky)}
 .phc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .phc button{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line)}
 .phc button::before{content:"";height:5px;border-radius:3px;background:var(--pc)}
@@ -774,10 +775,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
     <div class="card" style="display:flex;flex-direction:column;gap:8px">
       <div class="wk" id="wk"></div>
       <div class="grid" id="grid"></div>
-      <div class="hkey" aria-hidden="true"><span>Less</span><i></i><i class="a"></i><i class="b"></i><i class="c"></i><span>More habits done</span></div>
-      <div class="legend">
-        <span><i style="background:var(--c1)"></i>Some</span><span><i style="background:var(--c2)"></i>Most (70%+)</span><span><i style="background:var(--c3)"></i>All</span><span><i style="background:var(--c0);box-shadow:inset 0 0 0 2px var(--sky)"></i>Blood test due</span>
-      </div>
+      <div class="hkey" aria-hidden="true"><span>None</span><i></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><span>All habits done</span><span class="due"><i></i>Blood test due</span></div>
       <p class="note">Tap a day to open it and fill in what you did. A good day is 70% or more.</p>
     </div>
   </section>
@@ -1329,7 +1327,7 @@ function renderProgress(){
     if(i%7===0&&isRepeatWeek(d))h+=`<div class="pb" data-ph="${p.n}">${dot}<span>Phase ${p.n} · ${p.name} · week repeated</span></div>`;
     else if(p.n!==lastPh)h+=`<div class="pb" data-ph="${p.n}">${dot}<span>Phase ${p.n} · ${p.name}</span></div>`;
     lastPh=p.n;let c="cell p"+p.n;
-    if(d>TODAY)c+=" future";else if(s>=1)c+=" l3";else if(s>=.7)c+=" l2";else if(s>0)c+=" l1";
+    if(d>TODAY)c+=" future";else if(s>0)c+=" s"+Math.min(5,Math.max(1,Math.round(s*5)));
     if(d===TODAY)c+=" today";if(MILE[d])c+=" mile";
     h+=`<button type="button" class="${c}" data-d="${d}" aria-label="Day ${n}, ${Math.round(s*100)}%${MILE[d]?", "+MILE[d]:""}">${n}</button>`}
   document.getElementById("grid").innerHTML=h;
@@ -1339,7 +1337,7 @@ function renderProgress(){
   const cp=phaseOf(dayN(add(state.start,Math.max(last,0))));let sum=0,k=0;for(let i=0;i<=last;i++){const d=add(state.start,i);if(phaseOf(dayN(d))===cp){sum+=score(d);k++}}
   const curN=last<0?1:cp.n;
   document.getElementById("phCards").innerHTML=PHASES.map(p=>`<button type="button" class="${p.n===curN?"on":""}" style="--pc:var(--ph${p.n})" data-ph="${p.n}" aria-pressed="${p.n===curN}"><b>${p.name}</b><span>Days ${p.from}–${p.to}</span></button>`).join("");
-  document.querySelector("#v-progress .hkey").style.setProperty("--kc",`var(--ph${curN})`);
+  document.querySelector("#v-progress .hkey").style.setProperty("--pc",`var(--ph${curN})`);
   document.getElementById("sStreak").textContent=last<0?0:streak;
   document.getElementById("sGood").textContent=last<0?0:good;
   document.getElementById("sAvg").textContent=(k&&last>=0?Math.round(sum/k*100):0)+"%";

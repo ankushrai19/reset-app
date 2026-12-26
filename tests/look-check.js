@@ -65,14 +65,21 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   // ---- C: phase colours in Progress
   await p.evaluate(() => show("progress"));
   r = await p.evaluate(() => { const c = [...document.querySelectorAll("#grid .cell")]; const ph = d => [...c.find(x => x.dataset.d === add(state.start, d - 1)).classList].find(x => /^p\d$/.test(x));
-    const done = c.find(x => x.classList.contains("l3")), fut = c.find(x => x.classList.contains("future"));
+    const done = c.find(x => x.classList.contains("s5")), fut = c.find(x => x.classList.contains("future"));
     return { n: c.length, p1: ph(1), p2: ph(8), p3: ph(22), p4: ph(43), key: !!document.querySelector(".hkey"), dots: document.querySelectorAll("#grid .pb i").length,
       doneBg: done && getComputedStyle(done).backgroundColor, futBg: fut && getComputedStyle(fut).backgroundColor }; });
   check("Progress colours each day by its phase (day 1 Easy start, 8 Build, 22 Strengthen, 43 Lifestyle)", r.n === 84 && r.p1 === "p1" && r.p2 === "p2" && r.p3 === "p3" && r.p4 === "p4", r);
-  check("a fully done day is the phase colour, a future day stays grey, and a key explains 'Less … More habits done'", r.doneBg && r.doneBg !== r.futBg && r.key && r.dots === 4, r);
-  r = await p.evaluate(() => { const b = [...document.querySelectorAll("#phCards button")]; return { n: b.length, t: b.map(x => x.innerText.replace(/\n/g, " / ")), on: b.filter(x => x.classList.contains("on")).map(x => x.dataset.ph), key: document.querySelector("#v-progress .hkey").style.getPropertyValue("--kc") }; });
+  check("a fully done day is the phase colour, a future day stays grey, and a key explains 'None … All habits done'", r.doneBg && r.doneBg !== r.futBg && r.key && r.dots === 4, r);
+  r = await p.evaluate(() => { const d = add(TODAY, -2), ids = scored(d).map(h => h.id), out = [];
+    for (let k = 0; k <= ids.length; k++) { state.days[d] = ids.slice(0, k); render(); const c = document.querySelector(`#grid .cell[data-d="${d}"]`); out.push({ k, of: ids.length, s: (c.className.match(/\bs(\d)\b/) || [0, "0"])[1], bg: getComputedStyle(c).backgroundColor }); }
+    return out; });
+  check("each extra habit done makes the day's square one step stronger: none, then 5 steps up to all done (1 of 5 and 3 of 5 never look the same)", r.length >= 4 && r.every((x, i) => i === 0 || +x.s > +r[i - 1].s) && new Set(r.map(x => x.bg)).size === r.length && r[0].s === "0" && r[r.length - 1].s === "5", r);
+  r = await p.evaluate(() => [...document.querySelectorAll("#v-progress .hkey i")].length + " | " + document.querySelector("#v-progress .hkey").innerText.replace(/\s+/g, " "));
+  check("the key shows the 6 shades from 'None' to 'All habits done', and Blood test due", /^7 \| None All habits done Blood test due/.test(r), r);
+
+  r = await p.evaluate(() => { const b = [...document.querySelectorAll("#phCards button")]; return { n: b.length, t: b.map(x => x.innerText.replace(/\n/g, " / ")), on: b.filter(x => x.classList.contains("on")).map(x => x.dataset.ph), key: document.querySelector("#v-progress .hkey").style.getPropertyValue("--pc") }; });
   check("Progress shows four phase cards (Easy start Days 1–7 … Lifestyle Days 43–84) with today's phase highlighted (day 31: Strengthen)", r.n === 4 && r.t[0] === "Easy start / Days 1–7" && r.t[3] === "Lifestyle / Days 43–84" && r.on.join() === "3", r);
-  check("the 'Less … More habits done' key uses the colour of today's phase", r.key === "var(--ph3)", r);
+  check("the 'None … All habits done' key uses the colour of today's phase", r.key === "var(--ph3)", r);
   r = await p.evaluate(async () => { scrollTo(0, 0); document.querySelector('#phCards button[data-ph="4"]').click(); await new Promise(f => setTimeout(f, 900)); const h = document.querySelector('#grid .pb[data-ph="4"]').getBoundingClientRect(); return { top: Math.round(h.top), vh: innerHeight, y: Math.round(scrollY) }; });
   check("tapping the Lifestyle card scrolls the grid to the Lifestyle weeks", r.y > 0 && r.top > 0 && r.top < r.vh, r);
   check("tapping a day in Progress still opens that day on Today", await p.evaluate(() => { const c = document.querySelector('#grid .cell:not(.future)'); c.click(); return view === c.dataset.d && !document.getElementById("v-today").hidden; }), "");
@@ -109,7 +116,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
     check(`Galaxy S8${o.lang ? ", Hindi" : ""}: on Next up, "Your report" sits above its sentence so the sentence uses the full width`, pw === "column", pw);
     if (o.lang) {
       const t = await p.evaluate(() => { show("today"); const s = document.querySelector(".sbarl").innerText; show("progress"); return s + " | " + document.querySelector(".hkey").innerText; });
-      check("Hindi: the streak bar and Progress key are in Hindi", /हफ़्ता/.test(t) && /कम/.test(t) && /ज़्यादा आदतें पूरी/.test(t) && !/week|Less|More habits/.test(t), t);
+      check("Hindi: the streak bar and Progress key are in Hindi", /हफ़्ता/.test(t) && /कोई नहीं/.test(t) && /सारी आदतें पूरी/.test(t) && !/week|None|All habits/.test(t), t);
     }
     await ctx.close();
   }
@@ -117,6 +124,17 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   const left = await p.evaluate(() => document.getElementById("phaseOf").textContent);
   check("one day left in a phase says '1 day left in phase 2' (not '1 days')", left === "1 day left in phase 2", left);
   await ctx.close();
+  for (const scheme of ["dark", "light"]) {
+    ({ ctx, p } = await open({ scheme }));
+    const cr = await p.evaluate(() => { const L = x => { const m = x.match(/[\d.]+/g).map(Number); const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); };
+      const g = document.getElementById("grid"), cv = document.createElement("canvas").getContext("2d"), out = [];
+      for (const ph of [1, 2, 3, 4]) for (const n of [1, 2, 3, 4, 5]) { const e = document.createElement("button"); e.className = `cell p${ph} s${n}`; e.textContent = "8"; g.appendChild(e); const cs = getComputedStyle(e);
+        cv.fillStyle = cs.backgroundColor; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; const a = L(`rgb(${d[0]},${d[1]},${d[2]})`), t = L(cs.color);
+        out.push({ ph, n, r: +((Math.max(a, t) + .05) / (Math.min(a, t) + .05)).toFixed(1) }); e.remove(); }
+      return out; });
+    check(`${scheme}: the day number is readable on every shade of every phase (contrast 4.5 or more)`, cr.length === 20 && cr.every(x => x.r >= 4.5), cr.filter(x => x.r < 4.5));
+    await ctx.close();
+  }
   check("no page errors", !errs.length, errs);
   await b.close(); process.exit(fail ? 1 : 0);
 })();

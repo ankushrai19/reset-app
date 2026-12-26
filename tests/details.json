@@ -1609,11 +1609,15 @@
    "why": "Each phase having its own colour shows where you are in the 12 weeks.",
    "cases": [
     "LOK-016",
-    "LOK-017",
     "LOK-018",
     "LOK-031",
-    "LOK-032",
-    "LOK-033"
+    "LOK-033",
+    "LOK-036",
+    "LOK-037",
+    "LOK-038",
+    "LOK-039",
+    "LOK-040",
+    "LOK-041"
    ],
    "gaps": [
     "A repeated week keeps its phase's colour (not checked separately)"
@@ -11703,6 +11707,79 @@
    ],
    "expected": [
     "Each phase name and its days fit in its card; English names on one line, never broken mid-word"
+   ]
+  },
+  "LOK-036": {
+   "title": "A fully done day is the phase colour, a future day stays grey, and a key explains 'None … All habits done'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan started 30 days ago",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "A fully done day is the full phase colour; future days stay grey; key 'None … All habits done'"
+   ]
+  },
+  "LOK-037": {
+   "title": "Each extra habit done makes the day's square one step stronger: none, then 5 steps up to all done (1 of 5 and 3 of 5 never look the same)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan started 30 days ago",
+   "steps": [
+    "Take one past day",
+    "Tick 0, 1, 2 … all of its habits, one at a time"
+   ],
+   "expected": [
+    "The square goes through shade 0, then steps up to 5 (all done); every count has a different colour, so 1 of 5 and 3 of 5 never look the same"
+   ]
+  },
+  "LOK-038": {
+   "title": "The key shows the 6 shades from 'None' to 'All habits done', and Blood test due",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan started 30 days ago",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "Key: None, 6 squares, All habits done, and Blood test due"
+   ]
+  },
+  "LOK-039": {
+   "title": "The 'None … All habits done' key uses the colour of today's phase",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan started 30 days ago",
+   "steps": [
+    "Open Progress on day 31"
+   ],
+   "expected": [
+    "The key's squares use the Strengthen colour"
+   ]
+  },
+  "LOK-040": {
+   "title": "Dark: the day number is readable on every shade of every phase (contrast 4.5 or more)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan started 30 days ago",
+   "steps": [
+    "Draw every shade (1 to 5) of every phase colour with a day number"
+   ],
+   "expected": [
+    "Contrast between the number and the square is 4.5 or more for all 20 (dark and light)"
+   ]
+  },
+  "LOK-041": {
+   "title": "Light: the day number is readable on every shade of every phase (contrast 4.5 or more)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan started 30 days ago",
+   "steps": [
+    "Draw every shade (1 to 5) of every phase colour with a day number"
+   ],
+   "expected": [
+    "Contrast between the number and the square is 4.5 or more for all 20 (dark and light)"
    ]
   }
  },
