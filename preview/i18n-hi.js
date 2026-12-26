@@ -13,7 +13,7 @@ I18N.load({
   "Good morning, {name}": "सुप्रभात, {name}", "Good afternoon, {name}": "नमस्कार, {name}", "Good evening, {name}": "शुभ संध्या, {name}",
   "Day {n} · {phase}": "दिन {n} · {phase}", "Day {n} · {phase} · {d}": "दिन {n} · {phase} · {d}",
   "Plan complete · {d}": "प्लान पूरा · {d}", "Before day 1 · {d}": "दिन 1 से पहले · {d}", "Day {n}, {p}%, {m}": "दिन {n}, {p}%, {m}", "Before day 1": "दिन 1 से पहले", "Plan complete": "प्लान पूरा",
-  "Easy start": "आसान शुरुआत", "Build": "आगे बढ़ें", "Strengthen": "ताक़त बढ़ाएँ", "Lifestyle": "जीवनशैली",
+  "Days {a}–{b}": "दिन {a}–{b}", "Phases": "चरण", "Easy start": "आसान शुरुआत", "Build": "आगे बढ़ें", "Strengthen": "ताक़त बढ़ाएँ", "Lifestyle": "जीवनशैली",
   "Saved on this phone": "इस फ़ोन पर सेव है", "Saving…": "सेव हो रहा है…", "Backed up": "बैकअप हो गया",
   "Not backed up": "बैकअप नहीं हुआ", "Syncing…": "सिंक हो रहा है…", "Saved offline, will sync": "ऑफ़लाइन सेव, बाद में सिंक होगा",
   "Offline, will sync later": "ऑफ़लाइन, बाद में सिंक होगा",
