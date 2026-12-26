@@ -678,7 +678,7 @@ I18N.load({
   "Try with a sample report": "सैंपल रिपोर्ट से आज़माएँ",
   "No report yet? Start with basic habits": "अभी रिपोर्ट नहीं है? बुनियादी आदतों से शुरू करें",
   "Healthy {r}": "सामान्य {r}",
-  "This week's focus": "इस हफ़्ते का फ़ोकस", "Done today": "आज हो गया", "Not done yet today": "आज अभी नहीं हुआ",
+  "This week's focus": "इस हफ़्ते का फ़ोकस", "Less": "कम", "More habits done": "ज़्यादा आदतें पूरी", "1 week": "1 हफ़्ता", "3 weeks": "3 हफ़्ते", "6 weeks": "6 हफ़्ते", "Done today": "आज हो गया", "Not done yet today": "आज अभी नहीं हुआ",
   "Done on {on} of {of} days this week": "इस हफ़्ते {of} में से {on} दिन किया",
   "Why is my {name} low?": "मेरा {name} कम क्यों है?", "Why is my {name} high?": "मेरा {name} ज़्यादा क्यों है?",
   "Coming doctor visit": "आने वाली डॉक्टर विज़िट", "{n} need attention": "{n} पर ध्यान चाहिए", "1 needs attention": "1 पर ध्यान चाहिए", "{n} reports": "{n} रिपोर्ट", "1 report": "1 रिपोर्ट",

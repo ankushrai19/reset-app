@@ -2544,6 +2544,256 @@
    "ver": "3.28"
   },
   {
+   "id": "LOK-001",
+   "suite": "look-check",
+   "name": "every habit on Today has a coloured icon tile",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-002",
+   "suite": "look-check",
+   "name": "habits get their kind: water → water, walk → move, sleep → sleep, sun → sun, plate → food, a medicine → medicine, an unknown one → other",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-003",
+   "suite": "look-check",
+   "name": "ticking a habit ticks it, its box pops once, and the row is tinted in its colour",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-004",
+   "suite": "look-check",
+   "name": "ticking a habit still counts it the same way (score unchanged by the new look)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-005",
+   "suite": "look-check",
+   "name": "at 9 am the Next up card is the morning one",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-006",
+   "suite": "look-check",
+   "name": "at 2 pm the Next up card is the afternoon one",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-007",
+   "suite": "look-check",
+   "name": "at 8 pm the Next up card is the night one",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-008",
+   "suite": "look-check",
+   "name": "when every habit is ticked the card says All done, with no time-of-day colour",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-009",
+   "suite": "look-check",
+   "name": "on another day there is no Next up card and no time-of-day colour",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-010",
+   "suite": "look-check",
+   "name": "at 3 am the Next up card is the night one",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-011",
+   "suite": "look-check",
+   "name": "the water inside the ring rises with each glass (0 glasses: empty, 4: half, 8: full)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-012",
+   "suite": "look-check",
+   "name": "the three rings sweep to their new value (not jump)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-013",
+   "suite": "look-check",
+   "name": "no streak: the streak bar is empty",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-014",
+   "suite": "look-check",
+   "name": "a 12-day streak fills the bar to 12 of 42 days (29%) in two colours",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-015",
+   "suite": "look-check",
+   "name": "a 29-day streak warms the bar to three colours",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-016",
+   "suite": "look-check",
+   "name": "Progress colours each day by its phase (day 1 Easy start, 8 Build, 22 Strengthen, 43 Lifestyle)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-017",
+   "suite": "look-check",
+   "name": "a fully done day is the phase colour, a future day stays grey, and a key explains 'Less … More habits done'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-018",
+   "suite": "look-check",
+   "name": "tapping a day in Progress still opens that day on Today",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-019",
+   "suite": "look-check",
+   "name": "Results opens with three tiles with icons: 2 need attention, 0 back in range, 1 normal",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-020",
+   "suite": "look-check",
+   "name": "a high result row is tinted red with an up arrow, a low one blue with a down arrow, a normal one plain",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-021",
+   "suite": "look-check",
+   "name": "when the phone asks for less motion, the rings and streak bar don't animate",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-022",
+   "suite": "look-check",
+   "name": "Galaxy S8 light: no sideways scroll on Today, Progress or Results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-023",
+   "suite": "look-check",
+   "name": "Galaxy S8 dark, Hindi: no sideways scroll on Today, Progress or Results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-024",
+   "suite": "look-check",
+   "name": "Hindi: the streak bar and Progress key are in Hindi",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
+   "id": "LOK-025",
+   "suite": "look-check",
+   "name": "no page errors",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.28"
+  },
+  {
    "id": "MED-001",
    "suite": "meds-check",
    "name": "'Metformin Hydrochloride 500 mg SR' is read as metformin 500 mg, slow release",
