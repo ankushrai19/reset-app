@@ -3338,6 +3338,76 @@
    "ver": "3.35"
   },
   {
+   "id": "LOK-080",
+   "suite": "look-check",
+   "name": "the week strip shows each day's calendar date in its square and 'Day 1' to 'Day 7' under it, under the right weekday",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.35"
+  },
+  {
+   "id": "LOK-081",
+   "suite": "look-check",
+   "name": "today's square shows today's date and 'Day 2', matching the heading",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.35"
+  },
+  {
+   "id": "LOK-082",
+   "suite": "look-check",
+   "name": "a later week shows its calendar dates and plan days 29 to 35",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.35"
+  },
+  {
+   "id": "LOK-083",
+   "suite": "look-check",
+   "name": "a week from 29 Jan to 4 Feb shows 29, 30, 31, 1, 2, 3, 4 with Day 1 to Day 7",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.35"
+  },
+  {
+   "id": "LOK-084",
+   "suite": "look-check",
+   "name": "the strip's spoken label still says the plan day and weekday",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.35"
+  },
+  {
+   "id": "LOK-085",
+   "suite": "look-check",
+   "name": "Galaxy S8: 'Day 36' fits under each square (no sideways scroll)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.35"
+  },
+  {
+   "id": "LOK-086",
+   "suite": "look-check",
+   "name": "Galaxy S8 in Hindi: 'Day 36' fits under each square (no sideways scroll)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.35"
+  },
+  {
    "id": "MED-001",
    "suite": "meds-check",
    "name": "'Metformin Hydrochloride 500 mg SR' is read as metformin 500 mg, slow release",
