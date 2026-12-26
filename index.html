@@ -626,6 +626,9 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .week button.cur i{box-shadow:inset 0 0 0 2px var(--acc-fg)}
 .week button.today span{color:var(--ink);font-weight:700}
 .week button.future i{opacity:.55}
+/* 3.36: the square shows the calendar date, the plan day sits under it */
+.week button em.pd{font-style:normal;font-size:.62rem;line-height:1;color:var(--muted);white-space:nowrap}
+.week button.cur em.pd{color:var(--acc-fg);font-weight:700}
 .week button[disabled]{cursor:default}
 .rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .rtile{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;min-width:0}
@@ -1287,7 +1290,7 @@ function renderToday(){
 function renderWeek(){const el=document.getElementById("week"),k=Math.min(Math.max(Math.floor(diff(state.start,view)/7),0),calLen()/7-1);let h="";
   for(let i=0;i<7;i++){const date=add(state.start,k*7+i),d=dayN(date),sc=score(date),fut=date>TODAY;
     const cls=[fut?"future":sc>=.7?"good":sc>0?"some":"",date===view?"cur":"",date===TODAY?"today":""].filter(Boolean).join(" ");
-    h+=`<button type="button" class="${cls}" data-d="${date}" aria-label="Day ${d}, ${parse(date).toLocaleDateString(window.I18N&&I18N.loc,{weekday:"long"})}${fut?"":", "+Math.round(sc*100)+"%"}"${date===view?' aria-current="date"':""}><span>${DN[parse(date).getDay()]}</span><i${sc>0&&sc<.7?` style="--f:${Math.round(sc/.7*100)}%"`:""}>${d}</i></button>`}
+    h+=`<button type="button" class="${cls}" data-d="${date}" aria-label="Day ${d}, ${parse(date).toLocaleDateString(window.I18N&&I18N.loc,{weekday:"long"})}${fut?"":", "+Math.round(sc*100)+"%"}"${date===view?' aria-current="date"':""}><span>${DN[parse(date).getDay()]}</span><i${sc>0&&sc<.7?` style="--f:${Math.round(sc/.7*100)}%"`:""}>${parse(date).getDate()}</i><em class="pd">Day ${d}</em></button>`}
   el.innerHTML=h}
 document.getElementById("week").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b){view=b.dataset.d;render();if(view===TODAY)setTimeout(checkMilestone,400)}});
 // translate text the app builds itself (see i18n.js)

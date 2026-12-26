@@ -1748,6 +1748,23 @@
     "Two phones: each shows the start card once (kept per phone)"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-LOK-10",
+   "area": "Look and colour",
+   "title": "Week strip: calendar date in the square, plan day under it",
+   "why": "A bare number under a weekday reads like a date; showing the real date with 'Day n' under it removes the confusion.",
+   "cases": [
+    "LOK-080",
+    "LOK-081",
+    "LOK-082",
+    "LOK-083",
+    "LOK-084",
+    "LOK-085",
+    "LOK-086"
+   ],
+   "gaps": [],
+   "manual": []
   }
  ],
  "cases": {
@@ -12428,6 +12445,97 @@
    ],
    "expected": [
     "Galaxy S8 in Hindi: the start card is in Hindi and fits the screen"
+   ]
+  },
+  "LOK-080": {
+   "title": "The week strip shows each day's calendar date in its square and 'Day 1' to 'Day 7' under it, under the right weekday",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan; start date set as the check names",
+   "steps": [
+    "Open Today",
+    "Read the week strip"
+   ],
+   "expected": [
+    "The week strip shows each day's calendar date in its square and 'Day 1' to 'Day 7' under it, under the right weekday"
+   ]
+  },
+  "LOK-081": {
+   "title": "Today's square shows today's date and 'Day 2', matching the heading",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up plan; start date set as the check names",
+   "steps": [
+    "Open Today",
+    "Read the week strip"
+   ],
+   "expected": [
+    "Today's square shows today's date and 'Day 2', matching the heading"
+   ]
+  },
+  "LOK-082": {
+   "title": "A later week shows its calendar dates and plan days 29 to 35",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan; start date set as the check names",
+   "steps": [
+    "Open Today",
+    "Read the week strip"
+   ],
+   "expected": [
+    "A later week shows its calendar dates and plan days 29 to 35"
+   ]
+  },
+  "LOK-083": {
+   "title": "A week from 29 Jan to 4 Feb shows 29, 30, 31, 1, 2, 3, 4 with Day 1 to Day 7",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up plan; start date set as the check names",
+   "steps": [
+    "Open Today",
+    "Read the week strip"
+   ],
+   "expected": [
+    "A week from 29 Jan to 4 Feb shows 29, 30, 31, 1, 2, 3, 4 with Day 1 to Day 7"
+   ]
+  },
+  "LOK-084": {
+   "title": "The strip's spoken label still says the plan day and weekday",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up plan; start date set as the check names",
+   "steps": [
+    "Open Today",
+    "Read the week strip"
+   ],
+   "expected": [
+    "The strip's spoken label still says the plan day and weekday"
+   ]
+  },
+  "LOK-085": {
+   "title": "Galaxy S8: 'Day 36' fits under each square (no sideways scroll)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan; start date set as the check names",
+   "steps": [
+    "Open Today",
+    "Read the week strip"
+   ],
+   "expected": [
+    "Galaxy S8: 'Day 36' fits under each square (no sideways scroll)"
+   ]
+  },
+  "LOK-086": {
+   "title": "Galaxy S8 in Hindi: 'Day 36' fits under each square (no sideways scroll)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan; start date set as the check names",
+   "steps": [
+    "Open Today",
+    "Read the week strip"
+   ],
+   "expected": [
+    "Galaxy S8 in Hindi: 'Day 36' fits under each square (no sideways scroll)"
    ]
   }
  },

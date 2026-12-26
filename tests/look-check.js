@@ -251,6 +251,28 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   r = await p.evaluate(() => { document.getElementById("cele").hidden = true; goodDay(); const g = document.getElementById("goodPop"); return { t: g.textContent, h: Math.round(g.getBoundingClientRect().height) }; });
   check("Galaxy S8 in Hindi: the Good day pill is in Hindi on one line", r.t === "अच्छा दिन: 70% मुख्य आदतें पूरी" && r.h < 60, r);
   await ctx.close();
+  // ---- 3.36 week strip: calendar date in the square, plan day under it
+  ({ ctx, p } = await openR());
+  await setup(-1, 0);
+  r = await p.evaluate(() => [...document.querySelectorAll("#week button")].map(b => ({ d: b.dataset.d, sq: b.querySelector("i").textContent, pd: b.querySelector(".pd").textContent, wd: b.querySelector("span").textContent })));
+  check("the week strip shows each day's calendar date in its square and 'Day 1' to 'Day 7' under it, under the right weekday", r.length === 7 && r.every((x, i) => x.sq === String(+x.d.slice(8)) && x.pd === "Day " + (i + 1) && x.wd === ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(x.d + "T12:00").getDay()]), r);
+  r = await p.evaluate(() => { const b = document.querySelector(`#week button[data-d="${TODAY}"]`); return { sq: b.querySelector("i").textContent, pd: b.querySelector(".pd").textContent, head: document.querySelector("#v-today .eyebrow, #v-today header .eyebrow") && document.querySelector("#v-today .eyebrow, #v-today header .eyebrow").textContent }; });
+  check("today's square shows today's date and 'Day 2', matching the heading", r.sq === String(new Date().getDate()) && r.pd === "Day 2", r);
+  await setup(-30, 0);
+  r = await p.evaluate(() => { const bs = [...document.querySelectorAll("#week button")]; return { ok: bs.every(b => b.querySelector("i").textContent === String(+b.dataset.d.slice(8))), pds: bs.map(b => b.querySelector(".pd").textContent) }; });
+  check("a later week shows its calendar dates and plan days 29 to 35", r.ok && r.pds[0] === "Day 29" && r.pds[6] === "Day 35", r);
+  r = await p.evaluate(() => { state.start = "2026-01-29"; render(); view = "2026-02-01"; render(); const bs = [...document.querySelectorAll("#week button")]; view = TODAY; return bs.map(b => b.querySelector("i").textContent + "/" + b.querySelector(".pd").textContent); });
+  check("a week from 29 Jan to 4 Feb shows 29, 30, 31, 1, 2, 3, 4 with Day 1 to Day 7", r.join(",") === "29/Day 1,30/Day 2,31/Day 3,1/Day 4,2/Day 5,3/Day 6,4/Day 7", r);
+  r = await p.evaluate(() => { const b = document.querySelector("#week button"); return b.getAttribute("aria-label"); });
+  check("the strip's spoken label still says the plan day and weekday", /^Day 1, /.test(r), r);
+  await ctx.close();
+  for (const [dev, lang] of [["Galaxy S8", "en"], ["Galaxy S8", "hi"]]) {
+    ({ ctx, p } = await openR({ dev, lang }));
+    await setup(-40, 0);
+    r = await p.evaluate(() => { const bs = [...document.querySelectorAll("#week button")]; return { over: document.documentElement.scrollWidth > innerWidth, fit: bs.every(b => { const e = b.querySelector(".pd"); return e.scrollWidth <= b.getBoundingClientRect().width + 1; }), pd: bs[0].querySelector(".pd").textContent }; });
+    check(`${dev}${lang === "hi" ? " in Hindi" : ""}: 'Day 36' fits under each square (no sideways scroll)`, !r.over && r.fit && r.pd === (lang === "hi" ? "दिन 36" : "Day 36"), r);
+    await ctx.close();
+  }
   // ---- 3.35 start card
   ({ ctx, p } = await openR());
   await setup(0, 0, []);
