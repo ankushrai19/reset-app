@@ -52,6 +52,13 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.29 · 26 Dec 2026
+
+- **Colour by habit:** each kind of habit on Today has its own colour and icon (water, move, sleep, sun, food, medicine, weigh-in); a ticked habit's box pops and its row is tinted. Results opens with three tiles; high and low results are tinted with an up or down arrow.
+- **Living Today:** the Next up card is warm in the morning, green in the afternoon, deep blue at night; the rings sweep and the water ring fills; good days glow in the week strip.
+- **Progress:** each phase has its own colour in the 84-day grid, with a "Less … More habits done" key; the streak card has a bar that grows and warms up.
+- Nothing new is stored; scoring is unchanged. Animations stop when the phone asks for less motion.
+
 ## 3.28 · 26 Dec 2026
 
 - **This week's focus (Today):** one card names the habit your report asks for most, with the reason, and how many days you did it this week. Not shown without a report, on other days, or while pregnant or breastfeeding.
