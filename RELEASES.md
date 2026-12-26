@@ -59,6 +59,10 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.36 · 26 Dec 2026
+
+- **Week strip on Today:** each square now shows the real date (like a calendar), with the plan day in small text under it ("Day 2"). Before, the square showed only the plan day, which looked like a date.
+
 ## 3.35 · 26 Dec 2026
 
 - **Start card:** right after you save your first report (or the first time you open Today in days 1 to 7), a yellow card says "Your 12 weeks start today", with your step goal and today's first 3 focus habits, and See Plan. Once per phone; not for later reports or the sample reports.
