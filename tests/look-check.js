@@ -135,6 +135,93 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
     check(`${scheme}: the day number is readable on every shade of every phase (contrast 4.5 or more)`, cr.length === 20 && cr.every(x => x.r >= 4.5), cr.filter(x => x.r < 4.5));
     await ctx.close();
   }
+  // ---- 3.33 rewards and milestones
+  const openR = async (o = {}) => {
+    const ctx = await b.newContext({ ...devices[o.dev || "Pixel 7"], colorScheme: "dark", reducedMotion: o.reduced ? "reduce" : "no-preference" });
+    await ctx.addInitScript(([lang, seed]) => { localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84welcome", "1"); if (lang) localStorage.setItem("reset84lang", lang);
+      if (seed) localStorage.setItem("reset84", seed); window.__vib = []; navigator.vibrate = p => { window.__vib.push(p); return true; }; }, [o.lang || null, o.seed || null]);
+    const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message)); await p.goto(URL); await p.waitForTimeout(o.wait || 500); return { ctx, p };
+  };
+  const setup = (start, good) => p.evaluate(([start, good]) => { localStorage.removeItem("reset84cele"); state = shape({ start: add(TODAY, start), profile: {}, plan: { focusFrom: add(TODAY, -200) } });
+    for (let i = 1; i <= good; i++) { const d = add(TODAY, -i); state.days[d] = scored(d).map(h => h.id); } persist(); view = TODAY; render(); show("today"); __vib.length = 0; }, [start, good]);
+  ({ ctx, p } = await openR());
+  await setup(-12, 0);
+  r = await p.evaluate(async () => { const li = document.querySelector("#list .item"), col = getComputedStyle(li).getPropertyValue("--k").trim(); li.click();
+    const bu = document.querySelector(".burst"), dots = bu ? bu.querySelectorAll("i").length : 0, bc = bu ? bu.style.getPropertyValue("--bc") : ""; await new Promise(f => setTimeout(f, 800));
+    return { dots, same: bc === col, gone: !document.querySelector(".burst"), vib: JSON.stringify(__vib) }; });
+  check("ticking a habit on Today bursts 8 dots in the habit's colour from its box, gone after a moment, with a short buzz (15 ms)", r.dots === 8 && r.same && r.gone && r.vib === "[15]", r);
+  r = await p.evaluate(async () => { __vib.length = 0; const ids = scored(TODAY).map(h => h.id), need = Math.ceil(ids.length * .7); let pops = 0;
+    const tk = id => (document.querySelector(`#list .item[data-id="${id}"], #optList .item[data-id="${id}"]`) || document.querySelector(`#nextCard [data-act="done"][data-id="${id}"]`)).click();
+    for (const id of ids.slice(0, need)) { if ((state.days[TODAY] || []).includes(id)) continue; tk(id); if (document.getElementById("goodPop")) pops++; }
+    const g = document.getElementById("goodPop"), txt = g ? g.textContent : "", oneLine = g ? g.getBoundingClientRect().height < 60 : false, glow = document.getElementById("arc").closest(".rtile").classList.contains("glow"), v = JSON.stringify(__vib);
+    const last = ids[need - 1]; document.getElementById("doneBar").click(); await new Promise(f => setTimeout(f, 50));
+    document.querySelector(`#doneList .item[data-id="${last}"]`).click(); tk(last);
+    return { pops, txt, oneLine, glow, v, again: __vib.slice(-1)[0], score: score(TODAY) }; });
+  check("reaching 70% of today's focus habits shows 'Good day' once (on one line), the habits ring glows and the phone buzzes 30 · 60 · 30", r.pops === 1 && /^Good day: 70%/.test(r.txt) && r.oneLine && r.glow && /\[30,60,30\]\]$/.test(r.v), r);
+  check("unticking and ticking again the same day doesn't celebrate a second time (just the short buzz)", r.again === 15, r);
+  r = await p.evaluate(() => { localStorage.removeItem("reset84cele"); const d = add(TODAY, -1); state.days[d] = []; view = d; render(); __vib.length = 0;
+    for (const id of scored(d).map(h => h.id)) document.querySelector(`.item[data-id="${id}"]`).click(); const x = { pop: !!document.getElementById("goodPop") && document.getElementById("goodPop").isConnected }; view = TODAY; render(); return x; });
+  r = await p.evaluate(() => { document.getElementById("goodPop") && document.getElementById("goodPop").remove(); localStorage.removeItem("reset84cele"); const d = add(TODAY, -1); state.days[d] = []; view = d; render();
+    for (const id of scored(d).map(h => h.id)) document.querySelector(`.item[data-id="${id}"]`).click(); const pop = !!document.getElementById("goodPop"); view = TODAY; render(); return pop; });
+  check("filling in a past day to 70% doesn't show Good day (it's for today only)", r === false, r);
+  // buzz switch
+  r = await p.evaluate(() => { show("settings"); const on = document.querySelector('[data-buzz="1"]').getAttribute("aria-checked"); document.querySelector('[data-buzz="0"]').click();
+    const off = document.querySelector('[data-buzz="0"]').getAttribute("aria-checked"), st = localStorage.getItem("reset84buzz"); show("today"); __vib.length = 0;
+    document.querySelector("#list .item, #optList .item").click(); const v = __vib.length; localStorage.setItem("reset84buzz", "1"); return { on, off, st, v }; });
+  check("Settings → Buzz is On by default; Off turns every buzz off (kept on this phone)", r.on === "true" && r.off === "true" && r.st === "0" && r.v === 0, r);
+  // week strip fill
+  r = await p.evaluate(() => { const d = add(TODAY, -1), ids = scored(d).map(h => h.id); state.days[d] = ids.slice(0, 1); view = TODAY; render();
+    const i = document.querySelector(`#week button[data-d="${d}"] i`); return { f: i.style.getPropertyValue("--f"), want: Math.round(1 / ids.length / .7 * 100) + "%", some: i.parentElement.classList.contains("some") }; });
+  check("in the week strip a day with some habits done fills up part of its square (1 of 5: 29% of the way to a good day)", r.some && r.f === r.want, r);
+  // streak milestones
+  for (const [n, from, to] of [[7, 0, 17], [21, 17, 50], [42, 50, 100]]) {
+    await setup(-60, n);
+    r = await p.evaluate(() => { checkMilestone(); const c = document.getElementById("cele"), card = document.getElementById("celeCard"), i = card.querySelector(".csbar i");
+      return { open: !c.hidden, h: (card.querySelector("#celeH") || {}).textContent, line: card.querySelector(".cs > span") && card.querySelector(".cs > span").textContent, from: i && i.style.getPropertyValue("--from"), to: i && i.style.getPropertyValue("--to"), vib: JSON.stringify(__vib), busy: appBusy() }; });
+    check(`a ${n}-day streak opens a celebration card once: '${n} days', the streak bar sweeps from ${from}% to ${to}%, a longer buzz`, r.open && r.h === `${n} days` && r.from === `${from}%` && r.to === `${to}%` && r.vib === "[[40,80,40,80,120]]" && r.busy, r);
+    r = await p.evaluate(() => { document.querySelector('[data-cele="close"]').click(); __vib.length = 0; checkMilestone(); return { open: !document.getElementById("cele").hidden, vib: __vib.length }; });
+    check(`after closing, the ${n}-day card doesn't come back`, !r.open && r.vib === 0, r);
+  }
+  await setup(-60, 8);
+  r = await p.evaluate(() => { checkMilestone(); return !document.getElementById("cele").hidden; });
+  check("an 8-day streak is not a milestone (only 7, 21 and 42)", r === false, r);
+  // new phase
+  await setup(-7, 0);
+  r = await p.evaluate(() => { checkMilestone(); const card = document.getElementById("celeCard"); return { day: dayN(TODAY), open: !document.getElementById("cele").hidden, h: (card.querySelector("#celeH") || {}).textContent, li: [...card.querySelectorAll("li")].map(e => e.textContent) }; });
+  check("on day 8 a card says 'Build has started' and lists the step goal 5,000 → 6,500 and new habits", r.day === 8 && r.open && r.h === "Build has started" && r.li[0] === "↑Step goal: 5,000 → 6,500" && r.li.length >= 1, r);
+  r = await p.evaluate(() => { document.querySelector('[data-cele="plan"]').click(); return { plan: !document.getElementById("v-plan").hidden, closed: document.getElementById("cele").hidden }; });
+  check("See Plan on the new-phase card opens Plan", r.plan && r.closed, r);
+  await setup(-10, 0);
+  r = await p.evaluate(() => { checkMilestone(); return { day: dayN(TODAY), open: !document.getElementById("cele").hidden }; });
+  check("on day 11 (the 4th day of Build) the new-phase card no longer shows", r.day === 11 && !r.open, r);
+  await setup(-21, 7);
+  r = await p.evaluate(() => { checkMilestone(); const a = document.getElementById("celeH").textContent; document.querySelector('[data-cele="close"]').click(); return new Promise(f => setTimeout(() => f([a, document.getElementById("cele").hidden ? "" : document.getElementById("celeH").textContent]), 500)); });
+  check("on day 22 with a 7-day streak: first 'Strengthen has started', then after closing it the 7-day card", r[0] === "Strengthen has started" && r[1] === "7 days", r);
+  await ctx.close();
+  // shown when the app opens, once
+  const seed = await (async () => { const c = await b.newContext(); const q = await c.newPage(); await q.goto(URL); const v = await q.evaluate(() => { const st = { start: add(TODAY, -7), days: {}, water: {}, reports: [], profile: {}, plan: { focusFrom: add(TODAY, -200) } }; return JSON.stringify(st); }); await c.close(); return v; })();
+  ({ ctx, p } = await openR({ seed, wait: 1800 }));
+  r = await p.evaluate(() => ({ open: !document.getElementById("cele").hidden, h: document.getElementById("celeH") && document.getElementById("celeH").textContent }));
+  check("opening the app on day 8 shows 'Build has started' by itself", r.open && r.h === "Build has started", r);
+  await p.reload(); await p.waitForTimeout(1800);
+  r = await p.evaluate(() => !document.getElementById("cele").hidden);
+  check("opening the app again the same day doesn't show it again", r === false, r);
+  await ctx.close();
+  // less motion
+  ({ ctx, p } = await openR({ reduced: true }));
+  await setup(-60, 7);
+  r = await p.evaluate(() => { document.querySelector("#list .item").click(); const burst = !!document.querySelector(".burst"); document.getElementById("cele").hidden = true; localStorage.removeItem("reset84cele"); checkMilestone();
+    return { burst, anim: getComputedStyle(document.getElementById("celeCard")).animationName, open: !document.getElementById("cele").hidden, vib: __vib.length }; });
+  check("with less motion: no burst and the card appears without moving, but it still shows and buzzes", !r.burst && r.anim === "none" && r.open && r.vib > 0, r);
+  await ctx.close();
+  // Galaxy S8, Hindi
+  ({ ctx, p } = await openR({ dev: "Galaxy S8", lang: "hi" }));
+  await setup(-7, 0);
+  r = await p.evaluate(async () => { checkMilestone(); await new Promise(f => setTimeout(f, 200)); const c = document.getElementById("celeCard"); return { t: c.innerText, over: document.documentElement.scrollWidth > innerWidth, fits: c.getBoundingClientRect().right <= innerWidth }; });
+  check("Galaxy S8 in Hindi: the new-phase card is in Hindi and fits the screen", /आगे बढ़ें चरण शुरू हो गया है/.test(r.t) && /कदमों का लक्ष्य/.test(r.t) && !/has started|Step goal|You finished/.test(r.t) && !r.over && r.fits, r);
+  r = await p.evaluate(() => { document.getElementById("cele").hidden = true; goodDay(); const g = document.getElementById("goodPop"); return { t: g.textContent, h: Math.round(g.getBoundingClientRect().height) }; });
+  check("Galaxy S8 in Hindi: the Good day pill is in Hindi on one line", r.t === "अच्छा दिन: 70% मुख्य आदतें पूरी" && r.h < 60, r);
+  await ctx.close();
   check("no page errors", !errs.length, errs);
   await b.close(); process.exit(fail ? 1 : 0);
 })();

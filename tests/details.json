@@ -1659,6 +1659,52 @@
     "How it feels on a real phone (animation smoothness, colours on an AMOLED screen) needs a check by hand"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-LOK-07",
+   "area": "Look and colour",
+   "title": "Rewards when you tick: burst, buzz, Good day",
+   "why": "A small reward on every tick and a bigger one at a good day makes the habit feel done; it must never fire twice or on past days.",
+   "cases": [
+    "LOK-042",
+    "LOK-043",
+    "LOK-044",
+    "LOK-045",
+    "LOK-046",
+    "LOK-047",
+    "LOK-049",
+    "LOK-051",
+    "LOK-053",
+    "LOK-063"
+   ],
+   "gaps": [
+    "How the buzz feels on a real phone (Android only; iPhones ignore it)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LOK-08",
+   "area": "Look and colour",
+   "title": "Milestones: 7, 21 and 42-day streaks and a new phase",
+   "why": "Streaks and phase changes are the moments worth marking; each must show once, in the right order, and never block other screens.",
+   "cases": [
+    "LOK-048",
+    "LOK-050",
+    "LOK-052",
+    "LOK-054",
+    "LOK-055",
+    "LOK-056",
+    "LOK-057",
+    "LOK-058",
+    "LOK-059",
+    "LOK-060",
+    "LOK-061",
+    "LOK-062"
+   ],
+   "gaps": [
+    "Two phones: each shows the milestone once (celebrations are kept per phone, not synced)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -11780,6 +11826,292 @@
    ],
    "expected": [
     "Contrast between the number and the square is 4.5 or more for all 20 (dark and light)"
+   ]
+  },
+  "LOK-042": {
+   "title": "Ticking a habit on Today bursts 8 dots in the habit's colour from its box, gone after a moment, with a short buzz (15 ms)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Ticking a habit on Today bursts 8 dots in the habit's colour from its box, gone after a moment, with a short buzz (15 ms)"
+   ]
+  },
+  "LOK-043": {
+   "title": "Reaching 70% of today's focus habits shows 'Good day' once (on one line), the habits ring glows and the phone buzzes 30 · 60 · 30",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Reaching 70% of today's focus habits shows 'Good day' once (on one line), the habits ring glows and the phone buzzes 30 · 60 · 30"
+   ]
+  },
+  "LOK-044": {
+   "title": "Unticking and ticking again the same day doesn't celebrate a second time (just the short buzz)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Unticking and ticking again the same day doesn't celebrate a second time (just the short buzz)"
+   ]
+  },
+  "LOK-045": {
+   "title": "Filling in a past day to 70% doesn't show Good day (it's for today only)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Filling in a past day to 70% doesn't show Good day (it's for today only)"
+   ]
+  },
+  "LOK-046": {
+   "title": "Settings → Buzz is On by default; Off turns every buzz off (kept on this phone)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Settings → Buzz is On by default; Off turns every buzz off (kept on this phone)"
+   ]
+  },
+  "LOK-047": {
+   "title": "In the week strip a day with some habits done fills up part of its square (1 of 5: 29% of the way to a good day)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "In the week strip a day with some habits done fills up part of its square (1 of 5: 29% of the way to a good day)"
+   ]
+  },
+  "LOK-048": {
+   "title": "A 7-day streak opens a celebration card once: '7 days', the streak bar sweeps from 0% to 17%, a longer buzz",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "A 7-day streak opens a celebration card once: '7 days', the streak bar sweeps from 0% to 17%, a longer buzz"
+   ]
+  },
+  "LOK-049": {
+   "title": "After closing, the 7-day card doesn't come back",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "After closing, the 7-day card doesn't come back"
+   ]
+  },
+  "LOK-050": {
+   "title": "A 21-day streak opens a celebration card once: '21 days', the streak bar sweeps from 17% to 50%, a longer buzz",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "A 21-day streak opens a celebration card once: '21 days', the streak bar sweeps from 17% to 50%, a longer buzz"
+   ]
+  },
+  "LOK-051": {
+   "title": "After closing, the 21-day card doesn't come back",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "After closing, the 21-day card doesn't come back"
+   ]
+  },
+  "LOK-052": {
+   "title": "A 42-day streak opens a celebration card once: '42 days', the streak bar sweeps from 50% to 100%, a longer buzz",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "A 42-day streak opens a celebration card once: '42 days', the streak bar sweeps from 50% to 100%, a longer buzz"
+   ]
+  },
+  "LOK-053": {
+   "title": "After closing, the 42-day card doesn't come back",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "After closing, the 42-day card doesn't come back"
+   ]
+  },
+  "LOK-054": {
+   "title": "An 8-day streak is not a milestone (only 7, 21 and 42)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "An 8-day streak is not a milestone (only 7, 21 and 42)"
+   ]
+  },
+  "LOK-055": {
+   "title": "On day 8 a card says 'Build has started' and lists the step goal 5,000 → 6,500 and new habits",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "On day 8 a card says 'Build has started' and lists the step goal 5,000 → 6,500 and new habits"
+   ]
+  },
+  "LOK-056": {
+   "title": "See Plan on the new-phase card opens Plan",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "See Plan on the new-phase card opens Plan"
+   ]
+  },
+  "LOK-057": {
+   "title": "On day 11 (the 4th day of Build) the new-phase card no longer shows",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "On day 11 (the 4th day of Build) the new-phase card no longer shows"
+   ]
+  },
+  "LOK-058": {
+   "title": "On day 22 with a 7-day streak: first 'Strengthen has started', then after closing it the 7-day card",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "On day 22 with a 7-day streak: first 'Strengthen has started', then after closing it the 7-day card"
+   ]
+  },
+  "LOK-059": {
+   "title": "Opening the app on day 8 shows 'Build has started' by itself",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Opening the app on day 8 shows 'Build has started' by itself"
+   ]
+  },
+  "LOK-060": {
+   "title": "Opening the app again the same day doesn't show it again",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Opening the app again the same day doesn't show it again"
+   ]
+  },
+  "LOK-061": {
+   "title": "With less motion: no burst and the card appears without moving, but it still shows and buzzes",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "With less motion: no burst and the card appears without moving, but it still shows and buzzes"
+   ]
+  },
+  "LOK-062": {
+   "title": "Galaxy S8 in Hindi: the new-phase card is in Hindi and fits the screen",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Galaxy S8 in Hindi: the new-phase card is in Hindi and fits the screen"
+   ]
+  },
+  "LOK-063": {
+   "title": "Galaxy S8 in Hindi: the Good day pill is in Hindi on one line",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan, no reports; phone buzz recorded instead of felt; celebrations seen are kept on this phone (reset84cele)",
+   "steps": [
+    "Set up the plan day and good days the check names",
+    "Tick habits on Today, or open the app, as the check says"
+   ],
+   "expected": [
+    "Galaxy S8 in Hindi: the Good day pill is in Hindi on one line"
    ]
   }
  },
