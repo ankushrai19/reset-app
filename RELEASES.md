@@ -51,6 +51,13 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.28 · 26 Dec 2026
+
+- **This week's focus (Today):** one card names the habit your report asks for most, with the reason, and how many days you did it this week. Not shown without a report, on other days, or while pregnant or breastfeeding.
+- **Ask:** the example questions start with your own results out of range ("Why is my Vitamin D low?"); each gets a real answer, in English and Hindi.
+- **Results → Tests:** your reports are a timeline with doctor visits in between; each report says how many results need attention. Tick boxes, Compare, Summary and delete are unchanged.
+- Nothing new is stored; nothing leaves the phone.
+
 ## 3.27 · 26 Dec 2026
 - Results → All results: each result's bar now shows low (blue), healthy (green) and high (red), with a round dot for your value, and the healthy range in words ("Healthy under 100 mg/dL").
 - A test on 2 or more of your reports shows a small line of its earlier values and "3 reports". Numbers only: it never says better or worse. Sample reports, results in a unit the app doesn't know, and a second report on the same date are left out.
