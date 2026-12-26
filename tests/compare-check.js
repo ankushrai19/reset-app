@@ -8,7 +8,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
 (async () => {
   const b = await chromium.launch(), errs = [];
   const ctx = await b.newContext({ ...devices["Pixel 7"] });
-  await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+  await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
   const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(600);
 
@@ -307,7 +307,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   // ---------- narrow screen, dark ----------
   for (const [dev, scheme] of [["Galaxy S8", "dark"], ["Galaxy S8", "light"]]) {
     const c2 = await b.newContext({ ...devices[dev], colorScheme: scheme });
-    await c2.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+    await c2.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const q = await c2.newPage(); q.on("pageerror", e => errs.push(e.message)); await q.goto(URL); await q.waitForTimeout(500);
     const o = await q.evaluate(R1 => { state = shape({ start: add(TODAY, -60), profile: {}, plan: { focusFrom: add(TODAY, -100) }, reports: R1.map(r => ({ ...r, date: add(TODAY, r.date), added: add(TODAY, r.date) })) }); persist(); render(); show("health"); HealthUI.showPane("tests");
       ResetCompare.open(); return document.documentElement.scrollWidth > innerWidth || document.getElementById("sheet").scrollWidth > innerWidth; }, R1);

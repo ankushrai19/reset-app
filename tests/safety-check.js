@@ -3,7 +3,7 @@
 const { chromium, devices } = require("playwright");
 const URL = process.env.URL || "http://localhost:8790/";
 (async () => {
-  const b = await chromium.launch(), ctx = await b.newContext({ ...devices["Pixel 7"] }), _i = await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}")), p = await ctx.newPage(), errs = [];
+  const b = await chromium.launch(), ctx = await b.newContext({ ...devices["Pixel 7"] }), _i = await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}")), p = await ctx.newPage(), errs = [];
   p.on("pageerror", e => errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(400);
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
@@ -279,7 +279,7 @@ const URL = process.env.URL || "http://localhost:8790/";
       persist(); render(); show("health"); HealthUI.showPane("ov");
     };
     const b3 = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-    const c3 = await b3.newContext({ ...devices["Pixel 7"] }); await c3.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+    const c3 = await b3.newContext({ ...devices["Pixel 7"] }); await c3.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const q = await c3.newPage(); q.on("pageerror", e => errs.push(e.message));
     await q.goto(URL); await q.waitForTimeout(400); await q.evaluate(sample);
     await q.waitForFunction(() => document.querySelector("#bmCard .bmstage.is3d canvas"), null, { timeout: 20000 }).catch(() => {});
@@ -301,14 +301,14 @@ const URL = process.env.URL || "http://localhost:8790/";
     check("3D body: shown in the tour, back on the card after closing", s.t && s.back, s);
     await c3.close();
     const c4 = await b3.newContext({ ...devices["Pixel 7"] });
-    await c4.addInitScript(() => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"); const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+    await c4.addInitScript(() => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"); const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
     const q4 = await c4.newPage(); q4.on("pageerror", e => errs.push(e.message));
     await q4.goto(URL); await q4.waitForTimeout(400); await q4.evaluate(sample); await q4.waitForTimeout(800);
     s = await q4.evaluate(() => ({ is3d: !!document.querySelector("#bmCard .is3d"), pins: document.querySelectorAll("#bmCard .bmpin").length, shown: getComputedStyle(document.querySelector("#bmCard .bmfig")).display !== "none" }));
     check("no WebGL: the drawing is shown instead (7 pins)", !s.is3d && s.pins === 7 && s.shown, s);
     // reduced motion (Dec 2026): the drawing's heartbeat and scan line stop
     const c5 = await b3.newContext({ ...devices["Pixel 7"], reducedMotion: "reduce" });
-    await c5.addInitScript(() => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"); const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+    await c5.addInitScript(() => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"); const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
     const q5 = await c5.newPage(); q5.on("pageerror", e => errs.push(e.message));
     await q5.goto(URL); await q5.waitForTimeout(400); await q5.evaluate(sample); await q5.waitForTimeout(600);
     s = await q5.evaluate(() => { const a = [...document.querySelectorAll("#bmCard .heart, #bmCard .bmscan")]; return { n: a.length, moving: a.filter(e => getComputedStyle(e).animationName !== "none" && getComputedStyle(e).display !== "none").length }; });
@@ -316,7 +316,7 @@ const URL = process.env.URL || "http://localhost:8790/";
     await c5.close();
     // ... and the 3D body stands still (two pictures half a second apart are the same); without the setting it turns
     const still = async (rm) => {
-      const cx = await b3.newContext({ ...devices["Pixel 7"], reducedMotion: rm }); await cx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+      const cx = await b3.newContext({ ...devices["Pixel 7"], reducedMotion: rm }); await cx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
       const qx = await cx.newPage(); qx.on("pageerror", e => errs.push(e.message));
       await qx.goto(URL); await qx.waitForTimeout(400); await qx.evaluate(sample);
       await qx.waitForFunction(() => document.querySelector("#bmCard .bmstage.is3d canvas"), null, { timeout: 20000 }).catch(() => {});

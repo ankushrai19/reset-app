@@ -108,7 +108,7 @@ function pdf(lines) {
   const shots = process.env.SHOTS;
   for (const [dev, scheme] of [["Pixel 7", "light"], ["Galaxy S8", "dark"]]) {
     const ctx = await b.newContext({ ...devices[dev], colorScheme: scheme });
-    await ctx.addInitScript(() => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84lang", "en"); });
+    await ctx.addInitScript(() => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84lang", "en"); });
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(dev + ": " + e.message));
     await p.goto(URL); await p.waitForTimeout(400);
     const tag = dev === "Pixel 7" ? "" : " (Galaxy S8, dark)";
@@ -212,7 +212,7 @@ function pdf(lines) {
   // works offline the second time (the reader is kept by the service worker)
   {
     const ctx = await b.newContext({ ...devices["Pixel 7"] });
-    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const p = await ctx.newPage();
     await p.goto(URL); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForTimeout(500);
     const go = async () => { await p.evaluate(() => { document.getElementById("hFile").value = ""; show("health"); }); await p.setInputFiles("#hFile", path.join(dir, "clear.png")); await p.waitForFunction(() => !document.getElementById("st-read"), null, { timeout: 90000 }); await p.waitForTimeout(500); return p.evaluate(() => document.querySelectorAll("#rvList .rv").length); };

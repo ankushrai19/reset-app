@@ -8,7 +8,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   const b = await chromium.launch(), errs = [];
   for (const dev of ["Pixel 7", "Galaxy S8"]) {
     const ctx = await b.newContext({ ...devices[dev] });
-    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
     await p.goto(URL); await p.waitForTimeout(500);
     await p.evaluate(() => {
@@ -41,7 +41,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   // 3.28: the example questions start from your own results
   {
     const ctx = await b.newContext({ ...devices["Galaxy S8"] });
-    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
     await p.goto(URL); await p.waitForTimeout(500);
     const chips = () => p.evaluate(() => { ResetSearch.open(); const c = [...document.querySelectorAll("#askSuggest [data-ask]")].map(b => b.dataset.ask); ResetSearch.close(); return c; });

@@ -9,7 +9,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   const b = await chromium.launch(), errs = [];
   const open = async (o = {}) => {
     const ctx = await b.newContext({ ...devices[o.dev || "Pixel 7"], colorScheme: o.scheme || "dark", reducedMotion: o.reduced ? "reduce" : "no-preference" });
-    await ctx.addInitScript(([h, lang]) => { localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84welcome", "1"); if (lang) localStorage.setItem("reset84lang", lang);
+    await ctx.addInitScript(([h, lang]) => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]"); localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84welcome", "1"); if (lang) localStorage.setItem("reset84lang", lang);
       if (h != null) { const D = Date, now = new D(); now.setHours(h, 10, 0, 0); const off = now - D.now(); window.Date = class extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } }; } }, [o.hour ?? null, o.lang || null]);
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
     await p.goto(URL); await p.waitForTimeout(500);
@@ -142,7 +142,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
       if (seed) localStorage.setItem("reset84", seed); window.__vib = []; navigator.vibrate = p => { window.__vib.push(p); return true; }; }, [o.lang || null, o.seed || null]);
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message)); await p.goto(URL); await p.waitForTimeout(o.wait || 500); return { ctx, p };
   };
-  const PH = ["phase2", "phase3", "phase4"];
+  const PH = ["start", "phase2", "phase3", "phase4"];
   const setup = (start, good, seen = PH) => p.evaluate(([start, good, seen]) => { localStorage.setItem("reset84cele", JSON.stringify(seen)); state = shape({ start: add(TODAY, start), profile: {}, plan: { focusFrom: add(TODAY, -200) } });
     for (let i = 1; i <= good; i++) { const d = add(TODAY, -i); state.days[d] = scored(d).map(h => h.id); } persist(); view = TODAY; render(); show("today"); __vib.length = 0; }, [start, good, seen]);
   ({ ctx, p } = await openR());
@@ -248,6 +248,43 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   check("Galaxy S8 in Hindi: the new-phase card is in Hindi and fits the screen", /आगे बढ़ें चरण शुरू हो गया है/.test(r.t) && /कदमों का लक्ष्य/.test(r.t) && !/has started|Step goal|You finished/.test(r.t) && !r.over && r.fits, r);
   r = await p.evaluate(() => { document.getElementById("cele").hidden = true; goodDay(); const g = document.getElementById("goodPop"); return { t: g.textContent, h: Math.round(g.getBoundingClientRect().height) }; });
   check("Galaxy S8 in Hindi: the Good day pill is in Hindi on one line", r.t === "अच्छा दिन: 70% मुख्य आदतें पूरी" && r.h < 60, r);
+  await ctx.close();
+  // ---- 3.35 start card
+  ({ ctx, p } = await openR());
+  await setup(0, 0, []);
+  r = await p.evaluate(() => { checkMilestone(); const card = document.getElementById("celeCard"); return { day: dayN(TODAY), open: !document.getElementById("cele").hidden, h: (card.querySelector("#celeH") || {}).textContent,
+    li: [...card.querySelectorAll("li")].map(e => e.textContent), focus: scored(TODAY).slice(0, 3).map(h => h.t), vib: JSON.stringify(__vib), cc: card.style.getPropertyValue("--cc") }; });
+  check("on day 1 a yellow card says 'Your 12 weeks start today' with the step goal (5,000 a day) and today's first 3 focus habits", r.day === 1 && r.open && r.h === "Your 12 weeks start today" && r.li[0] === "↑Step goal: 5,000 steps a day" && r.li.slice(1).join("|") === r.focus.map(t => "+" + t).join("|") && r.cc === "var(--ph1)" && r.vib === "[[40,80,40,80,120]]", r);
+  r = await p.evaluate(() => { document.querySelector('[data-cele="plan"]').click(); const plan = !document.getElementById("v-plan").hidden; show("today"); checkMilestone(); return { plan, again: !document.getElementById("cele").hidden }; });
+  check("See Plan opens Plan, and the start card doesn't show again", r.plan && !r.again, r);
+  await setup(-2, 0, []);
+  r = await p.evaluate(() => { checkMilestone(); return { day: dayN(TODAY), h: document.getElementById("celeH") && !document.getElementById("cele").hidden ? document.getElementById("celeH").textContent : "" }; });
+  check("opening the app first on day 3 says 'Your 12 weeks have started'", r.day === 3 && r.h === "Your 12 weeks have started", r);
+  await p.evaluate(() => document.querySelector('[data-cele="close"]').click());
+  await setup(-8, 0, []);
+  r = await p.evaluate(() => { checkMilestone(); const a = document.getElementById("celeH").textContent; document.querySelector('[data-cele="close"]').click(); checkMilestone(); return { a, again: !document.getElementById("cele").hidden, seenStart: celeList().includes("start") }; });
+  check("on day 9 (Build) there is no start card, only 'Build has started'", r.a === "Build has started" && !r.again && !r.seenStart, r);
+  await setup(10, 0, []);
+  r = await p.evaluate(() => { checkMilestone(); return !document.getElementById("cele").hidden; });
+  check("a plan that starts in the future shows no start card yet", r === false, r);
+  // right after saving the first own report
+  await setup(0, 0, []);
+  const res = { date: "2026-12-20", lab: "Sample Lab", tests: [{ key: "vitd", name: "Vitamin D", value: 12, unit: "ng/mL", low: 30, high: 100 }, { key: "hb", name: "Haemoglobin", value: 14.1, unit: "g/dL", low: 13, high: 17 }] };
+  r = await p.evaluate(async res => { state.reports = []; persist(); show("health"); HealthUI.review(JSON.parse(JSON.stringify(res))); await new Promise(f => setTimeout(f, 150));
+    document.querySelector('#sheet [data-x="save"]').click(); await new Promise(f => setTimeout(f, 1600));
+    return { res: !document.getElementById("v-health").hidden, open: !document.getElementById("cele").hidden, h: document.getElementById("celeH") && document.getElementById("celeH").textContent, n: state.reports.length }; }, res);
+  check("saving the first report opens 'Your 12 weeks start today' over Results", r.n === 1 && r.res && r.open && r.h === "Your 12 weeks start today", r);
+  r = await p.evaluate(async res => { document.querySelector('[data-cele="close"]').click(); localStorage.setItem("reset84cele", "[]"); res.date = "2026-12-22"; HealthUI.review(res); await new Promise(f => setTimeout(f, 150));
+    document.querySelector('#sheet [data-x="save"]').click(); await new Promise(f => setTimeout(f, 1600)); return { n: state.reports.length, open: !document.getElementById("cele").hidden }; }, res);
+  check("saving a second report doesn't open the start card on Results", r.n === 2 && !r.open, r);
+  r = await p.evaluate(async () => { state.reports = []; persist(); localStorage.setItem("reset84cele", "[]"); show("health"); document.getElementById("hSample").click();
+    await new Promise(f => setTimeout(f, 1600)); return { sample: state.reports.filter(r => r.sample).length, open: !document.getElementById("cele").hidden }; });
+  check("adding the sample reports doesn't open the start card on Results", r.sample === 2 && !r.open, r);
+  await ctx.close();
+  ({ ctx, p } = await openR({ dev: "Galaxy S8", lang: "hi" }));
+  await setup(0, 0, []);
+  r = await p.evaluate(async () => { checkMilestone(); await new Promise(f => setTimeout(f, 200)); const c = document.getElementById("celeCard"); return { t: c.innerText, over: document.documentElement.scrollWidth > innerWidth, fits: c.getBoundingClientRect().right <= innerWidth }; });
+  check("Galaxy S8 in Hindi: the start card is in Hindi and fits the screen", /आपके 12 हफ़्ते आज से शुरू/.test(r.t) && /रोज़ 5,000 कदम/.test(r.t) && /दिन 1 · चरण 1/.test(r.t) && !/start today|Step goal|Small steps/.test(r.t) && !r.over && r.fits, r);
   await ctx.close();
   check("no page errors", !errs.length, errs);
   await b.close(); process.exit(fail ? 1 : 0);
