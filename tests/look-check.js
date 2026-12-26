@@ -144,7 +144,9 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   };
   const PH = ["start", "phase2", "phase3", "phase4"];
   const setup = (start, good, seen = PH) => p.evaluate(([start, good, seen]) => { localStorage.setItem("reset84cele", JSON.stringify(seen)); state = shape({ start: add(TODAY, start), profile: {}, plan: { focusFrom: add(TODAY, -200) } });
-    for (let i = 1; i <= good; i++) { const d = add(TODAY, -i); state.days[d] = scored(d).map(h => h.id); } persist(); view = TODAY; render(); show("today"); __vib.length = 0; }, [start, good, seen]);
+    for (let i = 1; i <= good; i++) { const d = add(TODAY, -i); state.days[d] = scored(d).map(h => h.id); } persist(); view = TODAY; render(); show("today"); __vib.length = 0; }, [start, good, seen])
+    // show("today") checks for a card 400 ms later; wait for it, then put the setup back, so a slow run can't open one early
+    .then(() => p.waitForTimeout(450)).then(() => p.evaluate(seen => { document.getElementById("cele").hidden = true; localStorage.setItem("reset84cele", JSON.stringify(seen)); __vib.length = 0; }, seen));
   ({ ctx, p } = await openR());
   await setup(-12, 0);
   r = await p.evaluate(async () => { const li = document.querySelector("#list .item"), col = getComputedStyle(li).getPropertyValue("--k").trim(); li.click();

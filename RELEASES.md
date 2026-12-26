@@ -58,6 +58,10 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.35 · 26 Dec 2026
+
+- **Start card:** right after you save your first report (or the first time you open Today in days 1 to 7), a yellow card says "Your 12 weeks start today", with your step goal and today's first 3 focus habits, and See Plan. Once per phone; not for later reports or the sample reports.
+
 ## 3.34 · 26 Dec 2026
 
 - **Start date:** can't be earlier than the day you saved your first own report (with no report, not in the past). Settings says the earliest date; an earlier one is refused with a message. A start already set earlier is kept. (Found by the owner's test: moving the start back and filling in past days.)
