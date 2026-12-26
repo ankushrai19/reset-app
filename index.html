@@ -1474,7 +1474,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){applyThem
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;document.getElementById("install").hidden=false});
 document.getElementById("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;document.getElementById("install").hidden=true};
 window.addEventListener("appinstalled",()=>{document.getElementById("install").hidden=true;toast("Installed")});
-const APP_VERSION="3.26 (2026-12-25)";
+const APP_VERSION="3.27 (2026-12-26)";
 // busy: a walk timer is running, a sheet, panel or full screen is open, or a field is being typed in
 function appBusy(){return !!timer||[...document.querySelectorAll("#sheet,#addSheet,#bodySheet,#askScreen,#bmTour,#drSheet,#consent,#welcome,.panelwrap")].some(e=>!e.hidden)||!!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))}
 if("serviceWorker" in navigator){

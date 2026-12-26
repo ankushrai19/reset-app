@@ -1,4 +1,4 @@
-const CACHE = "reset-v43";
+const CACHE = "reset-v44";
 // 3.26: the photo reader (about 7 MB) is not fetched at install: only when a photo is first read, then kept in its own
 // cache that app updates leave alone (bump OCR only when vendor/tesseract changes)
 const OCR = "reset-ocr-1";

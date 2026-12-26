@@ -50,6 +50,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.27 · 26 Dec 2026
+- Results → All results: each result's bar now shows low (blue), healthy (green) and high (red), with a round dot for your value, and the healthy range in words ("Healthy under 100 mg/dL").
+- A test on 2 or more of your reports shows a small line of its earlier values and "3 reports". Numbers only: it never says better or worse. Sample reports, results in a unit the app doesn't know, and a second report on the same date are left out.
+- A new phone with no reports now starts with "Start with your blood report" after the first-time notice: add your report, try a sample, or start with basic habits. Once per phone; existing users and phones with synced reports skip it.
+- Built as a preview, merged by the owner.
+
 ## 3.26 · 25 Dec 2026
 - Upload now reads photos, screenshots and PDFs of your report on the phone itself. Nothing is sent anywhere. Pick up to 4 photos or screenshots of one report; they become one report.
 - The review fills in the test date and lab, and marks any value the phone wasn't sure of: "Check this value". "See your photo" lets you compare.
