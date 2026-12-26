@@ -2794,6 +2794,106 @@
    "ver": "3.29"
   },
   {
+   "id": "LOK-026",
+   "suite": "look-check",
+   "name": "Galaxy S8 with larger text: each Results tile label stays on one line and inside its tile",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-027",
+   "suite": "look-check",
+   "name": "Galaxy S8: on Next up, \"Your report\" sits above its sentence so the sentence uses the full width",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-028",
+   "suite": "look-check",
+   "name": "Galaxy S8 with larger text, Hindi: each Results tile label stays on one line and inside its tile",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-029",
+   "suite": "look-check",
+   "name": "Galaxy S8, Hindi: on Next up, \"Your report\" sits above its sentence so the sentence uses the full width",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-030",
+   "suite": "look-check",
+   "name": "one day left in a phase says '1 day left in phase 2' (not '1 days')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-031",
+   "suite": "look-check",
+   "name": "Progress shows four phase cards (Easy start Days 1–7 … Lifestyle Days 43–84) with today's phase highlighted (day 31: Strengthen)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-032",
+   "suite": "look-check",
+   "name": "the 'Less … More habits done' key uses the colour of today's phase",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-033",
+   "suite": "look-check",
+   "name": "tapping the Lifestyle card scrolls the grid to the Lifestyle weeks",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-034",
+   "suite": "look-check",
+   "name": "Galaxy S8 with larger text: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-035",
+   "suite": "look-check",
+   "name": "Galaxy S8 with larger text, Hindi: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
    "id": "MED-001",
    "suite": "meds-check",
    "name": "'Metformin Hydrochloride 500 mg SR' is read as metformin 500 mg, slow release",

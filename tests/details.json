@@ -1610,7 +1610,10 @@
    "cases": [
     "LOK-016",
     "LOK-017",
-    "LOK-018"
+    "LOK-018",
+    "LOK-031",
+    "LOK-032",
+    "LOK-033"
    ],
    "gaps": [
     "A repeated week keeps its phase's colour (not checked separately)"
@@ -1639,7 +1642,14 @@
     "LOK-022",
     "LOK-023",
     "LOK-024",
-    "LOK-025"
+    "LOK-025",
+    "LOK-026",
+    "LOK-027",
+    "LOK-028",
+    "LOK-029",
+    "LOK-030",
+    "LOK-034",
+    "LOK-035"
    ],
    "gaps": [
     "How it feels on a real phone (animation smoothness, colours on an AMOLED screen) needs a check by hand"
@@ -11566,6 +11576,133 @@
    ],
    "expected": [
     "No page errors"
+   ]
+  },
+  "LOK-026": {
+   "title": "Galaxy S8 with larger text: each Results tile label stays on one line and inside its tile",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Make text 15% larger, like Samsung's default",
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "'need attention', 'back in range', 'normal' each on one line, inside the tile"
+   ]
+  },
+  "LOK-027": {
+   "title": "Galaxy S8: on Next up, \"Your report\" sits above its sentence so the sentence uses the full width",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "On Next up, 'Your report' sits above the sentence (column), so the sentence uses the full card width"
+   ]
+  },
+  "LOK-028": {
+   "title": "Galaxy S8 with larger text, Hindi: each Results tile label stays on one line and inside its tile",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Make text 15% larger, like Samsung's default",
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "'need attention', 'back in range', 'normal' each on one line, inside the tile"
+   ]
+  },
+  "LOK-029": {
+   "title": "Galaxy S8, Hindi: on Next up, \"Your report\" sits above its sentence so the sentence uses the full width",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "On Next up, 'Your report' sits above the sentence (column), so the sentence uses the full card width"
+   ]
+  },
+  "LOK-030": {
+   "title": "One day left in a phase says '1 day left in phase 2' (not '1 days')",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; Galaxy S8 (narrow screen)",
+   "steps": [
+    "Plan on day 21 (last day of Build)",
+    "Open Today"
+   ],
+   "expected": [
+    "Streak card says '1 day left in phase 2', not '1 days'"
+   ]
+  },
+  "LOK-031": {
+   "title": "Progress shows four phase cards (Easy start Days 1–7 … Lifestyle Days 43–84) with today's phase highlighted (day 31: Strengthen)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "4 cards: Easy start Days 1–7, Build Days 8–21, Strengthen Days 22–42, Lifestyle Days 43–84",
+    "Strengthen is highlighted"
+   ]
+  },
+  "LOK-032": {
+   "title": "The 'Less … More habits done' key uses the colour of today's phase",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "The key's squares use the Strengthen colour"
+   ]
+  },
+  "LOK-033": {
+   "title": "Tapping the Lifestyle card scrolls the grid to the Lifestyle weeks",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Open Progress at the top",
+    "Tap Lifestyle"
+   ],
+   "expected": [
+    "The page scrolls so the Lifestyle weeks are on screen"
+   ]
+  },
+  "LOK-034": {
+   "title": "Galaxy S8 with larger text: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Galaxy S8, text 15% larger",
+    "Open Progress"
+   ],
+   "expected": [
+    "Each phase name and its days fit in its card; English names on one line, never broken mid-word"
+   ]
+  },
+  "LOK-035": {
+   "title": "Galaxy S8 with larger text, Hindi: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Galaxy S8, text 15% larger",
+    "Open Progress"
+   ],
+   "expected": [
+    "Each phase name and its days fit in its card; English names on one line, never broken mid-word"
    ]
   }
  },
