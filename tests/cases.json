@@ -761,6 +761,56 @@
    "ver": "3.27"
   },
   {
+   "id": "ASK-077",
+   "suite": "ask-screen-check",
+   "name": "no reports: Ask shows the general example questions",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "ASK-078",
+   "suite": "ask-screen-check",
+   "name": "with results: the first questions are about your own results out of range ('Why is my LDL (bad) cholesterol high?', 'Why is my Vitamin D low?'), never one in range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "ASK-079",
+   "suite": "ask-screen-check",
+   "name": "each of your own questions gets an answer about that test (not 'couldn't match')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "ASK-080",
+   "suite": "ask-screen-check",
+   "name": "tapping 'Why is my Vitamin D low?' shows your vitamin D value 18 and 'Below the healthy range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "ASK-081",
+   "suite": "ask-screen-check",
+   "name": "Hindi: your own questions are in Hindi and Ask understands them",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
    "id": "CMP-001",
    "suite": "compare-check",
    "name": "a result that comes back into its healthy range is 'Back in range'",
@@ -1638,6 +1688,56 @@
    "suite": "compare-check",
    "name": "Hindi: the range and the report count are in Hindi",
    "added": "3.27",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "CMP-089",
+   "suite": "compare-check",
+   "name": "Your reports is a timeline, newest first, with doctor visits between the reports (a coming visit on top, a removed one left out)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "CMP-090",
+   "suite": "compare-check",
+   "name": "each report says how many results need attention ('2 need attention': LDL 130 and vitamin D 12; TSH in range and a unit the app doesn't know don't count) or 'All in range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "CMP-091",
+   "suite": "compare-check",
+   "name": "the tick boxes to compare stay on each report (2)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "CMP-092",
+   "suite": "compare-check",
+   "name": "tapping a doctor visit opens the Doctor visit screen",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "CMP-093",
+   "suite": "compare-check",
+   "name": "Hindi: visits and counts are in Hindi",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-26",
@@ -5918,6 +6018,76 @@
    "suite": "safety-check",
    "name": "report screen (synced): no sideways scroll on a narrow phone",
    "added": "3.27",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "SAF-081",
+   "suite": "safety-check",
+   "name": "no report: no 'This week's focus' card",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "SAF-082",
+   "suite": "safety-check",
+   "name": "HbA1c 6.1 and vitamin D 14: Today names one habit for the week, the first one the report asks for, with the reason from the report",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "SAF-083",
+   "suite": "safety-check",
+   "name": "it counts this plan week's days so far: 'Done on 0 of 3 days this week'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "SAF-084",
+   "suite": "safety-check",
+   "name": "ticking it today and yesterday: 'Done on 2 of 3 days this week'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "SAF-085",
+   "suite": "safety-check",
+   "name": "looking at another day: no card (it is about today's week)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "SAF-086",
+   "suite": "safety-check",
+   "name": "pregnant or breastfeeding: no card (the report-based plan is paused)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.27"
+  },
+  {
+   "id": "SAF-087",
+   "suite": "safety-check",
+   "name": "Hindi: the card is in Hindi",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-26",

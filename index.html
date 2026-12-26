@@ -137,6 +137,9 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .next h2{font-size:1.6rem;line-height:1.15;color:#fffdf9}
 .next p{font-size:.9rem;color:var(--bar-ink)}
 .next .acts{display:flex;gap:10px}
+.wfocus{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.wfocus b{font-size:1.05rem;line-height:1.3}
+.wfocus .wfp{font-size:.82rem;font-weight:650;color:var(--acc-fg)}
 .next .go{flex:1;min-height:52px;border-radius:16px;border:0;background:var(--bar-on);color:#0b0d12;font-weight:700;font-size:1rem;cursor:pointer}
 .next .ok{min-width:92px;min-height:52px;border-radius:16px;border:1px solid #3a4256;background:transparent;color:#fffdf9;font-weight:650;cursor:pointer}
 .next .clock{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#fffdf9}
@@ -324,6 +327,18 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 .cmpbar .note{margin:0}
 .rep .pick{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;margin:0 2px 0 -8px;cursor:pointer;flex:none}
 .rep .pick input{width:22px;height:22px;accent-color:var(--acc-fg);cursor:pointer;margin:0}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl:first-child::before{top:22px}.tl:last-of-type::before{bottom:calc(100% - 22px)}
+.tl::after{content:"";position:absolute;left:1px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--acc-fg);box-shadow:0 0 0 3px var(--paper)}
+.tl+.tl>.rep{border-top:1px solid var(--line)}
+.tlv::after{background:var(--paper);border:2px solid var(--sky);width:8px;height:8px}
+.tlv+.tl>.rep,.tl+.tlv{border-top:1px solid var(--line)}
+.tlvb{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;min-height:44px;padding:10px 0;cursor:pointer}
+.tlvb:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+.tlvb .note{color:var(--sky)}
+.tlbad,.tlok{display:block;font-size:.8rem;font-weight:650;margin-top:2px}
+.tlbad{color:var(--bad)}.tlok{color:var(--done)}
 .cmpsum p,.cmpctx p{margin:0 0 6px}
 .cmplist{padding:2px 14px}
 .cmprow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -650,6 +665,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
     <div class="week" id="week" role="group" aria-label="This week of your plan"></div>
     <div class="viewing" id="viewing" hidden><span id="viewingTxt"></span><button class="btn" id="todayBtn" type="button">Back to today</button></div>
     <div class="next" id="nextCard" aria-live="polite"></div>
+    <div class="wfocus" id="weekFocus" hidden></div>
     <div id="safety" class="view" style="gap:10px"></div>
     <div id="offer"></div>
     <button class="retest" id="retestCard" type="button" hidden></button>
@@ -1082,6 +1098,17 @@ function itemHTML(h,done,isNew,locked,showWhy){const late=!done&&view===TODAY&&m
   return `<li class="item${done?" on":""}${locked?" locked":""}" data-id="${h.id}" role="checkbox" aria-checked="${done}" tabindex="0">
   <span class="time${late?" late":""}">${fmt(h.at)}</span><span><span class="t">${esc(h.t)}${isNew?'<span class="new">new</span>':""}</span>${showWhy&&h.w?`<span class="w">${esc(h.w)}</span>`:""}${h.pk&&!done?`<span class="mk">${esc(mkName(h.pk))}</span>`:""}${h.dr&&!done?`<span class="mk dr">${h.med?"medicine":"from your doctor"}</span>`:""}${h.maint&&!done?`<span class="mk lite">${h.lite?"lighter for now":"until confirmed"}</span>`:""}</span><span class="box"></span></li>`}
 const mkName=k=>({vitd:"Vitamin D",b12:"B12",hba1c:"Sugar",glucose:"Sugar",hdl:"HDL",tg:"Triglycerides",ldl:"LDL",chol:"Cholesterol",alt:"Liver",ggt:"Liver",ast:"Liver",calcium:"Calcium",phosphorus:"Calcium",hb:"Iron",iron:"Iron",ferritin:"Iron",uric:"Uric acid",egfr:"Kidney",creatinine:"Kidney"})[k]||"Your report";
+// 3.28: one habit to put first this week: the focus habit your report asks for most (by PRI); none without a report
+function weekFocus(){
+  if(view!==TODAY||paused()||dayN(TODAY)<1||TODAY>endDate())return null;
+  const{list,focus}=habits(TODAY),rk=h=>(PRI.indexOf(h.id)+1)||99;
+  const h=list.filter(x=>focus.has(x.id)&&!x.med&&x.pk&&!x.maint).sort((a,b)=>rk(a)-rk(b))[0];
+  if(!h)return null;
+  const k=Math.floor(diff(state.start,TODAY)/7);let on=0,of=0;
+  for(let i=0;i<7;i++){const d=add(state.start,k*7+i);if(d>TODAY)break;
+    if(habits(d).list.some(x=>x.id===h.id)){of++;if((state.days[d]||[]).includes(h.id))on++}}
+  return{h,on,of}}
+function weekFocusHTML(f){return`<span class="eyebrow">This week's focus</span><b>${esc(f.h.t)}</b>${f.h.pw?`<span class="note">${esc(f.h.pw)}</span>`:""}<span class="wfp">${f.of===1?(f.on?"Done today":"Not done yet today"):`Done on ${f.on} of ${f.of} days this week`}</span>`}
 function renderToday(){
   const{n,p,list,focus}=habits(view),done=new Set(state.days[view]||[]),future=view>TODAY,isToday=view===TODAY,sc=scored(view);
   const prevPhase=p.n>1?PHASES[p.n-2]:null;
@@ -1090,6 +1117,7 @@ function renderToday(){
   const dateTxt=parse(view).toLocaleDateString(window.I18N&&I18N.loc,{weekday:"short",day:"numeric",month:"short"});
   document.getElementById("sub").textContent=(n<1?"Before day 1":view>endDate()?"Plan complete":`Day ${n} · ${p.name}`)+(isToday?"":" · "+dateTxt)+(MILE[view]?" · "+MILE[view]:"");
   renderWeek();
+  {const wf=weekFocus(),el=document.getElementById("weekFocus");el.hidden=!wf;el.innerHTML=wf?weekFocusHTML(wf):""}
   document.getElementById("greet").textContent=isToday?greeting():(n<1?"Before your start":"Day "+n);
   document.getElementById("viewing").hidden=isToday;
   document.getElementById("viewingTxt").textContent=future?"A future day, preview only":"Filling in a past day";
