@@ -184,7 +184,7 @@ I18N.load({
   "How your routine is going": "आपकी दिनचर्या कैसी चल रही है",
   "day streak": "लगातार दिन", "good days": "अच्छे दिन", "this phase": "इस चरण में",
   "Phase {n} · {name}": "चरण {n} · {name}", "Phase {n}: {name}": "चरण {n}: {name}",
-  "Some": "कुछ", "Most (70%+)": "ज़्यादातर (70%+)", "All": "सब", "Blood test due": "ब्लड टेस्ट",
+  "Some": "कुछ", "Most (70%+)": "ज़्यादातर (70%+)", "All": "सब", "Blood test due": "ब्लड टेस्ट", "None": "कोई नहीं", "All habits done": "सारी आदतें पूरी",
   "Tap a day to open it and fill in what you did. A good day is 70% or more.": "किसी दिन पर टैप करें और जो किया वो भरें। 70% या ज़्यादा = अच्छा दिन।",
   "Repeat your blood tests": "ब्लड टेस्ट दोबारा करवाएँ", "Blood test due: {names}": "ब्लड टेस्ट: {names}",
 

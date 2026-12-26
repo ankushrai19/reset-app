@@ -2708,10 +2708,11 @@
    "suite": "look-check",
    "name": "a fully done day is the phase colour, a future day stays grey, and a key explains 'Less … More habits done'",
    "added": "3.29",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-26",
-   "ver": "3.30"
+   "ver": "3.30",
+   "removed": "next"
   },
   {
    "id": "LOK-018",
@@ -2858,10 +2859,11 @@
    "suite": "look-check",
    "name": "the 'Less … More habits done' key uses the colour of today's phase",
    "added": "3.30",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-26",
-   "ver": "3.30"
+   "ver": "3.30",
+   "removed": "next"
   },
   {
    "id": "LOK-033",
@@ -2888,6 +2890,66 @@
    "suite": "look-check",
    "name": "Galaxy S8 with larger text, Hindi: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
    "added": "3.30",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.30"
+  },
+  {
+   "id": "LOK-036",
+   "suite": "look-check",
+   "name": "a fully done day is the phase colour, a future day stays grey, and a key explains 'None … All habits done'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.30"
+  },
+  {
+   "id": "LOK-037",
+   "suite": "look-check",
+   "name": "each extra habit done makes the day's square one step stronger: none, then 5 steps up to all done (1 of 5 and 3 of 5 never look the same)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.30"
+  },
+  {
+   "id": "LOK-038",
+   "suite": "look-check",
+   "name": "the key shows the 6 shades from 'None' to 'All habits done', and Blood test due",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.30"
+  },
+  {
+   "id": "LOK-039",
+   "suite": "look-check",
+   "name": "the 'None … All habits done' key uses the colour of today's phase",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.30"
+  },
+  {
+   "id": "LOK-040",
+   "suite": "look-check",
+   "name": "dark: the day number is readable on every shade of every phase (contrast 4.5 or more)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.30"
+  },
+  {
+   "id": "LOK-041",
+   "suite": "look-check",
+   "name": "light: the day number is readable on every shade of every phase (contrast 4.5 or more)",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-26",
