@@ -55,6 +55,10 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.32 · 26 Dec 2026
+
+- **Easy start is sunny yellow** (was teal) in the Progress grid, phase card, colour key and the start of the streak bar (now yellow, lime, then orange). Day numbers stay readable on every shade.
+
 ## 3.31 · 26 Dec 2026
 
 - **Progress shows how much you did each day:** each day's square has one of 5 shades by the share of that day's habits done (1 of 5 is faint, 3 of 5 is stronger, all is the full phase colour); before, 1 and 3 of 5 looked the same.
