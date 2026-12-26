@@ -54,6 +54,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.31 · 26 Dec 2026
+
+- **Progress shows how much you did each day:** each day's square has one of 5 shades by the share of that day's habits done (1 of 5 is faint, 3 of 5 is stronger, all is the full phase colour); before, 1 and 3 of 5 looked the same.
+- One key ("None … All habits done", plus Blood test due) instead of two; the day number is readable on every shade, light and dark.
+
 ## 3.30 · 26 Dec 2026
 
 - **Phase cards on Progress:** four cards at the top (Easy start, Build, Strengthen, Lifestyle) with their colours; the phase you're in is highlighted; tap one to jump to its weeks. The "Less … More habits done" key uses your phase's colour.
