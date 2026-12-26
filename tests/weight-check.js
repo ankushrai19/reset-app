@@ -74,7 +74,7 @@ check("sync keeps the goal set on this phone", JSON.stringify(m.profile.goal) ==
   const b = await chromium.launch(), errs = [];
   for (const [dev, scheme] of [["Pixel 7", "light"], ["Galaxy S8", "dark"]]) {
     const ctx = await b.newContext({ ...devices[dev], colorScheme: scheme });
-    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
+    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
     await p.goto(URL); await p.waitForTimeout(500);
     const set = st => p.evaluate(st => { state = shape({ start: add(TODAY, -40), profile: { height: 170, weight: 80, ...st.profile }, plan: { focusFrom: add(TODAY, -100) }, body: st.body || {} }); view = TODAY; persist(); render(); }, st);

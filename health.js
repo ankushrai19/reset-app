@@ -290,6 +290,8 @@
     st.reports = [...before, report];
     banner = { date: report.date, id: report.sample ? null : report.id, ...changesSince(before, st.reports) }; pane = "ov";
     app.save({ reports: true }); closeSheet(); app.show("health"); app.render(); window.scrollTo(0, 0);
+    // 3.35: the first own report starts the plan: show "Your 12 weeks start today" once (Easy start only)
+    if (!report.sample && !before.some(r => !r.sample) && typeof window.checkMilestone === "function") setTimeout(() => window.checkMilestone(true), 1200);
   }
 
   function showSummary(id) {

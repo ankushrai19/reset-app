@@ -1727,6 +1727,27 @@
     "A report saved on another phone that hasn't synced yet doesn't move the earliest date until it arrives"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-LOK-09",
+   "area": "Look and colour",
+   "title": "Start card: 'Your 12 weeks start today'",
+   "why": "The first report makes the plan; a card marks that moment once, shows the first step goal and habits, and must not come back or show for later reports.",
+   "cases": [
+    "LOK-071",
+    "LOK-072",
+    "LOK-073",
+    "LOK-074",
+    "LOK-075",
+    "LOK-076",
+    "LOK-077",
+    "LOK-078",
+    "LOK-079"
+   ],
+   "gaps": [
+    "Two phones: each shows the start card once (kept per phone)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -12290,6 +12311,123 @@
    ],
    "expected": [
     "A start date in the future is still allowed"
+   ]
+  },
+  "LOK-071": {
+   "title": "On day 1 a yellow card says 'Your 12 weeks start today' with the step goal (5,000 a day) and today's first 3 focus habits",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "On day 1 a yellow card says 'Your 12 weeks start today' with the step goal (5,000 a day) and today's first 3 focus habits"
+   ]
+  },
+  "LOK-072": {
+   "title": "See Plan opens Plan, and the start card doesn't show again",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "See Plan opens Plan, and the start card doesn't show again"
+   ]
+  },
+  "LOK-073": {
+   "title": "Opening the app first on day 3 says 'Your 12 weeks have started'",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "Opening the app first on day 3 says 'Your 12 weeks have started'"
+   ]
+  },
+  "LOK-074": {
+   "title": "On day 9 (Build) there is no start card, only 'Build has started'",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "On day 9 (Build) there is no start card, only 'Build has started'"
+   ]
+  },
+  "LOK-075": {
+   "title": "A plan that starts in the future shows no start card yet",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "A plan that starts in the future shows no start card yet"
+   ]
+  },
+  "LOK-076": {
+   "title": "Saving the first report opens 'Your 12 weeks start today' over Results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "Saving the first report opens 'Your 12 weeks start today' over Results"
+   ]
+  },
+  "LOK-077": {
+   "title": "Saving a second report doesn't open the start card on Results",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "Saving a second report doesn't open the start card on Results"
+   ]
+  },
+  "LOK-078": {
+   "title": "Adding the sample reports doesn't open the start card on Results",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "Adding the sample reports doesn't open the start card on Results"
+   ]
+  },
+  "LOK-079": {
+   "title": "Galaxy S8 in Hindi: the start card is in Hindi and fits the screen",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan on the day the check names; no celebrations seen on this phone; made-up report values",
+   "steps": [
+    "Open Today on that day, or save a report on Results",
+    "Look at the card, then close it or tap See Plan"
+   ],
+   "expected": [
+    "Galaxy S8 in Hindi: the start card is in Hindi and fits the screen"
    ]
   }
  },

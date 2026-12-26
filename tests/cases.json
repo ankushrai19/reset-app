@@ -3248,6 +3248,96 @@
    "ver": "3.34"
   },
   {
+   "id": "LOK-071",
+   "suite": "look-check",
+   "name": "on day 1 a yellow card says 'Your 12 weeks start today' with the step goal (5,000 a day) and today's first 3 focus habits",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-072",
+   "suite": "look-check",
+   "name": "See Plan opens Plan, and the start card doesn't show again",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-073",
+   "suite": "look-check",
+   "name": "opening the app first on day 3 says 'Your 12 weeks have started'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-074",
+   "suite": "look-check",
+   "name": "on day 9 (Build) there is no start card, only 'Build has started'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-075",
+   "suite": "look-check",
+   "name": "a plan that starts in the future shows no start card yet",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-076",
+   "suite": "look-check",
+   "name": "saving the first report opens 'Your 12 weeks start today' over Results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-077",
+   "suite": "look-check",
+   "name": "saving a second report doesn't open the start card on Results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-078",
+   "suite": "look-check",
+   "name": "adding the sample reports doesn't open the start card on Results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
+   "id": "LOK-079",
+   "suite": "look-check",
+   "name": "Galaxy S8 in Hindi: the start card is in Hindi and fits the screen",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.34"
+  },
+  {
    "id": "MED-001",
    "suite": "meds-check",
    "name": "'Metformin Hydrochloride 500 mg SR' is read as metformin 500 mg, slow release",

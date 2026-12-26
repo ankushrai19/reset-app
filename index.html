@@ -1611,6 +1611,8 @@ function milestoneDue(){if(!state.start||TODAY>endDate())return null;const n=day
   // 3.34: the phase card shows the first time the app is open in that phase, on any of its days, once (also after the start date changes)
   if(p.n>1&&!seenCele(`phase${p.n}`)&&!celeList().some(k=>k.startsWith(`phase${p.n}:`)))return{kind:"phase",key:`phase${p.n}`,p,n};
   // 3.34: a streak that reaches or passes 7, 21 or 42 (filling in a missed day can jump past the mark); a broken streak never counts
+  // 3.35: the start card, once per phone, in Easy start (right after the first own report is saved, or on Today)
+  if(p.n===1&&!seenCele("start"))return{kind:"start",key:"start",p,n};
   const r=streakRun(),mark=[...STREAK_MARKS].reverse().find(m=>r.n>=m);
   if(mark&&!seenCele(`streak${mark}:${r.from}`))return{kind:"streak",key:`streak${mark}:${r.from}`,n:mark,run:r.n,also:STREAK_MARKS.filter(m=>m<mark).map(m=>`streak${m}:${r.from}`)};
   return null}
@@ -1621,13 +1623,18 @@ function celeHTML(m){const star='<svg width="42" height="42" viewBox="0 0 24 24"
     return{cc:`var(--ph${ph})`,h:`<div class="cs"><div class="star"><i></i><i></i><span>${star}</span></div><b class="big" id="celeH">${m.run||m.n} days</b><span>${T(STREAK_LINE[m.n])}</span>
       <div class="csbar" aria-hidden="true"><i style="--from:${from}%;--to:${to}%;width:${to}%;background:${bar}"></i></div><div class="sbarl" aria-hidden="true" style="width:100%"><span>Start</span><span>1 week</span><span>3 weeks</span><span>6 weeks</span></div></div>
       <div class="acts"><button type="button" class="go" data-cele="close">Keep going</button></div>`}}
+  if(m.kind==="start"){const foc=scored(TODAY).slice(0,3);
+    const li=[`<li><b>↑</b><span>Step goal: ${m.p.steps.toLocaleString()} steps a day</span></li>`].concat(foc.map(h=>`<li><b>+</b><span>${esc(h.t)}</span></li>`));
+    return{cc:"var(--ph1)",h:`<div class="wash"><span class="eyebrow" style="color:inherit">Day ${m.n} · Phase 1</span><h2 id="celeH">${m.n===1?"Your 12 weeks start today":"Your 12 weeks have started"}</h2><span>Easy start: days 1–7. Small steps first, then the plan builds up each phase.</span></div>
+    <ul>${li.join("")}</ul><div class="acts"><button type="button" data-cele="close">Close</button><button type="button" class="go" data-cele="plan">See Plan</button></div>`}}
   const prev=PHASES[m.p.n-2],cur=habits(TODAY).list,R=window.ResetRules,prevT=new Set((R?R.apply(prev.habits,prev.to,0,repsOn(TODAY)):prev.habits).map(o=>o.t)),
     fresh=cur.filter(h=>!prevT.has(h.t)).slice(0,3);
   const li=[`<li><b>↑</b><span>Step goal: ${prev.steps.toLocaleString()} → ${m.p.steps.toLocaleString()}</span></li>`].concat(fresh.map(h=>`<li><b>+</b><span>${esc(h.t)}</span></li>`));
   return{cc:`var(--ph${m.p.n})`,h:`<div class="wash"><span class="eyebrow" style="color:inherit">Day ${m.n} · Phase ${m.p.n}</span><h2 id="celeH">${m.p.name} has started</h2><span>You finished ${prev.name}. The plan steps up a little.</span></div>
     <ul>${li.join("")}</ul><div class="acts"><button type="button" data-cele="close">Close</button><button type="button" class="go" data-cele="plan">See Plan</button></div>`}}
 let celeLock=false;
-function checkMilestone(){if(celeLock||view!==TODAY||document.getElementById("v-today").hidden||appBusy())return;const m=milestoneDue();if(!m)return;
+// anyScreen: right after the first report is saved, the card shows over Results too
+function checkMilestone(anyScreen){if(celeLock||view!==TODAY||(anyScreen!==true&&document.getElementById("v-today").hidden)||appBusy())return;const m=milestoneDue();if(!m)return;
   celeLock=true;markCele(m.key);(m.also||[]).forEach(markCele);const c=celeHTML(m),card=document.getElementById("celeCard");card.style.setProperty("--cc",c.cc);card.innerHTML=c.h;
   document.getElementById("cele").hidden=false;buzz([40,80,40,80,120]);const b=card.querySelector("[data-cele]");b&&b.focus({preventScroll:true,focusVisible:false});celeLock=false}
 document.getElementById("cele").addEventListener("click",e=>{const b=e.target.closest("[data-cele]");if(!b&&e.target.id!=="cele")return;
