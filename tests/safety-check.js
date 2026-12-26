@@ -215,13 +215,37 @@ const URL = process.env.URL || "http://localhost:8790/";
     await q.click("#consentChk"); await q.click("#consentGo"); await q.waitForTimeout(80);
     s = await q.evaluate(() => ({ hidden: document.getElementById("consent").hidden, saved: !!localStorage.getItem("reset84agree") }));
     check("after agreeing: notice closes and is remembered", s.hidden && s.saved, s);
+    s = await q.evaluate(() => ({ shown: !document.getElementById("welcome").hidden, busy: appBusy(), text: document.getElementById("welcome").innerText }));
+    check("a new phone with no reports: after the notice, 'Start with your blood report' asks for the report first", s.shown && s.busy && /Add your report/.test(s.text) && /Try with a sample report/.test(s.text) && /Start with basic habits/.test(s.text), s);
+    await q.click('[data-welcome="basic"]'); await q.waitForTimeout(80);
+    s = await q.evaluate(() => ({ hidden: document.getElementById("welcome").hidden, today: !document.getElementById("v-today").hidden, saved: localStorage.getItem("reset84welcome"), reports: state.reports.length }));
+    check("'Start with basic habits' closes it, stays on Today with no report, and is remembered", s.hidden && s.today && s.saved === "1" && s.reports === 0, s);
     await q.reload(); await q.waitForTimeout(400);
     s = await q.evaluate(() => document.getElementById("consent").hidden);
     check("next open: notice not shown again", s, s);
     await q.evaluate(() => { show("settings"); document.getElementById("agreeShow").click(); });
     s = await q.evaluate(() => !document.getElementById("consent").hidden);
     check("Settings can show the notice again", s, s);
+    await q.evaluate(() => localStorage.removeItem("reset84welcome")); await q.click("#consentGo"); await q.waitForTimeout(80);
+    s = await q.evaluate(() => document.getElementById("welcome").hidden);
+    check("reading the notice again from Settings doesn't bring the report screen back", s, s);
     await c2.close();
+    // "Try with a sample report", "Add your report", and a phone that already has reports (signed in on a new phone)
+    for (const act of ["sample", "upload", "synced"]) {
+      const c4 = await b.newContext({ ...devices["Galaxy S8"] }), w = await c4.newPage();
+      w.on("pageerror", e => errs.push(e.message)); await w.goto(URL); await w.waitForTimeout(400);
+      if (act === "synced") await w.evaluate(() => { state.reports = [{ id: "x", date: "2026-01-01", added: "2026-01-01", lab: "T", tests: [{ key: "ldl", name: "LDL", value: 120, unit: "mg/dL", low: null, high: 100 }] }]; persist(); });
+      await w.click("#consentChk"); await w.click("#consentGo"); await w.waitForTimeout(80);
+      if (act === "synced") { s = await w.evaluate(() => document.getElementById("welcome").hidden); check("a phone that already has reports (synced from another phone) skips the report screen", s, s); }
+      if (act === "sample") { await w.click('[data-welcome="sample"]'); await w.waitForTimeout(150);
+        s = await w.evaluate(() => ({ health: !document.getElementById("v-health").hidden, samples: state.reports.filter(r => r.sample).length, hidden: document.getElementById("welcome").hidden }));
+        check("'Try with a sample report' opens Results with the two sample reports", s.health && s.samples === 2 && s.hidden, s); }
+      if (act === "upload") { const [fc] = await Promise.all([w.waitForEvent("filechooser", { timeout: 2000 }).catch(() => null), w.click('[data-welcome="upload"]')]);
+        s = await w.evaluate(() => ({ health: !document.getElementById("v-health").hidden, hidden: document.getElementById("welcome").hidden }));
+        check("'Add your report' opens Results and the phone's file picker (PDF, photo or screenshot)", !!fc && fc.isMultiple() && s.health && s.hidden, { ...s, picker: !!fc }); }
+      s = await w.evaluate(() => document.documentElement.scrollWidth > innerWidth); check(`report screen (${act}): no sideways scroll on a narrow phone`, !s, s);
+      await c4.close();
+    }
   }
 
   // ---- 3D body (3.5): software WebGL; and the drawing as the fallback without WebGL ----

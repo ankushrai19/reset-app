@@ -29,7 +29,7 @@ window.resetThemeOf=function(m){var d;if(m==="dark")d=true;else if(m==="light")d
   --c0:#e6e9ef; --c1:#eef8d2; --c2:#c6f24e; --c3:#8db51f; --bar:#12151c; --bar-ink:#c3cad6; --bar-on:#c6f24e; --nav:#ffffff;
   --f:Inter,"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --fh:"Space Grotesk",Inter,"Noto Sans Devanagari",system-ui,sans-serif;
   --mono:Inter,"Noto Sans Devanagari",system-ui,sans-serif;
-  --ch1:#3a5a9c; --ch2:#c8740f; --chg:#2f8a5b; --chgrid:#e1e4ea; --band:#cfebd9;
+  --ch1:#3a5a9c; --ch2:#c8740f; --chg:#2f8a5b; --chgrid:#e1e4ea; --band:#cfebd9; --zlo:#d3e0f5; --zhi:#f6d3cd;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -38,7 +38,7 @@ window.resetThemeOf=function(m){var d;if(m==="dark")d=true;else if(m==="light")d
   --sun:#f3a54a; --sun-soft:#2b2216; --done:#5cc58c; --done-soft:#16301f; --sky:#7aa2ff; --sky-soft:#1a2440;
   --bad:#ff8a7a; --bad-soft:#3a1f1d; --water:#5fd4f4; --ringbg:#262c3a;
   --c0:#1d2230; --c1:#3a4718; --c2:#9dc23a; --c3:#c6f24e; --bar:#161a22; --bar-ink:#c3cad6; --bar-on:#c6f24e; --nav:#161a22;
-  --ch1:#5a82e0; --ch2:#d07a22; --chg:#36a56b; --chgrid:#2c3341; --band:#2b5a3d; color-scheme:dark}
+  --ch1:#5a82e0; --ch2:#d07a22; --chg:#36a56b; --chgrid:#2c3341; --band:#2b5a3d; --zlo:#25395e; --zhi:#4f2724; color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -187,7 +187,18 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .rrow .pill2{grid-area:p;justify-self:end;margin:0}
 .rrow .rb{grid-area:b;min-width:0}
 .rrow .rbar{height:6px}
-.rrow .rbar .pin{height:12px;top:-3px;width:3px}
+.rrow{grid-template-areas:"n v" "b p" "r r"}
+.rrow .rbar .pin{height:14px;width:14px;top:-4px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}
+.rbar .z{position:absolute;top:0;bottom:0}
+.rbar .zlo{left:0;background:var(--zlo);border-radius:5px 0 0 5px}
+.rbar .zhi{right:0;background:var(--zhi);border-radius:0 5px 5px 0}
+.rrow .rr{grid-area:r;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);min-width:0}
+.rrow .rrg{flex:1;min-width:0}
+.rrow .rrn{white-space:nowrap}
+.spark{flex:none}
+.spark path{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spark circle{fill:var(--ink)}
+.st-low .spark circle{fill:var(--sky)} .st-high .spark circle{fill:var(--bad)} .st-maint .spark circle,.st-ok .spark circle{fill:var(--done)}
 .fold>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}
 .fold>summary::-webkit-details-marker{display:none}
 .fold[open]>summary{margin-bottom:8px}
@@ -389,6 +400,16 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 .consent .btn{min-height:50px}
 .consent .btn[disabled]{opacity:.45}
 .consent .lang{display:flex;justify-content:flex-end}
+.welcome .in{min-height:100%;gap:16px}
+.welcome p{margin:0;line-height:1.5;color:var(--muted)}
+.wdrop{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;border:1.5px dashed var(--line);border-radius:18px;padding:22px 16px;background:var(--paper)}
+.wdrop .btn{width:100%;min-height:52px;font-size:1.02rem}
+.wic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--done-soft);color:var(--acc-fg)}
+.wticks{list-style:none;padding:0 !important}
+.wticks li{position:relative;padding-left:26px;font-size:.92rem}
+.wticks li::before{content:"";position:absolute;left:4px;top:4px;width:10px;height:6px;border-left:2px solid var(--done);border-bottom:2px solid var(--done);transform:rotate(-45deg)}
+.wend{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.wend .linkbtn{min-height:44px;font-weight:600;text-align:center;color:var(--acc-fg)}
 /* body map (3.5) */
 .bmcard{display:flex;flex-direction:column;gap:12px}
 .bmkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
@@ -864,6 +885,25 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
     <button class="btn primary" id="consentGo" type="button" disabled>Continue</button>
   </div>
 </div>
+<div class="consent welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="in">
+    <h2 id="welcomeTitle">Start with your blood report</h2>
+    <p>Your 12 weeks are built from your results. Add a recent report from any lab, and the plan fits what needs attention.</p>
+    <div class="wdrop">
+      <span class="wic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9.5 13.5L12 11l2.5 2.5"/></svg></span>
+      <button class="btn primary" type="button" data-welcome="upload">Add your report</button>
+      <span class="note">PDF, photo or screenshot. Up to 4 pages.</span>
+    </div>
+    <ul class="wticks">
+      <li>Read on your phone. The picture is not kept.</li>
+      <li>You check every value before it's saved.</li>
+    </ul>
+    <div class="wend">
+      <button class="btn" type="button" data-welcome="sample">Try with a sample report</button>
+      <button class="linkbtn" type="button" data-welcome="basic">No report yet? Start with basic habits</button>
+    </div>
+  </div>
+</div>
 <div class="askscreen" id="askScreen" hidden role="dialog" aria-modal="true" aria-label="Ask about your results">
   <div class="in">
     <form class="askbox" id="askForm" role="search">
@@ -1230,7 +1270,15 @@ const AGREE="reset84agree",consent=document.getElementById("consent");
 function showConsent(again){document.getElementById("consentChk").checked=!!again;document.getElementById("consentGo").disabled=!again;consent.hidden=false;renderLang();consent.scrollTop=0}
 document.getElementById("consentChk").addEventListener("change",e=>{document.getElementById("consentGo").disabled=!e.target.checked});
 document.getElementById("consentGo").addEventListener("click",()=>{if(!document.getElementById("consentChk").checked)return;
-  try{localStorage.setItem(AGREE,JSON.stringify({v:1,at:new Date().toISOString()}))}catch(e){}consent.hidden=true});
+  const first=!localStorage.getItem(AGREE);try{localStorage.setItem(AGREE,JSON.stringify({v:1,at:new Date().toISOString()}))}catch(e){}consent.hidden=true;
+  // 3.27: a new phone with no reports starts with "add your report" (once per device, not synced)
+  if(first&&!(state.reports||[]).length&&!localStorage.getItem(WELCOME))showWelcome()});
+const WELCOME="reset84welcome",welcome=document.getElementById("welcome");
+function showWelcome(){welcome.hidden=false;welcome.scrollTop=0}
+welcome.addEventListener("click",e=>{const b=e.target.closest("[data-welcome]");if(!b)return;
+  try{localStorage.setItem(WELCOME,"1")}catch(e){}welcome.hidden=true;const a=b.dataset.welcome;
+  if(a==="upload"){show("health");document.getElementById("hUpload").click()}
+  if(a==="sample"){show("health");if(!(state.reports||[]).some(r=>r.sample))document.getElementById("hSample").click()}});
 document.getElementById("consentLang").addEventListener("click",e=>{const b=e.target.closest("[data-lang-set]");if(b&&window.I18N)I18N.setLang(b.dataset.langSet)});
 document.getElementById("agreeShow").addEventListener("click",()=>showConsent(true));
 if(!localStorage.getItem(AGREE))showConsent(false);
@@ -1428,7 +1476,7 @@ document.getElementById("installBtn").onclick=async()=>{if(!deferred)return;defe
 window.addEventListener("appinstalled",()=>{document.getElementById("install").hidden=true;toast("Installed")});
 const APP_VERSION="3.26 (2026-12-25)";
 // busy: a walk timer is running, a sheet, panel or full screen is open, or a field is being typed in
-function appBusy(){return !!timer||[...document.querySelectorAll("#sheet,#addSheet,#bodySheet,#askScreen,#bmTour,#drSheet,#consent,.panelwrap")].some(e=>!e.hidden)||!!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))}
+function appBusy(){return !!timer||[...document.querySelectorAll("#sheet,#addSheet,#bodySheet,#askScreen,#bmTour,#drSheet,#consent,#welcome,.panelwrap")].some(e=>!e.hidden)||!!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))}
 if("serviceWorker" in navigator){
   const hadController=!!navigator.serviceWorker.controller;let reg=null,pending=false,reloaded=false,iv=null;
   const check=()=>{if(reg)reg.update().catch(()=>{})};

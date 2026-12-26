@@ -259,6 +259,28 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   r = await p.evaluate(() => ["Test", "Earlier → later", "What changed", "Picture saved"].filter(s => !I18N.tr(s)));
   check("the picture's column names have Hindi", r.length === 0, r);
 
+  // ---------- 3.27: result rows on All results (range text, coloured bar, trend line) ----------
+  {
+    const T = (k, v, lo, hi, u) => ({ key: k, name: k, value: v, unit: u || "", low: lo ?? null, high: hi ?? null });
+    const R = (id, d, tests, o = {}) => ({ id, date: add0(d), added: add0(o.added ?? d), lab: "L", tests, ...o.x });
+    const rowsOf = reps => p.evaluate(reps => { state.reports = reps; persist(); render(); show("health"); HealthUI.showPane("all");
+      return Object.fromEntries([...document.querySelectorAll('#hBody [data-pane="all"] .rrow')].map(b => [b.dataset.m, {
+        range: (b.querySelector(".rrg") || {}).textContent || "", count: (b.querySelector(".rrn") || {}).textContent || "",
+        pts: ((b.querySelector(".spark path") ? b.querySelector(".spark path").getAttribute("d") : "").match(/[ML]/g) || []).length,
+        lo: !!b.querySelector(".zlo"), hi: !!b.querySelector(".zhi"), text: b.innerText }])); }, reps);
+    let x = await rowsOf([R("a", -200, [T("ldl", 150, null, 100), T("tsh", 2.1, 0.4, 4.0), T("vitd", 14, 30, 100)]), R("b", -100, [T("ldl", 140, null, 100), T("vitd", 18, 30, 100)]), R("c", -10, [T("ldl", 128, null, 100), T("vitd", 22, 30, 100)])]);
+    check("each result row shows its healthy range with the unit (LDL: 'Healthy under 100 mg/dL'; TSH: 'Healthy 0.4–4 µIU/mL'; vitamin D: 'Healthy 30+ ng/mL')", x.ldl.range === "Healthy under 100\u00a0mg/dL" && x.tsh.range === "Healthy 0.4–4\u00a0µIU/mL" && x.vitd.range === "Healthy 30+\u00a0ng/mL", { ldl: x.ldl.range, tsh: x.tsh.range, vitd: x.vitd.range });
+    check("a test on 3 reports shows a line through 3 values and '3 reports'; on 1 report: no line and '1 report'", x.ldl.pts === 3 && x.ldl.count === "3 reports" && x.tsh.pts === 0 && x.tsh.count === "1 report", { ldl: [x.ldl.pts, x.ldl.count], tsh: [x.tsh.pts, x.tsh.count] });
+    check("the bar colours low (blue) and high (red) beyond the healthy part (TSH); only an upper limit (LDL): no low part; only a lower limit (vitamin D): no high part", x.tsh.lo && x.tsh.hi && !x.ldl.lo && x.ldl.hi && x.vitd.lo && !x.vitd.hi, { tsh: [x.tsh.lo, x.tsh.hi], ldl: [x.ldl.lo, x.ldl.hi], vitd: [x.vitd.lo, x.vitd.hi] });
+    check("the row never calls a change better or worse (numbers only, 3.16 rule)", !/better|worse|improv/i.test(Object.values(x).map(v => v.text).join(" ")), "");
+    x = await rowsOf([R("a", -100, [T("ldl", 150, null, 100)]), R("b", -30, [T("ldl", 135, null, 100)], { added: -30 }), R("b2", -30, [T("ldl", 131, null, 100)], { added: -5 }), R("s1", -300, [T("ldl", 170, null, 100)], { x: { sample: true } }), R("u", -60, [T("ldl", 3.9, null, 2.6, "furlongs")])]);
+    check("the line uses your own reports only (not the samples), one value per test date (the one saved later), and skips a unit the app doesn't know", x.ldl.pts === 2 && x.ldl.count === "2 reports", [x.ldl.pts, x.ldl.count]);
+    await p.evaluate(() => I18N.setLang("hi")); await p.waitForTimeout(150);
+    x = await p.evaluate(() => [...document.querySelectorAll('#hBody [data-pane="all"] .rr')].map(e => e.innerText).join(" | "));
+    check("Hindi: the range and the report count are in Hindi", /सामान्य/.test(x) && /रिपोर्ट/.test(x) && !/Healthy|reports?\b/.test(x), x);
+    await p.evaluate(() => I18N.setLang("en")); await p.waitForTimeout(100);
+  }
+
   // ---------- narrow screen, dark ----------
   for (const [dev, scheme] of [["Galaxy S8", "dark"], ["Galaxy S8", "light"]]) {
     const c2 = await b.newContext({ ...devices[dev], colorScheme: scheme });
