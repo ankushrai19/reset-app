@@ -114,7 +114,15 @@ button,input,textarea{font:inherit;color:inherit}
 .cell.p1{--pc:var(--ph1)}.cell.p2{--pc:var(--ph2)}.cell.p3{--pc:var(--ph3)}.cell.p4{--pc:var(--ph4)}
 .pb i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 .hkey{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);margin-top:10px}.hkey i{width:14px;height:14px;border-radius:4px;background:var(--c0)}
-.hkey i.a{background:color-mix(in srgb,var(--ph2) 35%,var(--c0))}.hkey i.b{background:color-mix(in srgb,var(--ph2) 68%,var(--c0))}.hkey i.c{background:var(--ph2)}
+.hkey{--kc:var(--ph2)}.hkey i.a{background:color-mix(in srgb,var(--kc) 35%,var(--c0))}.hkey i.b{background:color-mix(in srgb,var(--kc) 68%,var(--c0))}.hkey i.c{background:var(--kc)}
+.phc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.phc button{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line)}
+.phc button::before{content:"";height:5px;border-radius:3px;background:var(--pc)}
+.phc button{container-type:inline-size}.phc button b{font-size:min(.75rem,13.5cqi);color:var(--ink);line-height:1.2;white-space:nowrap}.phc button span{font-size:min(.68rem,12cqi);color:var(--muted);white-space:nowrap}
+:root[data-lang="hi"] .phc button b{white-space:normal}
+.phc button.on{background:color-mix(in srgb,var(--pc) 14%,var(--card));border-color:var(--pc)}
+.phc button.on b{color:color-mix(in srgb,var(--pc) 55%,var(--ink))}
+.phc button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .cell.today{border-color:var(--ink)}.cell.future{opacity:.5}.cell.mile{box-shadow:inset 0 0 0 2px var(--sky)}
 .cell{border-radius:10px}
 .pb{grid-column:1/-1;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:6px}
@@ -757,6 +765,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
   <section class="view" id="v-progress" hidden>
     <div><span class="eyebrow">84 days at a glance</span><h1>Progress</h1></div>
     <div class="seg" role="tablist" aria-label="Progress views"><button type="button" role="tab" data-go="progress" aria-selected="true">Days</button><button type="button" role="tab" data-go="trends" aria-selected="false">Trends</button></div>
+    <div class="phc" id="phCards" role="group" aria-label="Phases"></div>
     <div class="stats">
       <div class="stat"><b id="sStreak">0</b><span>day streak</span></div>
       <div class="stat"><b id="sGood">0</b><span>good days</span></div>
@@ -1317,8 +1326,8 @@ function renderProgress(){
   let h="",lastPh=0;
   for(let i=0;i<calLen();i++){const d=add(state.start,i),n=dayN(d),p=phaseOf(n),s=score(d);
     const dot=`<i style="background:var(--ph${p.n})" aria-hidden="true"></i>`;
-    if(i%7===0&&isRepeatWeek(d))h+=`<div class="pb">${dot}<span>Phase ${p.n} · ${p.name} · week repeated</span></div>`;
-    else if(p.n!==lastPh)h+=`<div class="pb">${dot}<span>Phase ${p.n} · ${p.name}</span></div>`;
+    if(i%7===0&&isRepeatWeek(d))h+=`<div class="pb" data-ph="${p.n}">${dot}<span>Phase ${p.n} · ${p.name} · week repeated</span></div>`;
+    else if(p.n!==lastPh)h+=`<div class="pb" data-ph="${p.n}">${dot}<span>Phase ${p.n} · ${p.name}</span></div>`;
     lastPh=p.n;let c="cell p"+p.n;
     if(d>TODAY)c+=" future";else if(s>=1)c+=" l3";else if(s>=.7)c+=" l2";else if(s>0)c+=" l1";
     if(d===TODAY)c+=" today";if(MILE[d])c+=" mile";
@@ -1328,6 +1337,9 @@ function renderProgress(){
   for(let i=0;i<=last;i++)if(score(add(state.start,i))>=.7)good++;
   for(let i=last;i>=0;i--){if(score(add(state.start,i))>=.7)streak++;else if(i===last)continue;else break}
   const cp=phaseOf(dayN(add(state.start,Math.max(last,0))));let sum=0,k=0;for(let i=0;i<=last;i++){const d=add(state.start,i);if(phaseOf(dayN(d))===cp){sum+=score(d);k++}}
+  const curN=last<0?1:cp.n;
+  document.getElementById("phCards").innerHTML=PHASES.map(p=>`<button type="button" class="${p.n===curN?"on":""}" style="--pc:var(--ph${p.n})" data-ph="${p.n}" aria-pressed="${p.n===curN}"><b>${p.name}</b><span>Days ${p.from}–${p.to}</span></button>`).join("");
+  document.querySelector("#v-progress .hkey").style.setProperty("--kc",`var(--ph${curN})`);
   document.getElementById("sStreak").textContent=last<0?0:streak;
   document.getElementById("sGood").textContent=last<0?0:good;
   document.getElementById("sAvg").textContent=(k&&last>=0?Math.round(sum/k*100):0)+"%";
@@ -1411,6 +1423,7 @@ function tick(li){if(view>TODAY)return;const id=li.dataset.id,s=new Set(state.da
 document.getElementById("prev").onclick=()=>{view=add(view,-1);render()};
 document.getElementById("next").onclick=()=>{view=add(view,1);render()};
 document.getElementById("todayBtn").onclick=()=>{view=TODAY;render()};
+document.getElementById("phCards").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=document.querySelector(`#grid .pb[data-ph="${b.dataset.ph}"]`);if(h)h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})});
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b){view=b.dataset.d;render();show("today")}});
 const PF=[["pfWeight","weight"],["pfHeight","height"],["pfAge","age"],["pfSex","sex"],["pfDiab","diab"],["pfPreg","preg"]];
 PF.forEach(([id,k])=>document.getElementById(id).addEventListener("change",e=>{const v=e.target.value;state.profile={...(state.profile||{}),[k]:["sex","diab","preg"].includes(k)?v:(v===""?"":Number(v))};save({profile:true});render();toast("Profile saved")}));

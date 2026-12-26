@@ -2844,6 +2844,56 @@
    "ver": "3.29"
   },
   {
+   "id": "LOK-031",
+   "suite": "look-check",
+   "name": "Progress shows four phase cards (Easy start Days 1–7 … Lifestyle Days 43–84) with today's phase highlighted (day 31: Strengthen)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-032",
+   "suite": "look-check",
+   "name": "the 'Less … More habits done' key uses the colour of today's phase",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-033",
+   "suite": "look-check",
+   "name": "tapping the Lifestyle card scrolls the grid to the Lifestyle weeks",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-034",
+   "suite": "look-check",
+   "name": "Galaxy S8 with larger text: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
+   "id": "LOK-035",
+   "suite": "look-check",
+   "name": "Galaxy S8 with larger text, Hindi: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.29"
+  },
+  {
    "id": "MED-001",
    "suite": "meds-check",
    "name": "'Metformin Hydrochloride 500 mg SR' is read as metformin 500 mg, slow release",

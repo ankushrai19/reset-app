@@ -1610,7 +1610,10 @@
    "cases": [
     "LOK-016",
     "LOK-017",
-    "LOK-018"
+    "LOK-018",
+    "LOK-031",
+    "LOK-032",
+    "LOK-033"
    ],
    "gaps": [
     "A repeated week keeps its phase's colour (not checked separately)"
@@ -1644,7 +1647,9 @@
     "LOK-027",
     "LOK-028",
     "LOK-029",
-    "LOK-030"
+    "LOK-030",
+    "LOK-034",
+    "LOK-035"
    ],
    "gaps": [
     "How it feels on a real phone (animation smoothness, colours on an AMOLED screen) needs a check by hand"
@@ -11634,6 +11639,70 @@
    ],
    "expected": [
     "Streak card says '1 day left in phase 2', not '1 days'"
+   ]
+  },
+  "LOK-031": {
+   "title": "Progress shows four phase cards (Easy start Days 1–7 … Lifestyle Days 43–84) with today's phase highlighted (day 31: Strengthen)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "4 cards: Easy start Days 1–7, Build Days 8–21, Strengthen Days 22–42, Lifestyle Days 43–84",
+    "Strengthen is highlighted"
+   ]
+  },
+  "LOK-032": {
+   "title": "The 'Less … More habits done' key uses the colour of today's phase",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "The key's squares use the Strengthen colour"
+   ]
+  },
+  "LOK-033": {
+   "title": "Tapping the Lifestyle card scrolls the grid to the Lifestyle weeks",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Open Progress at the top",
+    "Tap Lifestyle"
+   ],
+   "expected": [
+    "The page scrolls so the Lifestyle weeks are on screen"
+   ]
+  },
+  "LOK-034": {
+   "title": "Galaxy S8 with larger text: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Galaxy S8, text 15% larger",
+    "Open Progress"
+   ],
+   "expected": [
+    "Each phase name and its days fit in its card; English names on one line, never broken mid-word"
+   ]
+  },
+  "LOK-035": {
+   "title": "Galaxy S8 with larger text, Hindi: the phase cards' names and days fit inside the cards, never broken in the middle of a word",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18, HbA1c 6.1, TSH 2; plan on day 31 (Strengthen)",
+   "steps": [
+    "Galaxy S8, text 15% larger",
+    "Open Progress"
+   ],
+   "expected": [
+    "Each phase name and its days fit in its card; English names on one line, never broken mid-word"
    ]
   }
  },

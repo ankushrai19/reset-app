@@ -70,6 +70,11 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
       doneBg: done && getComputedStyle(done).backgroundColor, futBg: fut && getComputedStyle(fut).backgroundColor }; });
   check("Progress colours each day by its phase (day 1 Easy start, 8 Build, 22 Strengthen, 43 Lifestyle)", r.n === 84 && r.p1 === "p1" && r.p2 === "p2" && r.p3 === "p3" && r.p4 === "p4", r);
   check("a fully done day is the phase colour, a future day stays grey, and a key explains 'Less … More habits done'", r.doneBg && r.doneBg !== r.futBg && r.key && r.dots === 4, r);
+  r = await p.evaluate(() => { const b = [...document.querySelectorAll("#phCards button")]; return { n: b.length, t: b.map(x => x.innerText.replace(/\n/g, " / ")), on: b.filter(x => x.classList.contains("on")).map(x => x.dataset.ph), key: document.querySelector("#v-progress .hkey").style.getPropertyValue("--kc") }; });
+  check("Progress shows four phase cards (Easy start Days 1–7 … Lifestyle Days 43–84) with today's phase highlighted (day 31: Strengthen)", r.n === 4 && r.t[0] === "Easy start / Days 1–7" && r.t[3] === "Lifestyle / Days 43–84" && r.on.join() === "3", r);
+  check("the 'Less … More habits done' key uses the colour of today's phase", r.key === "var(--ph3)", r);
+  r = await p.evaluate(async () => { scrollTo(0, 0); document.querySelector('#phCards button[data-ph="4"]').click(); await new Promise(f => setTimeout(f, 900)); const h = document.querySelector('#grid .pb[data-ph="4"]').getBoundingClientRect(); return { top: Math.round(h.top), vh: innerHeight, y: Math.round(scrollY) }; });
+  check("tapping the Lifestyle card scrolls the grid to the Lifestyle weeks", r.y > 0 && r.top > 0 && r.top < r.vh, r);
   check("tapping a day in Progress still opens that day on Today", await p.evaluate(() => { const c = document.querySelector('#grid .cell:not(.future)'); c.click(); return view === c.dataset.d && !document.getElementById("v-today").hidden; }), "");
   await p.evaluate(() => { view = TODAY; render(); });
   // ---- A: result tiles and tinted rows
@@ -96,6 +101,9 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
     await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); });
     const one = await p.evaluate(() => [...document.querySelectorAll(".glance .gt span")].map(s => ({ t: s.textContent, one: s.getBoundingClientRect().height < parseFloat(getComputedStyle(s).fontSize) * 1.8, fits: s.parentElement.scrollWidth <= s.parentElement.clientWidth + 1 })));
     check(`Galaxy S8 with larger text${o.lang ? ", Hindi" : ""}: each Results tile label stays on one line and inside its tile`, one.length === 3 && one.every(x => x.one && x.fits), one);
+    await p.evaluate(() => show("progress"));
+    const pc = await p.evaluate(() => [...document.querySelectorAll("#phCards b, #phCards span")].map(e => ({ t: e.textContent, one: e.getBoundingClientRect().height < parseFloat(getComputedStyle(e).fontSize) * 1.8 || document.documentElement.dataset.lang === "hi" && e.tagName === "B" && e.getBoundingClientRect().height < parseFloat(getComputedStyle(e).fontSize) * 3, fits: e.parentElement.scrollWidth <= e.parentElement.clientWidth + 1 })));
+    check(`Galaxy S8 with larger text${o.lang ? ", Hindi" : ""}: the phase cards' names and days fit inside the cards, never broken in the middle of a word`, pc.length === 8 && pc.every(x => x.one && x.fits), pc.filter(x => !x.one || !x.fits));
     await p.evaluate(() => { state.start = add(TODAY, -20); persist(); render(); show("today"); });
     const pw = await p.evaluate(() => { let b = document.querySelector("#nextCard .pw"), made = !b; if (made) { b = document.createElement("div"); b.className = "pw"; document.getElementById("nextCard").appendChild(b); } const d = getComputedStyle(b).flexDirection; if (made) b.remove(); return d; });
     check(`Galaxy S8${o.lang ? ", Hindi" : ""}: on Next up, "Your report" sits above its sentence so the sentence uses the full width`, pw === "column", pw);
