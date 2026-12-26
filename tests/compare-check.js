@@ -281,6 +281,29 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
     await p.evaluate(() => I18N.setLang("en")); await p.waitForTimeout(100);
   }
 
+  // ---------- 3.28: Your reports as a timeline with doctor visits ----------
+  {
+    const T = (k, v, lo, hi, u) => ({ key: k, name: k, value: v, unit: u || "", low: lo ?? null, high: hi ?? null });
+    const r = await p.evaluate(([a, b, c, d]) => {
+      state.reports = [{ id: "t1", date: a, added: a, lab: "Lab A", tests: [{ key: "ldl", name: "LDL", value: 90, unit: "mg/dL", low: null, high: 100 }] },
+        { id: "t2", date: b, added: b, lab: "Lab B", tests: [{ key: "ldl", name: "LDL", value: 130, unit: "mg/dL", low: null, high: 100 }, { key: "vitd", name: "D", value: 12, unit: "ng/mL", low: 30, high: 100 }, { key: "tsh", name: "TSH", value: 2, unit: "µIU/mL", low: 0.4, high: 4 }, { key: "hb", name: "Hb", value: 2, unit: "furlongs", low: 13, high: 17 }] }];
+      state.plan.doctor = { visits: [{ id: "v1", date: c, doctor: "Dr Test", why: "", note: "", reports: [], added: c, upd: 1 }, { id: "v2", date: d, doctor: "", why: "", note: "", reports: [], added: c, upd: 1 }, { id: "v3", date: c, doctor: "Gone", removed: c, reports: [], added: c, upd: 1 }], meds: [], advice: [], tests: [] };
+      persist(); render(); show("health"); HealthUI.showPane("tests");
+      const els = [...document.querySelectorAll('#hBody [data-pane="tests"] .tl')];
+      return { order: els.map(e => e.classList.contains("tlv") ? "visit:" + e.innerText.replace(/\s+/g, " ") : "report:" + (e.querySelector("[data-pick]") || {}).dataset?.pick),
+        att: els.filter(e => !e.classList.contains("tlv")).map(e => (e.querySelector(".tlbad,.tlok") || {}).textContent), picks: document.querySelectorAll('#hBody [data-pick]').length };
+    }, [add0(-100), add0(-10), add0(-50), add0(12)]);
+    check("Your reports is a timeline, newest first, with doctor visits between the reports (a coming visit on top, a removed one left out)", r.order.length === 4 && /^visit:.*Coming doctor visit/.test(r.order[0]) && r.order[1] === "report:t2" && /^visit:.*Doctor visit · Dr Test/.test(r.order[2]) && r.order[3] === "report:t1", r.order);
+    check("each report says how many results need attention ('2 need attention': LDL 130 and vitamin D 12; TSH in range and a unit the app doesn't know don't count) or 'All in range'", r.att[0] === "2 need attention" && r.att[1] === "All in range", r.att);
+    check("the tick boxes to compare stay on each report (2)", r.picks === 2, r.picks);
+    const v = await p.evaluate(() => { document.querySelector('#hBody .tlv [data-x="doctor"]').click(); return !document.getElementById("v-doctor").hidden; });
+    check("tapping a doctor visit opens the Doctor visit screen", v, v);
+    await p.evaluate(() => { show("health"); HealthUI.showPane("tests"); I18N.setLang("hi"); }); await p.waitForTimeout(150);
+    const h = await p.evaluate(() => [...document.querySelectorAll('#hBody [data-pane="tests"] .tl')].map(e => e.innerText).join(" | "));
+    check("Hindi: visits and counts are in Hindi", /डॉक्टर विज़िट/.test(h) && /पर ध्यान चाहिए/.test(h) && !/Doctor visit|need attention|All in range/.test(h), h.slice(0, 300));
+    await p.evaluate(() => { I18N.setLang("en"); state.plan.doctor = {}; persist(); render(); }); await p.waitForTimeout(100);
+  }
+
   // ---------- narrow screen, dark ----------
   for (const [dev, scheme] of [["Galaxy S8", "dark"], ["Galaxy S8", "light"]]) {
     const c2 = await b.newContext({ ...devices[dev], colorScheme: scheme });

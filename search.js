@@ -252,8 +252,18 @@
     $("askClear").hidden = !last;
   }
   const screen = $("askScreen");
+  // 3.28: suggestions start from your own results: up to 2 out-of-range tests (most serious first), then the general ones
+  function suggest() {
+    const reps = app.getState().reports || [];
+    if (!reps.length) return SUGGEST;
+    const L = R.latest(reps), S = window.ReportSummary;
+    let bad = Object.entries(L).filter(([k, t]) => t.status === "low" || t.status === "high").map(([k, t]) => ({ ...t, key: k }));
+    if (S && S.sortBad) bad = S.sortBad(bad);
+    const mine = bad.slice(0, 2).map(t => `Why is my ${R.CATALOG[t.key].name} ${t.status}?`);
+    return [...mine, "What does my report say?", "Which tests haven't I done?", ...SUGGEST.filter(x => !/report say|haven't I done/.test(x))].slice(0, 5);
+  }
   function open(q) {
-    screen.hidden = false; document.body.style.overflow = "hidden";
+    $("askSuggest").innerHTML = chipsHTML(suggest()); screen.hidden = false; document.body.style.overflow = "hidden";
     if (q) { $("askQ").value = q; run(q); } else { $("askQ").focus(); }
   }
   function close() { screen.hidden = true; document.body.style.overflow = ""; }

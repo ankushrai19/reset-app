@@ -205,6 +205,29 @@ const URL = process.env.URL || "http://localhost:8790/";
     return { n, links: links.length, ok: links.filter(u => /^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE&text=[^&]+&dates=\d{8}T\d{6}\/\d{8}T\d{6}&recur=RRULE%3AFREQ%3D(DAILY|WEEKLY)/.test(u) && /UNTIL%3D\d{8}/.test(u)).length, first: links[0] }; });
   check("'Add to Google Calendar': a link per habit with time, repeat and end date", r.n >= 8 && r.links >= r.n && r.ok >= r.n, r);
 
+  // ---- 3.28: "This week's focus" card on Today ----
+  {
+    const wf = () => p.evaluate(() => { const e = document.getElementById("weekFocus"); return { shown: !e.hidden, text: e.innerText.replace(/\s+/g, " ") }; });
+    await reset({ start: -9 });
+    r = await wf(); check("no report: no 'This week's focus' card", !r.shown, r);
+    await reset({ start: -9, reports: [{ id: "r", date: add0(-20), added: add0(-20), lab: "T", tests: [{ key: "hba1c", name: "HbA1c", value: 6.1, unit: "%", low: null, high: 5.7 }, { key: "vitd", name: "D", value: 14, unit: "ng/mL", low: 30, high: 100 }] }] });
+    r = await wf();
+    const top = await p.evaluate(() => { const { list, focus } = habits(TODAY), rk = h => (PRI.indexOf(h.id) + 1) || 99; const h = list.filter(x => focus.has(x.id) && !x.med && x.pk && !x.maint).sort((a, b) => rk(a) - rk(b))[0]; return h && h.t; });
+    const k = await p.evaluate(() => { const k = Math.floor(diff(state.start, TODAY) / 7); let of = 0; for (let i = 0; i < 7; i++) { const d = add(state.start, k * 7 + i); if (d > TODAY) break; of++; } return of; });
+    check("HbA1c 6.1 and vitamin D 14: Today names one habit for the week, the first one the report asks for, with the reason from the report", r.shown && top && r.text.includes(top) && /HbA1c was 6.1/.test(r.text), { r, top });
+    check(`it counts this plan week's days so far: 'Done on 0 of ${k} days this week'`, r.text.includes(`Done on 0 of ${k} days this week`), r.text);
+    const id = await p.evaluate(() => { const { list, focus } = habits(TODAY), rk = h => (PRI.indexOf(h.id) + 1) || 99; return list.filter(x => focus.has(x.id) && !x.med && x.pk && !x.maint).sort((a, b) => rk(a) - rk(b))[0].id; });
+    await p.evaluate(id => { state.days[TODAY] = [id]; state.days[add(TODAY, -1)] = [id]; persist(); render(); }, id);
+    r = await wf(); check(`ticking it today and yesterday: 'Done on 2 of ${k} days this week'`, r.text.includes(`Done on 2 of ${k} days this week`), r.text);
+    await p.evaluate(() => { view = add(TODAY, -1); render(); }); r = await wf();
+    check("looking at another day: no card (it is about today's week)", !r.shown, r);
+    await p.evaluate(() => { view = TODAY; state.profile = { sex: "f", preg: "yes" }; persist(); render(); }); r = await wf();
+    check("pregnant or breastfeeding: no card (the report-based plan is paused)", !r.shown, r);
+    await p.evaluate(() => { state.profile = {}; persist(); render(); I18N.setLang("hi"); }); await p.waitForTimeout(120); r = await wf();
+    check("Hindi: the card is in Hindi", /इस हफ़्ते का फ़ोकस/.test(r.text) && /दिन किया/.test(r.text) && !/This week|Done on/.test(r.text), r.text);
+    await p.evaluate(() => I18N.setLang("en"));
+  }
+
   // ---- first-time notice (fresh phone, no agreement yet) ----
   {
     const c2 = await b.newContext({ ...devices["Pixel 7"] }), q = await c2.newPage();
@@ -308,3 +331,4 @@ const URL = process.env.URL || "http://localhost:8790/";
   require("./log")(!errs.length, "no page errors", JSON.stringify(errs)); console.log("page errors:", errs.length ? errs : "none");
   await b.close(); process.exit(fail || errs.length ? 1 : 0);
 })();
+function add0(n) { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }

@@ -1501,6 +1501,57 @@
     "A phone that signs in after the screen was shown sees it once, then its synced reports"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-ASK-10",
+   "area": "Ask (search)",
+   "title": "Example questions from your own results",
+   "why": "An empty box gives no idea what to ask; questions about your own results out of range are the most useful start.",
+   "cases": [
+    "ASK-077",
+    "ASK-078",
+    "ASK-079",
+    "ASK-080",
+    "ASK-081"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-CMP-11",
+   "area": "Compare reports",
+   "title": "Your reports as a timeline with doctor visits",
+   "why": "Seeing reports and visits in date order shows what the doctor saw and what came after.",
+   "cases": [
+    "CMP-089",
+    "CMP-090",
+    "CMP-091",
+    "CMP-092",
+    "CMP-093"
+   ],
+   "gaps": [
+    "Visits with notes or reasons are not shown in the timeline (only date and doctor; the Doctor visit screen has the rest)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-14",
+   "area": "Safety, habits and body map",
+   "title": "This week's focus on Today",
+   "why": "One habit to put first each week is easier to keep than a list; it comes from the report so it matters most.",
+   "cases": [
+    "SAF-081",
+    "SAF-082",
+    "SAF-083",
+    "SAF-084",
+    "SAF-085",
+    "SAF-086",
+    "SAF-087"
+   ],
+   "gaps": [
+    "The week's habit can change mid-week if a new report is saved or a phase starts (it follows today's plan)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -10898,6 +10949,219 @@
    ],
    "expected": [
     "No sideways scroll"
+   ]
+  },
+  "ASK-077": {
+   "title": "No reports: Ask shows the general example questions",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "No reports",
+   "steps": [
+    "Open Ask"
+   ],
+   "expected": [
+    "5 general questions, starting 'What are my vitamin results?'"
+   ]
+  },
+  "ASK-078": {
+   "title": "With results: the first questions are about your own results out of range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "One report (made-up): vitamin D 18 (30 to 100), LDL 150 (under 100), TSH 2.1 (0.4 to 4), haemoglobin 14.2 (13 to 17)",
+   "steps": [
+    "Open Ask"
+   ],
+   "expected": [
+    "The first two are 'Why is my LDL (bad) cholesterol high?' and 'Why is my Vitamin D low?' (most serious first)",
+    "No question about TSH or haemoglobin, which are in range",
+    "5 questions in all"
+   ]
+  },
+  "ASK-079": {
+   "title": "Each of your own questions gets an answer about that test",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "One report (made-up): vitamin D 18 (30 to 100), LDL 150 (under 100), TSH 2.1 (0.4 to 4), haemoglobin 14.2 (13 to 17)",
+   "steps": [
+    "Run each of the first two questions"
+   ],
+   "expected": [
+    "Each answer is about that test (LDL, vitamin D), never 'couldn't match'"
+   ]
+  },
+  "ASK-080": {
+   "title": "Tapping 'Why is my Vitamin D low?' shows your value",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "One report (made-up): vitamin D 18 (30 to 100), LDL 150 (under 100), TSH 2.1 (0.4 to 4), haemoglobin 14.2 (13 to 17)",
+   "steps": [
+    "Open Ask",
+    "Tap 'Why is my Vitamin D low?'"
+   ],
+   "expected": [
+    "The answer shows 18 and 'Below the healthy range'"
+   ]
+  },
+  "ASK-081": {
+   "title": "Hindi: your own questions are in Hindi and Ask understands them",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "One report (made-up): vitamin D 18 (30 to 100), LDL 150 (under 100), TSH 2.1 (0.4 to 4), haemoglobin 14.2 (13 to 17), app in Hindi",
+   "steps": [
+    "Open Ask"
+   ],
+   "expected": [
+    "The first two read '… क्यों है?'",
+    "Each one gets an answer about its test"
+   ]
+  },
+  "CMP-089": {
+   "title": "Your reports is a timeline with doctor visits between the reports",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Reports t1 (100 days ago, LDL 90) and t2 (10 days ago: LDL 130, vitamin D 12, TSH 2, haemoglobin in an unknown unit); doctor visits 50 days ago (Dr Test), in 12 days, and one removed",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "Order: coming visit, report t2, visit with Dr Test, report t1",
+    "The removed visit is not shown"
+   ]
+  },
+  "CMP-090": {
+   "title": "Each report says how many results need attention",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Reports t1 (100 days ago, LDL 90) and t2 (10 days ago: LDL 130, vitamin D 12, TSH 2, haemoglobin in an unknown unit); doctor visits 50 days ago (Dr Test), in 12 days, and one removed",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "t2: '2 need attention' (LDL 130, vitamin D 12; TSH in range and the unknown unit don't count)",
+    "t1: 'All in range'"
+   ]
+  },
+  "CMP-091": {
+   "title": "The tick boxes to compare stay on each report",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Reports t1 (100 days ago, LDL 90) and t2 (10 days ago: LDL 130, vitamin D 12, TSH 2, haemoglobin in an unknown unit); doctor visits 50 days ago (Dr Test), in 12 days, and one removed",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "2 tick boxes, one per report; visits have none"
+   ]
+  },
+  "CMP-092": {
+   "title": "Tapping a doctor visit opens the Doctor visit screen",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Reports t1 (100 days ago, LDL 90) and t2 (10 days ago: LDL 130, vitamin D 12, TSH 2, haemoglobin in an unknown unit); doctor visits 50 days ago (Dr Test), in 12 days, and one removed",
+   "steps": [
+    "Tap the visit with Dr Test"
+   ],
+   "expected": [
+    "The Doctor visit screen opens"
+   ]
+  },
+  "CMP-093": {
+   "title": "Hindi: visits and counts are in Hindi",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Reports t1 (100 days ago, LDL 90) and t2 (10 days ago: LDL 130, vitamin D 12, TSH 2, haemoglobin in an unknown unit); doctor visits 50 days ago (Dr Test), in 12 days, and one removed, app in Hindi",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": [
+    "'डॉक्टर विज़िट' and '… पर ध्यान चाहिए'",
+    "No English 'Doctor visit', 'need attention' or 'All in range'"
+   ]
+  },
+  "SAF-081": {
+   "title": "No report: no 'This week's focus' card",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Plan started 9 days ago, no reports",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No card"
+   ]
+  },
+  "SAF-082": {
+   "title": "Today names one habit for the week, with the reason from the report",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Plan started 9 days ago (day 10, the plan week began 2 days ago); report with HbA1c 6.1 (under 5.7) and vitamin D 14 (30 to 100)",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "'This week's focus' names the first focus habit the report asks for (same order as the plan's priorities; never a medicine or a lighter-for-now habit)",
+    "It shows the reason, 'HbA1c was 6.1 …'"
+   ]
+  },
+  "SAF-083": {
+   "title": "It counts this plan week's days so far",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Plan started 9 days ago (day 10, the plan week began 2 days ago); report with HbA1c 6.1 (under 5.7) and vitamin D 14 (30 to 100)",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "'Done on 0 of 3 days this week'"
+   ]
+  },
+  "SAF-084": {
+   "title": "Ticking it raises the count",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Plan started 9 days ago (day 10, the plan week began 2 days ago); report with HbA1c 6.1 (under 5.7) and vitamin D 14 (30 to 100)",
+   "steps": [
+    "Tick the habit today and yesterday"
+   ],
+   "expected": [
+    "'Done on 2 of 3 days this week'"
+   ]
+  },
+  "SAF-085": {
+   "title": "Looking at another day: no card",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Plan started 9 days ago (day 10, the plan week began 2 days ago); report with HbA1c 6.1 (under 5.7) and vitamin D 14 (30 to 100)",
+   "steps": [
+    "Tap yesterday in the week strip"
+   ],
+   "expected": [
+    "No card (it is about today's week)"
+   ]
+  },
+  "SAF-086": {
+   "title": "Pregnant or breastfeeding: no card",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Plan started 9 days ago (day 10, the plan week began 2 days ago); report with HbA1c 6.1 (under 5.7) and vitamin D 14 (30 to 100); profile: woman, pregnant",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "No card, because the report-based plan is paused"
+   ]
+  },
+  "SAF-087": {
+   "title": "Hindi: the card is in Hindi",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Plan started 9 days ago (day 10, the plan week began 2 days ago); report with HbA1c 6.1 (under 5.7) and vitamin D 14 (30 to 100), app in Hindi",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "'इस हफ़्ते का फ़ोकस' and '… दिन किया'",
+    "No English left"
    ]
   }
  },

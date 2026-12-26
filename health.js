@@ -428,6 +428,20 @@
     const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status, pts = points(k), n = Math.max(pts.length, 1);
     return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(`Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span></button>`;
   }
+  // 3.28: Your reports as a timeline, newest first, with doctor visits between them
+  function timeline(reports) {
+    const vs = window.ResetDoctor ? ResetDoctor.visits() : [];
+    return [...reports.map(r => ({ d: r.date, r })), ...vs.map(v => ({ d: v.date, v }))]
+      .sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : a.v ? -1 : 1);   // same day: the visit after the test
+  }
+  function visitHTML(v) {
+    const soon = v.date > isoToday();
+    return `<div class="tl tlv"><button type="button" class="tlvb" data-x="doctor"><b>${esc(fmtDate(v.date))}</b><span class="note"><span>${soon ? "Coming doctor visit" : "Doctor visit"}</span>${v.doctor ? `<span> · ${esc(v.doctor)}</span>` : ""}</span></button></div>`;
+  }
+  function attention(r) {
+    const n = (r.tests || []).filter(t => R.unitState(t.key, t.unit) !== "unknown" && /^(low|high)$/.test(R.status(t))).length;
+    return n ? `<span class="tlbad">${n === 1 ? "1 needs attention" : `${n} need attention`}</span>` : `<span class="tlok">All in range</span>`;
+  }
   function render() {
     const st = app.getState(), reports = st.reports || [];
     syncPicked(reports); const canPick = !!window.ResetCompare && reports.length >= 2;
@@ -475,8 +489,8 @@
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
       <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2>${canPick ? `<div class="cmpbar" data-cmpbar><button type="button" class="btn" data-cmp></button><span class="note" data-cmphint></span></div>` : window.ResetCompare && reports.length === 1 ? `<p class="note">Upload one more report to compare them.</p>` : ""}<div class="card" style="padding:2px 14px">
-        ${[...reports].sort((a, b) => a.date < b.date ? 1 : -1).map(r => `<div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
-          <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div>`).join("")}
+        ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${attention(r)}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
+          <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div></div>`)(e.r)).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
       <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 4 pages. You check every number before it's saved.</span></button>`;
     $("hBody").innerHTML = `<div class="view" data-pane="ov">${ov}</div><div class="view" data-pane="all">${all}</div><div class="view" data-pane="tests">${tests}</div>`;
@@ -520,6 +534,7 @@
     if (x && x.dataset.x === "prio") { showAllPrio = !showAllPrio; render(); return; }
     if (x && x.dataset.x === "nt") { showPane("tests"); return; }
     if (x && x.dataset.x === "upload") { $("hUpload").click(); return; }
+    if (x && x.dataset.x === "doctor" && window.ResetDoctor) { ResetDoctor.open(); return; }
     if (x && x.dataset.x === "plan") { app.show("plan"); return; }
     if (sum) { showSummary(sum.dataset.sum); return; }
     if (e.target.closest("[data-cmp]")) { const reports = app.getState().reports || []; ResetCompare.open([...picked].sort((a, b) => { const x = reports.find(r => r.id === a), y = reports.find(r => r.id === b); return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; })); return; }
