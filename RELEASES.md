@@ -57,6 +57,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.34 · 26 Dec 2026
+
+- **Start date:** can't be earlier than the day you saved your first own report (with no report, not in the past). Settings says the earliest date; an earlier one is refused with a message. A start already set earlier is kept. (Found by the owner's test: moving the start back and filling in past days.)
+- **Milestones:** a streak that jumps past 7, 21 or 42 (filling in a missed day) still celebrates, when you come back to today. The new-phase card shows the first time the app is open in that phase, on any day, once. A broken streak doesn't celebrate.
+
 ## 3.33 · 26 Dec 2026
 
 - **Rewards when you tick:** a small burst in the habit's colour where you tapped and a short buzz; reaching 70% of today's focus habits shows "Good day" once, the habits ring glows and the phone buzzes twice. Days in the week strip fill part of the way as habits are done.
