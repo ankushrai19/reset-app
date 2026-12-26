@@ -1461,6 +1461,46 @@
    "manual": [
     "MAN-15"
    ]
+  },
+  {
+   "id": "SC-CMP-10",
+   "area": "Compare reports",
+   "title": "Each result shows its range and earlier values",
+   "why": "A number alone is hard to judge. The range and a small line of earlier values show how far off a result is and where it has been, without calling a change better or worse.",
+   "cases": [
+    "CMP-083",
+    "CMP-084",
+    "CMP-085",
+    "CMP-086",
+    "CMP-087",
+    "CMP-088"
+   ],
+   "gaps": [
+    "How the small line looks on a real phone screen (checked in screenshots only)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-SAF-13",
+   "area": "Safety, habits and body map",
+   "title": "First step: add your report",
+   "why": "The plan is built from the report, so a new user is asked for it first, with a sample to try and a way to skip.",
+   "cases": [
+    "SAF-072",
+    "SAF-073",
+    "SAF-074",
+    "SAF-075",
+    "SAF-076",
+    "SAF-077",
+    "SAF-078",
+    "SAF-079",
+    "SAF-080"
+   ],
+   "gaps": [
+    "Picking a real file or photo after the picker opens (covered by the upload checks)",
+    "A phone that signs in after the screen was shown sees it once, then its synced reports"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -10656,6 +10696,208 @@
    "expected": [
     "Rows with an empty value show no High, Low or OK label",
     "The label appears once you type the value"
+   ]
+  },
+  "CMP-083": {
+   "title": "Each result row shows its healthy range with the unit",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Reports with LDL 128 (lab range under 100), TSH 2.1 (0.4 to 4) and vitamin D 22 (30 to 100), made-up values",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "LDL reads 'Healthy under 100 mg/dL'",
+    "TSH reads 'Healthy 0.4–4 µIU/mL'",
+    "Vitamin D reads 'Healthy 30+ ng/mL'",
+    "Number and unit stay on one line"
+   ]
+  },
+  "CMP-084": {
+   "title": "A test on several reports shows a small line of its values",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "LDL on 3 reports (150, 140, 128), TSH on 1 report",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "LDL shows a small line through 3 values and '3 reports'",
+    "TSH shows no line and '1 report'"
+   ]
+  },
+  "CMP-085": {
+   "title": "The bar colours low and high beyond the healthy part",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "TSH (two limits), LDL (upper limit only), vitamin D (lower limit only)",
+   "steps": [
+    "Open Results → All results",
+    "Look at each bar"
+   ],
+   "expected": [
+    "TSH: blue low part, green healthy part, red high part",
+    "LDL: no low part",
+    "Vitamin D: no high part"
+   ]
+  },
+  "CMP-086": {
+   "title": "The row never calls a change better or worse",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "LDL went 150 → 140 → 128, vitamin D 14 → 18 → 22",
+   "steps": [
+    "Open Results → All results",
+    "Read every row"
+   ],
+   "expected": [
+    "No row says better, worse or improving: the line shows the numbers only (3.16 rule)",
+    "The line is grey; only the last dot takes today's status colour"
+   ]
+  },
+  "CMP-087": {
+   "title": "The line uses only your own reports, one value per date, known units only",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Own LDL reports: 150; 135 and 131 on the same date (131 saved later); 3.9 in an unknown unit. A sample report with LDL 170",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "The LDL line has 2 values (150 and 131) and says '2 reports'",
+    "The sample report and the unknown unit are left out"
+   ]
+  },
+  "CMP-088": {
+   "title": "Hindi: the range and the report count are in Hindi",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The reports from CMP-087, app in Hindi",
+   "steps": [
+    "Switch the app to Hindi",
+    "Open Results → All results"
+   ],
+   "expected": [
+    "The row reads 'सामान्य … ' and '… रिपोर्ट'",
+    "No English 'Healthy' or 'reports' left"
+   ]
+  },
+  "SAF-072": {
+   "title": "A new phone with no reports starts with 'Start with your blood report'",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "New phone: no agreement saved, no reports",
+   "steps": [
+    "Open the app",
+    "Tick the notice and tap Continue"
+   ],
+   "expected": [
+    "'Start with your blood report' opens over the app",
+    "It offers 'Add your report', 'Try with a sample report' and 'No report yet? Start with basic habits'",
+    "The app counts as busy, so an update doesn't reload it"
+   ]
+  },
+  "SAF-073": {
+   "title": "'Start with basic habits' closes it and is remembered",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The report screen from SAF-072",
+   "steps": [
+    "Tap 'No report yet? Start with basic habits'"
+   ],
+   "expected": [
+    "The screen closes on Today",
+    "No report is added",
+    "It is remembered on this phone (reset84welcome), so it doesn't come back"
+   ]
+  },
+  "SAF-074": {
+   "title": "Reading the notice again from Settings doesn't bring the report screen back",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Agreed before; no reports; report screen never answered",
+   "steps": [
+    "Settings → read the first-time notice again",
+    "Tap Continue"
+   ],
+   "expected": [
+    "The report screen does not open (it is only for the first agreement)"
+   ]
+  },
+  "SAF-075": {
+   "title": "'Try with a sample report' opens Results with the sample reports",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "New phone, narrow screen (Galaxy S8)",
+   "steps": [
+    "Agree to the notice",
+    "Tap 'Try with a sample report'"
+   ],
+   "expected": [
+    "Results opens",
+    "The two made-up sample reports are added"
+   ]
+  },
+  "SAF-076": {
+   "title": "Report screen fits a narrow phone (sample)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Galaxy S8",
+   "steps": [
+    "Open the report screen and tap 'Try with a sample report'"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "SAF-077": {
+   "title": "'Add your report' opens Results and the phone's file picker",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "New phone, narrow screen",
+   "steps": [
+    "Agree to the notice",
+    "Tap 'Add your report'"
+   ],
+   "expected": [
+    "Results opens",
+    "The phone's file picker opens for PDFs, photos or screenshots, several at once"
+   ]
+  },
+  "SAF-078": {
+   "title": "Report screen fits a narrow phone (upload)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Galaxy S8",
+   "steps": [
+    "Open the report screen and tap 'Add your report'"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "SAF-079": {
+   "title": "A phone that already has reports skips the report screen",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "New phone where the reports are already there (signed in, synced) before the notice is agreed",
+   "steps": [
+    "Agree to the notice"
+   ],
+   "expected": [
+    "The report screen does not open"
+   ]
+  },
+  "SAF-080": {
+   "title": "Report screen fits a narrow phone (synced)",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Galaxy S8 with synced reports",
+   "steps": [
+    "Agree to the notice"
+   ],
+   "expected": [
+    "No sideways scroll"
    ]
   }
  },

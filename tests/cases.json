@@ -1584,6 +1584,66 @@
    "ver": "3.26"
   },
   {
+   "id": "CMP-083",
+   "suite": "compare-check",
+   "name": "each result row shows its healthy range with the unit (LDL: 'Healthy under 100 mg/dL'; TSH: 'Healthy 0.4–4 µIU/mL'; vitamin D: 'Healthy 30+ ng/mL')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "CMP-084",
+   "suite": "compare-check",
+   "name": "a test on 3 reports shows a line through 3 values and '3 reports'; on 1 report: no line and '1 report'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "CMP-085",
+   "suite": "compare-check",
+   "name": "the bar colours low (blue) and high (red) beyond the healthy part (TSH); only an upper limit (LDL): no low part; only a lower limit (vitamin D): no high part",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "CMP-086",
+   "suite": "compare-check",
+   "name": "the row never calls a change better or worse (numbers only, 3.16 rule)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "CMP-087",
+   "suite": "compare-check",
+   "name": "the line uses your own reports only (not the samples), one value per test date (the one saved later), and skips a unit the app doesn't know",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "CMP-088",
+   "suite": "compare-check",
+   "name": "Hindi: the range and the report count are in Hindi",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
    "id": "DOC-001",
    "suite": "doctor-check",
    "name": "+ opens the Doctor visit screen",
@@ -5768,6 +5828,96 @@
    "suite": "safety-check",
    "name": "Results shows 'Questions for your doctor' once (the card), not also as a body map button",
    "added": "3.15",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-072",
+   "suite": "safety-check",
+   "name": "a new phone with no reports: after the notice, 'Start with your blood report' asks for the report first",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-073",
+   "suite": "safety-check",
+   "name": "'Start with basic habits' closes it, stays on Today with no report, and is remembered",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-074",
+   "suite": "safety-check",
+   "name": "reading the notice again from Settings doesn't bring the report screen back",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-075",
+   "suite": "safety-check",
+   "name": "'Try with a sample report' opens Results with the two sample reports",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-076",
+   "suite": "safety-check",
+   "name": "report screen (sample): no sideways scroll on a narrow phone",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-077",
+   "suite": "safety-check",
+   "name": "'Add your report' opens Results and the phone's file picker (PDF, photo or screenshot)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-078",
+   "suite": "safety-check",
+   "name": "report screen (upload): no sideways scroll on a narrow phone",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-079",
+   "suite": "safety-check",
+   "name": "a phone that already has reports (synced from another phone) skips the report screen",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.26"
+  },
+  {
+   "id": "SAF-080",
+   "suite": "safety-check",
+   "name": "report screen (synced): no sideways scroll on a narrow phone",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-26",

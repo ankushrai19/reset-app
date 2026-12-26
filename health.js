@@ -314,7 +314,7 @@
   function bar(t) {
     const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high, [a, b] = domain(t);
     const bl = c.dir === "high" ? 0 : pct(lo, a, b), br = c.dir === "low" ? 100 : pct(hi, a, b);
-    return `<div class="rbar" aria-hidden="true"><span class="band" style="left:${bl}%;width:${br - bl}%"></span><span class="pin" style="left:${pct(t.value, a, b)}%"></span></div>
+    return `<div class="rbar" aria-hidden="true">${bl > 0 ? `<span class="z zlo" style="width:${bl}%"></span>` : ""}${br < 100 ? `<span class="z zhi" style="left:${br}%"></span>` : ""}<span class="band" style="left:${bl}%;width:${br - bl}%"></span><span class="pin" style="left:${pct(t.value, a, b)}%"></span></div>
       <div class="rlab"><span>${c.dir === "high" ? "" : "low"}</span><span>healthy ${esc(rangeText(t))}</span><span>${c.dir === "low" ? "" : "high"}</span></div>`;
   }
   function trend(t) {
@@ -404,9 +404,29 @@
       ${sum.length ? `<p class="cmpcount">${sum.map(x => `<span>${x}</span>`).join(", ")}</p>` : ""}
       <div class="row"><button class="btn primary" type="button" data-cmp-ov>Compare</button></div></div>`;
   }
+  // 3.27: the values of one test over your reports (same kind: your own or the sample ones), oldest first; one per test date
+  function points(key) {
+    const reps = (app.getState().reports || []).filter(r => (r.tests || []).some(x => x.key === key));
+    if (!reps.length) return [];
+    const newest = [...reps].sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (a.added || "") < (b.added || "") ? 1 : -1)[0];
+    const byDate = {};
+    reps.filter(r => !!r.sample === !!newest.sample).sort((a, b) => (a.added || a.date) < (b.added || b.date) ? -1 : 1).forEach(r => {
+      const t = r.tests.find(x => x.key === key);
+      if (t && typeof t.value === "number" && R.unitState(key, t.unit) !== "unknown") byDate[r.date] = t.value;
+    });
+    return Object.keys(byDate).sort().map(d => ({ date: d, value: byDate[d] }));
+  }
+  // a small line of the earlier values: numbers only, never "better" or "worse" (3.16 rule); scaled like the bar so a small change looks small
+  function spark(t, pts) {
+    if (pts.length < 2) return "";
+    let [a, b] = domain(t); a = Math.min(a, ...pts.map(p => p.value)); b = Math.max(b, ...pts.map(p => p.value));
+    const W = 64, H = 22, x = i => 3 + (W - 6) * i / (pts.length - 1), y = v => H - 3 - (H - 6) * (b > a ? (v - a) / (b - a) : .5);
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.value).toFixed(1)}`).join(" ");
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${d}"/><circle cx="${x(pts.length - 1).toFixed(1)}" cy="${y(pts.at(-1).value).toFixed(1)}" r="2.6"/></svg>`;
+  }
   function row(k, t) {
-    const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status;
-    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span></button>`;
+    const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status, pts = points(k), n = Math.max(pts.length, 1);
+    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(`Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span></button>`;
   }
   function render() {
     const st = app.getState(), reports = st.reports || [];
