@@ -10,7 +10,7 @@ const T = (key, name, value, unit, low = null, high = null) => ({ key, name, val
   // a phone that saved a report in mmol/L before 3.12
   const old = { start: "2026-12-01", days: {}, reports: [{ id: "o1", date: "2026-11-20", added: "2026-11-20", lab: "T", tests: [T("glucose", "Glucose", 7.5, "mmol/L", 3.9, 5.5), T("hb", "Hb", 125, "g/L", 130, 170)] }] };
   const ctx = await b.newContext({ ...devices["Pixel 7"] });
-  await ctx.addInitScript(o => { localStorage.setItem("reset84agree", "{\"v\":1}"); if (!sessionStorage.getItem("seeded")) { localStorage.setItem("reset84", JSON.stringify(o)); sessionStorage.setItem("seeded", "1"); } }, old);
+  await ctx.addInitScript(o => { localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"); if (!sessionStorage.getItem("seeded")) { localStorage.setItem("reset84", JSON.stringify(o)); sessionStorage.setItem("seeded", "1"); } }, old);
   const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(600);
   let r = await p.evaluate(() => { const t = state.reports[0].tests; return { g: [t[0].value, t[0].unit, t[0].low, t[0].high], hb: [t[1].value, t[1].unit, t[1].low], orig: t[0].orig, safety: document.getElementById("safety").textContent }; });
@@ -67,7 +67,7 @@ const T = (key, name, value, unit, low = null, high = null) => ({ key, name, val
   await p.evaluate(() => { document.querySelector("[data-x=pclose]").click(); I18N.setLang("en"); });
   await ctx.close();
   for (const dev of ["Galaxy S8"]) {
-    const cx = await b.newContext({ ...devices[dev] }); await cx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}"));
+    const cx = await b.newContext({ ...devices[dev] }); await cx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const q = await cx.newPage(); q.on("pageerror", e => errs.push(e.message)); await q.goto(URL); await q.waitForTimeout(500);
     await q.evaluate(res => { show("health"); HealthUI.review(res); }, res); await q.waitForTimeout(200);
     r = await q.evaluate(() => ({ over: document.documentElement.scrollWidth > innerWidth, rows: [...document.querySelectorAll("#rvList .rv")].map(e => e.scrollWidth > e.clientWidth + 1) }));

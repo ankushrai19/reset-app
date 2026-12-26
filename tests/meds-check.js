@@ -68,7 +68,7 @@ check("the search is Indian market only: Jan Aushadhi prices in ₹ and your own
   const b = await chromium.launch(), errs = [];
   for (const dev of ["Pixel 7", "Galaxy S8"]) {
     const ctx = await b.newContext({ ...devices[dev] });
-    await ctx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}"));
+    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
     await p.goto("http://localhost:8790/"); await p.waitForTimeout(500);
     const seed = meds => p.evaluate(meds => { state.plan.doctor = { meds: meds.map(m => ({ str: "", food: "after", wd: null, from: TODAY, added: TODAY, visit: null, upd: 1, ...m })) }; persist(); render(); ResetDoctor.open(); }, meds);

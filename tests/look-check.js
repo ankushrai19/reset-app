@@ -142,8 +142,9 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
       if (seed) localStorage.setItem("reset84", seed); window.__vib = []; navigator.vibrate = p => { window.__vib.push(p); return true; }; }, [o.lang || null, o.seed || null]);
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message)); await p.goto(URL); await p.waitForTimeout(o.wait || 500); return { ctx, p };
   };
-  const setup = (start, good) => p.evaluate(([start, good]) => { localStorage.removeItem("reset84cele"); state = shape({ start: add(TODAY, start), profile: {}, plan: { focusFrom: add(TODAY, -200) } });
-    for (let i = 1; i <= good; i++) { const d = add(TODAY, -i); state.days[d] = scored(d).map(h => h.id); } persist(); view = TODAY; render(); show("today"); __vib.length = 0; }, [start, good]);
+  const PH = ["phase2", "phase3", "phase4"];
+  const setup = (start, good, seen = PH) => p.evaluate(([start, good, seen]) => { localStorage.setItem("reset84cele", JSON.stringify(seen)); state = shape({ start: add(TODAY, start), profile: {}, plan: { focusFrom: add(TODAY, -200) } });
+    for (let i = 1; i <= good; i++) { const d = add(TODAY, -i); state.days[d] = scored(d).map(h => h.id); } persist(); view = TODAY; render(); show("today"); __vib.length = 0; }, [start, good, seen]);
   ({ ctx, p } = await openR());
   await setup(-12, 0);
   r = await p.evaluate(async () => { const li = document.querySelector("#list .item"), col = getComputedStyle(li).getPropertyValue("--k").trim(); li.click();
@@ -182,19 +183,45 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
     r = await p.evaluate(() => { document.querySelector('[data-cele="close"]').click(); __vib.length = 0; checkMilestone(); return { open: !document.getElementById("cele").hidden, vib: __vib.length }; });
     check(`after closing, the ${n}-day card doesn't come back`, !r.open && r.vib === 0, r);
   }
-  await setup(-60, 8);
-  r = await p.evaluate(() => { checkMilestone(); return !document.getElementById("cele").hidden; });
-  check("an 8-day streak is not a milestone (only 7, 21 and 42)", r === false, r);
+  await setup(-60, 8, PH.concat("streak7:" + "x"));
+  r = await p.evaluate(() => { const r0 = streakRun(); markCele("streak7:" + r0.from); checkMilestone(); return !document.getElementById("cele").hidden; });
+  check("an 8-day streak whose 7-day card was already shown doesn't show anything new", r === false, r);
+  await setup(-60, 9);
+  r = await p.evaluate(() => { checkMilestone(); return { open: !document.getElementById("cele").hidden, h: document.getElementById("celeH") && document.getElementById("celeH").textContent, line: document.querySelector("#celeCard .cs > span") && document.querySelector("#celeCard .cs > span").textContent }; });
+  check("a 9-day streak that never showed its 7-day card shows it now ('9 days', the one-week line)", r.open && r.h === "9 days" && /One full week/.test(r.line), r);
+  await p.evaluate(() => document.querySelector('[data-cele="close"]').click());
+  // filling in a missed day joins two runs and jumps past 7
+  await setup(-8, 0);
+  r = await p.evaluate(async () => { document.querySelector('[data-cele="close"]') && document.querySelector('[data-cele="close"]').click(); for (const i of [0, 1, 2, 3, 5, 6, 7]) { const d = add(state.start, i); state.days[d] = scored(d).map(h => h.id); }
+    persist(); view = TODAY; render(); const before = streakRun().n; const d5 = add(state.start, 4); view = d5; render();
+    for (const id of scored(d5).map(h => h.id)) document.querySelector(`#list .item[data-id="${id}"], #optList .item[data-id="${id}"]`).click();
+    await new Promise(f => setTimeout(f, 700)); const onPast = !document.getElementById("cele").hidden;
+    document.getElementById("todayBtn").click(); await new Promise(f => setTimeout(f, 700));
+    return { before, after: streakRun().n, onPast, open: !document.getElementById("cele").hidden, h: document.getElementById("celeH") && document.getElementById("celeH").textContent }; });
+  check("filling in a missed day (streak jumps from 3 to 8) shows the 7-day card when you tap Back to today ('8 days'), not while on the past day", r.before === 3 && r.after === 8 && !r.onPast && r.open && r.h === "8 days", r);
+  await p.evaluate(() => document.querySelector('[data-cele="close"]').click());
+  // a broken streak and a phase that began a few days ago (start date moved back): the owner's case
+  await setup(-25, 0, []);
+  r = await p.evaluate(() => { document.getElementById("cele").hidden = true; for (let i = 0; i < 22; i++) { const d = add(state.start, i); state.days[d] = scored(d).map(h => h.id); }
+    for (let i = 22; i < 26; i++) { const d = add(state.start, i); state.days[d] = scored(d).map(h => h.id).slice(0, 1); } persist(); render(); localStorage.setItem("reset84cele", "[]");
+    checkMilestone(); const h = document.getElementById("celeH").textContent; document.querySelector('[data-cele="close"]').click(); checkMilestone();
+    return { day: dayN(TODAY), h, streak: streakRun().n, second: !document.getElementById("cele").hidden }; });
+  check("day 26 with good days 1 to 22 and a broken streak: 'Strengthen has started' shows (first open in the phase), no streak card", r.day === 26 && r.h === "Strengthen has started" && r.streak === 0 && !r.second, r);
+  r = await p.evaluate(() => { state.start = add(TODAY, -23); persist(); render(); checkMilestone(); return { day: dayN(TODAY), open: !document.getElementById("cele").hidden }; });
+  check("moving the start date after the phase card was shown doesn't show it again", r.day === 24 && !r.open, r);
+  r = await p.evaluate(() => { localStorage.setItem("reset84cele", JSON.stringify(["phase3:2026-01-01"])); checkMilestone(); return !document.getElementById("cele").hidden; });
+  check("a phase card seen in 3.33 (saved with the start date) counts as seen", r === false, r);
   // new phase
-  await setup(-7, 0);
+  await setup(-7, 0, []);
   r = await p.evaluate(() => { checkMilestone(); const card = document.getElementById("celeCard"); return { day: dayN(TODAY), open: !document.getElementById("cele").hidden, h: (card.querySelector("#celeH") || {}).textContent, li: [...card.querySelectorAll("li")].map(e => e.textContent) }; });
   check("on day 8 a card says 'Build has started' and lists the step goal 5,000 → 6,500 and new habits", r.day === 8 && r.open && r.h === "Build has started" && r.li[0] === "↑Step goal: 5,000 → 6,500" && r.li.length >= 1, r);
   r = await p.evaluate(() => { document.querySelector('[data-cele="plan"]').click(); return { plan: !document.getElementById("v-plan").hidden, closed: document.getElementById("cele").hidden }; });
   check("See Plan on the new-phase card opens Plan", r.plan && r.closed, r);
-  await setup(-10, 0);
-  r = await p.evaluate(() => { checkMilestone(); return { day: dayN(TODAY), open: !document.getElementById("cele").hidden }; });
-  check("on day 11 (the 4th day of Build) the new-phase card no longer shows", r.day === 11 && !r.open, r);
-  await setup(-21, 7);
+  await setup(-10, 0, []);
+  r = await p.evaluate(() => { checkMilestone(); return { day: dayN(TODAY), open: !document.getElementById("cele").hidden, h: document.getElementById("celeH").textContent }; });
+  check("on day 11 (the app not opened since Build began) the Build card still shows once", r.day === 11 && r.open && r.h === "Build has started", r);
+  await p.evaluate(() => document.querySelector('[data-cele="close"]').click());
+  await setup(-21, 7, ["phase2"]);
   r = await p.evaluate(() => { checkMilestone(); const a = document.getElementById("celeH").textContent; document.querySelector('[data-cele="close"]').click(); return new Promise(f => setTimeout(() => f([a, document.getElementById("cele").hidden ? "" : document.getElementById("celeH").textContent]), 500)); });
   check("on day 22 with a 7-day streak: first 'Strengthen has started', then after closing it the 7-day card", r[0] === "Strengthen has started" && r[1] === "7 days", r);
   await ctx.close();
@@ -216,7 +243,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   await ctx.close();
   // Galaxy S8, Hindi
   ({ ctx, p } = await openR({ dev: "Galaxy S8", lang: "hi" }));
-  await setup(-7, 0);
+  await setup(-7, 0, []);
   r = await p.evaluate(async () => { checkMilestone(); await new Promise(f => setTimeout(f, 200)); const c = document.getElementById("celeCard"); return { t: c.innerText, over: document.documentElement.scrollWidth > innerWidth, fits: c.getBoundingClientRect().right <= innerWidth }; });
   check("Galaxy S8 in Hindi: the new-phase card is in Hindi and fits the screen", /आगे बढ़ें चरण शुरू हो गया है/.test(r.t) && /कदमों का लक्ष्य/.test(r.t) && !/has started|Step goal|You finished/.test(r.t) && !r.over && r.fits, r);
   r = await p.evaluate(() => { document.getElementById("cele").hidden = true; goodDay(); const g = document.getElementById("goodPop"); return { t: g.textContent, h: Math.round(g.getBoundingClientRect().height) }; });

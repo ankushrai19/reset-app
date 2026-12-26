@@ -1691,18 +1691,40 @@
     "LOK-048",
     "LOK-050",
     "LOK-052",
-    "LOK-054",
     "LOK-055",
     "LOK-056",
-    "LOK-057",
     "LOK-058",
     "LOK-059",
     "LOK-060",
     "LOK-061",
-    "LOK-062"
+    "LOK-062",
+    "LOK-064",
+    "LOK-065",
+    "LOK-066",
+    "LOK-067",
+    "LOK-068",
+    "LOK-069",
+    "LOK-070"
    ],
    "gaps": [
     "Two phones: each shows the milestone once (celebrations are kept per phone, not synced)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-PLN-03",
+   "area": "Plan and Today",
+   "title": "Start date can't go before your first report",
+   "why": "The plan is built from your report, so it can't begin before you saved it; moving the start back would let past days be filled in for streaks and rewards.",
+   "cases": [
+    "PLN-013",
+    "PLN-014",
+    "PLN-015",
+    "PLN-016",
+    "PLN-017"
+   ],
+   "gaps": [
+    "A report saved on another phone that hasn't synced yet doesn't move the earliest date until it arrives"
    ],
    "manual": []
   }
@@ -12112,6 +12134,162 @@
    ],
    "expected": [
     "Galaxy S8 in Hindi: the Good day pill is in Hindi on one line"
+   ]
+  },
+  "LOK-064": {
+   "title": "An 8-day streak whose 7-day card was already shown doesn't show anything new",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan; start date moved back, past days filled in by hand; celebrations kept on this phone",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Tick past days, then tap Back to today, or open the app"
+   ],
+   "expected": [
+    "An 8-day streak whose 7-day card was already shown doesn't show anything new"
+   ]
+  },
+  "LOK-065": {
+   "title": "A 9-day streak that never showed its 7-day card shows it now ('9 days', the one-week line)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan; start date moved back, past days filled in by hand; celebrations kept on this phone",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Tick past days, then tap Back to today, or open the app"
+   ],
+   "expected": [
+    "A 9-day streak that never showed its 7-day card shows it now ('9 days', the one-week line)"
+   ]
+  },
+  "LOK-066": {
+   "title": "Filling in a missed day (streak jumps from 3 to 8) shows the 7-day card when you tap Back to today ('8 days'), not while on the past day",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up plan; start date moved back, past days filled in by hand; celebrations kept on this phone",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Tick past days, then tap Back to today, or open the app"
+   ],
+   "expected": [
+    "Filling in a missed day (streak jumps from 3 to 8) shows the 7-day card when you tap Back to today ('8 days'), not while on the past day"
+   ]
+  },
+  "LOK-067": {
+   "title": "Day 26 with good days 1 to 22 and a broken streak: 'Strengthen has started' shows (first open in the phase), no streak card",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up plan; start date moved back, past days filled in by hand; celebrations kept on this phone",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Tick past days, then tap Back to today, or open the app"
+   ],
+   "expected": [
+    "Day 26 with good days 1 to 22 and a broken streak: 'Strengthen has started' shows (first open in the phase), no streak card"
+   ]
+  },
+  "LOK-068": {
+   "title": "Moving the start date after the phase card was shown doesn't show it again",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up plan; start date moved back, past days filled in by hand; celebrations kept on this phone",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Tick past days, then tap Back to today, or open the app"
+   ],
+   "expected": [
+    "Moving the start date after the phase card was shown doesn't show it again"
+   ]
+  },
+  "LOK-069": {
+   "title": "A phase card seen in 3.33 (saved with the start date) counts as seen",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan; start date moved back, past days filled in by hand; celebrations kept on this phone",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Tick past days, then tap Back to today, or open the app"
+   ],
+   "expected": [
+    "A phase card seen in 3.33 (saved with the start date) counts as seen"
+   ]
+  },
+  "LOK-070": {
+   "title": "On day 11 (the app not opened since Build began) the Build card still shows once",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up plan; start date moved back, past days filled in by hand; celebrations kept on this phone",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Tick past days, then tap Back to today, or open the app"
+   ],
+   "expected": [
+    "On day 11 (the app not opened since Build began) the Build card still shows once"
+   ]
+  },
+  "PLN-013": {
+   "title": "A start date earlier than the day the first report was saved (5 days ago) is refused, the field goes back and a message says why",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Settings → Start date; made-up reports (own and sample) saved on different days",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Change the start date in Settings"
+   ],
+   "expected": [
+    "A start date earlier than the day the first report was saved (5 days ago) is refused, the field goes back and a message says why"
+   ]
+  },
+  "PLN-014": {
+   "title": "The day the first report was saved is allowed as the start (the report's own test date, 30 days ago, doesn't count)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Settings → Start date; made-up reports (own and sample) saved on different days",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Change the start date in Settings"
+   ],
+   "expected": [
+    "The day the first report was saved is allowed as the start (the report's own test date, 30 days ago, doesn't count)"
+   ]
+  },
+  "PLN-015": {
+   "title": "With only a sample report (or none), the start can't be in the past",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Settings → Start date; made-up reports (own and sample) saved on different days",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Change the start date in Settings"
+   ],
+   "expected": [
+    "With only a sample report (or none), the start can't be in the past"
+   ]
+  },
+  "PLN-016": {
+   "title": "A start set earlier before this rule (20 days ago) is kept, but can't be moved further back",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Settings → Start date; made-up reports (own and sample) saved on different days",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Change the start date in Settings"
+   ],
+   "expected": [
+    "A start set earlier before this rule (20 days ago) is kept, but can't be moved further back"
+   ]
+  },
+  "PLN-017": {
+   "title": "A start date in the future is still allowed",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Settings → Start date; made-up reports (own and sample) saved on different days",
+   "steps": [
+    "Set up the dates and good days the check names",
+    "Change the start date in Settings"
+   ],
+   "expected": [
+    "A start date in the future is still allowed"
    ]
   }
  },
