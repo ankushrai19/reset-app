@@ -56,6 +56,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.33 · 26 Dec 2026
+
+- **Rewards when you tick:** a small burst in the habit's colour where you tapped and a short buzz; reaching 70% of today's focus habits shows "Good day" once, the habits ring glows and the phone buzzes twice. Days in the week strip fill part of the way as habits are done.
+- **Milestones:** a card at 7, 21 and 42 good days in a row (the streak bar sweeps to its new mark), and on the first days of a new phase ("Build has started", with the new step goal and habits, and See Plan). Each shows once.
+- **Settings → Buzz** (On / Off), kept on this phone. Everything stops moving when the phone asks for less motion; the cards still show.
+
 ## 3.32 · 26 Dec 2026
 
 - **Easy start is sunny yellow** (was teal) in the Progress grid, phase card, colour key and the start of the streak bar (now yellow, lime, then orange). Day numbers stay readable on every shade.
