@@ -1552,6 +1552,99 @@
     "The week's habit can change mid-week if a new report is saved or a phase starts (it follows today's plan)"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-LOK-01",
+   "area": "Look and colour",
+   "title": "A colour and icon for each kind of habit",
+   "why": "Colour by kind makes the day's list easy to scan; ticking must still save and score exactly as before.",
+   "cases": [
+    "LOK-001",
+    "LOK-002",
+    "LOK-003",
+    "LOK-004"
+   ],
+   "gaps": [
+    "Plan's habit list keeps the plain look (only Today has the colours)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LOK-02",
+   "area": "Look and colour",
+   "title": "Next up changes with the time of day",
+   "why": "A morning, afternoon and night look makes Today feel alive; text must stay readable on each.",
+   "cases": [
+    "LOK-005",
+    "LOK-006",
+    "LOK-007",
+    "LOK-008",
+    "LOK-009",
+    "LOK-010"
+   ],
+   "gaps": [
+    "Text contrast on the three gradients was checked by hand from the colours (all above 4.5:1), not by an automated check"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LOK-03",
+   "area": "Look and colour",
+   "title": "Rings, water and streak bar fill up",
+   "why": "Seeing progress fill up rewards each tick; it must match the real numbers.",
+   "cases": [
+    "LOK-011",
+    "LOK-012",
+    "LOK-013",
+    "LOK-014",
+    "LOK-015"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-LOK-04",
+   "area": "Look and colour",
+   "title": "Phase colours in Progress",
+   "why": "Each phase having its own colour shows where you are in the 12 weeks.",
+   "cases": [
+    "LOK-016",
+    "LOK-017",
+    "LOK-018"
+   ],
+   "gaps": [
+    "A repeated week keeps its phase's colour (not checked separately)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LOK-05",
+   "area": "Look and colour",
+   "title": "Result tiles and tinted rows",
+   "why": "Results needing attention should stand out, never by colour alone.",
+   "cases": [
+    "LOK-019",
+    "LOK-020"
+   ],
+   "gaps": [],
+   "manual": []
+  },
+  {
+   "id": "SC-LOK-06",
+   "area": "Look and colour",
+   "title": "Less motion, narrow screens, light, dark and Hindi",
+   "why": "The new look must respect the phone's motion setting and work on every screen and language.",
+   "cases": [
+    "LOK-021",
+    "LOK-022",
+    "LOK-023",
+    "LOK-024",
+    "LOK-025"
+   ],
+   "gaps": [
+    "How it feels on a real phone (animation smoothness, colours on an AMOLED screen) needs a check by hand"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -11162,6 +11255,317 @@
    "expected": [
     "'इस हफ़्ते का फ़ोकस' and '… दिन किया'",
     "No English left"
+   ]
+  },
+  "LOK-001": {
+   "title": "Every habit on Today has a coloured icon tile",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Open Today"
+   ],
+   "expected": [
+    "Each habit row shows a coloured icon tile"
+   ]
+  },
+  "LOK-002": {
+   "title": "Habits get their kind: water → water, walk → move, sleep → sleep, sun → sun, plate → food, a medicine → medicine, an unknown one → other",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Read the kind of each habit"
+   ],
+   "expected": [
+    "water → water, walk → move, sleep → sleep, sun → sun, plate → food, a doctor's medicine → medicine, an unknown habit → other"
+   ]
+  },
+  "LOK-003": {
+   "title": "Ticking a habit ticks it, its box pops once, and the row is tinted in its colour",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Tap an unticked habit",
+    "Redraw the screen"
+   ],
+   "expected": [
+    "The habit is saved as done",
+    "Its box pops once, not again on the next redraw",
+    "The row is tinted in its colour"
+   ]
+  },
+  "LOK-004": {
+   "title": "Ticking a habit still counts it the same way (score unchanged by the new look)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Tick a focus habit"
+   ],
+   "expected": [
+    "The day's score goes up as before: the new look changes nothing in scoring"
+   ]
+  },
+  "LOK-005": {
+   "title": "At 9 am the Next up card is the morning one",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Clock at 9 am",
+    "Open Today"
+   ],
+   "expected": [
+    "Next up card is the morning one (warm)"
+   ]
+  },
+  "LOK-006": {
+   "title": "At 2 pm the Next up card is the afternoon one",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Clock at 2 pm"
+   ],
+   "expected": [
+    "Afternoon card (fresh green)"
+   ]
+  },
+  "LOK-007": {
+   "title": "At 8 pm the Next up card is the night one",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Clock at 8 pm"
+   ],
+   "expected": [
+    "Night card (deep blue)"
+   ]
+  },
+  "LOK-008": {
+   "title": "When every habit is ticked the card says All done, with no time-of-day colour",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Clock at 8 pm",
+    "Tick every habit"
+   ],
+   "expected": [
+    "All done card, with no time-of-day colour"
+   ]
+  },
+  "LOK-009": {
+   "title": "On another day there is no Next up card and no time-of-day colour",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Clock at 8 pm",
+    "Open tomorrow"
+   ],
+   "expected": [
+    "No Next up card and no time-of-day colour"
+   ]
+  },
+  "LOK-010": {
+   "title": "At 3 am the Next up card is the night one",
+   "priority": "Low",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Clock at 3 am"
+   ],
+   "expected": [
+    "Night card"
+   ]
+  },
+  "LOK-011": {
+   "title": "The water inside the ring rises with each glass (0 glasses: empty, 4: half, 8: full)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Set water to 0, 4 and 8 glasses"
+   ],
+   "expected": [
+    "The water inside the ring sits at 47 (empty), 28 (half) and 9 (full)"
+   ]
+  },
+  "LOK-012": {
+   "title": "The three rings sweep to their new value (not jump)",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Read the rings' transition"
+   ],
+   "expected": [
+    "Habits, steps and water rings animate to their new value"
+   ]
+  },
+  "LOK-013": {
+   "title": "No streak: the streak bar is empty",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "No days done"
+   ],
+   "expected": [
+    "Streak 0, bar width 0%"
+   ]
+  },
+  "LOK-014": {
+   "title": "A 12-day streak fills the bar to 12 of 42 days (29%) in two colours",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "12 good days in a row before today"
+   ],
+   "expected": [
+    "Streak 12, bar 29% (12 of 42 days), two colours"
+   ]
+  },
+  "LOK-015": {
+   "title": "A 29-day streak warms the bar to three colours",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "29 good days in a row before today"
+   ],
+   "expected": [
+    "Streak 29, bar in three colours"
+   ]
+  },
+  "LOK-016": {
+   "title": "Progress colours each day by its phase (day 1 Easy start, 8 Build, 22 Strengthen, 43 Lifestyle)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "84 days; day 1 Easy start, day 8 Build, day 22 Strengthen, day 43 Lifestyle colours"
+   ]
+  },
+  "LOK-017": {
+   "title": "A fully done day is the phase colour, a future day stays grey, and a key explains 'Less … More habits done'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Open Progress"
+   ],
+   "expected": [
+    "A fully done day is the phase colour, future days stay grey",
+    "4 phase dots and the 'Less … More habits done' key"
+   ]
+  },
+  "LOK-018": {
+   "title": "Tapping a day in Progress still opens that day on Today",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Tap a past day in Progress"
+   ],
+   "expected": [
+    "That day opens on Today, as before"
+   ]
+  },
+  "LOK-019": {
+   "title": "Results opens with three tiles with icons: 2 need attention, 0 back in range, 1 normal",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "Three tiles with icons: 2 need attention, 0 back in range, 1 normal"
+   ]
+  },
+  "LOK-020": {
+   "title": "A high result row is tinted red with an up arrow, a low one blue with a down arrow, a normal one plain",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "HbA1c row tinted red with an up arrow, vitamin D tinted blue with a down arrow, TSH plain with no arrow (colour is never the only sign)"
+   ]
+  },
+  "LOK-021": {
+   "title": "When the phone asks for less motion, the rings and streak bar don't animate",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Phone set to reduce motion",
+    "Open Today"
+   ],
+   "expected": [
+    "Rings and streak bar don't animate (0 s)"
+   ]
+  },
+  "LOK-022": {
+   "title": "Galaxy S8 light: no sideways scroll on Today, Progress or Results",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Galaxy S8, light, 2 pm",
+    "Open Today, Progress, Results"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "LOK-023": {
+   "title": "Galaxy S8 dark, Hindi: no sideways scroll on Today, Progress or Results",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Galaxy S8, dark, Hindi, 8 pm",
+    "Open Today, Progress, Results"
+   ],
+   "expected": [
+    "No sideways scroll"
+   ]
+  },
+  "LOK-024": {
+   "title": "Hindi: the streak bar and Progress key are in Hindi",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "App in Hindi",
+    "Read the streak bar and Progress key"
+   ],
+   "expected": [
+    "'1 हफ़्ता … 6 हफ़्ते', 'कम … ज़्यादा आदतें पूरी', no English"
+   ]
+  },
+  "LOK-025": {
+   "title": "No page errors",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 18 (30 to 100), HbA1c 6.1 (under 5.7), TSH 2 (0.4 to 4); plan started 30 days ago; phone clock set to the hour named",
+   "steps": [
+    "Run all of the above"
+   ],
+   "expected": [
+    "No page errors"
    ]
   }
  },

@@ -470,9 +470,9 @@
     const ov = `
       ${bannerHTML()}${compareCardHTML(reports)}${banner && window.ResetDoctor ? ResetDoctor.askHTML(banner.id) : ""}
       <div class="glance">
-        <div class="stat"><b class="c-bad">${active.length}</b><span>need attention</span></div>
-        <div class="stat"><b class="c-good">${maint.length}</b><span>back in range</span></div>
-        <div class="stat"><b>${normal.length}</b><span>normal</span></div>
+        <div class="stat gt gbad"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><b class="c-bad">${active.length}</b><span>need attention</span></div>
+        <div class="stat gt ggood"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><b class="c-good">${maint.length}</b><span>back in range</span></div>
+        <div class="stat gt gok"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><b>${normal.length}</b><span>normal</span></div>
         ${chip}
       </div>
       ${window.BodyMap ? window.BodyMap.card(L, row) : ""}

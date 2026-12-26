@@ -28,6 +28,7 @@ AREAS = {  # suite: (ID prefix, area, what it covers)
     "meds-check": ("MED", "Medicines", "What's in each medicine, the same salt twice, and the Jan Aushadhi medicine with the same salts and its price"),
     "read-check": ("RDP", "Reading photos and screenshots", "Reports read from photos, screenshots and PDFs on the phone; a better read with Claude when the phone isn't sure"),
     "update-check": ("UPD", "App updates", "A new version reaches a phone that keeps the app open; never reloads in the middle of something"),
+    "look-check": ("LOK", "Look and colour", "Colour and icon for each kind of habit, Next up by time of day, rings, streak bar, phase colours, result tiles"),
     "i18n-check": ("HIN", "Hindi", "No English left on any screen; switching back is clean"),
 }
 
