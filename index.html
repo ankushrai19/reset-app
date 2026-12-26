@@ -931,6 +931,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
       <div class="card acct">
         <h3>Your 12 weeks</h3>
         <label class="f" for="start">Start date<input type="date" id="start"></label>
+        <p class="note" id="startNote"></p>
       </div>
       <div class="card acct">
         <h3>Backup</h3>
@@ -1288,7 +1289,7 @@ function renderWeek(){const el=document.getElementById("week"),k=Math.min(Math.m
     const cls=[fut?"future":sc>=.7?"good":sc>0?"some":"",date===view?"cur":"",date===TODAY?"today":""].filter(Boolean).join(" ");
     h+=`<button type="button" class="${cls}" data-d="${date}" aria-label="Day ${d}, ${parse(date).toLocaleDateString(window.I18N&&I18N.loc,{weekday:"long"})}${fut?"":", "+Math.round(sc*100)+"%"}"${date===view?' aria-current="date"':""}><span>${DN[parse(date).getDay()]}</span><i${sc>0&&sc<.7?` style="--f:${Math.round(sc/.7*100)}%"`:""}>${d}</i></button>`}
   el.innerHTML=h}
-document.getElementById("week").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b){view=b.dataset.d;render()}});
+document.getElementById("week").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b){view=b.dataset.d;render();if(view===TODAY)setTimeout(checkMilestone,400)}});
 // translate text the app builds itself (see i18n.js)
 const T=s=>window.I18N?I18N.t(s):s;
 const SHORT={water:"water",meds:"supplements",sun:"sun",walk:"walk",chai:"chai",sleep:"sleep",protein:"protein",nuts:"nuts",dinner:"early dinner",strength:"strength",plate:"veg plate",nofried:"no fried food",screens:"screens off",weigh:"weigh-in",millet:"millets",b12food:"B12 food",noalcohol:"no alcohol",calcium:"calcium food",ironfood:"iron food"};
@@ -1437,7 +1438,8 @@ function renderPlan(){
     return `<div class="card ph${p.n===cur?" cur":""}"><span class="eyebrow">Days ${p.from}–${p.to} · ${f(datesOfDay(p.from)[0])} – ${f(datesOfDay(p.to)[1])}${p.n===cur?" · now":""}</span><h3>Phase ${p.n}: ${p.name}</h3><p class="note">${p.goal} <b>Daily step goal: ${p.steps.toLocaleString()}.</b></p>
     <ul>${pp.list.map(x=>`<li>${esc(x.t)}${fo.has(x.id)?` <span class="mk focus">focus</span>`:""}${x.extra?` <span class="mk">added for ${esc(mkName(x.pk))}</span>`:x.pk?` <span class="mk">${esc(mkName(x.pk))}</span>`:""}${x.maint?` <span class="mk lite">${x.lite?"lighter for now":"until confirmed"}</span>`:""}${x.days?` <span class="note">(${x.days.length===6?"not Sunday":x.days.map(d=>DN[d]).join(", ")})</span>`:""}${x.fromDay?` <span class="note">(from day ${x.fromDay})</span>`:""}${x.toDay?` <span class="note">(until day ${x.toDay})</span>`:""}${x.easeFrom?` <span class="note">(<span>${esc(x.easeFrom===x.easeTo?`Day ${x.easeFrom}: ${x.easeText}, to start easy`:`Days ${x.easeFrom}–${x.easeTo}: ${x.easeText}, to start easy`)}</span>)</span>`:""}${x.drUntil&&x.drUntil<pb?` <span class="note">(${esc(T(`Until ${f(x.drUntil)}`))})</span>`:""}${x.dr?`<span class="srcs">${esc(T("From your doctor."))}</span>`:srcHTML(x.id)}</li>`).join("")}${crs.map(c=>ResetDoctor.courseLi(c,pa)).join("")}${window.ResetDoctor?ResetDoctor.phaseExtras(pa,pb):""}</ul>
     ${pp.removed.length?`<p class="note">Not needed for you: ${pp.removed.map(h=>esc(window.resetHabitName(h.id))).join(", ")}</p>`:""}</div>`}).join("");
-  document.getElementById("start").value=state.start;
+  document.getElementById("start").value=state.start;{const m=startMin(),el=document.getElementById("start");el.min=m.date;
+    document.getElementById("startNote").textContent=(m.why==="report"?"Earliest start: {date}, the day you saved your first report.":m.why==="now"?"Earliest start: {date}, your current start date.":"Earliest start: today. The plan can't start before its report is saved.").replace("{date}",longDate(m.date))}
   const pf=state.profile||{};PF.forEach(([id,k])=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=pf[k]??""});
   document.getElementById("pfPregWrap").hidden=pf.sex!=="f";
   if(window.ResetWeight)ResetWeight.renderForm();
@@ -1457,7 +1459,7 @@ function tick(li){if(view>TODAY)return;const id=li.dataset.id,s=new Set(state.da
   const f=document.querySelector(`.item[data-id="${id}"]`);f&&f.focus({preventScroll:true})}
 document.getElementById("prev").onclick=()=>{view=add(view,-1);render()};
 document.getElementById("next").onclick=()=>{view=add(view,1);render()};
-document.getElementById("todayBtn").onclick=()=>{view=TODAY;render()};
+document.getElementById("todayBtn").onclick=()=>{view=TODAY;render();setTimeout(checkMilestone,400)};
 document.getElementById("phCards").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=document.querySelector(`#grid .pb[data-ph="${b.dataset.ph}"]`);if(h)h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})});
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b){view=b.dataset.d;render();show("today")}});
 const PF=[["pfWeight","weight"],["pfHeight","height"],["pfAge","age"],["pfSex","sex"],["pfDiab","diab"],["pfPreg","preg"]];
@@ -1542,11 +1544,18 @@ function safetyHTML(withButtons,pregOnly){const pf=profile(),ack=state.plan.ack|
   if(pf.age&&pf.age<18)out.push(card("Made for adults",["The ranges and plan in this app are for adults (18 and over). Please use it only with guidance from a doctor."]));
   return out.join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ack]");if(!b)return;state.plan={...state.plan,ack:{...(state.plan.ack||{}),[b.dataset.ack]:TODAY}};save({plan:true});render()});
-document.getElementById("start").addEventListener("change",e=>{if(e.target.value){state.start=e.target.value;if(view<state.start)view=state.start;save({start:true});render();toast("Start date updated")}});
+// 3.34: the plan can't start before the day the first own report was saved (sample reports don't count); with none, today.
+// A start already earlier than that (set before 3.34) is kept, but can't be moved earlier.
+function startMin(){const own=(state.reports||[]).filter(r=>!r.sample).map(r=>r.added||r.date).filter(Boolean).sort();
+  const rule=own.length?own[0]:TODAY,why=own.length?"report":"none";
+  return state.start&&state.start<rule?{date:state.start,why:"now"}:{date:rule,why}}
+function longDate(d){return parse(d).toLocaleDateString(I18N.loc,{day:"numeric",month:"short",year:"numeric"})}
+document.getElementById("start").addEventListener("change",e=>{const m=startMin();if(e.target.value&&e.target.value<m.date){e.target.value=state.start;toast(`The plan can't start before ${longDate(m.date)}.`);return}
+  if(e.target.value){state.start=e.target.value;if(view<state.start)view=state.start;save({start:true});render();toast("Start date updated")}});
 
 // Trends lives under the Progress tab; Settings opens from the profile button and goes back to where you were.
 const TAB_OF={today:"today",health:"health",progress:"progress",trends:"progress",plan:"plan"};let lastTab="today";
-function show(v){["today","health","progress","trends","plan","settings","doctor","meds","wt"].forEach(x=>{document.getElementById("v-"+x).hidden=x!==v});
+function show(v){if(v==="today")setTimeout(()=>{if(typeof checkMilestone==="function")checkMilestone()},400);["today","health","progress","trends","plan","settings","doctor","meds","wt"].forEach(x=>{document.getElementById("v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs [data-v]").forEach(b=>b.dataset.v===TAB_OF[v]?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   if(v!=="settings"&&v!=="doctor"&&v!=="meds"&&v!=="wt")lastTab=v;
   if(v==="settings"){document.getElementById("backup").value=JSON.stringify(state);renderTheme();renderCal();renderSources()}window.scrollTo(0,0)}
@@ -1599,14 +1608,17 @@ function streakRun(){const last=Math.min(diff(state.start,TODAY),calLen()-1);let
 const STREAK_MARKS=[7,21,42];
 // what to celebrate today, if anything: a new phase (in its first 3 days) first, then a streak of 7, 21 or 42 days
 function milestoneDue(){if(!state.start||TODAY>endDate())return null;const n=dayN(TODAY);if(n<1)return null;const p=phaseOf(n);
-  if(p.n>1&&n-p.from<3&&!seenCele(`phase${p.n}:${state.start}`))return{kind:"phase",key:`phase${p.n}:${state.start}`,p,n};
-  const r=streakRun();if(STREAK_MARKS.includes(r.n)&&!seenCele(`streak${r.n}:${r.from}`))return{kind:"streak",key:`streak${r.n}:${r.from}`,n:r.n};
+  // 3.34: the phase card shows the first time the app is open in that phase, on any of its days, once (also after the start date changes)
+  if(p.n>1&&!seenCele(`phase${p.n}`)&&!celeList().some(k=>k.startsWith(`phase${p.n}:`)))return{kind:"phase",key:`phase${p.n}`,p,n};
+  // 3.34: a streak that reaches or passes 7, 21 or 42 (filling in a missed day can jump past the mark); a broken streak never counts
+  const r=streakRun(),mark=[...STREAK_MARKS].reverse().find(m=>r.n>=m);
+  if(mark&&!seenCele(`streak${mark}:${r.from}`))return{kind:"streak",key:`streak${mark}:${r.from}`,n:mark,run:r.n,also:STREAK_MARKS.filter(m=>m<mark).map(m=>`streak${m}:${r.from}`)};
   return null}
 const STREAK_LINE={7:"One full week. The habits are starting to stick.",21:"Three weeks in a row. That is a real routine now.",42:"Six weeks without a break. The bar is full."};
 function celeHTML(m){const star='<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7.1L12 17.5 5.7 21.3l1.6-7.1L2 9.6 9 9z"/></svg>';
   if(m.kind==="streak"){const ph=phaseOf(dayN(TODAY)).n,from={7:0,21:17,42:50}[m.n],to=Math.round(m.n/42*100),
       bar=m.n>=42?"linear-gradient(90deg,var(--ph1),var(--ph2) 30%,var(--ph3) 65%,var(--ph4))":m.n>=21?"linear-gradient(90deg,var(--ph1),var(--ph2) 45%,var(--ph3))":"linear-gradient(90deg,var(--ph1),var(--ph2))";
-    return{cc:`var(--ph${ph})`,h:`<div class="cs"><div class="star"><i></i><i></i><span>${star}</span></div><b class="big" id="celeH">${m.n} days</b><span>${T(STREAK_LINE[m.n])}</span>
+    return{cc:`var(--ph${ph})`,h:`<div class="cs"><div class="star"><i></i><i></i><span>${star}</span></div><b class="big" id="celeH">${m.run||m.n} days</b><span>${T(STREAK_LINE[m.n])}</span>
       <div class="csbar" aria-hidden="true"><i style="--from:${from}%;--to:${to}%;width:${to}%;background:${bar}"></i></div><div class="sbarl" aria-hidden="true" style="width:100%"><span>Start</span><span>1 week</span><span>3 weeks</span><span>6 weeks</span></div></div>
       <div class="acts"><button type="button" class="go" data-cele="close">Keep going</button></div>`}}
   const prev=PHASES[m.p.n-2],cur=habits(TODAY).list,R=window.ResetRules,prevT=new Set((R?R.apply(prev.habits,prev.to,0,repsOn(TODAY)):prev.habits).map(o=>o.t)),
@@ -1616,7 +1628,7 @@ function celeHTML(m){const star='<svg width="42" height="42" viewBox="0 0 24 24"
     <ul>${li.join("")}</ul><div class="acts"><button type="button" data-cele="close">Close</button><button type="button" class="go" data-cele="plan">See Plan</button></div>`}}
 let celeLock=false;
 function checkMilestone(){if(celeLock||view!==TODAY||document.getElementById("v-today").hidden||appBusy())return;const m=milestoneDue();if(!m)return;
-  celeLock=true;markCele(m.key);const c=celeHTML(m),card=document.getElementById("celeCard");card.style.setProperty("--cc",c.cc);card.innerHTML=c.h;
+  celeLock=true;markCele(m.key);(m.also||[]).forEach(markCele);const c=celeHTML(m),card=document.getElementById("celeCard");card.style.setProperty("--cc",c.cc);card.innerHTML=c.h;
   document.getElementById("cele").hidden=false;buzz([40,80,40,80,120]);const b=card.querySelector("[data-cele]");b&&b.focus({preventScroll:true,focusVisible:false});celeLock=false}
 document.getElementById("cele").addEventListener("click",e=>{const b=e.target.closest("[data-cele]");if(!b&&e.target.id!=="cele")return;
   document.getElementById("cele").hidden=true;if(b&&b.dataset.cele==="plan")show("plan");else setTimeout(checkMilestone,300)});

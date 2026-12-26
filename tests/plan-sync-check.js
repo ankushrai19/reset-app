@@ -3,7 +3,7 @@
 const { chromium, devices } = require("playwright");
 const URL = process.env.URL || "http://localhost:8790/";
 (async () => {
-  const b = await chromium.launch(), ctx = await b.newContext({ ...devices["Pixel 7"] }), _i = await ctx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}")), p = await ctx.newPage(), errs = [];
+  const b = await chromium.launch(), ctx = await b.newContext({ ...devices["Pixel 7"] }), _i = await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}")), p = await ctx.newPage(), errs = [];
   p.on("pageerror", e => errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(800);
   const scen = {
@@ -69,5 +69,21 @@ const URL = process.env.URL || "http://localhost:8790/";
     require("./log")(ok, "after day 84: Lifestyle habits continue and Today says the plan is complete", JSON.stringify(r));
     console.log((ok ? "PASS " : "FAIL ") + "after day 84", JSON.stringify(r));
   }
+  // 3.34: the start date can't be earlier than the day the first own report was saved
+  const ck = (ok, label, info) => { require("./log")(ok, label, JSON.stringify(info)); console.log((ok ? "PASS " : "FAIL ") + label, ok ? "" : JSON.stringify(info)); if (!ok) fail++; };
+  const sd = async (setupFn, value) => p.evaluate(async ([f, value]) => { eval(f)(); persist(); render(); show("settings"); const el = document.getElementById("start");
+    const before = state.start; el.value = value; el.dispatchEvent(new Event("change")); await new Promise(r => setTimeout(r, 50));
+    return { before, after: state.start, field: el.value, min: el.min, note: document.getElementById("startNote").textContent, toast: (document.getElementById("toast") || {}).textContent }; }, [setupFn.toString(), value]);
+  const own = () => { state.start = add(TODAY, -2); state.reports = [{ id: "o1", date: add(TODAY, -30), added: add(TODAY, -5), lab: "T", tests: [] }, { id: "o2", date: add(TODAY, -2), added: add(TODAY, -2), lab: "T", tests: [] }]; };
+  let q = await sd(own, (() => { const d = new Date(); d.setDate(d.getDate() - 9); return d.toISOString().slice(0, 10); })());
+  ck(q.after === q.before && q.field === q.before && /can't start before/.test(q.toast) && /the day you saved your first report/.test(q.note), "a start date earlier than the day the first report was saved (5 days ago) is refused, the field goes back and a message says why", q);
+  q = await sd(own, (() => { const d = new Date(); d.setDate(d.getDate() - 5); return d.toISOString().slice(0, 10); })());
+  ck(q.after === q.min && q.after !== q.before, "the day the first report was saved is allowed as the start (the report's own test date, 30 days ago, doesn't count)", q);
+  q = await sd(() => { state.start = TODAY; state.reports = [{ id: "s1", sample: true, date: add(TODAY, -40), added: add(TODAY, -40), lab: "S", tests: [] }]; }, (() => { const d = new Date(); d.setDate(d.getDate() - 3); return d.toISOString().slice(0, 10); })());
+  ck(q.after === q.before && q.min === q.before && /Earliest start: today/.test(q.note), "with only a sample report (or none), the start can't be in the past", q);
+  q = await sd(() => { state.start = add(TODAY, -20); state.reports = [{ id: "o3", date: add(TODAY, -3), added: add(TODAY, -3), lab: "T", tests: [] }]; }, (() => { const d = new Date(); d.setDate(d.getDate() - 25); return d.toISOString().slice(0, 10); })());
+  ck(q.after === q.before && q.min === q.before && /your current start date/.test(q.note), "a start set earlier before this rule (20 days ago) is kept, but can't be moved further back", q);
+  q = await sd(() => { state.start = TODAY; state.reports = []; }, (() => { const d = new Date(); d.setDate(d.getDate() + 3); return d.toISOString().slice(0, 10); })());
+  ck(q.after !== q.before && q.after > q.before, "a start date in the future is still allowed", q);
   require("./log")(!errs.length, "no page errors", JSON.stringify(errs)); console.log("page errors:", errs.length ? errs : "none"); await b.close(); process.exit(fail || errs.length ? 1 : 0);
 })();

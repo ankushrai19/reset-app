@@ -17,7 +17,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const b = await chromium.launch(), errs = [];
   try {
     const ctx = await b.newContext({ ...devices["Pixel 7"] });
-    await ctx.addInitScript(() => localStorage.setItem("reset84agree", "{\"v\":1}"));
+    await ctx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
     const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
     await p.goto(URL);
     await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 });

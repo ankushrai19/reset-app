@@ -3080,10 +3080,11 @@
    "suite": "look-check",
    "name": "an 8-day streak is not a milestone (only 7, 21 and 42)",
    "added": "3.33",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-26",
-   "ver": "3.33"
+   "ver": "3.33",
+   "removed": "next"
   },
   {
    "id": "LOK-055",
@@ -3110,10 +3111,11 @@
    "suite": "look-check",
    "name": "on day 11 (the 4th day of Build) the new-phase card no longer shows",
    "added": "3.33",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-26",
-   "ver": "3.33"
+   "ver": "3.33",
+   "removed": "next"
   },
   {
    "id": "LOK-058",
@@ -3170,6 +3172,76 @@
    "suite": "look-check",
    "name": "Galaxy S8 in Hindi: the Good day pill is in Hindi on one line",
    "added": "3.33",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "LOK-064",
+   "suite": "look-check",
+   "name": "an 8-day streak whose 7-day card was already shown doesn't show anything new",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "LOK-065",
+   "suite": "look-check",
+   "name": "a 9-day streak that never showed its 7-day card shows it now ('9 days', the one-week line)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "LOK-066",
+   "suite": "look-check",
+   "name": "filling in a missed day (streak jumps from 3 to 8) shows the 7-day card when you tap Back to today ('8 days'), not while on the past day",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "LOK-067",
+   "suite": "look-check",
+   "name": "day 26 with good days 1 to 22 and a broken streak: 'Strengthen has started' shows (first open in the phase), no streak card",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "LOK-068",
+   "suite": "look-check",
+   "name": "moving the start date after the phase card was shown doesn't show it again",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "LOK-069",
+   "suite": "look-check",
+   "name": "a phase card seen in 3.33 (saved with the start date) counts as seen",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "LOK-070",
+   "suite": "look-check",
+   "name": "on day 11 (the app not opened since Build began) the Build card still shows once",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-26",
@@ -3900,6 +3972,56 @@
    "suite": "plan-sync-check",
    "name": "after day 84: Lifestyle habits continue and Today says the plan is complete",
    "added": "3.12",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "PLN-013",
+   "suite": "plan-sync-check",
+   "name": "a start date earlier than the day the first report was saved (5 days ago) is refused, the field goes back and a message says why",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "PLN-014",
+   "suite": "plan-sync-check",
+   "name": "the day the first report was saved is allowed as the start (the report's own test date, 30 days ago, doesn't count)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "PLN-015",
+   "suite": "plan-sync-check",
+   "name": "with only a sample report (or none), the start can't be in the past",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "PLN-016",
+   "suite": "plan-sync-check",
+   "name": "a start set earlier before this rule (20 days ago) is kept, but can't be moved further back",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.33"
+  },
+  {
+   "id": "PLN-017",
+   "suite": "plan-sync-check",
+   "name": "a start date in the future is still allowed",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-26",
