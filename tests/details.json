@@ -1477,7 +1477,8 @@
    ],
    "gaps": [
     "How the small line looks on a real phone screen (checked in screenshots only)"
-   ]
+   ],
+   "manual": []
   },
   {
    "id": "SC-SAF-13",
@@ -1498,7 +1499,8 @@
    "gaps": [
     "Picking a real file or photo after the picker opens (covered by the upload checks)",
     "A phone that signs in after the screen was shown sees it once, then its synced reports"
-   ]
+   ],
+   "manual": []
   }
  ],
  "cases": {
