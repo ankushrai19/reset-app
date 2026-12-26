@@ -2956,6 +2956,226 @@
    "ver": "3.32"
   },
   {
+   "id": "LOK-042",
+   "suite": "look-check",
+   "name": "ticking a habit on Today bursts 8 dots in the habit's colour from its box, gone after a moment, with a short buzz (15 ms)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-043",
+   "suite": "look-check",
+   "name": "reaching 70% of today's focus habits shows 'Good day' once (on one line), the habits ring glows and the phone buzzes 30 · 60 · 30",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-044",
+   "suite": "look-check",
+   "name": "unticking and ticking again the same day doesn't celebrate a second time (just the short buzz)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-045",
+   "suite": "look-check",
+   "name": "filling in a past day to 70% doesn't show Good day (it's for today only)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-046",
+   "suite": "look-check",
+   "name": "Settings → Buzz is On by default; Off turns every buzz off (kept on this phone)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-047",
+   "suite": "look-check",
+   "name": "in the week strip a day with some habits done fills up part of its square (1 of 5: 29% of the way to a good day)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-048",
+   "suite": "look-check",
+   "name": "a 7-day streak opens a celebration card once: '7 days', the streak bar sweeps from 0% to 17%, a longer buzz",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-049",
+   "suite": "look-check",
+   "name": "after closing, the 7-day card doesn't come back",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-050",
+   "suite": "look-check",
+   "name": "a 21-day streak opens a celebration card once: '21 days', the streak bar sweeps from 17% to 50%, a longer buzz",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-051",
+   "suite": "look-check",
+   "name": "after closing, the 21-day card doesn't come back",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-052",
+   "suite": "look-check",
+   "name": "a 42-day streak opens a celebration card once: '42 days', the streak bar sweeps from 50% to 100%, a longer buzz",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-053",
+   "suite": "look-check",
+   "name": "after closing, the 42-day card doesn't come back",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-054",
+   "suite": "look-check",
+   "name": "an 8-day streak is not a milestone (only 7, 21 and 42)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-055",
+   "suite": "look-check",
+   "name": "on day 8 a card says 'Build has started' and lists the step goal 5,000 → 6,500 and new habits",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-056",
+   "suite": "look-check",
+   "name": "See Plan on the new-phase card opens Plan",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-057",
+   "suite": "look-check",
+   "name": "on day 11 (the 4th day of Build) the new-phase card no longer shows",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-058",
+   "suite": "look-check",
+   "name": "on day 22 with a 7-day streak: first 'Strengthen has started', then after closing it the 7-day card",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-059",
+   "suite": "look-check",
+   "name": "opening the app on day 8 shows 'Build has started' by itself",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-060",
+   "suite": "look-check",
+   "name": "opening the app again the same day doesn't show it again",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-061",
+   "suite": "look-check",
+   "name": "with less motion: no burst and the card appears without moving, but it still shows and buzzes",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-062",
+   "suite": "look-check",
+   "name": "Galaxy S8 in Hindi: the new-phase card is in Hindi and fits the screen",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
+   "id": "LOK-063",
+   "suite": "look-check",
+   "name": "Galaxy S8 in Hindi: the Good day pill is in Hindi on one line",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-26",
+   "ver": "3.32"
+  },
+  {
    "id": "MED-001",
    "suite": "meds-check",
    "name": "'Metformin Hydrochloride 500 mg SR' is read as metformin 500 mg, slow release",
