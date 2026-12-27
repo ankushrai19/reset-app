@@ -19,7 +19,12 @@ const NAMES = {
   "25-OH Vitamin D (Total)": "vitd", "1,25-Dihydroxy Vitamin D": null,
   "Vitamin B12": "b12", "Holo-transcobalamin": null,
   "SGPT/ALT": "alt", "ALT (SGPT)": "alt", "SGOT/SGPT": null, "AST/ALT Ratio": null,
-  "hs-CRP": "crp", "TSH - Ultrasensitive": "tsh", "Free T4": null, "eGFR": "egfr"
+  "hs-CRP": "crp", "TSH - Ultrasensitive": "tsh", "Free T4": null, "eGFR": "egfr",
+  // 3.38: names seen on real reports
+  "Fasting Plasma Glucose": "glucose", "BLOOD SUGAR FASTING (BSF)": "glucose", "BLOOD SUGAR (FASTING)": "glucose", "Estimated Average Glucose": null,
+  "Post Prandial Blood Sugar": null, "CRP (C-Reactive Protein)": null, "C-Reactive Protein": null, "CRP Quantitative": null,
+  "hsCRP": "crp", "High Sensitivity CRP": "crp", "C-Reactive Protein (hs-CRP)": "crp", "Serum Vitamin D3": "vitd",
+  "Erythrocyte Sedimentation Rate": "esr", "GGTP (Gamma GT), Serum": "ggt"
 };
 for (const [n, k] of Object.entries(NAMES)) check("name: " + n, R.keyFor(n), k);
 

@@ -61,6 +61,58 @@ check("a date in the future is never used", P.parse(["Collected On: 12/11/2030",
 check("fewer than 5 results: the phone isn't sure, and offers a better read", P.unsure({ count: 4, doubtful: 0 }) && !P.unsure({ count: 5, doubtful: 2 }) && P.unsure({ count: 6, doubtful: 4 }), "");
 check("a page with no results gives nothing", P.parse(["Happy birthday", "Call 98xxxxxx01", "Thank you"]).count === 0, "");
 
+// ---------- 3.38: layouts found on real lab reports (copied with made-up values, no names) ----------
+const tests = (lines, opts) => P.parse(lines, Object.assign({ today: "2026-12-27" }, opts)).tests;
+const get = (lines, key, opts) => tests(lines, opts).find(x => x.key === key);
+t = get(["Fasting Plasma Glucose", "118  H  74  -  106  mg/dl"], "glucose");
+check("'Fasting Plasma Glucose' with the value on the next line: 118, range 74 to 106", t && t.value === 118 && t.low === 74 && t.high === 106, t);
+t = get(["BLOOD SUGAR FASTING (BSF)  91.6  mg/dl  74 - 110"], "glucose");
+check("'BLOOD SUGAR FASTING (BSF)' is fasting glucose: 91.6, range 74 to 110", t && t.value === 91.6 && t.low === 74 && t.high === 110, t);
+t = get(["Fasting Blood Sugar Level  Interpretation", "74-106  mg/dL  Normal", "Fasting Plasma Glucose", "103  74  -  106  mg/dl"], "glucose");
+check("a table that names the test first, then the real result: the result with a value wins (103)", t && t.value === 103, t);
+t = get(["Desirable : Upto 200", "Total Cholesterol", "176  Borderline : 200 - 239  mg/dl", "High : More than 240"], "chol");
+check("'176 Borderline : 200 - 239': the value is 176 and the healthy range is 'Desirable: up to 200'", t && t.value === 176 && t.high === 200 && t.low == null, t);
+t = get(["Total Cholesterol", "176  Borderline : 200 - 239  mg/dl"], "chol");
+check("a 'Borderline' band alone is never used as the healthy range (the app's own range is used)", t && t.value === 176 && t.low == null && t.high == null, t);
+t = get(["Thyroid Stimulating Hor-", "2.84  0.45 - 5.5  µIU/mL"], "tsh");
+check("a test name broken over two lines ('Thyroid Stimulating Hor-'): TSH 2.84", t && t.value === 2.84 && t.high === 5.5, t);
+t = one("TSH  2.84  0.45 - 5.5  mIU/mL");
+check("TSH in 'mIU/mL' (not a unit the app knows for TSH) keeps the number and is marked to check", t && t.value === 2.84 && t.unit === "mIU/mL" && t.doubt === "unit", t);
+t = one("Serum Vitamin D3  27.40  30 - 100  ng/ml");
+check("'Serum Vitamin D3' is vitamin D: 27.4 ng/mL, 30 to 100", t && t.key === "vitd" && t.value === 27.4 && t.low === 30, t);
+t = one("Erythrocyte Sedimentation Rate  26  mm/hr  <=14");
+check("ESR with the range after the unit ('mm/hr <=14'): 26, healthy up to 14", t && t.key === "esr" && t.value === 26 && t.high === 14, t);
+t = one("SERUM CREATININE(Kinetic  mod.Jaffe)  0.91  mg/dl  [0.70-1.20]");
+check("a range in brackets '[0.70-1.20]' is read: creatinine 0.91, 0.7 to 1.2", t && t.key === "creatinine" && t.value === 0.91 && t.low === 0.7 && t.high === 1.2, t);
+t = one("*eGFR (Calculated)  98.2  ml/min/1.73sq.m  [>60.0]");
+check("'[>60.0]' in brackets and the unit 'ml/min/1.73sq.m': eGFR 98.2, healthy from 60", t && t.key === "egfr" && t.value === 98.2 && t.low === 60 && /ml\/min/i.test(t.unit), t);
+const sexed = ["SGPT  62.10  IU/L", "MALE : UPTO 41.0", "FEMALE : UPTO 31.0"];
+t = get(sexed, "alt"); const tf = get(sexed, "alt", { sex: "f" });
+check("ranges for men and women on the lines below: a man (or sex not set) gets up to 41, a woman up to 31", t && t.high === 41 && tf && tf.high === 31, { t, tf });
+t = get(["Male : Upto 35 U/L", "SGOT (AST) - Serum", "39.2  H  U/L", "METHOD :  IFCC  Female : Upto 31 U/L"], "ast");
+check("a men's range on the line above the name and a women's below: up to 35 for a man", t && t.value === 39.2 && t.high === 35, t);
+t = get(["Haemoglobin 11.8 g/dl 13-18(Male) 11.5-15(Female)"], "hb", { sex: "f" });
+const tm = get(["Haemoglobin 11.8 g/dl 13-18(Male) 11.5-15(Female)"], "hb");
+check("'13-18(Male) 11.5-15(Female)' on one line: a woman gets 11.5 to 15, a man 13 to 18", t && t.low === 11.5 && t.high === 15 && tm && tm.low === 13 && tm.high === 18, { t, tm });
+t = get(["INORGANIC PHOSPHORUS  3.4  mg/dl", "Adult : 2.6 - 4.5 mg/dl", "Calcium  9.1  mg/dl"], "calcium");
+const ph = get(["INORGANIC PHOSPHORUS  3.4  mg/dl", "Adult : 2.6 - 4.5 mg/dl", "Calcium  9.1  mg/dl"], "phosphorus");
+check("a range line belongs to the result above it, never to the next test (phosphorus 2.6 to 4.5, calcium none)", ph && ph.low === 2.6 && ph.high === 4.5 && t && t.low == null && t.high == null, { ph, t });
+check("a range for children or for pregnancy is never used ('Children : 4.0 - 7.0', 'Pregnancy …')", P.rangeLine("Children (1-12 years) : 4.0 - 7.0") === null && P.rangeLine("Pregnancy 1st trimester : 0.1 - 2.5") === null, "");
+check("plain CRP is not hs-CRP: 'CRP (C-Reactive Protein) <5.0 mg/l' is not saved as hs-CRP", !get(["CRP (C-Reactive Protein ) <5.0 mg/l <5.0 Negative >5.0 Positive"], "crp"), "");
+t = one("hs-CRP  2.1  mg/L  0 - 3");
+check("hs-CRP is still read: 2.1 mg/L", t && t.key === "crp" && t.value === 2.1, t);
+t = one("Haemoglobin  14.6  dl");
+check("a unit the phone half-read ('14.6 dl' for g/dl) keeps the number and is marked to check", t && t.key === "hb" && t.value === 14.6 && t.doubt === "unit", t);
+t = one("Alanine Transaminase (SGPT)  34.7  unit/L");
+check("'unit/L' is read as U/L", t && t.key === "alt" && t.value === 34.7 && /^units?\/L$/i.test(t.unit) && !t.doubt && window.ResetRules.std(t).value === 34.7, t);
+t = one("SERUM IRON $  88.4  ugm/dl  40 - 155");
+check("'ugm/dl' is read as a unit (iron 88.4, 40 to 155)", t && t.key === "iron" && t.value === 88.4 && /gm\/dL/i.test(t.unit) && !t.doubt, t);
+let rd = P.parse(["Lab No. : 2025-26/10234 Date : Sep 16, 2026", "Sample Collection: Sep 16, 2026", "Haemoglobin 12.4 g/dl"], { today: "2026-12-27" });
+check("a date written 'Sep 16, 2026' is found; a lab number like '2025-26/10234' is not a date", rd.date === "2026-09-16", rd.date);
+check("a line with 'Lab No.' or 'Registration No' is never taken as the lab's name", P.findLab(["Registration No AB012345 Lab No 4455", "Lab No. : 2025-26/10234 Date : Sep 16, 2026", "SUNRISE PATHOLOGY LAB"]) === "SUNRISE PATHOLOGY LAB", P.findLab(["Registration No AB012345 Lab No 4455", "SUNRISE PATHOLOGY LAB"]));
+const ages = [["Age/ Sex: 4 Years 11 Months / Male", 4], ["DOB/Age/Gender : 7 Y/Male", 7], ["Age/Gender : 62/Male", 62], ["Age : 8 Months", 0], ["Patient Name : Sample", null]].map(([l, want]) => ({ l, want, got: P.findAge([l]) }));
+check("the age on the report is read in several layouts (4 years 11 months is 4; 8 months is 0)", ages.every(a => a.got === a.want), ages.filter(a => a.got !== a.want));
+
 // what the better read returned is checked again on the phone
 const fr = P.fromRead({ date: "2026-11-12", lab: "Lab <script>", tests: [{ name: "HbA1c", value: 6.2, unit: "%", low: 4, high: 5.6 }, { name: "MCHC", value: 33 }, { name: "HbA1c", value: 9.9 }, { name: "Vitamin D", value: "abc" }, { name: "TSH", value: 2300, unit: "µIU/mL", low: 0.5, high: 5 }] }, "2026-12-25");
 check("better read: only tracked tests, the first of each, numbers only", fr.count === 3 && fr.tests[0].value === 6.2 && !fr.tests.find(x => x.name === "MCHC") && fr.tests.find(x => x.key === "vitd").value == null, fr.tests);
@@ -90,6 +142,30 @@ check("no Anthropic API key is written in any file of the repo", leaked.length =
 const DRAW = require("./fixtures/draw-report.js");
 const TRUE = { hb: 13.5, hba1c: 6.2, glucose: 96, chol: 212, hdl: 38, ldl: 130, tg: 158, alt: 58, vitd: 11.2, b12: 236, tsh: 2.3, creatinine: 0.9 };
 
+// 3.38: a PDF of several pages: each page is a list of lines (text) or { jpg: Buffer, w, h } (a scanned page)
+function pdfPages(pages) {
+  const esc = s => s.replace(/[\\()]/g, m => "\\" + m).replace(/µ/g, "u");
+  const objs = [], kids = [];
+  objs[0] = "<< /Type /Catalog /Pages 2 0 R >>"; objs[1] = null; objs[2] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+  for (const pg of pages) {
+    let stream, res;
+    if (Array.isArray(pg)) { stream = "BT /F1 11 Tf 40 800 Td 14 TL " + pg.map(l => "(" + esc(l) + ") '").join(" ") + " ET"; res = "/Font << /F1 3 0 R >>"; }
+    else { objs.push({ img: pg }); const im = objs.length; stream = "q 595 0 0 842 0 0 cm /Im1 Do Q"; res = "/XObject << /Im1 " + im + " 0 R >>"; }
+    objs.push("<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream"); const c = objs.length;
+    objs.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << " + res + " >> /Contents " + c + " 0 R >>"); kids.push(objs.length);
+  }
+  objs[1] = "<< /Type /Pages /Kids [" + kids.map(k => k + " 0 R").join(" ") + "] /Count " + kids.length + " >>";
+  const parts = [Buffer.from("%PDF-1.4\n", "latin1")], offs = []; let len = parts[0].length;
+  objs.forEach((o, i) => {
+    offs.push(len);
+    const b = o.img ? Buffer.concat([Buffer.from((i + 1) + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + o.img.w + " /Height " + o.img.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + o.img.jpg.length + " >>\nstream\n", "latin1"), o.img.jpg, Buffer.from("\nendstream\nendobj\n", "latin1")])
+      : Buffer.from((i + 1) + " 0 obj\n" + o + "\nendobj\n", "latin1");
+    parts.push(b); len += b.length;
+  });
+  const x = len;
+  parts.push(Buffer.from("xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n" + offs.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + "trailer\n<< /Size " + (objs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + x + "\n%%EOF", "latin1"));
+  return Buffer.concat(parts);
+}
 // a text PDF of the same made-up report (hand-made, one page)
 function pdf(lines) {
   const esc = s => s.replace(/[\\()]/g, m => "\\" + m).replace(/µ/g, "u");
@@ -152,6 +228,38 @@ function pdf(lines) {
     await upload(F_("report.pdf"));
     r = await reviewed();
     check("a text PDF: 8 results read from its own text, the same values" + tag, r.n === 8 && r.date === "2026-11-12" && r.check === 0, r);
+
+    if (dev === "Pixel 7") {
+      // 3.38: a page with only one result is still read; a child's report gets a note
+      fs.writeFileSync(F_("two.pdf"), pdfPages([["SAMPLE DIAGNOSTICS LABORATORY", "Sample Collected On: 12/11/2026", "Age / Sex : 7 Years / Male", "Haemoglobin 12.2 g/dL 11.5 - 15.5", "HbA1c 5.2 % 4.0 - 5.6"],
+        ["THYROID PROFILE", "TSH 3.10 uIU/mL 0.7 - 6.0"]]));
+      const toReview = async () => { if (await p.$('#sheet [data-x="check"]')) { await p.click('#sheet [data-x="check"]'); await p.waitForSelector("#rvList"); await p.waitForTimeout(150); } };
+      await upload(F_("two.pdf")); await toReview();
+      r = await reviewed();
+      const child = await p.evaluate(() => (document.getElementById("rvChild") || {}).innerText || "");
+      check("a PDF whose second page has only one result (TSH): that page is read too", r.n === 3 && Object.keys(r.vals).some(k => /TSH/.test(k)), r);
+      check("a report for a 7-year-old: the review says the app is made for adults and to ask the child's doctor", /under 18/.test(child) && /child's doctor/.test(child), child);
+      if (shots) await p.screenshot({ path: path.join(shots, `read-child-${dev.replace(/ /g, "")}-${scheme}.png`) });
+      await upload(F_("report.pdf"));
+      check("an adult's report shows no child note", await p.evaluate(() => !document.getElementById("rvChild")), "");
+      // 3.38: a scanned PDF of 6 pages with the results on the last page (before, only the first 4 pages were read)
+      const scan = await p.evaluate(() => {
+        const page = lines => { const c = document.createElement("canvas"); c.width = 1240; c.height = 1754; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+          g.fillStyle = "#000"; g.font = "40px Arial"; lines.forEach((l, i) => g.fillText(l, 90, 160 + i * 70)); return c.toDataURL("image/jpeg", 0.9).split(",")[1]; };
+        const out = [];
+        for (let i = 1; i <= 5; i++) out.push(page(["DISCHARGE SUMMARY", "Page " + i + " of 6", "The patient was advised rest and fluids."]));
+        out.push(page(["BIOCHEMISTRY", "Test Result Unit Range", "SGOT 33.0 U/L 0 - 40", "SGPT 47.5 U/L 0 - 41", "Creatinine 0.92 mg/dl 0.7 - 1.2"]));
+        return out;
+      });
+      fs.writeFileSync(F_("scan6.pdf"), pdfPages(scan.map(b64 => ({ jpg: Buffer.from(b64, "base64"), w: 1240, h: 1754 }))));
+      await upload(F_("scan6.pdf"), '#sheet [data-x="check"], #rvList');
+      await p.waitForFunction(() => document.getElementById("rvList") || document.querySelector('#sheet [data-x="check"]'), null, { timeout: 180000 });
+      await toReview();
+      r = await reviewed();
+      check("a scanned PDF of 6 pages with the results on page 6: those results are read", ["SGOT", "SGPT", "Creatinine"].every(k => Object.keys(r.vals).some(n => n.includes(k))), r);
+      const pics = await p.evaluate(() => document.querySelectorAll(".rvpics img").length);
+      check("'See your photo' shows every scanned page (6)", pics === 6, pics);
+    }
 
     // a rough photo: the phone isn't sure
     await upload(F_("rough.jpg"));

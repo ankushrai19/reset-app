@@ -5278,6 +5278,296 @@
    "ver": "3.37"
   },
   {
+   "id": "RDP-086",
+   "suite": "read-check",
+   "name": "'Fasting Plasma Glucose' with the value on the next line: 118, range 74 to 106",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-087",
+   "suite": "read-check",
+   "name": "'BLOOD SUGAR FASTING (BSF)' is fasting glucose: 91.6, range 74 to 110",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-088",
+   "suite": "read-check",
+   "name": "a table that names the test first, then the real result: the result with a value wins (103)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-089",
+   "suite": "read-check",
+   "name": "'176 Borderline : 200 - 239': the value is 176 and the healthy range is 'Desirable: up to 200'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-090",
+   "suite": "read-check",
+   "name": "a 'Borderline' band alone is never used as the healthy range (the app's own range is used)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-091",
+   "suite": "read-check",
+   "name": "a test name broken over two lines ('Thyroid Stimulating Hor-'): TSH 2.84",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-092",
+   "suite": "read-check",
+   "name": "TSH in 'mIU/mL' (not a unit the app knows for TSH) keeps the number and is marked to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-093",
+   "suite": "read-check",
+   "name": "'Serum Vitamin D3' is vitamin D: 27.4 ng/mL, 30 to 100",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-094",
+   "suite": "read-check",
+   "name": "ESR with the range after the unit ('mm/hr <=14'): 26, healthy up to 14",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-095",
+   "suite": "read-check",
+   "name": "a range in brackets '[0.70-1.20]' is read: creatinine 0.91, 0.7 to 1.2",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-096",
+   "suite": "read-check",
+   "name": "'[>60.0]' in brackets and the unit 'ml/min/1.73sq.m': eGFR 98.2, healthy from 60",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-097",
+   "suite": "read-check",
+   "name": "ranges for men and women on the lines below: a man (or sex not set) gets up to 41, a woman up to 31",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-098",
+   "suite": "read-check",
+   "name": "a men's range on the line above the name and a women's below: up to 35 for a man",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-099",
+   "suite": "read-check",
+   "name": "'13-18(Male) 11.5-15(Female)' on one line: a woman gets 11.5 to 15, a man 13 to 18",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-100",
+   "suite": "read-check",
+   "name": "a range line belongs to the result above it, never to the next test (phosphorus 2.6 to 4.5, calcium none)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-101",
+   "suite": "read-check",
+   "name": "a range for children or for pregnancy is never used ('Children : 4.0 - 7.0', 'Pregnancy …')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-102",
+   "suite": "read-check",
+   "name": "plain CRP is not hs-CRP: 'CRP (C-Reactive Protein) <5.0 mg/l' is not saved as hs-CRP",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-103",
+   "suite": "read-check",
+   "name": "hs-CRP is still read: 2.1 mg/L",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-104",
+   "suite": "read-check",
+   "name": "a unit the phone half-read ('14.6 dl' for g/dl) keeps the number and is marked to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-105",
+   "suite": "read-check",
+   "name": "'unit/L' is read as U/L",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-106",
+   "suite": "read-check",
+   "name": "'ugm/dl' is read as a unit (iron 88.4, 40 to 155)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-107",
+   "suite": "read-check",
+   "name": "a date written 'Sep 16, 2026' is found; a lab number like '2025-26/10234' is not a date",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-108",
+   "suite": "read-check",
+   "name": "a line with 'Lab No.' or 'Registration No' is never taken as the lab's name",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-109",
+   "suite": "read-check",
+   "name": "the age on the report is read in several layouts (4 years 11 months is 4; 8 months is 0)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-110",
+   "suite": "read-check",
+   "name": "a PDF whose second page has only one result (TSH): that page is read too",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-111",
+   "suite": "read-check",
+   "name": "a report for a 7-year-old: the review says the app is made for adults and to ask the child's doctor",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-112",
+   "suite": "read-check",
+   "name": "an adult's report shows no child note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-113",
+   "suite": "read-check",
+   "name": "a scanned PDF of 6 pages with the results on page 6: those results are read",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RDP-114",
+   "suite": "read-check",
+   "name": "'See your photo' shows every scanned page (6)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
    "id": "RUL-001",
    "suite": "rules-check",
    "name": "name: Haemoglobin",
@@ -6372,6 +6662,146 @@
    "suite": "units-check",
    "name": "no page errors",
    "added": "3.12",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-111",
+   "suite": "rules-check",
+   "name": "name: Fasting Plasma Glucose",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-112",
+   "suite": "rules-check",
+   "name": "name: BLOOD SUGAR FASTING (BSF)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-113",
+   "suite": "rules-check",
+   "name": "name: BLOOD SUGAR (FASTING)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-114",
+   "suite": "rules-check",
+   "name": "name: Estimated Average Glucose",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-115",
+   "suite": "rules-check",
+   "name": "name: Post Prandial Blood Sugar",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-116",
+   "suite": "rules-check",
+   "name": "name: CRP (C-Reactive Protein)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-117",
+   "suite": "rules-check",
+   "name": "name: C-Reactive Protein",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-118",
+   "suite": "rules-check",
+   "name": "name: CRP Quantitative",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-119",
+   "suite": "rules-check",
+   "name": "name: hsCRP",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-120",
+   "suite": "rules-check",
+   "name": "name: High Sensitivity CRP",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-121",
+   "suite": "rules-check",
+   "name": "name: C-Reactive Protein (hs-CRP)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-122",
+   "suite": "rules-check",
+   "name": "name: Serum Vitamin D3",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-123",
+   "suite": "rules-check",
+   "name": "name: Erythrocyte Sedimentation Rate",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.37"
+  },
+  {
+   "id": "RUL-124",
+   "suite": "rules-check",
+   "name": "name: GGTP (Gamma GT), Serum",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-27",
