@@ -28,7 +28,8 @@ export async function extractResults(data, pdfjs) {
     }
     const lines = [...rows.entries()].sort((a, b) => b[0] - a[0])
       .map(([, cells]) => cells.sort((a, b) => a.x - b.x).map(c => c.s.trim()).join("  ").replace(/\s{3,}/g, "  "));
-    if (scorePage(lines) >= 2) { kept.push(i); parts.push(`--- page ${i} ---\n` + lines.join("\n")); }
+    // 3.38: one result is enough (a page with only TSH, ESR or fasting sugar was dropped before)
+    if (scorePage(lines) >= 1) { kept.push(i); parts.push(`--- page ${i} ---\n` + lines.join("\n")); }
   }
   return { pages: doc.numPages, kept, text: parts.join("\n\n") };
 }

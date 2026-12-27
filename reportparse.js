@@ -11,7 +11,7 @@
   const VAL_CONF = 85;   // below this the phone wasn't sure of a number
   const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
   // units the app's conversions know, as they are printed (case doesn't matter); µ is often read as u or p
-  const UNIT = /^(?:mg\/dl|g\/dl|gm\/dl|gms\/dl|gm%|g%|mg%|ng\/ml|pg\/ml|[µuμ]g\/dl|mcg\/dl|mmol\/l|mmol\/mol|[µuμ]mol\/l|nmol\/l|pmol\/l|mg\/l|ng\/l|[µuμ]g\/l|u\/l|iu\/l|[µuμp]iu\/ml|[µuμp]u\/ml|miu\/l|mu\/l|mm\/hr|mm\/h|mm\/1st ?hr|mm\/1hr|ml\/min(?:\/1\.73 ?m(?:2|²|\^2))?|%)$/i;
+  const UNIT = /^(?:mg\/dl|g\/dl|gm\/dl|gms\/dl|gm%|g%|mg%|ng\/ml|pg\/ml|[µuμ]g\/dl|[µuμ]gm\/dl|mcg\/dl|units?\/l|mmol\/l|mmol\/mol|[µuμ]mol\/l|nmol\/l|pmol\/l|mg\/l|ng\/l|[µuμ]g\/l|u\/l|iu\/l|[µuμp]iu\/ml|[µuμp]u\/ml|miu\/l|mu\/l|mm\/hr|mm\/h|mm\/1st ?hr|mm\/1hr|miu\/ml|ml\/min(?:\/1\.73 ?(?:sq\.? ?)?m(?:2|²|\^2)?)?|%)$/i;
   const FLAG = /^(?:h|l|high|low|\*|\*h|\*l|\(h\)|\(l\)|↑|↓)$/i;
   // how far a result can plausibly be, in the app's units: outside this the number was most likely misread
   const SANE = { vitd: [2, 200], b12: [50, 4000], hba1c: [3, 20], glucose: [20, 700], chol: [40, 700], hdl: [5, 150], ldl: [5, 500], tg: [10, 5000],
@@ -32,6 +32,9 @@
   // the phone reads I as l or 1 in units: "plU/mL", "lU/L"
   const unitFix = t => t.replace(/[.,;:)]+$/, "").replace(/^\(/, "").replace(/^([µuμp]?)[l1|]U/, "$1IU");
   const isUnit = t => UNIT.test(unitFix(t));
+  // 3.38: the phone lost part of a unit ("15.2 dl" for g/dl, "43.0 UL"): the number still counts; the unit stays
+  // as read, so the review screen says it isn't recognised and asks to check it
+  const BROKEN = /^(dl|ul|\/dl|\/l|gdl|mgdl)$/i;
   function unitText(t) {
     t = unitFix(t);
     return t.replace(/^[pu]iu/i, "µIU").replace(/^[pu]u\/ml/i, "µU/mL").replace(/^u(g|mol)/i, "µ$1").replace(/^gms?\/dl$/i, "g/dL").replace(/\/dl$/i, "/dL").replace(/\/ml$/i, "/mL")
@@ -39,7 +42,7 @@
       .replace(/^mm\/hr$/i, "mm/hr").replace(/^ml\/min/i, "mL/min");
   }
   function norm(s) {
-    return String(s || "").replace(/[–—−]/g, "-").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/\s*-\s*/g, " - ")
+    return String(s || "").replace(/[\[\]]/g, " ").replace(/[–—−]/g, "-").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/\s*-\s*/g, " - ")
       .replace(/([<>]=?)\s+(?=\d)/g, "$1").replace(/\s+/g, " ").trim();
   }
   // the healthy range written after the value: "13.0 - 17.0", "13 to 17", "< 200", "Up to 45", "> 40", "Desirable: <200"
@@ -54,10 +57,16 @@
     if (first === gt) return { low: Number(gt[1]), high: null };
     return { low: null, high: null };
   }
+  // 3.38: words that start a range, not a test's name ("180 Borderline : 200 - 239", "35 Male : Upto 41")
+  const RW = /^(to|upto|up|less|than|more|above|below|desir\w*|normal|optimal|ref\.?|reference|range|borderline|risk|adults?|male|female|men|women|healthy)[:.,]*$/i;
+  // a range given for another band ("Borderline : 200 - 239", "Prediabetes: 5.7 - 6.4") is not the healthy range
+  const BAND = /\b(borderline|elevated|risk|diabet\w*|prediabet\w*|deficien\w*|insufficien\w*|toxic\w*|very high|high\s*:)/i;
+  const OKBAND = /\b(desir\w*|normal|optimal|healthy|ref\w*|adults?)\b/i;
   const isWord = t => /^[A-Za-z][A-Za-z().,'-]*$/.test(t) && /[A-Za-z]{2}/.test(t);
 
   // one line can hold one result, or two side by side (two-column reports)
-  function parseLine(line, conf, words) {
+  function parseLine(line, conf, words, opts) {
+    opts = opts || {};
     const tk = norm(line).split(" ").filter(Boolean), out = [];
     let start = 0;
     while (start < tk.length) {
@@ -75,7 +84,7 @@
         if (!val) continue;
         const nx = tk[i + 1] || "";
         // "Vitamin D 25 OH", "25 Hydroxy": a number followed by a word is part of the name
-        if (isWord(nx) && !isUnit(nx) && !FLAG.test(nx) && !/^(to|upto)$/i.test(nx)) continue;
+        if (isWord(nx) && !isUnit(nx) && !BROKEN.test(nx) && !FLAG.test(nx) && !RW.test(nx)) continue;
         // the name is the words just before the value (at most 8), without a leading serial number
         const nameTk = tk.slice(start, i).filter((t, j, a) => !(j === 0 && /^\d+[.)]?$/.test(t) && a.length > 1));
         const name = nameTk.join(" ").replace(/[:\-]+$/, "").replace(/\bHbA[l|I]c\b/i, "HbA1c").trim();
@@ -98,9 +107,13 @@
       const rest = tk.slice(j, end);
       let flag = "";
       if (rest[0] && FLAG.test(rest[0])) flag = rest.shift();
-      const ui = rest.findIndex(isUnit);
-      const unit = ui >= 0 ? unitText(rest[ui]) : "";
-      const rg = range(rest.filter((_, n) => n !== ui).join(" "));
+      let ui = rest.findIndex(isUnit), broken = false;
+      if (ui < 0) { ui = rest.findIndex(x => BROKEN.test(x)); broken = ui >= 0; }
+      const unit = ui >= 0 ? (broken ? rest[ui] : unitText(rest[ui])) : "";
+      const restTxt = rest.filter((_, n) => n !== ui).join(" ");
+      let rg = sexRange(restTxt, opts.sex) || range(restTxt);
+      const firstNum = restTxt.search(/\d/), before = firstNum < 0 ? restTxt : restTxt.slice(0, firstNum);
+      if (BAND.test(before) && !OKBAND.test(before)) rg = { low: null, high: null };
       const t = { key: found.key, name: found.name, value: found.val.v, unit, low: rg.low, high: rg.high };
       if (found.val.cmp) t.cmp = found.val.cmp;
       if (flag) t.flag = flag;
@@ -111,12 +124,40 @@
       const raw = found.raw || "", wc = (words || []).filter(w => w.t && raw && (w.t === raw || w.t.startsWith(raw) || raw.startsWith(w.t))).map(w => w.c);
       const valConf = wc.length ? Math.min(...wc) : null;
       if (valConf != null) t.vconf = valConf;
-      const why = found.unread ? "unread" : doubt(t, conf) || (found.val.cmp ? "unsure" : "") || (valConf != null && valConf < VAL_CONF ? "unsure" : "") || (odd ? "lab" : "");
+      const why = found.unread ? "unread" : doubt(t, conf) || (found.val.cmp || broken ? "unsure" : "") || (valConf != null && valConf < VAL_CONF ? "unsure" : "") || (odd ? "lab" : "");
       if (why) t.doubt = why;
       out.push(t);
       start = end;
     }
     return out;
+  }
+  // 3.38: a range given for men and for women ("13-18(Male) 11.5-15(Female)", "Male : Upto 41  Female : Upto 31"):
+  // the one for the person's sex (women: "f"; men, or not set: the men's one, as the app's own ranges do)
+  const NUMR = "((?:<=?|>=?|up ?to|upto|less than|below|more than)?\\s*\\d+(?:\\.\\d+)?(?:\\s*-\\s*\\d+(?:\\.\\d+)?)?)";
+  const SEXW = "(male|men|m|female|women|f)";
+  function sexSegs(txt) {
+    const out = [], s1 = new RegExp("\\b" + SEXW + "\\b\\s*[:\\-]?\\s*" + NUMR, "gi"), s2 = new RegExp(NUMR + "\\s*\\(\\s*" + SEXW + "\\s*\\)", "gi");
+    let m;
+    while ((m = s1.exec(txt))) if (!/^[mf]$/i.test(m[1]) || /:/.test(m[0])) out.push({ f: /^(f|female|women)$/i.test(m[1]), r: m[2] });
+    while ((m = s2.exec(txt))) out.push({ f: /^(f|female|women)$/i.test(m[2]), r: m[1] });
+    return out;
+  }
+  function sexRange(txt, sex) {
+    const segs = sexSegs(txt); if (!segs.length) return null;
+    const want = sex === "f", seg = segs.find(x => x.f === want);
+    return seg ? range(seg.r) : { low: null, high: null };
+  }
+  // a line that only gives a range ("Male : Upto 35 U/L", "Adult : 2.6 - 4.5 mg/dl", "Desirable : < 200 mg/dl"):
+  // { sexed, f, low, high } or null. Lines for an age group or for pregnancy are not used.
+  function rangeLine(text) {
+    const s = norm(text);
+    if (!/\d/.test(s) || s.length > 90 || /\b(years?|yrs?|days?|months?|neonates?|infants?|child(ren)?|trimester|pregnan\w*|interpretation)\b/i.test(s)) return null;
+    if (BAND.test(s.slice(0, Math.max(0, s.search(/\d/))))) return null;
+    const segs = sexSegs(s);
+    if (segs.length) return segs.map(x => ({ sexed: true, f: x.f, ...range(x.r) }));
+    const lab = /^(adults?|desir\w*|normal|ref\w*(?: range)?|reference(?: range| interval)?|optimal|healthy)\b\s*[:\-]?\s*(.*)$/i.exec(s);
+    if (lab) { const r = range(lab[2]); return r.low != null || r.high != null ? [{ sexed: false, ...r }] : null; }
+    return null;
   }
   // a lab range more than 8 times off the usual range for the test (in the same unit) was misread
   function oddRange(t) {
@@ -141,13 +182,14 @@
 
   // the date the sample was taken (else reported), Indian order dd/mm/yyyy; never in the future
   function findDate(lines, today) {
-    const D = /(\d{1,2})[\/\-. ]+(\d{1,2}|[A-Za-z]{3,9})[\/\-., ]+(\d{4}|\d{2})\b|(\d{4})-(\d{2})-(\d{2})/g;
+    const D = /(\d{1,2})[\/\-. ]+(\d{1,2}|[A-Za-z]{3,9})[\/\-., ]+(\d{4}|\d{2})\b|(\d{4})-(\d{2})-(\d{2})|\b([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})\b/g;
     const cand = [];
     lines.forEach((l, n) => {
       let m; D.lastIndex = 0;
       while ((m = D.exec(l))) {
         let y, mo, d;
         if (m[4]) { y = +m[4]; mo = +m[5]; d = +m[6]; }
+        else if (m[7]) { mo = MON[m[7].slice(0, 4).toLowerCase()] || MON[m[7].slice(0, 3).toLowerCase()]; d = +m[8]; y = +m[9]; }
         else { d = +m[1]; mo = /\d/.test(m[2]) ? +m[2] : MON[m[2].slice(0, 4).toLowerCase()] || MON[m[2].slice(0, 3).toLowerCase()]; y = +m[3]; if (y < 100) y += 2000; }
         if (!mo || mo > 12 || d < 1 || d > 31 || y < 2000) continue;
         const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -164,28 +206,65 @@
   function findLab(lines) {
     for (const l of lines.slice(0, 12)) {
       const s = l.replace(/[^A-Za-z0-9&.,' -]/g, " ").replace(/\s+/g, " ").trim();
-      if (/\b(lab|labs|laborator(y|ies)|diagnostics?|patholog(y|ies)|healthcare|hospital)\b/i.test(s) && !/report|patient|name|test/i.test(s) && s.length <= 60) return s;
+      // 3.38: never a line of numbers such as "Lab No 1622505", "Registration No …"
+      if (/\b(lab|labs|laborator(y|ies)|diagnostics?|patholog(y|ies)|healthcare|hospitals?)\b/i.test(s) && !/report|patient|name|test|\bno\b|number|\bid\b|regist|date|uhid|barcode/i.test(s) && (s.match(/\d/g) || []).length < 4 && s.length <= 60) return s;
     }
     return "";
   }
 
+  // 3.38: the person's age as the report gives it, in whole years (months or days only: 0); null if not found
+  function findAge(lines) {
+    for (const l of lines.slice(0, 40)) {
+      const m = /\bage\b[^0-9\n]{0,30}?(\d{1,3})\s*(y\b|yr|yrs|years?|m\b|mon|months?|d\b|days?)?/i.exec(l);
+      if (!m) continue;
+      const n = +m[1], u = (m[2] || "y").toLowerCase();
+      if (n > 120) continue;
+      return /^(m|mon|month|months|d|day|days)$/.test(u) ? 0 : n;
+    }
+    return null;
+  }
   function parse(lines, opts) {
     opts = opts || {};
     const L = (lines || []).map(l => (typeof l === "string" ? { text: l } : l)).filter(l => l && l.text && l.text.trim());
-    const tests = [], seen = new Set();
+    const tests = [], seen = new Map(), isRes = new Array(L.length).fill(false);
     for (let n = 0; n < L.length; n++) {
-      let got = parseLine(L[n].text, L[n].conf, L[n].words);
+      const nameAt = n;
+      let got = parseLine(L[n].text, L[n].conf, L[n].words, opts);
       // a long name on its own line, the value on the next line
       if (!got.length && n + 1 < L.length && R().keyFor(L[n].text) && /^\s*[<>]?\d/.test(L[n + 1].text)) {
-        got = parseLine(L[n].text + " " + L[n + 1].text, Math.min(L[n].conf ?? 100, L[n + 1].conf ?? 100), [...(L[n].words || []), ...(L[n + 1].words || [])]);
-        if (got.length) n++;
+        got = parseLine(L[n].text + " " + L[n + 1].text, Math.min(L[n].conf ?? 100, L[n + 1].conf ?? 100), [...(L[n].words || []), ...(L[n + 1].words || [])], opts);
+        if (got.length) { isRes[n] = true; n++; }
       }
-      // if a report lists a test twice, the first value counts (as for reports read before)
-      for (const t of got) if (!seen.has(t.key)) { seen.add(t.key); tests.push(t); }
+      if (got.length) isRes[n] = true;
+      for (const t of got) {
+        if (L[n].p) t.page = L[n].p;
+        // 3.38: no range on the line: a range-only line just after it, or just before its name (when that line isn't
+        // the end of the result above it)
+        if (t.low == null && t.high == null && !t.rangeDropped) {
+          const near = [];
+          for (let k = n + 1; k <= Math.min(L.length - 1, n + 3); k++) {
+            if (parseLine(L[k].text, null, null, opts).length) break;
+            const r = rangeLine(L[k].text); if (r) near.push(...r);
+          }
+          const up = [];
+          for (let k = nameAt - 1; k >= Math.max(0, nameAt - 3); k--) {
+            if (isRes[k]) { up.length = 0; break; }
+            const r = rangeLine(L[k].text); if (r) up.push(...r); else if (L[k].text.trim()) break;
+          }
+          near.push(...up);
+          const pick = near.find(x => x.sexed && x.f === (opts.sex === "f")) || near.find(x => !x.sexed);
+          if (pick) { t.low = pick.low; t.high = pick.high; if (oddRange(t)) { t.low = null; t.high = null; } }
+        }
+        // if a report lists a test twice, the first value counts (as for reports read before);
+        // 3.38: but a value that was read wins over an empty one (an interpretation table can name the test first)
+        const had = seen.get(t.key);
+        if (!had) { seen.set(t.key, t); tests.push(t); }
+        else if (had.value == null && t.value != null) { tests[tests.indexOf(had)] = t; seen.set(t.key, t); }
+      }
     }
     const texts = L.map(l => l.text);
     const doubtful = tests.filter(t => t.doubt).length;
-    return { date: findDate(texts, opts.today), lab: findLab(texts), tests, count: tests.length, doubtful };
+    return { date: findDate(texts, opts.today), lab: findLab(texts), age: findAge(texts), tests, count: tests.length, doubtful };
   }
   // when the phone's reading isn't good enough: under 5 results, or more than half of them to check
   const MIN = 5;
@@ -208,7 +287,7 @@
     return { date: d, lab: String(j.lab || "").replace(/[<>]/g, "").slice(0, 60), tests, count: tests.length, doubtful: tests.filter(t => t.doubt).length };
   }
 
-  const api = { fromRead, parse, parseLine, unsure, MIN, value, range, findDate, findLab };
+  const api = { fromRead, parse, parseLine, unsure, MIN, value, range, findDate, findLab, findAge, rangeLine, sexRange };
   if (typeof window !== "undefined") window.ResetParse = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

@@ -30,6 +30,7 @@
   // (ocr.js), then fixed rules (reportparse.js) find the results. When the phone isn't sure, "Get a better read" can send
   // the pictures to Claude through the app's Cloud Function (needs sign-in and a one-time consent).
   const MAXP = 4;   // pages (photos) in one report
+  const MAXSCAN = 12;   // 3.38: pages of a scanned PDF read on the phone
   const isPdf = f => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
   async function canvasOf(file) {
     const bmp = await createImageBitmap(file);
@@ -54,15 +55,15 @@
         onStep("pages", "ok", `Found results on ${r.kept.length} of ${r.pages} page${r.pages > 1 ? "s" : ""}`);
         return { kind: "pdf", text: r.text, lines: r.text.split("\n").filter(l => !/^--- page \d+ ---$/.test(l)) };
       }
-      // a scanned PDF (pictures of pages): read its pages like photos
-      const doc = await pdfjs.getDocument({ data, isEvalSupported: false }).promise, pages = [];
-      for (let i = 1; i <= Math.min(doc.numPages, MAXP); i++) {
-        const pg = await doc.getPage(i), vp = pg.getViewport({ scale: 2 }), c = document.createElement("canvas");
-        c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; pages.push(c);
-      }
-      if (!pages.length) throw new Error("no-text");
-      onStep("pages", "ok", pages.length > 1 ? `${pages.length} scanned pages prepared` : "Scanned page prepared", small(pages[0], 600));
-      return { kind: "image", pages };
+      // a scanned PDF (pictures of pages): read its pages like photos. 3.38: every page up to MAXSCAN (a hospital file
+      // often has its blood tests after the X-ray and the discharge papers), drawn one at a time so the phone keeps little in memory
+      const doc = await pdfjs.getDocument({ data, isEvalSupported: false }).promise, n = Math.min(doc.numPages, MAXSCAN);
+      if (!n) throw new Error("no-text");
+      const render = async i => { const pg = await doc.getPage(i), vp = pg.getViewport({ scale: 2 }), c = document.createElement("canvas");
+        c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; return c; };
+      const first = await render(1);
+      onStep("pages", "ok", n > 1 ? `${n} scanned pages prepared` : "Scanned page prepared", small(first, 600));
+      return { kind: "image", pages: [first], scan: { n, render } };
     }
     if (imgs.length) {
       onStep("open", "ok"); onStep("pages", "run");
@@ -74,10 +75,29 @@
     throw new Error("type");
   }
   async function readOnPhone(payload, onStep) {
-    if (payload.kind === "pdf") return ResetParse.parse(payload.lines, { today: isoToday() });
+    const opts = { today: isoToday(), sex: ((app.getState().profile || {}).sex) || "" };
+    if (payload.kind === "pdf") return ResetParse.parse(payload.lines, opts);
     onStep("read", "run", "Getting the reader ready (the first time only, about 7 MB)");
-    const lines = await ResetOCR.read(payload.pages, (pg, of, f) => onStep("read", "run", of > 1 ? `Reading page ${pg} of ${of}: ${Math.round(f * 100)}%` : `Reading your results: ${Math.round(f * 100)}%`));
-    return ResetParse.parse(lines, { today: isoToday() });
+    const prog = (pg, of, f) => onStep("read", "run", of > 1 ? `Reading page ${pg} of ${of}: ${Math.round(f * 100)}%` : `Reading your results: ${Math.round(f * 100)}%`);
+    let lines;
+    if (payload.scan) {
+      // one page at a time; only a small copy of each page is kept (for "See your photo" and a better read)
+      const { n, render } = payload.scan; lines = []; payload.pics = [];
+      for (let i = 1; i <= n; i++) {
+        const c = i === 1 ? payload.pages[0] : await render(i);
+        const got = await ResetOCR.read([c], (pg, of, f) => prog(i, n, f));
+        for (const l of got) lines.push({ ...l, p: i });
+        payload.pics.push(small(c, 1600)); c.width = c.height = 0;
+      }
+      payload.pages = [];
+    } else lines = await ResetOCR.read(payload.pages, prog);
+    const res = ResetParse.parse(lines, opts);
+    if (payload.pics) {
+      // a better read gets the pages the phone found results on (up to MAXP), else the first pages
+      const withRes = [...new Set(res.tests.map(t => t.page).filter(Boolean))].sort((a, b) => a - b);
+      payload.send = (withRes.length ? withRes : payload.pics.map((_, i) => i + 1)).slice(0, MAXP).map(i => payload.pics[i - 1]);
+    }
+    return res;
   }
 
   // ---------- upload sheet ----------
@@ -158,7 +178,7 @@
     }
     openSheet(`<div class="shead"><h2 id="sheetTitle">Getting a better read</h2><button class="btn" type="button" data-x="close">Cancel</button></div>
       <ul class="steps"><li id="st-send" class="run"><i></i><span>${esc(T("Sending your report"))}</span></li><li id="st-claude"><i></i><span>${esc(T("Reading your results"))}</span></li></ul>`);
-    const p = last.payload, body = p.kind === "pdf" ? { text: p.text } : { images: p.pages.map(c => small(c, 1600)) };
+    const p = last.payload, body = p.kind === "pdf" ? { text: p.text } : { images: p.send || p.pages.map(c => small(c, 1600)) };
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 120000);
     let res;
     try {
@@ -184,15 +204,16 @@
   function statusOf(t) { return num(t.value) == null ? "none" : R.status({ ...t, value: num(t.value) }); }   // no value yet: no status
   // the review screen for what the reader returned: { date, lab, tests:[{ key, name, value, unit, low, high }], test? }
   function review(res) {
-    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date };
+    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date, age: res.age ?? null };
     showReview();
   }
   function showReview() {
     const d = draft;
     openSheet(`<div class="shead"><h2 id="sheetTitle">Check your results</h2><button class="btn" type="button" data-x="close">Cancel</button></div>
       ${d.test ? `<p class="testmode">Test mode: these are <b>sample results</b>, not read from your file.</p>` : `<p class="note">Compare these with your report and fix anything that was read wrongly before saving.</p>`}
+      ${!d.test && d.age != null && d.age < 18 ? `<p class="note warnline" id="rvChild">${esc(T("This report looks like it is for someone under 18. The app's healthy ranges and plan are made for adults. Ask the child's doctor what these results mean."))}</p>` : ""}
       ${!d.test && d.noDate ? `<p class="note warnline">${esc(T("The test date wasn't found. Check it below."))}</p>` : ""}
-      ${!d.test && last && last.payload.kind === "image" ? `<details class="rvpics"><summary>${esc(T("See your photo"))}</summary>${last.payload.pages.map((c, n) => `<img src="${small(c, 1400)}" alt="${esc(T(`Page ${n + 1} of your report`))}">`).join("")}</details>` : ""}
+      ${!d.test && last && last.payload.kind === "image" ? `<details class="rvpics"><summary>${esc(T("See your photo"))}</summary>${(last.payload.pics || last.payload.pages.map(c => small(c, 1400))).map((src, n) => `<img src="${src}" alt="${esc(T(`Page ${n + 1} of your report`))}">`).join("")}</details>` : ""}
       <div class="fields">
         <label class="f" for="rvDate">Test date<input type="date" id="rvDate" value="${esc(d.date)}" max="${isoToday()}"></label>
         <label class="f" for="rvLab">Lab<input type="text" id="rvLab" value="${esc(d.lab)}" placeholder="e.g. Thyrocare"></label>

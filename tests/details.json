@@ -48,7 +48,21 @@
     "RUL-050",
     "RUL-051",
     "RUL-052",
-    "RUL-053"
+    "RUL-053",
+    "RUL-111",
+    "RUL-112",
+    "RUL-113",
+    "RUL-114",
+    "RUL-115",
+    "RUL-116",
+    "RUL-117",
+    "RUL-118",
+    "RUL-119",
+    "RUL-120",
+    "RUL-121",
+    "RUL-122",
+    "RUL-123",
+    "RUL-124"
    ],
    "gaps": [
     "Test names written in Hindi on a report (Indian lab reports print them in English; Stage 2a can ask the reader for English names)"
@@ -1800,6 +1814,62 @@
    "gaps": [
     "Food lists for tests without a checked food source (ALT, uric acid, phosphorus, hs-CRP) show no source line yet",
     "Hindi food words beyond the common ones (e.g. regional names)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-RDP-04",
+   "area": "Reading photos and screenshots",
+   "title": "Layouts from real lab reports (3.38): names, ranges, bands, units, dates, age",
+   "why": "Ten real reports showed results the reader missed or misread; each layout is copied here with made-up values so it can't come back.",
+   "cases": [
+    "RDP-086",
+    "RDP-087",
+    "RDP-088",
+    "RDP-089",
+    "RDP-090",
+    "RDP-091",
+    "RDP-092",
+    "RDP-093",
+    "RDP-094",
+    "RDP-095",
+    "RDP-096",
+    "RDP-097",
+    "RDP-098",
+    "RDP-099",
+    "RDP-100",
+    "RDP-101",
+    "RDP-102",
+    "RDP-103",
+    "RDP-104",
+    "RDP-105",
+    "RDP-106",
+    "RDP-107",
+    "RDP-108",
+    "RDP-109"
+   ],
+   "gaps": [
+    "Tilted photos (a page photographed at an angle) are still hard for the phone's reader; not fixed",
+    "Values in an older column of a 'smart report' (earlier test dates) are not told apart from the newest",
+    "Tests the app doesn't track (blood count, urine, bilirubin, urea) are skipped"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-RDP-05",
+   "area": "Reading photos and screenshots",
+   "title": "Long PDFs and children's reports (3.38)",
+   "why": "Hospital files put blood tests after other pages, and family members' reports include children's.",
+   "cases": [
+    "RDP-110",
+    "RDP-111",
+    "RDP-112",
+    "RDP-113",
+    "RDP-114"
+   ],
+   "gaps": [
+    "A scanned PDF over 12 pages: only the first 12 are read",
+    "Reading a 12-page scan on a slow phone takes a few minutes; not timed on a real phone"
    ],
    "manual": []
   }
@@ -12886,6 +12956,536 @@
    "expected": [
     "Ask: 'what should I eat' lists foods for the results out of range (vitamin D, LDL), not the normal one (Galaxy S8, Hindi)"
    ]
+  },
+  "RDP-086": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Fasting Plasma Glucose\" then \"118  H  74  -  106  mg/dl\""
+   ],
+   "expected": [
+    "Fasting glucose 118 mg/dL",
+    "Range 74 to 106"
+   ],
+   "title": "'Fasting Plasma Glucose' with the value on the next line"
+  },
+  "RDP-087": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"BLOOD SUGAR FASTING (BSF)  91.6  mg/dl  74 - 110\""
+   ],
+   "expected": [
+    "Fasting glucose 91.6",
+    "Range 74 to 110"
+   ],
+   "title": "'BLOOD SUGAR FASTING (BSF)' is fasting glucose"
+  },
+  "RDP-088": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read a table line \"Fasting Blood Sugar Level Interpretation\" and \"74-106 mg/dL Normal\"",
+    "Then \"Fasting Plasma Glucose\" / \"103 74 - 106 mg/dl\""
+   ],
+   "expected": [
+    "Fasting glucose 103 (the line with a value wins over the empty mention)"
+   ],
+   "title": "An interpretation table names the test before the real result"
+  },
+  "RDP-089": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Desirable : Upto 200\", \"Total Cholesterol\", \"176  Borderline : 200 - 239  mg/dl\", \"High : More than 240\""
+   ],
+   "expected": [
+    "Total cholesterol 176 (was saved with no value before 3.38)",
+    "Healthy: up to 200"
+   ],
+   "title": "'Borderline' range after the value; the Desirable range is used"
+  },
+  "RDP-090": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Total Cholesterol\" / \"176  Borderline : 200 - 239  mg/dl\" (no Desirable line)"
+   ],
+   "expected": [
+    "Value 176",
+    "No range from the report: the app's own range is used"
+   ],
+   "title": "A 'Borderline' band alone is never the healthy range"
+  },
+  "RDP-091": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Thyroid Stimulating Hor-\" then \"2.84  0.45 - 5.5  µIU/mL\""
+   ],
+   "expected": [
+    "TSH 2.84, range up to 5.5"
+   ],
+   "title": "A test name broken over two lines"
+  },
+  "RDP-092": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"TSH  2.84  0.45 - 5.5  mIU/mL\""
+   ],
+   "expected": [
+    "Value 2.84 kept, unit mIU/mL",
+    "Marked 'unit' (review says the unit isn't recognised; never guessed)"
+   ],
+   "title": "TSH in mIU/mL is kept and marked to check"
+  },
+  "RDP-093": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Serum Vitamin D3  27.40  30 - 100  ng/ml\""
+   ],
+   "expected": [
+    "Vitamin D 27.4 ng/mL, 30 to 100"
+   ],
+   "title": "'Serum Vitamin D3' is vitamin D"
+  },
+  "RDP-094": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Erythrocyte Sedimentation Rate  26  mm/hr  <=14\""
+   ],
+   "expected": [
+    "ESR 26, healthy up to 14"
+   ],
+   "title": "ESR with the range after the unit"
+  },
+  "RDP-095": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"SERUM CREATININE(Kinetic mod.Jaffe)  0.91  mg/dl  [0.70-1.20]\""
+   ],
+   "expected": [
+    "Creatinine 0.91, range 0.7 to 1.2 (dropped before 3.38)"
+   ],
+   "title": "A range in square brackets"
+  },
+  "RDP-096": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"*eGFR (Calculated)  98.2  ml/min/1.73sq.m  [>60.0]\""
+   ],
+   "expected": [
+    "eGFR 98.2, healthy from 60",
+    "Unit recognised as mL/min"
+   ],
+   "title": "'[>60.0]' and the unit ml/min/1.73sq.m"
+  },
+  "RDP-097": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"SGPT  62.10  IU/L\", \"MALE : UPTO 41.0\", \"FEMALE : UPTO 31.0\"",
+    "Once with sex not set, once for a woman"
+   ],
+   "expected": [
+    "Man or not set: up to 41",
+    "Woman: up to 31"
+   ],
+   "title": "Ranges for men and women on the lines below the result"
+  },
+  "RDP-098": {
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Male : Upto 35 U/L\", \"SGOT (AST) - Serum\", \"39.2  H  U/L\", \"METHOD : IFCC  Female : Upto 31 U/L\""
+   ],
+   "expected": [
+    "AST 39.2, up to 35 for a man"
+   ],
+   "title": "A men's range above the name and a women's below"
+  },
+  "RDP-099": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Haemoglobin 11.8 g/dl 13-18(Male) 11.5-15(Female)\" for a woman and for a man"
+   ],
+   "expected": [
+    "Woman: 11.5 to 15",
+    "Man: 13 to 18"
+   ],
+   "title": "Men's and women's ranges on one line"
+  },
+  "RDP-100": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"INORGANIC PHOSPHORUS 3.4 mg/dl\", \"Adult : 2.6 - 4.5 mg/dl\", \"Calcium 9.1 mg/dl\""
+   ],
+   "expected": [
+    "Phosphorus 2.6 to 4.5",
+    "Calcium has no range from the report"
+   ],
+   "title": "A range line never goes to the next test"
+  },
+  "RDP-101": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Children (1-12 years) : 4.0 - 7.0\" and \"Pregnancy 1st trimester : 0.1 - 2.5\" as range lines"
+   ],
+   "expected": [
+    "Neither is taken as a range"
+   ],
+   "title": "Ranges for children or pregnancy are never used"
+  },
+  "RDP-102": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"CRP (C-Reactive Protein ) <5.0 mg/l <5.0 Negative >5.0 Positive\""
+   ],
+   "expected": [
+    "No hs-CRP result (before 3.38 it was saved as hs-CRP 5, a different test with a different range)"
+   ],
+   "title": "Plain CRP is not hs-CRP"
+  },
+  "RDP-103": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"hs-CRP  2.1  mg/L  0 - 3\""
+   ],
+   "expected": [
+    "hs-CRP 2.1 mg/L"
+   ],
+   "title": "hs-CRP is still read"
+  },
+  "RDP-104": {
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Haemoglobin  14.6  dl\" (the phone lost 'g/')"
+   ],
+   "expected": [
+    "Value 14.6 (before 3.38 a stray '1' was taken)",
+    "Marked 'unit' so the user checks it"
+   ],
+   "title": "A unit the phone half-read keeps the number and is marked"
+  },
+  "RDP-105": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Alanine Transaminase (SGPT)  34.7  unit/L\""
+   ],
+   "expected": [
+    "ALT 34.7, unit known, not marked"
+   ],
+   "title": "'unit/L' is U/L"
+  },
+  "RDP-106": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"SERUM IRON $  88.4  ugm/dl  40 - 155\""
+   ],
+   "expected": [
+    "Iron 88.4, 40 to 155, unit µg/dL"
+   ],
+   "title": "'ugm/dl' is a unit"
+  },
+  "RDP-107": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Lab No. : 2025-26/10234 Date : Sep 16, 2026\", \"Sample Collection: Sep 16, 2026\""
+   ],
+   "expected": [
+    "Test date 16 Sep 2026"
+   ],
+   "title": "A date like 'Sep 16, 2026'; lab numbers are not dates"
+  },
+  "RDP-108": {
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Find the lab in \"Registration No AB012345 Lab No 4455\", \"Lab No. : …\", \"SUNRISE PATHOLOGY LAB\""
+   ],
+   "expected": [
+    "Lab: SUNRISE PATHOLOGY LAB"
+   ],
+   "title": "'Lab No.' or 'Registration No' lines are not the lab's name"
+  },
+  "RDP-109": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app has lines of text read from a report (made-up values copying a layout seen on real Indian lab reports; no names).",
+   "steps": [
+    "Read \"Age/ Sex: 4 Years 11 Months / Male\", \"DOB/Age/Gender : 7 Y/Male\", \"Age/Gender : 62/Male\", \"Age : 8 Months\", a line with no age"
+   ],
+   "expected": [
+    "4, 7, 62, 0, none"
+   ],
+   "title": "The age on a report"
+  },
+  "RDP-110": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app is open on Pixel 7; a made-up 2-page text PDF.",
+   "steps": [
+    "Upload a PDF: page 1 with haemoglobin and HbA1c, page 2 with only TSH",
+    "Open the review"
+   ],
+   "expected": [
+    "3 results, including TSH (before 3.38 a page needed 2 results to be read)"
+   ],
+   "title": "A PDF page with only one result is read"
+  },
+  "RDP-111": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same PDF says 'Age / Sex : 7 Years / Male'.",
+   "steps": [
+    "Open the review"
+   ],
+   "expected": [
+    "Note: under 18, the app's ranges and plan are made for adults, ask the child's doctor"
+   ],
+   "title": "A child's report gets a note"
+  },
+  "RDP-112": {
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "A made-up adult report PDF.",
+   "steps": [
+    "Upload it and open the review"
+   ],
+   "expected": [
+    "No child note"
+   ],
+   "title": "An adult's report has no child note"
+  },
+  "RDP-113": {
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A made-up scanned PDF: 5 pages of discharge text, page 6 with SGOT, SGPT, creatinine.",
+   "steps": [
+    "Upload it",
+    "Open the review"
+   ],
+   "expected": [
+    "SGOT, SGPT and creatinine are read (before 3.38 only pages 1 to 4 were read)"
+   ],
+   "title": "A 6-page scanned PDF with results on page 6"
+  },
+  "RDP-114": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The same scanned PDF.",
+   "steps": [
+    "Open 'See your photo' on the review"
+   ],
+   "expected": [
+    "6 pages"
+   ],
+   "title": "'See your photo' shows every scanned page"
+  },
+  "RUL-111": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"Fasting Plasma Glucose\" to the app's tests"
+   ],
+   "expected": [
+    "Matches glucose"
+   ],
+   "title": "Name on a report: Fasting Plasma Glucose"
+  },
+  "RUL-112": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"BLOOD SUGAR FASTING (BSF)\" to the app's tests"
+   ],
+   "expected": [
+    "Matches glucose"
+   ],
+   "title": "Name on a report: BLOOD SUGAR FASTING (BSF)"
+  },
+  "RUL-113": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"BLOOD SUGAR (FASTING)\" to the app's tests"
+   ],
+   "expected": [
+    "Matches glucose"
+   ],
+   "title": "Name on a report: BLOOD SUGAR (FASTING)"
+  },
+  "RUL-114": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"Estimated Average Glucose\" to the app's tests"
+   ],
+   "expected": [
+    "Matches nothing (not fasting glucose)"
+   ],
+   "title": "Name on a report: Estimated Average Glucose"
+  },
+  "RUL-115": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"Post Prandial Blood Sugar\" to the app's tests"
+   ],
+   "expected": [
+    "Matches nothing (after a meal, not fasting)"
+   ],
+   "title": "Name on a report: Post Prandial Blood Sugar"
+  },
+  "RUL-116": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"CRP (C-Reactive Protein)\" to the app's tests"
+   ],
+   "expected": [
+    "Matches nothing (plain CRP is not hs-CRP)"
+   ],
+   "title": "Name on a report: CRP (C-Reactive Protein)"
+  },
+  "RUL-117": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"C-Reactive Protein\" to the app's tests"
+   ],
+   "expected": [
+    "Matches nothing"
+   ],
+   "title": "Name on a report: C-Reactive Protein"
+  },
+  "RUL-118": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"CRP Quantitative\" to the app's tests"
+   ],
+   "expected": [
+    "Matches nothing"
+   ],
+   "title": "Name on a report: CRP Quantitative"
+  },
+  "RUL-119": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"hsCRP\" to the app's tests"
+   ],
+   "expected": [
+    "Matches hs-CRP"
+   ],
+   "title": "Name on a report: hsCRP"
+  },
+  "RUL-120": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"High Sensitivity CRP\" to the app's tests"
+   ],
+   "expected": [
+    "Matches hs-CRP"
+   ],
+   "title": "Name on a report: High Sensitivity CRP"
+  },
+  "RUL-121": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"C-Reactive Protein (hs-CRP)\" to the app's tests"
+   ],
+   "expected": [
+    "Matches hs-CRP"
+   ],
+   "title": "Name on a report: C-Reactive Protein (hs-CRP)"
+  },
+  "RUL-122": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"Serum Vitamin D3\" to the app's tests"
+   ],
+   "expected": [
+    "Matches vitamin D"
+   ],
+   "title": "Name on a report: Serum Vitamin D3"
+  },
+  "RUL-123": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"Erythrocyte Sedimentation Rate\" to the app's tests"
+   ],
+   "expected": [
+    "Matches ESR"
+   ],
+   "title": "Name on a report: Erythrocyte Sedimentation Rate"
+  },
+  "RUL-124": {
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A test name as printed on a lab report.",
+   "steps": [
+    "Match \"GGTP (Gamma GT), Serum\" to the app's tests"
+   ],
+   "expected": [
+    "Matches GGT"
+   ],
+   "title": "Name on a report: GGTP (Gamma GT), Serum"
   }
  },
  "manual": {

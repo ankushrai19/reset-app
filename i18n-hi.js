@@ -1091,4 +1091,5 @@ I18N.load({
   "None of your results needs a food change right now": "अभी आपके किसी नतीजे के लिए खाने में बदलाव की ज़रूरत नहीं है",
   "Keep to the plate in your plan: half vegetables and fruit, some protein, whole grains. Ask about one test, like \u201cwhat to eat for low vitamin D\u201d.": "अपने प्लान वाली थाली पर टिके रहें: आधी सब्ज़ियाँ और फल, थोड़ा प्रोटीन, साबुत अनाज। किसी एक टेस्ट के बारे में पूछें, जैसे \u201cकम विटामिन D में क्या खाएँ\u201d।",
   "Ask about one test, like \u201cwhat to eat for low vitamin D\u201d, or upload your report.": "किसी एक टेस्ट के बारे में पूछें, जैसे \u201cकम विटामिन D में क्या खाएँ\u201d, या अपनी रिपोर्ट अपलोड करें।",
+  "This report looks like it is for someone under 18. The app's healthy ranges and plan are made for adults. Ask the child's doctor what these results mean.": "यह रिपोर्ट 18 साल से कम उम्र के किसी व्यक्ति की लगती है। ऐप की सामान्य सीमाएं और प्लान बड़ों के लिए बने हैं। ये नतीजे क्या बताते हैं, यह बच्चे के डॉक्टर से पूछें।",
 });

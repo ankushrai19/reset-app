@@ -11,7 +11,7 @@
     vitd:      { name: "Vitamin D", unit: "ng/mL", low: 30, high: 100, dir: "low", aka: ["vitamin d", "25-oh", "25 oh", "25-hydroxy", "cholecalciferol"], about: "Helps you absorb calcium for strong bones, and supports muscles and immunity. Made by your skin in sunlight." },
     b12:       { name: "Vitamin B12", unit: "pg/mL", low: 197, high: 771, dir: "low", aka: ["b12", "b-12", "cobalamin"], about: "Keeps nerves and red blood cells healthy. Found mainly in animal foods: eggs, dairy, fish, meat." },
     hba1c:     { name: "HbA1c", unit: "%", low: 4, high: 5.7, dir: "high", aka: ["hba1c", "hb a1c", "a1c", "glycated", "glycosylated"], about: "Your average blood sugar over the last 3 months. 5.7 to 6.4 is prediabetes; 6.5 and above is diabetes." },
-    glucose:   { name: "Fasting glucose", unit: "mg/dL", low: 70, high: 100, dir: "high", aka: ["fasting blood sugar", "fasting glucose", "glucose fasting", "fbs"], about: "Blood sugar after not eating overnight." },
+    glucose:   { name: "Fasting glucose", unit: "mg/dL", low: 70, high: 100, dir: "high", aka: ["fasting blood sugar", "fasting glucose", "glucose fasting", "fbs", "fasting plasma glucose", "blood sugar fasting", "fasting sugar", "bsf", "fpg"], about: "Blood sugar after not eating overnight." },
     chol:      { name: "Total cholesterol", unit: "mg/dL", low: 0, high: 200, dir: "high", aka: ["total cholesterol", "cholesterol total", "cholesterol - total"], about: "All the cholesterol in your blood. The balance between HDL and LDL matters more than the total." },
     hdl:       { name: "HDL (good) cholesterol", unit: "mg/dL", get low() { return SEX === "f" ? 50 : 40; }, high: 60, dir: "low", aka: ["hdl"], about: "The clean-up cholesterol that carries fat away from arteries. Higher is better." },
     ldl:       { name: "LDL (bad) cholesterol", unit: "mg/dL", low: 0, high: 100, dir: "high", aka: ["ldl"], about: "The cholesterol that builds up in artery walls. Lower is better." },
@@ -19,7 +19,7 @@
     alt:       { name: "ALT / SGPT (liver)", unit: "U/L", low: 0, high: 45, dir: "high", aka: ["alt", "sgpt", "alanine"], about: "A liver enzyme. When high, the liver is under stress, most often from fatty liver or alcohol." },
     ast:       { name: "AST / SGOT (liver)", unit: "U/L", low: 0, high: 35, dir: "high", aka: ["ast", "sgot", "aspartate"], about: "Another liver enzyme; also rises after hard exercise." },
     ggt:       { name: "GGT (liver)", unit: "U/L", low: 0, high: 55, dir: "high", aka: ["ggt", "gamma"], about: "A liver enzyme that is especially sensitive to alcohol." },
-    crp:       { name: "hs-CRP (inflammation)", unit: "mg/L", low: 0, high: 3, dir: "high", aka: ["crp", "c-reactive", "c reactive"], about: "Rises with inflammation anywhere in the body, including a recent cold or infection." },
+    crp:       { name: "hs-CRP (inflammation)", unit: "mg/L", low: 0, high: 3, dir: "high", aka: ["crp", "hscrp", "c-reactive", "c reactive"], about: "Rises with inflammation anywhere in the body, including a recent cold or infection." },
     esr:       { name: "ESR (inflammation)", unit: "mm/hr", low: 0, high: 15, dir: "high", aka: ["esr", "sedimentation"], about: "A general inflammation test." },
     calcium:   { name: "Calcium", unit: "mg/dL", low: 8.8, high: 10.6, dir: "both", aka: ["calcium"], about: "For bones, muscles and nerves. Low calcium often follows low vitamin D." },
     phosphorus:{ name: "Phosphorus", unit: "mg/dL", low: 2.5, high: 4.5, dir: "both", aka: ["phosphorus", "phosphate"], about: "Works with calcium to build bone." },
@@ -98,7 +98,10 @@
       const ks = [...new Set(raw.split("/").map(x => match(clean(x))).filter(Boolean))];
       if (ks.length > 1) return null;
     }
-    return match(n);
+    const k = match(n);
+    // 3.38: a plain "CRP" (the usual test, healthy under about 5 to 6 mg/L) is not hs-CRP (heart risk, under 3)
+    if (k === "crp" && !/\b(hs|hs ?crp|high ?sensitiv\w*|highly sensitiv\w*|ultra ?sensitiv\w*|cardio)\b/.test(n)) return null;
+    return k;
   }
 
   // ---------- units ----------
@@ -107,7 +110,7 @@
   // Factors checked Dec 2026 against MedlinePlus (ency: blood sugar, triglycerides, calcium, creatinine, serum iron,
   // 25-hydroxy vitamin D, haemoglobin, vitamin B12) and the MSD Manual (lipid levels, dyslipidemia, gout,
   // hypophosphatemia, type 1 diabetes: "7% (53 mmol/mol)"). A unit the app doesn't know is never guessed.
-  const unitKey = u => String(u ?? "").toLowerCase().replace(/[µμ]/g, "u").replace(/micro ?mol/g, "umol").replace(/mcg/g, "ug").replace(/gms?\b/g, "g").replace(/\s+/g, "").replace(/\/1\.73m(2|²)$/, "").replace(/litre|liter/g, "l");
+  const unitKey = u => String(u ?? "").toLowerCase().replace(/^units?\//, "u/").replace(/[µμ]/g, "u").replace(/micro ?mol/g, "umol").replace(/mcg/g, "ug").replace(/gms?\b/g, "g").replace(/\s+/g, "").replace(/\/1\.73(sq\.?)?m(2|²)?$/, "").replace(/litre|liter/g, "l");
   const same = x => x, by = f => x => x * f;
   const CHOL = { "mmol/l": by(38.67) };
   const UNITS = {
