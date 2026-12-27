@@ -61,6 +61,16 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.38 · 27 Dec 2026
+
+Reading fixes, from 10 real reports (built as a preview, merged by the owner).
+- Fasting sugar is read under more names ("Fasting Plasma Glucose", "BSF"); a page with only one result is read too, so TSH, vitamin D, ESR and fasting sugar are no longer missed.
+- "180 Borderline : 200 - 239" keeps 180 and never uses the Borderline band as the healthy range.
+- Ranges in brackets, on the line above or below, and for men and women (from your profile) are read; ranges for children or pregnancy never are.
+- Plain CRP is no longer saved as hs-CRP. A half-read unit keeps the number and asks you to check it.
+- Scanned PDFs: up to 12 pages are read (was 4). Dates like "Sep 16, 2023" are found; "Lab No" lines are never the lab's name.
+- A report for someone under 18 says the app is made for adults: ask the child's doctor.
+
 ## 3.37 · 27 Dec 2026
 
 - **What to eat:** a result that is low or high now shows "What to eat" and "Cut down" in its panel, with the source (MedlinePlus or ICMR–NIN) and a note where food alone isn't enough (vitamin D) or plant foods lack it (B12).
