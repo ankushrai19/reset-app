@@ -60,6 +60,13 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.37 · 27 Dec 2026
+
+- **What to eat:** a result that is low or high now shows "What to eat" and "Cut down" in its panel, with the source (MedlinePlus or ICMR–NIN) and a note where food alone isn't enough (vitamin D) or plant foods lack it (B12).
+- **Ask answers food questions** in English, Hinglish and Hindi ("what should I eat for low vitamin D", "kya khaye", "क्या खाएं"); "what should I eat" lists foods for the results out of range. Medicine questions still go to your doctor.
+- Vitamin D foods now match MedlinePlus (salmon, mackerel, tuna; mushrooms).
+- Tests: five walk checks no longer fail on Sundays (from day 22 Sunday is the rest day).
+
 ## 3.36 · 26 Dec 2026
 
 - **Week strip on Today:** each square now shows the real date (like a calendar), with the plan day in small text under it ("Day 2"). Before, the square showed only the plan day, which looked like a date.
