@@ -11,12 +11,16 @@
   const VAL_CONF = 85;   // below this the phone wasn't sure of a number
   const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
   // units the app's conversions know, as they are printed (case doesn't matter); µ is often read as u or p
-  const UNIT = /^(?:mg\/dl|g\/dl|gm\/dl|gms\/dl|gm%|g%|mg%|ng\/ml|pg\/ml|[µuμ]g\/dl|[µuμ]gm\/dl|mcg\/dl|units?\/l|mmol\/l|mmol\/mol|[µuμ]mol\/l|nmol\/l|pmol\/l|mg\/l|ng\/l|[µuμ]g\/l|u\/l|iu\/l|[µuμp]iu\/ml|[µuμp]u\/ml|miu\/l|mu\/l|mm\/hr|mm\/h|mm\/1st ?hr|mm\/1hr|miu\/ml|ml\/min(?:\/1\.73 ?(?:sq\.? ?)?m(?:2|²|\^2)?)?|%)$/i;
+  const UNIT = /^(?:mg\/dl|g\/dl|gm\/dl|gms\/dl|gm%|g%|mg%|ng\/ml|pg\/ml|[µuμ]g\/dl|[µuμ]gm\/dl|mcg\/dl|units?\/l|mmol\/l|mmol\/mol|[µuμ]mol\/l|nmol\/l|pmol\/l|mg\/l|ng\/l|[µuμ]g\/l|u\/l|iu\/l|[µuμp]iu\/ml|[µuμp]u\/ml|miu\/l|mu\/l|mm\/hr|mm\/h|mm\/1st ?hr|mm\/1hr|miu\/ml|fl|pg|cells?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|\/(?:cumm|[µuμ]l|cmm|mm3|cu\.?mm)|(?:x ?)?10(?:\^|\*|e)?(?:3|6|9|12|³|⁶|⁹|¹²)\/(?:[µuμ]l|l|cumm|mm3|cmm)|mill?(?:ions?)?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|thou(?:sands?)?\/(?:cumm|[µuμ]l|mm3)|lakhs?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|ml\/min(?:\/1\.73 ?(?:sq\.? ?)?m(?:2|²|\^2)?)?|%)$/i;
   const FLAG = /^(?:h|l|high|low|\*|\*h|\*l|\(h\)|\(l\)|↑|↓)$/i;
   // how far a result can plausibly be, in the app's units: outside this the number was most likely misread
   const SANE = { vitd: [2, 200], b12: [50, 4000], hba1c: [3, 20], glucose: [20, 700], chol: [40, 700], hdl: [5, 150], ldl: [5, 500], tg: [10, 5000],
     alt: [1, 3000], ast: [1, 3000], ggt: [1, 3000], crp: [0, 400], esr: [0, 160], calcium: [3, 18], phosphorus: [0.5, 15], tsh: [0.001, 200],
-    creatinine: [0.1, 25], egfr: [2, 200], uric: [0.5, 25], hb: [3, 25], iron: [5, 600], ferritin: [1, 10000] };
+    creatinine: [0.1, 25], egfr: [2, 200], uric: [0.5, 25], hb: [3, 25], iron: [5, 600], ferritin: [1, 10000],
+    // 3.39, in the app's units (counts in thousand/µL)
+    rbc: [1, 9], wbc: [0.5, 200], plt: [5, 2000], hct: [10, 75], mcv: [50, 140], mch: [12, 50], mchc: [20, 45], rdw: [8, 35],
+    neut: [0, 100], lymph: [0, 100], mono: [0, 40], eos: [0, 60], baso: [0, 20], bili: [0, 40], dbili: [0, 30], ibili: [0, 30],
+    alp: [10, 3000], tprot: [2, 14], alb: [1, 7], glob: [0.5, 9], agratio: [0.1, 5], bun: [1, 200], urea: [2, 400] };
 
   // "1O.5" → "10.5", "l3.5" → "13.5" (letters the phone mixes up with digits, only inside a number)
   function fixNum(t) {
@@ -39,11 +43,15 @@
     t = unitFix(t);
     return t.replace(/^[pu]iu/i, "µIU").replace(/^[pu]u\/ml/i, "µU/mL").replace(/^u(g|mol)/i, "µ$1").replace(/^gms?\/dl$/i, "g/dL").replace(/\/dl$/i, "/dL").replace(/\/ml$/i, "/mL")
       .replace(/^mg\/dL$/, "mg/dL").replace(/^iu\/l$/i, "IU/L").replace(/^u\/l$/i, "U/L").replace(/mmol\/l$/i, "mmol/L").replace(/mol\/l$/i, "mol/L").replace(/^mg\/l$/i, "mg/L").replace(/^ng\/l$/i, "ng/L")
-      .replace(/^mm\/hr$/i, "mm/hr").replace(/^ml\/min/i, "mL/min");
+      .replace(/^mm\/hr$/i, "mm/hr").replace(/^ml\/min/i, "mL/min").replace(/^fl$/i, "fL").replace(/^pg$/i, "pg").replace(/\/[µuμ]l$/i, "/µL");
   }
   function norm(s) {
     return String(s || "").replace(/[\[\]]/g, " ").replace(/[–—−]/g, "-").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/\s*-\s*/g, " - ")
-      .replace(/([<>]=?)\s+(?=\d)/g, "$1").replace(/\s+/g, " ").trim();
+      .replace(/([<>]=?)\s+(?=\d)/g, "$1")
+      // 3.39: units written with spaces: "10e3 /ul", "10e6 / uL", "mg /dl", "x 10^3/µL"
+      .replace(/(^|\s)(10(?:e|\^)?\d{1,2}|10[³⁶⁹]|10¹²|mg|gm?s?|mill?|million|cells|lakhs?|thou)\s*\/\s*(?=[a-zµμ])/gi, "$1$2/")
+      .replace(/(^|\s)[x×]\s+(?=10)/gi, "$1")
+      .replace(/\s+/g, " ").trim();
   }
   // the healthy range written after the value: "13.0 - 17.0", "13 to 17", "< 200", "Up to 45", "> 40", "Desirable: <200"
   function range(s) {
@@ -182,15 +190,18 @@
 
   // the date the sample was taken (else reported), Indian order dd/mm/yyyy; never in the future
   function findDate(lines, today) {
-    const D = /(\d{1,2})[\/\-. ]+(\d{1,2}|[A-Za-z]{3,9})[\/\-., ]+(\d{4}|\d{2})\b|(\d{4})-(\d{2})-(\d{2})|\b([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})\b/g;
+    // 3.39: the same separator both times, and not inside a decimal number ("12.6 fL 7.5 - 11.5" is not 7 May 2011)
+    const D = /(?<![\d.])(\d{1,2})( ?[\/\-.] ?| )(\d{1,2}|[A-Za-z]{3,9})\2,? ?(\d{4}|\d{2})\b|(?<![\d.])(\d{1,2}) ([A-Za-z]{3,9}),? (\d{4})\b|(\d{4})-(\d{2})-(\d{2})|\b([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})\b/g;
     const cand = [];
     lines.forEach((l, n) => {
       let m; D.lastIndex = 0;
       while ((m = D.exec(l))) {
         let y, mo, d;
-        if (m[4]) { y = +m[4]; mo = +m[5]; d = +m[6]; }
-        else if (m[7]) { mo = MON[m[7].slice(0, 4).toLowerCase()] || MON[m[7].slice(0, 3).toLowerCase()]; d = +m[8]; y = +m[9]; }
-        else { d = +m[1]; mo = /\d/.test(m[2]) ? +m[2] : MON[m[2].slice(0, 4).toLowerCase()] || MON[m[2].slice(0, 3).toLowerCase()]; y = +m[3]; if (y < 100) y += 2000; }
+        const mon = x => MON[x.slice(0, 4).toLowerCase()] || MON[x.slice(0, 3).toLowerCase()];
+        if (m[8]) { y = +m[8]; mo = +m[9]; d = +m[10]; }
+        else if (m[11]) { mo = mon(m[11]); d = +m[12]; y = +m[13]; }
+        else if (m[5]) { d = +m[5]; mo = mon(m[6]); y = +m[7]; }
+        else { if (m[2] === " " && /\d/.test(m[3])) continue; d = +m[1]; mo = /\d/.test(m[3]) ? +m[3] : mon(m[3]); y = +m[4]; if (y < 100) y += 2000; }
         if (!mo || mo > 12 || d < 1 || d > 31 || y < 2000) continue;
         const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         if (today && iso > today) continue;
@@ -264,7 +275,41 @@
     }
     const texts = L.map(l => l.text);
     const doubtful = tests.filter(t => t.doubt).length;
-    return { date: findDate(texts, opts.today), lab: findLab(texts), age: findAge(texts), tests, count: tests.length, doubtful };
+    // 3.39: what else is on the report (not a tracked test), first of each name, at most 60
+    const other = [], names = new Set();
+    for (let n = 0; n < L.length && other.length < 60; n++) {
+      if (isRes[n]) continue;
+      const o = otherLine(L[n].text); if (!o) continue;
+      const k = o.name.toLowerCase(); if (names.has(k) || R().keyFor(o.name)) continue;
+      names.add(k); if (L[n].p) o.page = L[n].p; if (L[n].conf != null && L[n].conf < 70) o.doubt = "unsure";
+      other.push(o);
+    }
+    return { date: findDate(texts, opts.today), lab: findLab(texts), age: findAge(texts), tests, other, count: tests.length, doubtful };
+  }
+  // 3.39, safety net: a result the app doesn't track yet ("MPV 10.2 fL 7.5 - 11.5"), kept with the lab's own range so
+  // nothing on a report is thrown away. Needs a name, one number, and a unit or a range (so narrative text isn't caught).
+  const JUNK = /\b(age|sex|gender|years?|yrs|date|time|page|phone|mobile|tel|fax|email|www|pin|reg\w*|id|uhid|no|number|sample|patient|name|ref(?:erred)? by|dr|doctor|collected|received|reported|printed|barcode|lab|hospital|address|road|floor|city|sector|branch|visit|bill|invoice|order|accession|test name|result|units?|reference|interval|method|specimen|status|signature|pathologist|consultant|technician|note|remarks?|comment|interpretation|page of|scan|qr|limit|level|grade|stage|years old)\b/i;
+  const LOOSEUNIT = t => isUnit(t) || /^[a-zµμ%]{1,6}\/[a-z0-9µμ.^³⁶⁹]{1,10}$/i.test(t) || /^(fl|pg|ratio|index|sec|seconds|mins?|meq\/l|copies\/ml)$/i.test(t);
+  function otherLine(text) {
+    const tk = norm(text).split(" ").filter(Boolean);
+    const i = tk.findIndex((t, n) => n > 0 && value(t));
+    if (i < 1 || i > 8) return null;
+    const nameTk = tk.slice(0, i).filter((t, j) => !(j === 0 && /^\d+[.)]?$/.test(t)));
+    const name = nameTk.join(" ").replace(/[:\-*#]+$/, "").replace(/\s+/g, " ").trim();
+    if (!name || name.length > 60 || !/[A-Za-z]{2}/.test(name) || /\d{3,}/.test(name) || JUNK.test(name) || /[@]/.test(name)) return null;
+    if (nameTk.some(t => value(t) && !/^\d{1,2}$/.test(t))) return null;
+    // range labels and table words, not a test ("Male : Upto 45", "Borderline High 200", "Before meal 70")
+    if (nameTk.some(t => RW.test(t.replace(/[:.,]+$/, ""))) || BAND.test(name) || /\b(meal|support|negative|positive|absent|present|nil|trace|high|low|less|more|than|hours?|minutes?|after|before|between|over|under)\b/i.test(name)) return null;
+    const val = value(tk[i]); if (!val || val.cmp) return null;
+    let rest = tk.slice(i + 1);
+    if (rest[0] && FLAG.test(rest[0])) rest = rest.slice(1);
+    const ui = rest.findIndex(LOOSEUNIT), unit = ui >= 0 && ui <= 2 ? unitText(rest[ui]) : "";
+    const restTxt = rest.filter((_, n) => n !== ui).join(" ");
+    const r = range(restTxt);
+    if (!unit && r.low == null && r.high == null) return null;
+    // a second result on the same line (two columns) or a long sentence: not one result
+    if (rest.filter(t => value(t)).length > 3 || rest.filter(isWord).length > 4) return null;
+    return { name, value: val.v, unit, low: r.low, high: r.high };
   }
   // when the phone's reading isn't good enough: under 5 results, or more than half of them to check
   const MIN = 5;
@@ -275,8 +320,16 @@
   function fromRead(j, today) {
     j = j || {};
     const tests = [], seen = new Set(), n = x => (x == null || x === "" || !isFinite(Number(x)) ? null : Number(x));
+    const other = [], names = new Set();
     for (const x of Array.isArray(j.tests) ? j.tests.slice(0, 80) : []) {
-      const key = x && R().keyFor(String(x.name || "").slice(0, 80)); if (!key || seen.has(key)) continue;
+      const key = x && R().keyFor(String(x.name || "").slice(0, 80));
+      // 3.39: a test the app doesn't track is kept as it is (numbers only)
+      if (!key && x && x.name && n(x.value) != null && other.length < 60) {
+        const nm = String(x.name).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+        if (nm && !names.has(nm.toLowerCase())) { names.add(nm.toLowerCase()); other.push({ name: nm, value: n(x.value), unit: String(x.unit || "").replace(/[<>]/g, "").slice(0, 20), low: n(x.low), high: n(x.high) }); }
+        continue;
+      }
+      if (!key || seen.has(key)) continue;
       const t = { key, name: String(x.name).slice(0, 80), value: n(x.value), unit: String(x.unit || "").slice(0, 20), low: n(x.low), high: n(x.high) };
       if (oddRange(t)) { t.low = null; t.high = null; t.rangeDropped = true; }
       const why = doubt(t) || (t.rangeDropped ? "lab" : "");
@@ -284,10 +337,10 @@
       seen.add(key); tests.push(t);
     }
     const d = /^\d{4}-\d{2}-\d{2}$/.test(j.date || "") && j.date >= "2000-01-01" && (!today || j.date <= today) ? j.date : "";
-    return { date: d, lab: String(j.lab || "").replace(/[<>]/g, "").slice(0, 60), tests, count: tests.length, doubtful: tests.filter(t => t.doubt).length };
+    return { date: d, lab: String(j.lab || "").replace(/[<>]/g, "").slice(0, 60), tests, other, count: tests.length, doubtful: tests.filter(t => t.doubt).length };
   }
 
-  const api = { fromRead, parse, parseLine, unsure, MIN, value, range, findDate, findLab, findAge, rangeLine, sexRange };
+  const api = { otherLine, fromRead, parse, parseLine, unsure, MIN, value, range, findDate, findLab, findAge, rangeLine, sexRange };
   if (typeof window !== "undefined") window.ResetParse = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

@@ -140,6 +140,15 @@
   const TIPS = "For a clearer read: lay the page flat in good light, hold the phone straight above it, and fit the whole table in the photo. A screenshot of the lab's PDF reads best.";
   // what the phone read decides the next screen: the review, or a choice to check it or get a better read
   function afterRead(res) {
+    const nOther = (res.other || []).length;
+    // 3.39: none of the tracked tests, but other results: they can still be checked and saved
+    if (!res.count && nOther) {
+      openSheet(`<div class="shead"><h2 id="sheetTitle">Some results need a closer look</h2></div>
+        <p>${esc(T(nOther === 1 ? "The phone didn't find any of the tests the app tracks, but it found 1 other result." : `The phone didn't find any of the tests the app tracks, but it found ${nOther} other results.`))}</p>
+        <p class="note">${esc(T("You can check them yourself against your report, or get a better read."))}</p><p class="note">${esc(T(TIPS))}</p>
+        <div class="sfoot"><button class="btn" type="button" data-x="check">Check what was read</button><button class="btn primary" type="button" data-x="better">Get a better read</button></div>`);
+      return;
+    }
     if (!res.count) {
       openSheet(`<div class="shead"><h2 id="sheetTitle">No results found</h2></div>
         <p>${esc(T("The phone couldn't find any test results on this picture."))}</p><p class="note">${esc(T(TIPS))}</p>
@@ -158,7 +167,7 @@
   // ---------- a better read with Claude (3.26) ----------
   function msgSheet(title, text, back) {
     openSheet(`<div class="shead"><h2 id="sheetTitle">${esc(T(title))}</h2></div><p>${esc(T(text))}</p>
-      <div class="sfoot">${back && last && last.res.count ? `<button class="btn" type="button" data-x="check">Check what the phone read</button>` : ""}<button class="btn primary" type="button" data-x="close">Close</button></div>`);
+      <div class="sfoot">${back && last && (last.res.count || (last.res.other || []).length) ? `<button class="btn" type="button" data-x="check">Check what the phone read</button>` : ""}<button class="btn primary" type="button" data-x="close">Close</button></div>`);
   }
   async function betterRead() {
     if (!last) return;
@@ -196,7 +205,7 @@
       if ($("sheet").hidden) return;
       return msgSheet("Couldn't get a better read", e.name === "AbortError" ? "It took too long. Please try again." : "Something went wrong. Please try again in a while.", true);
     } finally { clearTimeout(timer); }
-    if (!res.count) return msgSheet("No results found", "The better read didn't find any test results either. Check that the picture shows the results table.", true);
+    if (!res.count && !(res.other || []).length) return msgSheet("No results found", "The better read didn't find any test results either. Check that the picture shows the results table.", true);
     res.by = "claude";
     review(res);
   }
@@ -204,7 +213,7 @@
   function statusOf(t) { return num(t.value) == null ? "none" : R.status({ ...t, value: num(t.value) }); }   // no value yet: no status
   // the review screen for what the reader returned: { date, lab, tests:[{ key, name, value, unit, low, high }], test? }
   function review(res) {
-    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date, age: res.age ?? null };
+    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date, age: res.age ?? null, other: (res.other || []).map(o => ({ ...o })) };
     showReview();
   }
   function showReview() {
@@ -221,6 +230,7 @@
       <div class="dup" id="dupBox" hidden></div>
       <div class="card" style="padding:4px 14px" id="rvList"></div>
       <p class="note" id="rvCount"></p>
+      <div id="rvOther"></div>
       <div class="sfoot"><button class="btn" type="button" data-x="close">Cancel</button><button class="btn primary" type="button" data-x="save">Save report</button></div>`);
     renderReviewRows();
   }
@@ -235,10 +245,26 @@
         <div class="sm">${esc(t.unit || c.unit)} · healthy ${esc(range)}</div>${unitNote(t)}${doubtNote(t)}</div>
         <input type="number" inputmode="decimal" step="any" id="rv-${i}" data-i="${i}" value="${esc(t.value)}" aria-label="${esc(c.name)} value">
         <button class="x" type="button" data-rm="${i}" aria-label="Remove ${esc(c.name)}">×</button></div>`;
-    }).join("") || `<p class="note" style="padding:10px 0">No results left. Cancel and try again.</p>`;
-    const other = draft.tests.length - known.length, check = known.filter(t => t.doubt).length;
-    $("rvCount").innerHTML = `<span>${esc(`${known.length} result${known.length === 1 ? "" : "s"} the app tracks` + (other ? `. ${other} other line${other > 1 ? "s" : ""} on the report aren't tracked yet.` : "."))}</span>` + (check ? ` <span>${esc(check === 1 ? "1 value is marked to check." : `${check} values are marked to check.`)}</span>` : "");
+    }).join("") || ((draft.other || []).length ? `<p class="note" style="padding:10px 0">None of the tests the app tracks were found.</p>` : `<p class="note" style="padding:10px 0">No results left. Cancel and try again.</p>`);
+    renderOther();
+    const other = (draft.other || []).length, check = known.filter(t => t.doubt).length;
+    $("rvCount").innerHTML = `<span>${esc(`${known.length} result${known.length === 1 ? "" : "s"} the app tracks.`)}</span>` + (other ? ` <span>${esc(other === 1 ? "1 more result is kept below." : `${other} more results are kept below.`)}</span>` : "") + (check ? ` <span>${esc(check === 1 ? "1 value is marked to check." : `${check} values are marked to check.`)}</span>` : "");
   }
+  // 3.39, safety net: results the app doesn't track yet, kept with the lab's range and shown under "Also on your report"
+  function renderOther() {
+    const box = $("rvOther"); if (!box) return;
+    const list = draft.other || [];
+    box.innerHTML = list.length ? `<div class="sect"><h3 class="h3">Also on your report</h3>
+      <p class="note">The app doesn't explain these tests yet. They are saved with your report and judged only by the range printed on it. Check them too.</p>
+      <div class="card" style="padding:4px 14px" id="rvOtherList">${list.map((o, i) => {
+        const st = R.labStatus(o), lr = o.low != null || o.high != null;
+        return `<div class="rv st-${st === "unknown" ? "none" : st}"><div><div style="font-weight:700" translate="no">${esc(o.name)}<span class="pill2">${st === "ok" ? "OK" : /^(low|high)$/.test(st) ? st : ""}</span></div>
+          <div class="sm">${o.unit ? `<span translate="no">${esc(o.unit)}</span> · ` : ""}${lr ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</div>${o.doubt ? `<div class="sm doubtw">${esc(T(DOUBT.unsure))}</div>` : ""}</div>
+          <input type="number" inputmode="decimal" step="any" data-oi="${i}" value="${esc(o.value)}" aria-label="${esc(o.name)}">
+          <button class="x" type="button" data-orm="${i}" aria-label="${esc(T("Remove this result"))}">×</button></div>`;
+      }).join("")}</div></div>` : "";
+  }
+  const labRange = o => o.low != null && o.high != null ? `${o.low}–${o.high}` : o.high != null ? `under ${o.high}` : `${o.low}+`;
   // why a value the phone read should be checked (3.26)
   const DOUBT = { unread: "Couldn't read this value. Type it from your report.", unsure: "Check this value: it was hard to read.", range: "Check this value: it looks unusual for this test.", unit: "", lab: "" };
   function doubtNote(t) {
@@ -257,14 +283,17 @@
   function rangeText(t, asWritten) {
     t = asWritten ? { ...t, low: num(t.low), high: num(t.high) } : R.std({ ...t, value: num(t.value) ?? 0, low: num(t.low), high: num(t.high) });
     const c = R.CATALOG[t.key] || {}, lo = t.low ?? c.low, hi = t.high ?? c.high;
+    if (lo == null && hi == null) return "not given on your report";
+    if (hi == null) return `${lo}+`;
     if (c.dir === "high" || !lo) return `under ${hi}`;
-    if (c.dir === "low" || hi == null) return `${lo}+`;
+    if (c.dir === "low") return `${lo}+`;
     return `${lo}–${hi}`;
   }
 
   $("sheet").addEventListener("click", e => {
-    const x = e.target.closest("[data-x]"), rm = e.target.closest("[data-rm]");
+    const x = e.target.closest("[data-x]"), rm = e.target.closest("[data-rm]"), orm = e.target.closest("[data-orm]");
     if (rm) { draft.tests.splice(+rm.dataset.rm, 1); renderReviewRows(); return; }
+    if (orm) { draft.other.splice(+orm.dataset.orm, 1); renderReviewRows(); return; }
     if (!x) return;
     if (x.dataset.x === "close") closeSheet();
     if (x.dataset.x === "save") saveDraft();
@@ -275,6 +304,12 @@
     if (x.dataset.x === "betterok") { try { localStorage.setItem("reset84aiok", "1"); } catch (e) {} betterRead(); }
   });
   $("sheet").addEventListener("input", e => {
+    if (e.target.dataset.oi != null && draft && draft.other) {
+      const o = draft.other[+e.target.dataset.oi]; o.value = e.target.value; delete o.doubt;
+      const row = e.target.closest(".rv"), st = R.labStatus({ ...o, value: num(o.value) });
+      row.className = "rv st-" + (st === "unknown" ? "none" : st); row.querySelector(".pill2").textContent = st === "ok" ? "OK" : /^(low|high)$/.test(st) ? st : "";
+      row.querySelectorAll(".doubtw").forEach(w => w.remove());
+    }
     if (e.target.dataset.i != null) {
       const t = draft.tests[+e.target.dataset.i]; t.value = e.target.value;
       if (t.doubt && t.doubt !== "unit") { delete t.doubt; delete t.rangeDropped; const w = e.target.closest(".rv").querySelectorAll(".doubtw"); w.forEach(x => x.remove()); }
@@ -286,6 +321,7 @@
   function saveDraft() {
     const date = $("rvDate").value, lab = $("rvLab").value.trim();
     if (!date) { app.toast("Add the test date first"); $("rvDate").focus(); return; }
+    if (!draft.tests.some(t => t.key) && !(draft.other || []).some(o => num(o.value) != null)) { app.toast("No results to save"); return; }
     const bad = draft.tests.find(t => t.key && num(t.value) == null);
     if (bad) { app.toast("One value is empty. Fix it or remove that row."); return; }
     const sv = x => R.std({ key: x.key, value: num(x.value), unit: x.unit }).value;  // compared in the app's units, like saved reports
@@ -307,6 +343,10 @@
     }
     const report = { id: draft.id, date, added: isoToday(), lab, tests: draft.tests.filter(t => t.key).map(t => R.std({ key: t.key, name: t.name, value: num(t.value), unit: t.unit || R.CATALOG[t.key].unit, low: num(t.low), high: num(t.high) })) };
     if (draft.sample) report.sample = true;
+    // 3.39: the other results (an empty value is left out); the names are kept as read, without < or >
+    const other = (draft.other || []).filter(o => num(o.value) != null).slice(0, 60)
+      .map(o => ({ name: String(o.name).replace(/[<>]/g, "").slice(0, 60), value: num(o.value), unit: String(o.unit || "").slice(0, 20), low: num(o.low), high: num(o.high) }));
+    if (other.length) report.other = other;
     const st = app.getState(), before = [...(st.reports || [])];
     st.reports = [...before, report];
     banner = { date: report.date, id: report.sample ? null : report.id, ...changesSince(before, st.reports) }; pane = "ov";
@@ -328,7 +368,9 @@
   // ---------- Health tab ----------
   let open = null, confirmDel = null;
   function domain(t) {
-    const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high, v = t.value;
+    const c = R.CATALOG[t.key], v = t.value; let lo = t.low ?? c.low, hi = t.high ?? c.high;
+    // 3.39: a lab-only range can have one end only
+    if (lo == null) lo = 0; if (hi == null) hi = Math.max(lo * 2, v * 1.2, 1);
     if (c.dir === "high") return [0, Math.max(hi * 1.6, v * 1.15)];
     if (c.dir === "low") return [0, Math.max((hi ?? lo * 2) * 1.1, v * 1.15, lo * 1.6)];
     const span = hi - lo; return [Math.max(0, Math.min(lo - span * .5, v - span * .1)), Math.max(hi + span * .5, v + span * .1)];
@@ -336,6 +378,7 @@
   const pct = (x, a, b) => Math.max(0, Math.min(100, (x - a) / (b - a) * 100));
   function bar(t) {
     const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high, [a, b] = domain(t);
+    if (lo == null && hi == null) return `<div class="rlab"><span></span><span>No healthy range on your report</span><span></span></div>`;
     const bl = c.dir === "high" ? 0 : pct(lo, a, b), br = c.dir === "low" ? 100 : pct(hi, a, b);
     return `<div class="rbar" aria-hidden="true">${bl > 0 ? `<span class="z zlo" style="width:${bl}%"></span>` : ""}${br < 100 ? `<span class="z zhi" style="left:${br}%"></span>` : ""}<span class="band" style="left:${bl}%;width:${br - bl}%"></span><span class="pin" style="left:${pct(t.value, a, b)}%"></span></div>
       <div class="rlab"><span>${c.dir === "high" ? "" : "low"}</span><span>healthy ${esc(rangeText(t))}</span><span>${c.dir === "low" ? "" : "high"}</span></div>`;
@@ -449,7 +492,28 @@
   }
   function row(k, t) {
     const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status, pts = points(k), n = Math.max(pts.length, 1);
-    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(`Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span></button>`;
+    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status === "none" ? "no range" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(t.status === "none" ? "No healthy range on your report" : `Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span></button>`;
+  }
+  // 3.39, safety net: results the app doesn't track yet, newest per name, from reports of the same kind as the newest
+  // (own or sample); judged by the lab's range only
+  function others(reports) {
+    const cmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+    const all = [...reports].sort((a, b) => cmp(a.date, b.date) || cmp(a.added || a.date, b.added || b.date));
+    if (!all.length) return [];
+    const kind = !!all[all.length - 1].sample, m = new Map();
+    for (const r of all.filter(r => !!r.sample === kind)) for (const o of (R.stdReport(r).other || [])) {
+      if (!o || !o.name || num(o.value) == null) continue;
+      m.set(String(o.name).toLowerCase(), { ...o, date: r.date, st: R.labStatus(o) });
+    }
+    const ord = { high: 0, low: 0, ok: 1, none: 2 };
+    return [...m.values()].sort((a, b) => (ord[a.st] ?? 3) - (ord[b.st] ?? 3));
+  }
+  function otherHTML(reports) {
+    const list = others(reports); if (!list.length) return "";
+    return `<details class="rgroup rother"${list.some(o => o.st === "low" || o.st === "high") ? " open" : ""}><summary><span class="eyebrow">Also on your report</span><span class="note">${list.length}</span></summary>
+      <p class="note">The app doesn't explain these tests yet. They are judged only by the range printed on your report. Ask your doctor what they mean for you.</p>
+      <div class="card rlist">${list.map(o => `<div class="rrow orow st-${o.st === "unknown" ? "none" : o.st}"><span class="rn" translate="no">${esc(o.name)}</span><span class="rv2"><b>${esc(o.value)}</b> <small translate="no">${esc(o.unit || "")}</small></span><span class="pill2">${o.st === "ok" ? "OK" : /^(low|high)$/.test(o.st) ? o.st : "no range"}</span>
+        <span class="rr"><span class="rrg">${o.low != null || o.high != null ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</span><span class="rrn">${esc(shortDate(o.date))}</span></span></div>`).join("")}</div></details>`;
   }
   // 3.28: Your reports as a timeline, newest first, with doctor visits between them
   function timeline(reports) {
@@ -481,7 +545,7 @@
     }
     const S = window.ReportSummary, p = R.plan(reports), L = p.latest, keys = Object.keys(L);
     const active = S.sortBad(keys.filter(k => L[k].phase === "active").map(k => ({ ...L[k], key: k })));
-    const maint = keys.filter(k => L[k].phase === "maintain"), normal = keys.filter(k => L[k].status === "ok" && L[k].phase !== "maintain");
+    const maint = keys.filter(k => L[k].phase === "maintain"), normal = keys.filter(k => L[k].status === "ok" && L[k].phase !== "maintain"), norange = keys.filter(k => L[k].status === "none");
     const last = [...reports].sort((a, b) => a.date < b.date ? 1 : -1)[0];
     $("hSub").textContent = `${fmtDate(last.date)}${last.lab ? " · " + last.lab : ""}`;
     const today = isoToday(), rt = R.retest(reports, today);
@@ -507,7 +571,7 @@
       ${S.questionsHTML(window.BodyMap ? BodyMap.questionsFor(L) : S.questions(Object.values(L), Object.keys(L)))}
       ${planLine}`;
     const all = `<p class="note">Tap a result for what it means, why it happens and what helps.</p>
-      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}`;
+      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}${group("No range on your report", norange, false)}${otherHTML(reports)}`;
     const tests = `${window.ResetDoctor ? ResetDoctor.testsHTML() : ""}<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>

@@ -30,7 +30,18 @@
     uric: ["uric", "uric acid", "यूरिक", "यूरिक एसिड"],
     hb: ["हीमोग्लोबिन", "हिमोग्लोबिन", "haemoglobin", "hemoglobin", "hb", "hgb"],
     ferritin: ["फेरिटिन", "ferritin", "iron stores"],
-    iron: ["serum iron"]
+    iron: ["serum iron"],
+    // 3.39: blood count, liver and kidney
+    rbc: ["rbc", "red blood cell", "red blood cells", "red cell count", "rbc count", "लाल रक्त कोशिका", "लाल रक्त कोशिकाएं"],
+    wbc: ["wbc", "white blood cell", "white blood cells", "tlc", "total leucocyte count", "leucocytes", "leukocytes", "सफ़ेद रक्त कोशिका", "सफेद रक्त कोशिका"],
+    plt: ["platelet", "platelets", "platelet count", "प्लेटलेट", "प्लेटलेट्स"],
+    hct: ["haematocrit", "hematocrit", "pcv", "packed cell volume"],
+    mcv: ["mcv"], mch: ["mch"], mchc: ["mchc"], rdw: ["rdw"],
+    neut: ["neutrophil", "neutrophils"], lymph: ["lymphocyte", "lymphocytes"], mono: ["monocyte", "monocytes"],
+    eos: ["eosinophil", "eosinophils", "eosinophilia"], baso: ["basophil", "basophils"],
+    bili: ["bilirubin", "total bilirubin", "बिलीरुबिन", "jaundice", "पीलिया", "piliya"], dbili: ["direct bilirubin"], ibili: ["indirect bilirubin"],
+    alp: ["alp", "alkaline phosphatase"], tprot: ["total protein"], alb: ["albumin", "एल्ब्यूमिन"], glob: ["globulin"], agratio: ["a/g ratio", "ag ratio", "a g ratio"],
+    bun: ["bun", "blood urea nitrogen", "urea nitrogen"], urea: ["urea", "blood urea", "यूरिया"]
   };
 
   // Everyday topics that cover several tests.
@@ -54,11 +65,9 @@
     { words: ["folate", "folic acid", "folic"], name: "Folate" },
     { words: ["magnesium"], name: "Magnesium" },
     { words: ["potassium", "sodium", "electrolytes", "electrolyte"], name: "Electrolytes (sodium, potassium)" },
-    { words: ["platelet", "platelets", "wbc", "white blood", "rbc"], name: "Other blood count values" },
     { words: ["psa"], name: "PSA" },
     { words: ["urine", "यूरिन", "पेशाब"], name: "Urine tests" },
     { words: ["insulin"], name: "Insulin" },
-    { words: ["urea", "bun"], name: "Urea" },
     { words: ["zinc"], name: "Zinc" }
   ];
 
@@ -70,7 +79,13 @@
     creatinine: "Kidney function test (KFT) with eGFR", egfr: "Kidney function test (KFT) with eGFR",
     hb: "Complete blood count (CBC)", iron: "Iron studies with ferritin", ferritin: "Iron studies with ferritin",
     tsh: "Thyroid test: TSH, often with Free T4", crp: "hs-CRP", esr: "ESR",
-    calcium: "Calcium and phosphorus", phosphorus: "Calcium and phosphorus", uric: "Uric acid"
+    calcium: "Calcium and phosphorus", phosphorus: "Calcium and phosphorus", uric: "Uric acid",
+    rbc: "Complete blood count (CBC)", wbc: "Complete blood count (CBC)", plt: "Complete blood count (CBC)", hct: "Complete blood count (CBC)",
+    mcv: "Complete blood count (CBC)", mch: "Complete blood count (CBC)", mchc: "Complete blood count (CBC)", rdw: "Complete blood count (CBC)",
+    neut: "Complete blood count (CBC)", lymph: "Complete blood count (CBC)", mono: "Complete blood count (CBC)", eos: "Complete blood count (CBC)", baso: "Complete blood count (CBC)",
+    bili: "Liver function test (LFT)", dbili: "Liver function test (LFT)", ibili: "Liver function test (LFT)", alp: "Liver function test (LFT)",
+    tprot: "Liver function test (LFT)", alb: "Liver function test (LFT)", glob: "Liver function test (LFT)", agratio: "Liver function test (LFT)",
+    bun: "Kidney function test (KFT) with eGFR", urea: "Kidney function test (KFT) with eGFR"
   };
   // A common basic check-up, for "which tests haven't I done?"
   const BASIC = ["hb", "hba1c", "glucose", "chol", "alt", "creatinine", "tsh", "vitd", "b12"];
@@ -141,14 +156,17 @@
   // withUnit: "30 ng/mL or more" instead of "30 or more"
   function rangeOf(k, t, withUnit) {
     const c = R.CATALOG[k], lo = t && t.low != null ? t.low : c.low, hi = t && t.high != null ? t.high : c.high, u = withUnit ? " " + c.unit : "";
+    if (lo == null && hi == null) return "set by your lab";
+    if (hi == null) return `${lo}${u} or more`;
     if (c.dir === "high" || !lo) return `under ${hi}${u}`;
-    if (c.dir === "low" || hi == null) return `${lo}${u} or more`;
+    if (c.dir === "low") return `${lo}${u} or more`;
     return `${lo} to ${hi}${u}`;
   }
   function verdict(k, t) {
     const r = rangeOf(k, t);
     if (t.phase === "maintain") return `Back in the healthy range (${r}). One more normal test confirms it.`;
     if (t.status === "ok") return `In the healthy range (${r}).`;
+    if (t.status === "none") return "Your report gave no healthy range for this test, so the app can't say if it is in range. Ask your doctor.";
     if (k === "hba1c") return Number(t.value) >= 6.5 ? "In the diabetes range (6.5 and above). Please see your doctor about this result." : "In the prediabetes range (5.7 to 6.4). Healthy is under 5.7.";
     return t.status === "low" ? `Below the healthy range (${r}).` : `Above the healthy range (${r}).`;
   }

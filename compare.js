@@ -4,7 +4,7 @@
 // source gives how big a smaller change must be to mean something, so those show the numbers only.
 (function () {
   const R = (typeof window !== "undefined" ? window : global).ResetRules;
-  const ORDER = { out: 0, back: 1, still: 2, soon: 3, ok: 4, new: 5, gone: 6, unit: 7, paused: 8 };
+  const ORDER = { out: 0, back: 1, still: 2, soon: 3, ok: 4, new: 5, gone: 6, unit: 7, none: 8, paused: 9 };
   const cmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
   const older = (a, b) => cmp(a.date, b.date) || cmp(a.added || a.date, b.added || b.date);
   const firsts = r => { const m = {}; for (const t of R.stdReport(r).tests || []) if (t.key && R.CATALOG[t.key] && !m[t.key]) m[t.key] = t; return m; };
@@ -48,8 +48,8 @@
   // ---------- screen ----------
   if (typeof window === "undefined" || !window.HealthUI) { if (typeof module !== "undefined") module.exports = { compare, compareMany, pair, MAX }; return; }
   const H = window.HealthUI, app = window.resetApp, $ = id => document.getElementById(id);
-  const LABEL = { back: "Back in range", out: "Now out of range", still: "Still out of range", ok: "In range both times", soon: "Too soon to judge", new: "New test", gone: "Not in the later report", gone3: "Not in the latest report", unit: "Unit not recognised", paused: "Numbers only" };
-  const CLS = { back: "good", out: "bad", still: "warn", ok: "", soon: "info", new: "info", gone: "", unit: "warn", paused: "" };
+  const LABEL = { none: "No range to compare", back: "Back in range", out: "Now out of range", still: "Still out of range", ok: "In range both times", soon: "Too soon to judge", new: "New test", gone: "Not in the later report", gone3: "Not in the latest report", unit: "Unit not recognised", paused: "Numbers only" };
+  const CLS = { none: "", back: "good", out: "bad", still: "warn", ok: "", soon: "info", new: "info", gone: "", unit: "warn", paused: "" };
   let cur = null;
 
   const num = t => t ? `${t.value}` : "–";

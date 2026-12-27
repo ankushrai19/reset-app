@@ -1376,7 +1376,8 @@
     "RDP-023",
     "RDP-024",
     "RDP-025",
-    "RDP-026"
+    "RDP-026",
+    "RDP-115"
    ],
    "gaps": [
     "Real lab report layouts from many Indian labs (only made-up layouts are tested)",
@@ -1423,7 +1424,9 @@
     "RDP-078",
     "RDP-079",
     "RDP-080",
-    "RDP-081"
+    "RDP-081",
+    "RDP-116",
+    "RDP-117"
    ],
    "gaps": [
     "A real call to Claude (needs the API key; tested with a stand-in)",
@@ -1870,6 +1873,135 @@
    "gaps": [
     "A scanned PDF over 12 pages: only the first 12 are read",
     "Reading a 12-page scan on a slow phone takes a few minutes; not timed on a real phone"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-01",
+   "area": "More blood tests",
+   "title": "Read and explain the full blood count, liver and kidney tests",
+   "why": "Most Indian reports include a full blood count, liver and kidney tests. Before 3.39 the app dropped them; a wrong match or a made-up range would mislead.",
+   "cases": [
+    "LAB-001",
+    "LAB-002",
+    "LAB-003",
+    "LAB-004",
+    "LAB-005",
+    "LAB-007",
+    "LAB-008",
+    "LAB-009",
+    "LAB-010",
+    "LAB-011",
+    "LAB-012",
+    "LAB-013",
+    "LAB-014",
+    "LAB-015",
+    "LAB-016",
+    "LAB-018",
+    "LAB-024",
+    "LAB-025"
+   ],
+   "gaps": [
+    "Ranges for RDW, globulin, A/G ratio, indirect bilirubin and urea come only from the lab (no checked default found).",
+    "Absolute counts (for example absolute neutrophils) and RDW-SD are kept but not explained.",
+    "Real scanned reports of these tests on a real phone camera have not been tried."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-02",
+   "area": "More blood tests",
+   "title": "Keep every result on a report, even ones the app doesn't explain yet",
+   "why": "Any user's report can have tests the app doesn't know. Nothing should be thrown away, and a result should get the full treatment once the app learns the test.",
+   "cases": [
+    "LAB-006",
+    "LAB-017",
+    "LAB-019",
+    "LAB-020",
+    "LAB-021",
+    "LAB-022",
+    "LAB-023"
+   ],
+   "gaps": [
+    "Text results (Negative, Pale yellow, Absent), such as urine tests, are not kept yet.",
+    "A result written across two lines may be missed."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-03",
+   "area": "More blood tests",
+   "title": "See the new tests and the kept results on every screen",
+   "why": "Results, the result panel, the body map, the report summary, Compare and the review screen must all show the new tests the same way, in English and Hindi, without calling a no-range result normal.",
+   "cases": [
+    "LAB-026",
+    "LAB-027",
+    "LAB-028",
+    "LAB-029",
+    "LAB-030",
+    "LAB-031",
+    "LAB-032",
+    "LAB-033",
+    "LAB-034",
+    "LAB-035",
+    "LAB-036",
+    "LAB-037",
+    "LAB-038",
+    "LAB-039",
+    "LAB-040",
+    "LAB-041",
+    "LAB-042",
+    "LAB-043",
+    "LAB-044",
+    "LAB-045",
+    "LAB-046",
+    "LAB-047",
+    "LAB-048",
+    "LAB-049",
+    "LAB-050",
+    "LAB-051",
+    "LAB-052",
+    "LAB-053",
+    "LAB-054",
+    "LAB-055",
+    "LAB-056",
+    "LAB-057",
+    "LAB-058",
+    "LAB-059",
+    "LAB-060",
+    "LAB-061",
+    "LAB-062",
+    "LAB-063",
+    "LAB-064",
+    "LAB-065",
+    "LAB-066",
+    "LAB-067",
+    "LAB-068",
+    "LAB-069",
+    "LAB-070",
+    "LAB-071",
+    "LAB-072",
+    "LAB-073",
+    "LAB-074",
+    "LAB-075",
+    "LAB-076",
+    "LAB-077",
+    "LAB-078",
+    "LAB-079",
+    "LAB-080",
+    "LAB-081",
+    "LAB-082",
+    "LAB-083",
+    "LAB-084",
+    "LAB-085",
+    "LAB-086",
+    "LAB-087",
+    "LAB-088",
+    "LAB-089",
+    "LAB-090"
+   ],
+   "gaps": [
+    "Hindi health text for the new tests is a draft and needs a native speaker's review."
    ],
    "manual": []
   }
@@ -13486,6 +13618,1130 @@
     "Matches GGT"
    ],
    "title": "Name on a report: GGTP (Gamma GT), Serum"
+  },
+  "LAB-001": {
+   "title": "blood count, liver and kidney names on Indian lab reports are matched to the new tests (25 names)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Give the app 25 names as Indian labs write them (TLC, PCV, RDW-CV, Bilirubin - Direct, A/G Ratio, Blood Urea, BUN…)"
+   ],
+   "expected": [
+    "Each is matched to its new test (wbc, hct, rdw, dbili, agratio, urea, bun…)"
+   ]
+  },
+  "LAB-002": {
+   "title": "look-alike tests stay apart: RDW-SD, MPV, PDW, absolute counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Give the app look-alike names: RDW-SD, MPV, PDW, absolute counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC /hpf"
+   ],
+   "expected": [
+    "None of them is taken for a tracked test"
+   ]
+  },
+  "LAB-003": {
+   "title": "the 22 older tests still match as before (haemoglobin, ESR, HbA1c, SGPT, creatinine, ferritin)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Give the app older names: Haemoglobin, Erythrocyte Sedimentation Rate, Glycated Haemoglobin, SGPT, Creatinine, Ferritin"
+   ],
+   "expected": [
+    "They still match hb, esr, hba1c, alt, creatinine, ferritin (the new blood count names don't catch them)"
+   ]
+  },
+  "LAB-004": {
+   "title": "RBC, haematocrit and MCH use MedlinePlus ranges for men and women (men 4.2, 37, 27; women 3.8, 34, 26)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Set the profile to a man, read the default lows of RBC, haematocrit and MCH",
+    "Set it to a woman and read them again"
+   ],
+   "expected": [
+    "Men 4.2, 37, 27; women 3.8, 34, 26 (MedlinePlus)"
+   ]
+  },
+  "LAB-005": {
+   "title": "platelets in lakhs per cubic mm are read as thousands: 1.2 lakhs is low, 2.5 lakhs is in range",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Platelets 1.2 lakhs/cumm with range 1.5 to 4.1",
+    "Platelets 2.5 lakhs/cumm with no range"
+   ],
+   "expected": [
+    "The first is low, the second in range (2.5 lakhs = 250 thousand per µL)"
+   ]
+  },
+  "LAB-006": {
+   "title": "WBC in cells per cubic mm becomes thousands per µL (7400 → 7.4, range 4 to 10), the report's own numbers kept",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "WBC 7400 cells/cumm with range 4000 to 10000"
+   ],
+   "expected": [
+    "Kept as 7.4 thousand per µL, range 4 to 10; the report's own numbers stay under 'On your report'"
+   ]
+  },
+  "LAB-007": {
+   "title": "units written as 10e3/µL, 10³/µL, x 10^3/µL, million/µL and gm% are known",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Check the units 10e3/µL, 10³/µL, x 10^3/µL (WBC), Million/µL (RBC), gm% (MCHC)"
+   ],
+   "expected": [
+    "All are known, so no 'Unit not recognised' note"
+   ]
+  },
+  "LAB-008": {
+   "title": "bilirubin in µmol/L is converted to mg/dL (17.1 µmol/L → 1 mg/dL)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Bilirubin 17.1 µmol/L"
+   ],
+   "expected": [
+    "Shown as 1 mg/dL"
+   ]
+  },
+  "LAB-009": {
+   "title": "a test with no checked range of its own (urea, RDW, globulin, A/G ratio, indirect bilirubin) and no range on the report gets no status",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Urea, RDW, globulin, A/G ratio and indirect bilirubin of 20 with no range on the report"
+   ],
+   "expected": [
+    "Each gets no status (never 'OK' or 'Normal')"
+   ]
+  },
+  "LAB-010": {
+   "title": "the same test with the lab's range is judged by it: urea 52 with range 17 to 43 is high",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Urea 52 with the lab's range 17 to 43"
+   ],
+   "expected": [
+    "High"
+   ]
+  },
+  "LAB-011": {
+   "title": "Compare doesn't call a change for a test with no range anywhere (kind 'none')",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Compare urea 30 and urea 40, neither with a range"
+   ],
+   "expected": [
+    "Kind 'none' (No range to compare), not 'In range both times'"
+   ]
+  },
+  "LAB-012": {
+   "title": "each new test links to its MedlinePlus pages, and those with a default range to the page that gives it",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "List the sources of each new test"
+   ],
+   "expected": [
+    "Each has its MedlinePlus Lab Tests page; those with a default range also the encyclopedia page that gives it (platelets: 2 links, urea: 1)"
+   ]
+  },
+  "LAB-013": {
+   "title": "an out-of-range new test has no made-up retest interval: 'Ask your doctor when to test this again'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Platelets 90 (range 150 to 400) on 1 Oct 2026; ask when to test again"
+   ],
+   "expected": [
+    "'Ask your doctor when to test this again', no date from the app"
+   ]
+  },
+  "LAB-014": {
+   "title": "a made-up blood count, liver and kidney page is read: WBC, neutrophils, RBC, MCV, MCH, MCHC, RDW, platelets, bilirubin, ALP, albumin, A/G ratio, urea",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read 24 made-up lines: a blood count, liver and kidney tests, kept results and some non-results"
+   ],
+   "expected": [
+    "Haemoglobin, WBC, neutrophils, RBC, MCV, MCH, MCHC, RDW, platelets, bilirubin, ALP, albumin, A/G ratio and urea are found"
+   ]
+  },
+  "LAB-015": {
+   "title": "units split by spaces are joined: '10e3 /ul' and 'mg /dl' (WBC 4.94 10e3/µL, urea 26 mg/dL with range 17 to 43)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read 'Total Leucocyte Count (TLC) 4.94 10e3 /ul 5.2 - 12.4' and 'BLOOD UREA 26 mg /dl 17 - 43'"
+   ],
+   "expected": [
+    "WBC 4.94 10e3/µL and urea 26 mg/dL with range 17 to 43"
+   ]
+  },
+  "LAB-016": {
+   "title": "platelets in lakhs keep the report's unit and range (2.1 lakhs/cumm, 1.5 to 4.1)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read 'Platelet Count 2.10 lakhs/cumm 1.5 - 4.1'"
+   ],
+   "expected": [
+    "Value 2.1, range 1.5 to 4.1, as on the report"
+   ]
+  },
+  "LAB-017": {
+   "title": "results the app doesn't track are kept apart: RDW-SD, MPV, absolute neutrophils, the urea/creatinine ratio, specific gravity",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read the same page"
+   ],
+   "expected": [
+    "RDW-SD, MPV, Absolute Neutrophil Count and Specific Gravity are kept under other results; the urea/creatinine ratio (no unit, no range) isn't"
+   ]
+  },
+  "LAB-018": {
+   "title": "range labels, IDs and dates are not taken as results (Male : Upto, Borderline High, Before meal, Patient ID, Collected on)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read the same page, which has 'Male : Upto 45 U/L', 'Borderline High 200 - 239', 'Before meal 70 - 100', 'Patient ID 12345 Age 45 Years', 'Collected on 12/03/2026'"
+   ],
+   "expected": [
+    "None of these is kept as a result"
+   ]
+  },
+  "LAB-019": {
+   "title": "a kept result has its value, unit and the lab's range (MPV 10.2 fL, 7.5 to 11.5)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Look at the kept MPV"
+   ],
+   "expected": [
+    "MPV 10.2 fL, range 7.5 to 11.5"
+   ]
+  },
+  "LAB-020": {
+   "title": "a kept result is judged by the lab's range only: 12 above 11 is high, 9 is OK, no range is no status",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Judge 12 with range 7 to 11, 9 with the same range, 9 with no range"
+   ],
+   "expected": [
+    "High, OK, no status"
+   ]
+  },
+  "LAB-021": {
+   "title": "the better read keeps untracked tests apart too, numbers only, without < or > in the name",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "The better read returns haemoglobin, MPV, 'Free T4 <b>' 1.1 and 'Urine colour: Pale yellow'"
+   ],
+   "expected": [
+    "1 tracked test; 2 kept results (MPV, 'Free T4 b' without < or >); the text result is left out"
+   ]
+  },
+  "LAB-022": {
+   "title": "a saved result moves into the tracked tests once the app knows the test (MCV), the rest stays kept (MPV), a test already there isn't added twice",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "A report saved earlier keeps MCV 90, MPV 10 and Haemoglobin 9 under other results, and has haemoglobin 13 as a tracked test",
+    "The app opens"
+   ],
+   "expected": [
+    "MCV moves into the tracked tests with its range 83 to 101; MPV stays kept; haemoglobin isn't added twice (13 counts)"
+   ]
+  },
+  "LAB-023": {
+   "title": "a moved result gets the full treatment: status and history (platelets 90 with range 150 to 410 is low, active)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "A report keeps 'Platelet Count 90, range 150 to 410' under other results"
+   ],
+   "expected": [
+    "It counts as platelets: low and active, like any tracked result"
+   ]
+  },
+  "LAB-024": {
+   "title": "the new tests add no habits and change no habit (no checked source for a habit yet)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Plan from a report with low platelets, high WBC and low albumin"
+   ],
+   "expected": [
+    "No habit is added or changed (no checked source for a habit yet)"
+   ]
+  },
+  "LAB-025": {
+   "title": "a range like '7.5 - 11.5' is not read as a test date (7 May 2011); real dates still are (12/03/2026, 12-Mar-2026, 12 / 03 / 2026, Sep 16, 2023)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Look for the test date in 'MPV 12.6 fL 7.5 - 11.5' and in real date formats"
+   ],
+   "expected": [
+    "No date from the range; 12/03/2026, 12-Mar-2026, 12 / 03 / 2026 and Sep 16, 2023 are still found"
+   ]
+  },
+  "LAB-026": {
+   "title": "All results: a new test out of range is under Needs attention (platelets 120 with range 150 to 410)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Platelets 120 is under Needs attention"
+   ]
+  },
+  "LAB-027": {
+   "title": "All results: new tests in range are Normal (WBC, albumin, bilirubin)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "WBC, albumin and bilirubin are under Normal"
+   ]
+  },
+  "LAB-028": {
+   "title": "All results: a test with no range anywhere is in its own group, never called normal (urea)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Urea is under 'No range on your report', not under Normal"
+   ]
+  },
+  "LAB-029": {
+   "title": "All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "'Also on your report' has 3 rows, MPV 12.6 (the newer value, high) first; the group is open because one is out of range"
+   ]
+  },
+  "LAB-030": {
+   "title": "All results: a kept result the app now knows moved into the tracked list (MCV 70 is low), not under 'Also on your report'",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "MCV 70 (range 83 to 101) is a tracked result under Needs attention, not under 'Also on your report'"
+   ]
+  },
+  "LAB-031": {
+   "title": "All results: a kept result with no range says so (Free T3)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Free T3 says 'No range on your report'"
+   ]
+  },
+  "LAB-032": {
+   "title": "result panel for platelets: what it means, why it happens, what helps, MedlinePlus sources",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Tap Platelets"
+   ],
+   "expected": [
+    "The panel explains it and links MedlinePlus: Platelet tests and the encyclopedia page with the normal range"
+   ]
+  },
+  "LAB-033": {
+   "title": "result panel for a test with no range: says the report gave no range, no 'healthy' range made up",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open the No range group and tap Urea"
+   ],
+   "expected": [
+    "It says the report gave no healthy range; nothing reads undefined, null or NaN"
+   ]
+  },
+  "LAB-034": {
+   "title": "body map: blood shows the new blood count tests (platelets low → the blood system is coloured low)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's blood system"
+   ],
+   "expected": [
+    "It lists platelets and WBC and is coloured low"
+   ]
+  },
+  "LAB-035": {
+   "title": "body map: a system with only a no-range result is grey with 'No range on your report' (kidneys with urea only)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's kidneys (only urea with no range)"
+   ],
+   "expected": [
+    "Grey, with 'No range on your report'"
+   ]
+  },
+  "LAB-036": {
+   "title": "body map: the liver lists albumin and bilirubin",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's liver"
+   ],
+   "expected": [
+    "It lists albumin and bilirubin"
+   ]
+  },
+  "LAB-037": {
+   "title": "Questions for your doctor: one question for the low platelets, no list of extra tests",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → Overview, Questions for your doctor"
+   ],
+   "expected": [
+    "1 to 4 questions; the new tests don't add a list of extra tests to ask for"
+   ]
+  },
+  "LAB-038": {
+   "title": "report summary: 'Also on this report' lists the kept results and 'No healthy range on the report' lists urea",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Results → Tests → Summary of the newer report"
+   ],
+   "expected": [
+    "'Also on this report' with MPV, and 'No healthy range on the report' with urea"
+   ]
+  },
+  "LAB-039": {
+   "title": "Compare: platelets 220 → 120 'Now out of range', the kept MCV shows as a new test",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "Platelets 'Now out of range'; the kept MCV shows as a new test"
+   ]
+  },
+  "LAB-040": {
+   "title": "Results has no sideways scroll with the new rows",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open each Results section"
+   ],
+   "expected": [
+    "The page is never wider than the screen"
+   ]
+  },
+  "LAB-041": {
+   "title": "review: 'Also on your report' shows the kept results with the lab's range, and the count line says they are kept below",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The review screen for a read page: haemoglobin, platelets, WBC, neutrophils, albumin, MPV 12.6, PDW 18, specific gravity 1.015.",
+   "steps": [
+    "Look below the tracked results"
+   ],
+   "expected": [
+    "'Also on your report' with 3 rows and the lab's range; the count says '3 more results are kept below'"
+   ]
+  },
+  "LAB-042": {
+   "title": "review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen.",
+   "steps": [
+    "Remove PDW (×)",
+    "Change MPV to 11"
+   ],
+   "expected": [
+    "2 rows left; MPV turns OK"
+   ]
+  },
+  "LAB-043": {
+   "title": "save: the report keeps the tracked tests and the kept results (MPV 11, specific gravity), not the removed one (PDW)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: MPV 11 and specific gravity; PDW isn't saved"
+   ]
+  },
+  "LAB-044": {
+   "title": "review: a report with only untracked tests says none of the tracked tests were found, and can still be saved",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A read page with only Free T3 3.1 (range 2.3 to 4.2).",
+   "steps": [
+    "Open the review"
+   ],
+   "expected": [
+    "'None of the tests the app tracks were found', and Free T3 under 'Also on your report'"
+   ]
+  },
+  "LAB-045": {
+   "title": "save: a report with only kept results is saved",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The same review.",
+   "steps": [
+    "Save"
+   ],
+   "expected": [
+    "The report is saved with no tracked tests and Free T3 kept"
+   ]
+  },
+  "LAB-046": {
+   "title": "All results: a new test out of range is under Needs attention (platelets 120 with range 150 to 410) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Platelets 120 is under Needs attention"
+   ]
+  },
+  "LAB-047": {
+   "title": "All results: new tests in range are Normal (WBC, albumin, bilirubin) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "WBC, albumin and bilirubin are under Normal"
+   ]
+  },
+  "LAB-048": {
+   "title": "All results: a test with no range anywhere is in its own group, never called normal (urea) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Urea is under 'No range on your report', not under Normal"
+   ]
+  },
+  "LAB-049": {
+   "title": "All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "'Also on your report' has 3 rows, MPV 12.6 (the newer value, high) first; the group is open because one is out of range"
+   ]
+  },
+  "LAB-050": {
+   "title": "All results: a kept result the app now knows moved into the tracked list (MCV 70 is low), not under 'Also on your report' (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "MCV 70 (range 83 to 101) is a tracked result under Needs attention, not under 'Also on your report'"
+   ]
+  },
+  "LAB-051": {
+   "title": "All results: a kept result with no range says so (Free T3) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Free T3 says 'No range on your report'"
+   ]
+  },
+  "LAB-052": {
+   "title": "result panel for platelets: what it means, why it happens, what helps, MedlinePlus sources (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Tap Platelets"
+   ],
+   "expected": [
+    "The panel explains it and links MedlinePlus: Platelet tests and the encyclopedia page with the normal range"
+   ]
+  },
+  "LAB-053": {
+   "title": "result panel for a test with no range: says the report gave no range, no 'healthy' range made up (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open the No range group and tap Urea"
+   ],
+   "expected": [
+    "It says the report gave no healthy range; nothing reads undefined, null or NaN"
+   ]
+  },
+  "LAB-054": {
+   "title": "body map: blood shows the new blood count tests (platelets low → the blood system is coloured low) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's blood system"
+   ],
+   "expected": [
+    "It lists platelets and WBC and is coloured low"
+   ]
+  },
+  "LAB-055": {
+   "title": "body map: a system with only a no-range result is grey with 'No range on your report' (kidneys with urea only) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's kidneys (only urea with no range)"
+   ],
+   "expected": [
+    "Grey, with 'No range on your report'"
+   ]
+  },
+  "LAB-056": {
+   "title": "body map: the liver lists albumin and bilirubin (Galaxy S8, dark)",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's liver"
+   ],
+   "expected": [
+    "It lists albumin and bilirubin"
+   ]
+  },
+  "LAB-057": {
+   "title": "Questions for your doctor: one question for the low platelets, no list of extra tests (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → Overview, Questions for your doctor"
+   ],
+   "expected": [
+    "1 to 4 questions; the new tests don't add a list of extra tests to ask for"
+   ]
+  },
+  "LAB-058": {
+   "title": "report summary: 'Also on this report' lists the kept results and 'No healthy range on the report' lists urea (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Results → Tests → Summary of the newer report"
+   ],
+   "expected": [
+    "'Also on this report' with MPV, and 'No healthy range on the report' with urea"
+   ]
+  },
+  "LAB-059": {
+   "title": "Compare: platelets 220 → 120 'Now out of range', the kept MCV shows as a new test (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "Platelets 'Now out of range'; the kept MCV shows as a new test"
+   ]
+  },
+  "LAB-060": {
+   "title": "Results has no sideways scroll with the new rows (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open each Results section"
+   ],
+   "expected": [
+    "The page is never wider than the screen"
+   ]
+  },
+  "LAB-061": {
+   "title": "review: 'Also on your report' shows the kept results with the lab's range, and the count line says they are kept below (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The review screen for a read page: haemoglobin, platelets, WBC, neutrophils, albumin, MPV 12.6, PDW 18, specific gravity 1.015.",
+   "steps": [
+    "Look below the tracked results"
+   ],
+   "expected": [
+    "'Also on your report' with 3 rows and the lab's range; the count says '3 more results are kept below'"
+   ]
+  },
+  "LAB-062": {
+   "title": "review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen.",
+   "steps": [
+    "Remove PDW (×)",
+    "Change MPV to 11"
+   ],
+   "expected": [
+    "2 rows left; MPV turns OK"
+   ]
+  },
+  "LAB-063": {
+   "title": "save: the report keeps the tracked tests and the kept results (MPV 11, specific gravity), not the removed one (PDW) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: MPV 11 and specific gravity; PDW isn't saved"
+   ]
+  },
+  "LAB-064": {
+   "title": "review: a report with only untracked tests says none of the tracked tests were found, and can still be saved (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A read page with only Free T3 3.1 (range 2.3 to 4.2).",
+   "steps": [
+    "Open the review"
+   ],
+   "expected": [
+    "'None of the tests the app tracks were found', and Free T3 under 'Also on your report'"
+   ]
+  },
+  "LAB-065": {
+   "title": "save: a report with only kept results is saved (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The same review.",
+   "steps": [
+    "Save"
+   ],
+   "expected": [
+    "The report is saved with no tracked tests and Free T3 kept"
+   ]
+  },
+  "LAB-066": {
+   "title": "All results: a new test out of range is under Needs attention (platelets 120 with range 150 to 410) (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Platelets 120 is under Needs attention"
+   ]
+  },
+  "LAB-067": {
+   "title": "All results: new tests in range are Normal (WBC, albumin, bilirubin) (Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "WBC, albumin and bilirubin are under Normal"
+   ]
+  },
+  "LAB-068": {
+   "title": "All results: a test with no range anywhere is in its own group, never called normal (urea) (Hindi)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Urea is under 'No range on your report', not under Normal"
+   ]
+  },
+  "LAB-069": {
+   "title": "All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "'Also on your report' has 3 rows, MPV 12.6 (the newer value, high) first; the group is open because one is out of range"
+   ]
+  },
+  "LAB-070": {
+   "title": "All results: a kept result the app now knows moved into the tracked list (MCV 70 is low), not under 'Also on your report' (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "MCV 70 (range 83 to 101) is a tracked result under Needs attention, not under 'Also on your report'"
+   ]
+  },
+  "LAB-071": {
+   "title": "All results: a kept result with no range says so (Free T3) (Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Free T3 says 'No range on your report'"
+   ]
+  },
+  "LAB-072": {
+   "title": "result panel for platelets: what it means, why it happens, what helps, MedlinePlus sources (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Tap Platelets"
+   ],
+   "expected": [
+    "The panel explains it and links MedlinePlus: Platelet tests and the encyclopedia page with the normal range"
+   ]
+  },
+  "LAB-073": {
+   "title": "result panel for a test with no range: says the report gave no range, no 'healthy' range made up (Hindi)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open the No range group and tap Urea"
+   ],
+   "expected": [
+    "It says the report gave no healthy range; nothing reads undefined, null or NaN"
+   ]
+  },
+  "LAB-074": {
+   "title": "body map: blood shows the new blood count tests (platelets low → the blood system is coloured low) (Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's blood system"
+   ],
+   "expected": [
+    "It lists platelets and WBC and is coloured low"
+   ]
+  },
+  "LAB-075": {
+   "title": "body map: a system with only a no-range result is grey with 'No range on your report' (kidneys with urea only) (Hindi)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's kidneys (only urea with no range)"
+   ],
+   "expected": [
+    "Grey, with 'No range on your report'"
+   ]
+  },
+  "LAB-076": {
+   "title": "body map: the liver lists albumin and bilirubin (Hindi)",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Look at the body map's liver"
+   ],
+   "expected": [
+    "It lists albumin and bilirubin"
+   ]
+  },
+  "LAB-077": {
+   "title": "Questions for your doctor: one question for the low platelets, no list of extra tests (Hindi)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → Overview, Questions for your doctor"
+   ],
+   "expected": [
+    "1 to 4 questions; the new tests don't add a list of extra tests to ask for"
+   ]
+  },
+  "LAB-078": {
+   "title": "report summary: 'Also on this report' lists the kept results and 'No healthy range on the report' lists urea (Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Results → Tests → Summary of the newer report"
+   ],
+   "expected": [
+    "'Also on this report' with MPV, and 'No healthy range on the report' with urea"
+   ]
+  },
+  "LAB-079": {
+   "title": "Compare: platelets 220 → 120 'Now out of range', the kept MCV shows as a new test (Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "Platelets 'Now out of range'; the kept MCV shows as a new test"
+   ]
+  },
+  "LAB-080": {
+   "title": "Results has no sideways scroll with the new rows (Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open each Results section"
+   ],
+   "expected": [
+    "The page is never wider than the screen"
+   ]
+  },
+  "LAB-081": {
+   "title": "review: 'Also on your report' shows the kept results with the lab's range, and the count line says they are kept below (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The review screen for a read page: haemoglobin, platelets, WBC, neutrophils, albumin, MPV 12.6, PDW 18, specific gravity 1.015.",
+   "steps": [
+    "Look below the tracked results"
+   ],
+   "expected": [
+    "'Also on your report' with 3 rows and the lab's range; the count says '3 more results are kept below'"
+   ]
+  },
+  "LAB-082": {
+   "title": "review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK) (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen.",
+   "steps": [
+    "Remove PDW (×)",
+    "Change MPV to 11"
+   ],
+   "expected": [
+    "2 rows left; MPV turns OK"
+   ]
+  },
+  "LAB-083": {
+   "title": "save: the report keeps the tracked tests and the kept results (MPV 11, specific gravity), not the removed one (PDW) (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: MPV 11 and specific gravity; PDW isn't saved"
+   ]
+  },
+  "LAB-084": {
+   "title": "review: a report with only untracked tests says none of the tracked tests were found, and can still be saved (Hindi)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A read page with only Free T3 3.1 (range 2.3 to 4.2).",
+   "steps": [
+    "Open the review"
+   ],
+   "expected": [
+    "'None of the tests the app tracks were found', and Free T3 under 'Also on your report'"
+   ]
+  },
+  "LAB-085": {
+   "title": "save: a report with only kept results is saved (Hindi)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The same review.",
+   "steps": [
+    "Save"
+   ],
+   "expected": [
+    "The report is saved with no tracked tests and Free T3 kept"
+   ]
+  },
+  "LAB-086": {
+   "title": "no page errors",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Go through all of the above on Pixel 7 light, Galaxy S8 dark and in Hindi"
+   ],
+   "expected": [
+    "No page errors"
+   ]
+  },
+  "RDP-115": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read lines for MPV, VLDL cholesterol, total cholesterol/HDL ratio and eAG"
+   ],
+   "expected": [
+    "None of them is taken as a tracked test (not haemoglobin, cholesterol or glucose)"
+   ],
+   "title": "Look-alike tests are ignored: MPV, VLDL, the cholesterol ratio, eAG"
+  },
+  "RDP-116": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The stand-in returns MPV and TSH \"2.3x\".",
+   "steps": [
+    "Look at the review"
+   ],
+   "expected": [
+    "No MPV row",
+    "TSH empty, to be typed"
+   ],
+   "title": "Better read: tests the app doesn't track (MPV) are left out, a value that isn't a number must be typed"
+  },
+  "RDP-117": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Galaxy S8 (narrow), dark mode. The stand-in returns MPV and TSH \"2.3x\".",
+   "steps": [
+    "Look at the review"
+   ],
+   "expected": [
+    "No MPV row",
+    "TSH empty, to be typed"
+   ],
+   "title": "Better read: tests the app doesn't track (MPV) are left out, a value that isn't a number must be typed (Galaxy S8, dark)"
+  },
+  "LAB-087": {
+   "title": "Ask: 'what is my platelet count' answers with your platelets",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's Ask answers directly, with made-up values: platelets 120 (range 150 to 410) and urea 30 (no range).",
+   "steps": [
+    "Ask 'what is my platelet count'"
+   ],
+   "expected": [
+    "Your platelets 120, below the healthy range (150 to 410)"
+   ]
+  },
+  "LAB-088": {
+   "title": "Ask: a result with no range says the report gave none (urea)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's Ask answers directly, with made-up values: platelets 120 (range 150 to 410) and urea 30 (no range).",
+   "steps": [
+    "Ask 'is my urea ok'"
+   ],
+   "expected": [
+    "'Your report gave no healthy range for this test…', never 'In the healthy range'"
+   ]
+  },
+  "LAB-089": {
+   "title": "Ask: a new test not in your reports names the test to ask for (bilirubin)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's Ask answers directly, with made-up values: platelets 120 (range 150 to 410) and urea 30 (no range).",
+   "steps": [
+    "Ask 'bilirubin'"
+   ],
+   "expected": [
+    "Test to ask for: Liver function test (LFT)"
+   ]
+  },
+  "LAB-090": {
+   "title": "Ask: platelets are no longer called a test the app doesn't track",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's Ask answers directly, with made-up values: platelets 120 (range 150 to 410) and urea 30 (no range).",
+   "steps": [
+    "Ask 'what is my platelet count'"
+   ],
+   "expected": [
+    "No 'the app doesn't track this test' note"
+   ]
   }
  },
  "manual": {

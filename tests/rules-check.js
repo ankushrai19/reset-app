@@ -8,7 +8,7 @@ const check = (label, got, want) => { const ok = got === want; if (!ok) fail++; 
 
 // names on real lab reports -> tracked marker (null = a different test we don't track)
 const NAMES = {
-  "Haemoglobin": "hb", "Hemoglobin (Hb)": "hb", "Mean Corpuscular Hemoglobin (MCH)": null, "MCHC": null,
+  "Haemoglobin": "hb", "Hemoglobin (Hb)": "hb", "Mean Corpuscular Hemoglobin (MCH)": "mch", "MCHC": "mchc",
   "HbA1c": "hba1c", "Hb A1c": "hba1c", "Glycated Hemoglobin": "hba1c",
   "Fasting Blood Sugar": "glucose", "Glucose, Fasting": "glucose", "Glucose (Random)": null,
   "HDL Cholesterol": "hdl", "Non-HDL Cholesterol": null, "VLDL Cholesterol": null, "LDL Cholesterol Direct": "ldl",
