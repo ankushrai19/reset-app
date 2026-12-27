@@ -62,6 +62,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.39 · 27 Dec 2026
+- The app now reads and explains 23 more tests: the full blood count (red and white cells, platelets, haematocrit, MCV, MCH, MCHC, RDW and the white cell types), liver tests (bilirubin, ALP, total protein, albumin, globulin, A/G ratio) and kidney tests (urea, BUN). Healthy ranges from MedlinePlus, for men and women where they differ; they show on Results, the body map, Compare, Ask and the report summary, in Hindi too. They don't change your habits.
+- A test with no range on the report and none the app has checked (urea, RDW, globulin, A/G ratio, indirect bilirubin) is never called normal: it goes under "No range on your report".
+- Nothing on a report is thrown away: other results (MPV, absolute counts, urine pH, Free T3…) are kept under "Also on your report", judged by the range printed on the report, and join the full analysis once the app learns the test.
+- Units Indian labs use (lakhs/cumm, cells/cumm, 10e3/µL, gm%) are understood, and a range like "7.5 - 11.5" is no longer read as the test date.
+
 ## 3.38 · 27 Dec 2026
 
 Reading fixes, from 10 real reports (built as a preview, merged by the owner).
