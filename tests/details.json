@@ -1765,6 +1765,43 @@
    ],
    "gaps": [],
    "manual": []
+  },
+  {
+   "id": "SC-ASK-11",
+   "area": "Ask (search)",
+   "title": "What to eat: result panel and food questions in Ask",
+   "why": "Someone with a low or high result wants to know what to eat; the answer must come from checked sources and never turn into medicine advice.",
+   "cases": [
+    "ASK-082",
+    "ASK-083",
+    "ASK-084",
+    "ASK-085",
+    "ASK-086",
+    "ASK-087",
+    "ASK-088",
+    "ASK-089",
+    "ASK-090",
+    "ASK-091",
+    "ASK-092",
+    "ASK-093",
+    "ASK-094",
+    "ASK-095",
+    "ASK-096",
+    "ASK-097",
+    "ASK-098",
+    "ASK-099",
+    "ASK-100",
+    "ASK-101",
+    "ASK-102",
+    "ASK-103",
+    "ASK-104",
+    "ASK-105"
+   ],
+   "gaps": [
+    "Food lists for tests without a checked food source (ALT, uric acid, phosphorus, hs-CRP) show no source line yet",
+    "Hindi food words beyond the common ones (e.g. regional names)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -12536,6 +12573,318 @@
    ],
    "expected": [
     "Galaxy S8 in Hindi: 'Day 36' fits under each square (no sideways scroll)"
+   ]
+  },
+  "ASK-082": {
+   "title": "Food question is understood: 'what should i eat in case of low vitamin D'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Food question is understood: 'what should i eat in case of low vitamin D'"
+   ]
+  },
+  "ASK-083": {
+   "title": "Food question is understood: 'vitamin d ke liye kya khaye'",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Food question is understood: 'vitamin d ke liye kya khaye'"
+   ]
+  },
+  "ASK-084": {
+   "title": "Food question is understood: 'विटामिन D के लिए क्या खाएं'",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Food question is understood: 'विटामिन D के लिए क्या खाएं'"
+   ]
+  },
+  "ASK-085": {
+   "title": "Food question is understood: 'food for iron'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Food question is understood: 'food for iron'"
+   ]
+  },
+  "ASK-086": {
+   "title": "Food question is understood: 'diet for sugar'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Food question is understood: 'diet for sugar'"
+   ]
+  },
+  "ASK-087": {
+   "title": "Food question is understood: 'b12 food'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Food question is understood: 'b12 food'"
+   ]
+  },
+  "ASK-088": {
+   "title": "Not a food question: 'how much d3 should i take'",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Not a food question: 'how much d3 should i take'"
+   ]
+  },
+  "ASK-089": {
+   "title": "Not a food question: 'what is my vitamin d'",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Not a food question: 'what is my vitamin d'"
+   ]
+  },
+  "ASK-090": {
+   "title": "Not a food question: 'which tests should i take'",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Not a food question: 'which tests should i take'"
+   ]
+  },
+  "ASK-091": {
+   "title": "'what should i eat' with no test named lists foods for the results out of range now",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "'what should i eat' with no test named lists foods for the results out of range now"
+   ]
+  },
+  "ASK-092": {
+   "title": "'what should i eat' with no report says so",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "'what should i eat' with no report says so"
+   ]
+  },
+  "ASK-093": {
+   "title": "A medicine question about food still gets the doctor note, not a food list",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up sample reports from the suite",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "A medicine question about food still gets the doctor note, not a food list"
+   ]
+  },
+  "ASK-094": {
+   "title": "Low vitamin D panel shows what to eat (fatty fish, egg yolks, mushrooms, fortified milk), that food alone is rarely enough, and the MedlinePlus source (Pixel 7)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Low vitamin D panel shows what to eat (fatty fish, egg yolks, mushrooms, fortified milk), that food alone is rarely enough, and the MedlinePlus source (Pixel 7)"
+   ]
+  },
+  "ASK-095": {
+   "title": "An in-range result's panel has no food list (Pixel 7)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "An in-range result's panel has no food list (Pixel 7)"
+   ]
+  },
+  "ASK-096": {
+   "title": "Ask: 'what should I eat for low vitamin D' answers with your value and the food list (Pixel 7)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Ask: 'what should I eat for low vitamin D' answers with your value and the food list (Pixel 7)"
+   ]
+  },
+  "ASK-097": {
+   "title": "Ask: 'what should I eat' lists foods for the results out of range (vitamin D, LDL), not the normal one (Pixel 7)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Ask: 'what should I eat' lists foods for the results out of range (vitamin D, LDL), not the normal one (Pixel 7)"
+   ]
+  },
+  "ASK-098": {
+   "title": "Low vitamin D panel shows what to eat (fatty fish, egg yolks, mushrooms, fortified milk), that food alone is rarely enough, and the MedlinePlus source (Galaxy S8)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Low vitamin D panel shows what to eat (fatty fish, egg yolks, mushrooms, fortified milk), that food alone is rarely enough, and the MedlinePlus source (Galaxy S8)"
+   ]
+  },
+  "ASK-099": {
+   "title": "An in-range result's panel has no food list (Galaxy S8)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "An in-range result's panel has no food list (Galaxy S8)"
+   ]
+  },
+  "ASK-100": {
+   "title": "Ask: 'what should I eat for low vitamin D' answers with your value and the food list (Galaxy S8)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Ask: 'what should I eat for low vitamin D' answers with your value and the food list (Galaxy S8)"
+   ]
+  },
+  "ASK-101": {
+   "title": "Ask: 'what should I eat' lists foods for the results out of range (vitamin D, LDL), not the normal one (Galaxy S8)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Ask: 'what should I eat' lists foods for the results out of range (vitamin D, LDL), not the normal one (Galaxy S8)"
+   ]
+  },
+  "ASK-102": {
+   "title": "Low vitamin D panel shows what to eat (fatty fish, egg yolks, mushrooms, fortified milk), that food alone is rarely enough, and the MedlinePlus source (Galaxy S8, Hindi)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Low vitamin D panel shows what to eat (fatty fish, egg yolks, mushrooms, fortified milk), that food alone is rarely enough, and the MedlinePlus source (Galaxy S8, Hindi)"
+   ]
+  },
+  "ASK-103": {
+   "title": "An in-range result's panel has no food list (Galaxy S8, Hindi)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "An in-range result's panel has no food list (Galaxy S8, Hindi)"
+   ]
+  },
+  "ASK-104": {
+   "title": "Ask: 'what should I eat for low vitamin D' answers with your value and the food list (Galaxy S8, Hindi)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Ask: 'what should I eat for low vitamin D' answers with your value and the food list (Galaxy S8, Hindi)"
+   ]
+  },
+  "ASK-105": {
+   "title": "Ask: 'what should I eat' lists foods for the results out of range (vitamin D, LDL), not the normal one (Galaxy S8, Hindi)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up report: vitamin D 9.8 (low), haemoglobin 14.2 (in range), LDL 150 (high)",
+   "steps": [
+    "Open the result panel or Ask",
+    "Type or open the question named in the title"
+   ],
+   "expected": [
+    "Ask: 'what should I eat' lists foods for the results out of range (vitamin D, LDL), not the normal one (Galaxy S8, Hindi)"
    ]
   }
  },

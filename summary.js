@@ -6,7 +6,7 @@
 
   // Per result: common causes, what it can lead to, one action, foods, things to cut, tests to ask about.
   const INFO = {
-    vitd: { why: "Too little direct sun (indoor work, travel by car, winter smog) and few vitamin D foods.", risk: "Muscle weakness and aches, bone pain, and weaker bones over time; many people also feel tired.", act: "Daily midday sun and a vitamin D course from your doctor.", eat: ["Egg yolks", "Fatty fish (salmon, mackerel, sardines, rohu)", "Sun-dried mushrooms", "Fortified milk"], tests: ["PTH and phosphorus", "Repeat vitamin D after 3 months"] },
+    vitd: { why: "Too little direct sun (indoor work, travel by car, winter smog) and few vitamin D foods.", risk: "Muscle weakness and aches, bone pain, and weaker bones over time; many people also feel tired.", act: "Daily midday sun and a vitamin D course from your doctor.", eat: ["Fatty fish (salmon, mackerel, tuna)", "Egg yolks", "Mushrooms", "Fortified milk"], tests: ["PTH and phosphorus", "Repeat vitamin D after 3 months"] },
     b12: { why: "B12 comes mainly from animal foods, so a mostly vegetarian diet, acidity medicines, metformin or poor absorption can lower it.", risk: "Tiredness, poor memory and focus, tingling or numbness in hands and feet; long-term nerve damage.", act: "B12 foods daily; ask your doctor about tablets or injections.", eat: ["Eggs", "Curd, milk, paneer", "Fish and chicken"], tests: ["Homocysteine or methylmalonic acid if borderline"] },
     hba1c: { why: "Insulin resistance: cells respond poorly to insulin, usually from belly fat, refined carbs, sugar and sitting a lot.", risk: "Prediabetes can become type 2 diabetes within a few years. Lifestyle changes at this stage can delay or prevent it.", act: "Walk after meals, cut sugar and refined carbs, lose some belly fat.", eat: ["Millets: jowar, bajra, ragi", "Dal, rajma, chana, sprouts", "Half a plate of vegetables"], avoid: ["Sugar in tea, sweets, cold drinks, juice", "Maida, white bread, big portions of white rice"], tests: ["Fasting insulin (HOMA-IR)", "Repeat HbA1c after 3 months"] },
     glucose: { why: "Insulin resistance, a carb-heavy dinner the night before, poor sleep or stress.", risk: "Repeated high readings point toward diabetes.", act: "Walk after dinner and keep dinner light and early.", eat: ["High-fibre foods", "Protein at every meal"], avoid: ["Late heavy dinners", "Sugary drinks"], tests: ["HbA1c"] },
@@ -248,6 +248,19 @@
     if (!rs.length) return "";
     return `<p class="srcs">${rs.length > 1 ? "Sources:" : "Source:"} ${rs.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" translate="no">${esc(r.name)}</a>`).join(", ")}</p>`;
   }
+  // 3.37: what to eat, in the result panel and in Ask. Sources only where the page backs the food list.
+  const FOOD_REF = { vitd: ["mpvitd"], b12: ["mpb12"], calcium: ["mpcalcium"], iron: ["mpiron"], hb: ["mpiron"], ferritin: ["mpiron"],
+    chol: ["mpchol"], ldl: ["mpchol"], hdl: ["mphdl"], tg: ["mptg"], hba1c: ["nin"], glucose: ["nin"] };
+  const FOOD_NOTE = {
+    vitd: "Very few foods have much vitamin D, so food alone is rarely enough. Sun and the course your doctor prescribes matter most.",
+    b12: "Plant foods have no B12 unless it is added (fortified)." };
+  function foodHTML(k) {
+    const i = INFO[k] || {}, eat = i.eat || [], avoid = i.avoid || [];
+    if (!eat.length && !avoid.length) return "";
+    const list = (title, items) => items.length ? `<div><b>${title}</b><ul class="clean">${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+    return `<div class="sx food">${list("What to eat", eat)}${list("Cut down", avoid)}</div>
+      ${FOOD_NOTE[k] ? `<p class="note">${esc(FOOD_NOTE[k])}</p>` : ""}${srcLine((FOOD_REF[k] || []).map(id => R.REF[id]).filter(Boolean))}`;
+  }
   function detailHTML(t, barFn, trendFn, histFn, reports) {
     const c = R.CATALOG[t.key], info = INFO[t.key] || {}, maint = t.phase === "maintain";
     const st = maint ? "maint" : t.status;
@@ -265,11 +278,12 @@
         <div><b>What it means</b><p>${esc(c.about)}</p>${srcLine(R.testRefs(t.key))}</div>
         ${bad || maint ? `<div><b>Why it happens</b><p>${esc(info.why || "")}</p></div><div><b>What it can lead to</b><p>${esc(info.risk || "")}</p></div><div><b>What helps</b><p>${esc(info.act || "")}</p></div>` : ""}
       </div>
+      ${bad || maint ? foodHTML(t.key) : ""}
       ${ef.note && bad ? `<div class="notice"><span>${esc(ef.note)}</span></div>` : ""}
       ${planLines.length ? `<div><b>What changes in your plan</b><ul class="clean">${planLines.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}
       ${due ? `<p class="note"><b>Test again:</b> ${due.text} Around ${esc(fmtDate(due.due))}.</p>` : ""}
       ${histFn(t.key, reports)}`;
   }
 
-  window.ReportSummary = { html, build, questions, questionsHTML, retestHTML, bigPicture, prioHTML, eatAvoidHTML, detailHTML, sortBad, label, rangeText, srcLine, info: k => INFO[k] || {} };
+  window.ReportSummary = { html, build, questions, questionsHTML, retestHTML, bigPicture, prioHTML, eatAvoidHTML, foodHTML, detailHTML, sortBad, label, rangeText, srcLine, info: k => INFO[k] || {} };
 })();

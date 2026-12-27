@@ -29,7 +29,7 @@ const URL = process.env.URL || "http://localhost:8790/";
   await reset({ focusFrom: 5 });
   r = await p.evaluate(() => { state.days[TODAY] = ["walk", "water", "sleep"]; return { s: Math.round(score(TODAY) * 100), n: habits(TODAY).list.length }; });
   check("days before focus scoring keep the old rule (all habits)", r.s === Math.round(3 / r.n * 100), r);
-  await reset({ reports: rep([["vitd", 12, 30, 100], ["hba1c", 6.1, null, 5.7], ["hdl", 35, 40, 60], ["tg", 190, null, 150]]), start: -30 });
+  await reset({ reports: rep([["vitd", 12, 30, 100], ["hba1c", 6.1, null, 5.7], ["hdl", 35, 40, 60], ["tg", 190, null, 150]]), start: -15 });  // Build phase: walk every day (from day 22 Sunday is a rest day)
   r = await p.evaluate(() => { const h = habits(TODAY); return { n: h.focus.size, ids: [...h.focus] }; });
   check("with report problems: 3 to 5 focus habits, report-linked first", r.n >= 3 && r.n <= 5 && r.ids.includes("walk"), r);
 
@@ -172,7 +172,7 @@ const URL = process.env.URL || "http://localhost:8790/";
   check("Share list sends the title and the numbered questions", /^Questions for your doctor\n\n1\. My Vitamin D/.test(r || ""), r);
 
   // ---- gaps closed (Dec 2026) ----
-  await reset({ reports: rep([["vitd", 12, 30, 100]]), profile: { sex: "f", preg: "yes" }, start: -30 });
+  await reset({ reports: rep([["vitd", 12, 30, 100]]), profile: { sex: "f", preg: "yes" }, start: -15 });  // Build phase: walk every day (from day 22 Sunday is a rest day)
   r = await p.evaluate(() => { const before = habits(TODAY).list.length; state.profile.preg = ""; persist(); render(); return { before, after: habits(TODAY).list.length, ids: habits(TODAY).list.map(h => h.id), note: document.getElementById("safety").textContent }; });
   check("pregnancy answer turned off: the full plan and report habits come back", r.before === 3 && r.after > 3 && r.ids.includes("sun") && !/pregnancy/i.test(r.note), r);
   await reset({ reports: rep([["glucose", 130, 70, 100]]) });

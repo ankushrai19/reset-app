@@ -378,8 +378,8 @@ I18N.load({
   "Iron foods with vitamin C; ask your doctor about iron.": "विटामिन C के साथ आयरन वाला खाना; आयरन की दवा के बारे में डॉक्टर से पूछें।",
 
   // ---------- foods and tests to ask about ----------
-  "Egg yolks": "अंडे की ज़र्दी", "Fatty fish (salmon, mackerel, sardines, rohu)": "तैलीय मछली (सैल्मन, मैकेरल, सार्डीन, रोहू)",
-  "Sun-dried mushrooms": "धूप में सुखाए मशरूम", "Fortified milk": "फ़ोर्टिफ़ाइड दूध", "Eggs": "अंडे", "Curd, milk, paneer": "दही, दूध, पनीर",
+  "Egg yolks": "अंडे की ज़र्दी", "Fatty fish (salmon, mackerel, tuna)": "तैलीय मछली (सैल्मन, मैकेरल, टूना)",
+  "Mushrooms": "मशरूम", "Fortified milk": "फ़ोर्टिफ़ाइड दूध", "Eggs": "अंडे", "Curd, milk, paneer": "दही, दूध, पनीर",
   "Fish and chicken": "मछली और चिकन", "Millets: jowar, bajra, ragi": "मिलेट: ज्वार, बाजरा, रागी", "Dal, rajma, chana, sprouts": "दाल, राजमा, चना, अंकुरित अनाज",
   "Half a plate of vegetables": "आधी थाली सब्ज़ी", "Sugar in tea, sweets, cold drinks, juice": "चाय में चीनी, मिठाई, कोल्ड ड्रिंक, जूस",
   "Maida, white bread, big portions of white rice": "मैदा, सफ़ेद ब्रेड, ज़्यादा सफ़ेद चावल", "High-fibre foods": "ज़्यादा फ़ाइबर वाला खाना",
@@ -1082,4 +1082,13 @@ I18N.load({
   "Entry deleted": "वज़न हटाया गया",
   "Enter your weight or waist": "अपना वज़न या कमर लिखें",
   "Choose a date in the last two years, not in the future": "पिछले दो साल की कोई तारीख चुनें, आगे की नहीं",
+  // 3.37: what to eat
+  "What to eat": "क्या खाएँ",
+  "Very few foods have much vitamin D, so food alone is rarely enough. Sun and the course your doctor prescribes matter most.": "बहुत कम खानों में ज़्यादा विटामिन D होता है, इसलिए सिर्फ़ खाने से यह कम ही पूरा होता है। धूप और डॉक्टर का दिया कोर्स सबसे ज़रूरी हैं।",
+  "Plant foods have no B12 unless it is added (fortified).": "पौधों से बने खाने में B12 नहीं होता, जब तक उसमें अलग से न मिलाया गया हो (फ़ोर्टिफ़ाइड)।",
+  "This result is in the healthy range. Foods that help keep it there:": "यह नतीजा स्वस्थ रेंज में है। इसे ऐसा बनाए रखने में मदद करने वाले खाने:",
+  "The app has no food list for this test. Ask your doctor what to eat.": "इस टेस्ट के लिए ऐप में खाने की सूची नहीं है। क्या खाएँ, यह अपने डॉक्टर से पूछें।",
+  "None of your results needs a food change right now": "अभी आपके किसी नतीजे के लिए खाने में बदलाव की ज़रूरत नहीं है",
+  "Keep to the plate in your plan: half vegetables and fruit, some protein, whole grains. Ask about one test, like \u201cwhat to eat for low vitamin D\u201d.": "अपने प्लान वाली थाली पर टिके रहें: आधी सब्ज़ियाँ और फल, थोड़ा प्रोटीन, साबुत अनाज। किसी एक टेस्ट के बारे में पूछें, जैसे \u201cकम विटामिन D में क्या खाएँ\u201d।",
+  "Ask about one test, like \u201cwhat to eat for low vitamin D\u201d, or upload your report.": "किसी एक टेस्ट के बारे में पूछें, जैसे \u201cकम विटामिन D में क्या खाएँ\u201d, या अपनी रिपोर्ट अपलोड करें।",
 });

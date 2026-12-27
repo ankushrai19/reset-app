@@ -88,4 +88,14 @@ for (const q of ["how much d3 should i take", "how many units of insulin", "can 
   check(`dose question gets the doctor note: '${q}'`, S.answer(q, reports).meds === true, S.answer(q, reports).kind);
 for (const q of ["which tests should i take", "should i take a vitamin d test", "what is my vitamin d"])
   check(`not a dose question: '${q}'`, !S.answer(q, reports).meds, S.answer(q, reports).kind);
+// ---- 3.37 what to eat ----
+for (const [q, want] of [["what should i eat in case of low vitamin D", "vitd"], ["vitamin d ke liye kya khaye", "vitd"], ["विटामिन D के लिए क्या खाएं", "vitd"], ["food for iron", "iron"], ["diet for sugar", "hba1c"], ["b12 food", "b12"]]) {
+  const u = S.understand(q); check(`food question is understood: '${q}'`, u.food === true && u.keys.includes(want), u);
+}
+for (const q of ["how much d3 should i take", "what is my vitamin d", "which tests should i take"])
+  check(`not a food question: '${q}'`, !S.understand(q).food, S.understand(q));
+{ const a = S.answer("what should i eat", reports), bad = Object.entries(window.ResetRules.latest(reports)).filter(([k, t]) => t.phase === "active" && t.status !== "ok").map(([k]) => k);
+  check("'what should i eat' with no test named lists foods for the results out of range now", a.kind === "food" && a.found.map(f => f.key).sort().join() === bad.sort().join() && a.found.length > 0, { got: a.found.map(f => f.key), bad }); }
+check("'what should i eat' with no report says so", S.answer("what should i eat", []).kind === "food" && S.answer("what should i eat", []).found.length === 0);
+check("a medicine question about food still gets the doctor note, not a food list", S.answer("which supplement should i eat", reports).kind !== "food" && S.answer("which supplement should i eat", reports).meds === true, S.answer("which supplement should i eat", reports).kind);
 process.exit(fail ? 1 : 0);
