@@ -10,19 +10,19 @@ const check = (label, got, want) => { const ok = got === want; if (!ok) fail++; 
 const NAMES = {
   "Haemoglobin": "hb", "Hemoglobin (Hb)": "hb", "Mean Corpuscular Hemoglobin (MCH)": "mch", "MCHC": "mchc",
   "HbA1c": "hba1c", "Hb A1c": "hba1c", "Glycated Hemoglobin": "hba1c",
-  "Fasting Blood Sugar": "glucose", "Glucose, Fasting": "glucose", "Glucose (Random)": null,
+  "Fasting Blood Sugar": "glucose", "Glucose, Fasting": "glucose", "Glucose (Random)": "rbs",
   "HDL Cholesterol": "hdl", "Non-HDL Cholesterol": null, "VLDL Cholesterol": null, "LDL Cholesterol Direct": "ldl",
   "Cholesterol, Total": "chol", "HDL/LDL ratio": null,
-  "Iron, Serum": "iron", "Total Iron Binding Capacity (TIBC)": null, "Transferrin Saturation": null, "Serum Ferritin": "ferritin",
+  "Iron, Serum": "iron", "Total Iron Binding Capacity (TIBC)": "tibc", "Transferrin Saturation": "tsat", "Serum Ferritin": "ferritin",
   "Calcium, Total": "calcium", "Ionized Calcium": null,
   "Creatinine, Serum": "creatinine", "Urine Creatinine": null, "Creatinine clearance": null, "Microalbumin/Creatinine": null,
   "25-OH Vitamin D (Total)": "vitd", "1,25-Dihydroxy Vitamin D": null,
   "Vitamin B12": "b12", "Holo-transcobalamin": null,
   "SGPT/ALT": "alt", "ALT (SGPT)": "alt", "SGOT/SGPT": null, "AST/ALT Ratio": null,
-  "hs-CRP": "crp", "TSH - Ultrasensitive": "tsh", "Free T4": null, "eGFR": "egfr",
+  "hs-CRP": "crp", "TSH - Ultrasensitive": "tsh", "Free T4": "ft4", "eGFR": "egfr",
   // 3.38: names seen on real reports
   "Fasting Plasma Glucose": "glucose", "BLOOD SUGAR FASTING (BSF)": "glucose", "BLOOD SUGAR (FASTING)": "glucose", "Estimated Average Glucose": null,
-  "Post Prandial Blood Sugar": null, "CRP (C-Reactive Protein)": null, "C-Reactive Protein": null, "CRP Quantitative": null,
+  "Post Prandial Blood Sugar": "ppbs", "CRP (C-Reactive Protein)": null, "C-Reactive Protein": null, "CRP Quantitative": null,
   "hsCRP": "crp", "High Sensitivity CRP": "crp", "C-Reactive Protein (hs-CRP)": "crp", "Serum Vitamin D3": "vitd",
   "Erythrocyte Sedimentation Rate": "esr", "GGTP (Gamma GT), Serum": "ggt"
 };

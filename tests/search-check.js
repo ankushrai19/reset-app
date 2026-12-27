@@ -68,7 +68,7 @@ check("no reports: vitamin D suggests a test", none.found.length === 0 && none.m
 check("'what does my report say' gives an overview", S.answer("what does my report say", reports).kind === "overview");
 const t = S.answer("which tests should i do", reports);
 check("'which tests' lists tests not done", t.kind === "tests" && t.todo.includes("Lipid profile") && !t.todo.includes("HbA1c"), t.todo);
-check("untracked test is answered honestly", S.answer("folate").kind === "other");
+check("untracked test is answered honestly", S.answer("zinc").kind === "other");
 check("Free T4 also shows the thyroid answer", S.answer("free t4", reports).missing.some(m => m.keys.includes("tsh")));
 check("medicine question gets the doctor note", S.answer("which vitamin d tablet should i take", reports).meds === true);
 check("nonsense gets the try-these message", S.answer("hello there", reports).kind === "unknown");

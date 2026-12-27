@@ -41,8 +41,20 @@
     eos: ["eosinophil", "eosinophils", "eosinophilia"], baso: ["basophil", "basophils"],
     bili: ["bilirubin", "total bilirubin", "बिलीरुबिन", "jaundice", "पीलिया", "piliya"], dbili: ["direct bilirubin"], ibili: ["indirect bilirubin"],
     alp: ["alp", "alkaline phosphatase"], tprot: ["total protein"], alb: ["albumin", "एल्ब्यूमिन"], glob: ["globulin"], agratio: ["a/g ratio", "ag ratio", "a g ratio"],
-    bun: ["bun", "blood urea nitrogen", "urea nitrogen"], urea: ["urea", "blood urea", "यूरिया"]
+    bun: ["bun", "blood urea nitrogen", "urea nitrogen"], urea: ["urea", "blood urea", "यूरिया"],
+    // batch 2
+    ft4: ["free t4", "ft4", "free thyroxine"], ft3: ["free t3", "ft3"], t3: ["t3", "total t3", "triiodothyronine"], t4: ["t4", "total t4", "thyroxine"],
+    antitpo: ["anti tpo", "tpo", "thyroid antibodies", "thyroid antibody", "thyroid peroxidase"],
+    tibc: ["tibc", "iron binding"], tsat: ["transferrin saturation", "iron saturation", "tsat"], uibc: ["uibc"],
+    sodium: ["sodium", "सोडियम"], potassium: ["potassium", "पोटैशियम", "पोटेशियम"], chloride: ["chloride"], bicarb: ["bicarbonate", "hco3", "co2"],
+    mg: ["magnesium", "मैग्नीशियम"],
+    ppbs: ["ppbs", "post meal sugar", "sugar after meal", "after food sugar", "pp sugar", "post prandial", "postprandial", "खाने के बाद शुगर"],
+    rbs: ["rbs", "random sugar", "random blood sugar", "random glucose"],
+    insulin: ["insulin", "इंसुलिन"], cpep: ["c peptide", "cpeptide"],
+    folate: ["folate", "folic acid", "folic", "फोलेट", "फोलिक एसिड"]
   };
+  // tests read together: asking about one also shows the other (MedlinePlus: T3 and T4 are read with TSH)
+  const WITH = { ft4: "tsh", ft3: "tsh", t3: "tsh", t4: "tsh", antitpo: "tsh" };
 
   // Everyday topics that cover several tests.
   const TOPICS = [
@@ -55,19 +67,15 @@
     { id: "iron", words: ["iron", "anaemia", "anemia", "anaemic", "anemic", "cbc", "blood count", "khoon ki kami", "khun ki kami", "आयरन", "एनीमिया", "खून की कमी", "लोहा"], keys: ["hb", "iron", "ferritin"], cond: true },
     { id: "inflammation", words: ["inflammation", "inflammatory", "sujan", "soojan", "सूजन"], keys: ["crp", "esr"] },
     { id: "bones", words: ["bone", "bones", "haddi", "haddiyan", "हड्डी", "हड्डियां", "हड्डियाँ"], keys: ["calcium", "phosphorus", "vitd"] },
+    { id: "salts", words: ["electrolytes", "electrolyte", "salts", "lytes"], keys: ["sodium", "potassium", "chloride"] },
     { id: "gout", words: ["gout", "गाउट", "गठिया"], keys: ["uric"] }
   ];
 
   // Tests the app doesn't track yet: answered honestly instead of guessing.
   const OTHER = [
-    { words: ["free t4", "ft4", "t4", "free t3", "ft3", "t3"], name: "Free T4 / T3", topic: "thyroid" },
     { words: ["vitamin c", "विटामिन सी", "विटामिन c"], name: "Vitamin C" },
-    { words: ["folate", "folic acid", "folic"], name: "Folate" },
-    { words: ["magnesium"], name: "Magnesium" },
-    { words: ["potassium", "sodium", "electrolytes", "electrolyte"], name: "Electrolytes (sodium, potassium)" },
     { words: ["psa"], name: "PSA" },
     { words: ["urine", "यूरिन", "पेशाब"], name: "Urine tests" },
-    { words: ["insulin"], name: "Insulin" },
     { words: ["zinc"], name: "Zinc" }
   ];
 
@@ -85,7 +93,11 @@
     neut: "Complete blood count (CBC)", lymph: "Complete blood count (CBC)", mono: "Complete blood count (CBC)", eos: "Complete blood count (CBC)", baso: "Complete blood count (CBC)",
     bili: "Liver function test (LFT)", dbili: "Liver function test (LFT)", ibili: "Liver function test (LFT)", alp: "Liver function test (LFT)",
     tprot: "Liver function test (LFT)", alb: "Liver function test (LFT)", glob: "Liver function test (LFT)", agratio: "Liver function test (LFT)",
-    bun: "Kidney function test (KFT) with eGFR", urea: "Kidney function test (KFT) with eGFR"
+    bun: "Kidney function test (KFT) with eGFR", urea: "Kidney function test (KFT) with eGFR",
+    ft4: "Thyroid test: TSH, often with Free T4", ft3: "Thyroid profile: TSH, T3 and T4", t3: "Thyroid profile: TSH, T3 and T4", t4: "Thyroid profile: TSH, T3 and T4", antitpo: "Thyroid antibodies (anti-TPO)",
+    tibc: "Iron studies with ferritin", tsat: "Iron studies with ferritin", uibc: "Iron studies with ferritin",
+    sodium: "Electrolytes (sodium, potassium, chloride)", potassium: "Electrolytes (sodium, potassium, chloride)", chloride: "Electrolytes (sodium, potassium, chloride)", bicarb: "Electrolytes (sodium, potassium, chloride)",
+    mg: "Magnesium", ppbs: "Blood sugar 2 hours after a meal (PP)", rbs: "Random blood sugar", insulin: "Fasting insulin", cpep: "C-peptide", folate: "Folate"
   };
   // A common basic check-up, for "which tests haven't I done?"
   const BASIC = ["hb", "hba1c", "glucose", "chol", "alt", "creatinine", "tsh", "vitd", "b12"];
@@ -137,6 +149,7 @@
       if (p.kind === "other" && !others.includes(p.ref)) others.push(p.ref);
     }
     for (const t of topics) for (const k of t.keys) if (!keys.includes(k)) keys.push(k);
+    for (const k of [...keys]) if (WITH[k] && !keys.includes(WITH[k])) keys.push(WITH[k]);
     for (const o of others) if (o.topic === "thyroid" && !keys.includes("tsh")) keys.push("tsh");
     const has = re => re.test(raw);
     return {
