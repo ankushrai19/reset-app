@@ -24,8 +24,9 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
     const k = id => { const e = all.find(x => x.dataset.id === id); return e ? [...e.classList].find(c => c.startsWith("k-")) : null; };
     return { n: all.length, tiles: all.filter(e => e.querySelector(".kt svg path")).length, water: k("water"), walk: k("walk"), sleep: k("sleep"), sun: k("sun"), plate: k("plate"),
       other: kindOf({ id: "zzz" }), med: kindOf({ id: "x", med: true }), sameColour: getComputedStyle(all[0].querySelector(".kt")).backgroundColor !== getComputedStyle(document.body).backgroundColor }; });
+  const kindWalk = await p.evaluate(() => kindOf({ id: "walk" }));  // from day 22 Sunday has no walk on Today
   check("every habit on Today has a coloured icon tile", r.n > 3 && r.tiles === r.n && r.sameColour, r);
-  check("habits get their kind: water → water, walk → move, sleep → sleep, sun → sun, plate → food, a medicine → medicine, an unknown one → other", r.water === "k-water" && r.walk === "k-move" && r.sleep === "k-sleep" && r.sun === "k-sun" && r.plate === "k-food" && r.med === "med" && r.other === "other", r);
+  check("habits get their kind: water → water, walk → move, sleep → sleep, sun → sun, plate → food, a medicine → medicine, an unknown one → other", r.water === "k-water" && (r.walk === "k-move" || (r.walk === null && kindWalk === "move")) && r.sleep === "k-sleep" && r.sun === "k-sun" && r.plate === "k-food" && r.med === "med" && r.other === "other", r);
   r = await p.evaluate(() => { const li = document.querySelector('#list .item:not(.on), #optList .item:not(.on)'), id = li.dataset.id; li.click();
     const now = document.querySelector(`[data-id="${id}"]`); const pop = !!(now && now.querySelector(".box.pop")); render();
     const after = document.querySelector(`[data-id="${id}"]`); return { id, ticked: (state.days[TODAY] || []).includes(id), pop, popAfter: !!(after && after.querySelector(".box.pop")), bg: after ? getComputedStyle(after).backgroundColor : "" }; });

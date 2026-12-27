@@ -63,7 +63,7 @@ const URL = process.env.URL || "http://localhost:8790/";
   check("calendar file: weekly medicine on its weekday", /BYDAY=WE;UNTIL=[^\r]*\r\nSUMMARY:Weekly sample/.test(r), r.slice(-400));
 
   // ---- advice ----
-  await reset({ start: -25 });
+  await reset({ start: -15 });  // Build phase: walk every day (from day 22 Sunday is a rest day, which broke these checks on Sundays and Mondays)
   await p.evaluate(() => ResetDoctor.open()); await p.click('[data-dr="addadv"]');
   await p.check('input[name=drAdv][value=walk]'); await p.fill("#drMin", "45");
   await p.click("#drSheet button[type=submit]"); await p.waitForTimeout(80);

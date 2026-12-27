@@ -76,7 +76,7 @@
   const BASIC = ["hb", "hba1c", "glucose", "chol", "alt", "creatinine", "tsh", "vitd", "b12"];
 
   // Ordinary words that must never be "corrected" into a test name.
-  const KEEP = new Set(("what which when where does have show tell about range normal healthy report reports result results level levels value values " +
+  const KEEP = new Set(("eat food foods diet khana khaye khau what which when where does have show tell about range normal healthy report reports result results level levels value values " +
     "test tests mine high good from with this that they them there been done should need take give much many more less okay fine well last latest " +
     "over under body feel feeling weak tired doctor " +
     // Hinglish and Hindi everyday words
@@ -130,6 +130,7 @@
       meds: has(/ (medicine|medicines|medication|tablet|tablets|capsule|capsules|dose|dosage|supplement|supplements|injection|pill|pills|dawa|dawai|davai|goli|दवा|दवाई|गोली|इंजेक्शन|सप्लीमेंट|खुराक|डोज) /),
       // dose and stop/start questions, even without the word "medicine" ("how much d3 should i take", "can i stop metformin")
       dose: has(/ how (much|many) .*(take|units?|iu|mg|mcg|drops?|sachets?) | (should|can|shall|do) i (take|stop|start|skip|continue|increase|reduce|double|change)\b(?!.*\b(tests?|checks?|walk|walks|sun|rest|water)\b)| (stop|start) taking | (insulin|metformin|statin|statins|thyroxine|levothyroxine|eltroxin|thyronorm|d3|sachet|sachets|iu|mg|mcg) | kitni (le|leni|lun|loon|khani|khaun) | (band|bandh) kar | कितनी (लूँ|लूं|लेनी|खानी|खाऊं|खाऊँ) | बंद कर | लेनी चाहिए | इंसुलिन | मेटफॉर्मिन /),
+      food: has(/ (eat|eating|food|foods|diet|khana|khaana|khana chahiye|khaye|khaen|khayen|khaun|khau|khaoon|खाना|खाने|खाएं|खाएँ|खाऊं|खाऊँ|खाऊ|खाएं|आहार|भोजन) /),
       testWord: has(/ (test|tests|check|checks|checkup|टेस्ट|जांच|जाँच) /),
       overview: has(/ (report|reports|result|results|summary|overall|everything|natije|रिपोर्ट|नतीजे|सारांश) /),
       tests: has(/ (which|what) (tests?|checks?) | should i (do|get|take|test) | (missing|pending) | tests? (to do|should) | kaun ?se test | kaun ?sa test | kaunse test | कौन ?से टेस्ट | कौन ?सा टेस्ट | कौन ?सी जांच | कौन ?से जांच /)
@@ -161,7 +162,13 @@
     const out = { kind: "answer", understood: u, found, missing: ask, others: u.others, hasReports: has };
     const dose = u.dose && !u.testWord;  // "which tests should i take" is about tests, not doses
     if (u.meds || dose) out.meds = true;
+    if (u.food) out.food = true;
     if (u.keys.length) return out;
+    // 3.37: "what should I eat" with no test named: foods for the results out of range now
+    if (u.food && !u.meds && !dose) {
+      const bad = Object.keys(L).filter(k => L[k].phase === "active" && (L[k].status === "low" || L[k].status === "high"));
+      return { ...out, kind: "food", found: bad.map(k => ({ key: k, t: L[k], verdict: verdict(k, L[k]) })) };
+    }
     if (u.others.length || u.meds || dose) return { ...out, kind: "other" };
     if (u.tests) {
       const todo = [...new Set(BASIC.filter(k => !L[k]).map(k => TEST_NAME[k]))];
@@ -198,7 +205,7 @@
     const v = R.trend({ ...t, key: k }) || {};
     return ` Earlier: ${t.prev.value} on ${H.fmtDate(t.prev.date)}${v.kind === "back" ? ", so it's back in range" : v.kind === "out" ? ", so it's now out of range" : ""}.`;
   }
-  function foundCard(f) {
+  function foundCard(f, food) {
     const { key: k, t } = f, c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status, ef = R.effects(k, t.status);
     return `<div class="mcard st-${st} ans">
       <div class="mtop"><span class="nm">${esc(c.name)}<span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status}</span></span><span class="mval"><b>${esc(t.value)}</b> ${esc(t.unit || c.unit)}</span></div>
@@ -207,15 +214,21 @@
       <p class="note">From your report of ${esc(H.fmtDate(t.date))}.${esc(trendLine(k, t))}</p>
       <p class="note">${esc(c.about)}</p>
       ${t.phase === "active" && ef.note ? `<p class="note"><b>${esc(ef.note)}</b></p>` : ""}
+      ${food ? foodBlock(k, t) : ""}
       <button type="button" class="linkbtn" data-m="${k}">More: what it means, why it happens and what helps</button></div>`;
   }
-  function missingCard(m, hasReports) {
+  function foodBlock(k, t) {
+    const S = window.ReportSummary, h = S && S.foodHTML ? S.foodHTML(k) : "";
+    if (!h) return `<p class="note">The app has no food list for this test. Ask your doctor what to eat.</p>`;
+    return (t && t.status === "ok" && t.phase !== "maintain" ? `<p class="note">This result is in the healthy range. Foods that help keep it there:</p>` : "") + h;
+  }
+  function missingCard(m, hasReports, food) {
     const c = R.CATALOG[m.keys[0]];
     return `<div class="card ans nt"><span class="eyebrow">${hasReports ? "Not in your reports" : "No report added yet"}</span>
       <b>${esc(m.keys.map(name).join(", "))}</b>
       <p class="note">${esc(c.about)}</p>
       <p class="note">${esc(T("Healthy range:"))} ${m.keys.map(k => `${esc(T(name(k).replace(/ \(.*\)/, "")))} ${esc(T(rangeOf(k, null, true)))}`).join("; ")} ${esc(T("(labs vary a little)."))}</p>
-      <p><b>Test to ask for:</b> ${esc(m.name)}. Ask your doctor whether you need it.</p></div>`;
+      <p><b>Test to ask for:</b> ${esc(m.name)}. Ask your doctor whether you need it.</p>${food ? m.keys.map(k => foodBlock(k)).join("") : ""}</div>`;
   }
   const otherCard = o => `<div class="card ans nt"><span class="eyebrow">Not tracked yet</span><b>${esc(o.name)}</b><p class="note">The app doesn't read this test yet. Please check the value on your report itself, or ask your doctor.</p></div>`;
   const noteCard = t => `<div class="notice"><span>${esc(t)}</span></div>`;
@@ -227,8 +240,11 @@
     if (a.kind === "answer" && a.understood.condition) parts.push(noteCard(COND));
     if (a.meds) parts.push(noteCard(MEDS));
     if (a.kind === "answer" || a.kind === "other") {
-      parts.push(...a.found.map(foundCard), ...a.missing.map(m => missingCard(m, a.hasReports)), ...a.others.map(otherCard));
+      parts.push(...a.found.map(f => foundCard(f, a.food)), ...a.missing.map(m => missingCard(m, a.hasReports, a.food)), ...a.others.map(otherCard));
       if (!a.hasReports && a.found.length === 0 && a.missing.length) parts.push(`<button type="button" class="btn primary" data-ask-upload style="align-self:flex-start">Upload a report</button>`);
+    } else if (a.kind === "food") {
+      if (!a.found.length) parts.push(`<div class="card ans"><b>${a.hasReports ? "None of your results needs a food change right now" : "You haven't added a report yet"}</b><p class="note">${a.hasReports ? "Keep to the plate in your plan: half vegetables and fruit, some protein, whole grains. Ask about one test, like \u201cwhat to eat for low vitamin D\u201d." : "Ask about one test, like \u201cwhat to eat for low vitamin D\u201d, or upload your report."}</p></div>`);
+      else parts.push(...a.found.map(f => foundCard(f, true)));
     } else if (a.kind === "tests") {
       parts.push(`<div class="card ans"><b>${a.todo.length ? "Common tests not in your reports" : "Your reports cover the common tests"}</b>
         ${a.todo.length ? `<ul class="clean">${a.todo.map(t => `<li>${esc(t)}</li>`).join("")}</ul><p class="note">These are part of a usual yearly check-up. Ask your doctor which ones you need.</p>` : `<p class="note">Vitamins, sugar, cholesterol, liver, kidney, thyroid and blood count are all there.</p>`}</div>`);
