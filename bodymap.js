@@ -12,10 +12,10 @@
   const SYS = [
     { id: "thyroid", name: "Thyroid", keys: ["tsh"], x: 100, y: 74, box: "70 56 60 40" },
     { id: "heart", name: "Heart and blood vessels", keys: ["chol", "ldl", "hdl", "tg"], x: 110, y: 122, box: "76 98 68 48" },
-    { id: "liver", name: "Liver", keys: ["alt", "ast", "ggt"], x: 80, y: 163, box: "56 140 70 50" },
+    { id: "liver", name: "Liver", keys: ["alt", "ast", "ggt", "bili", "dbili", "ibili", "alp", "alb", "tprot", "glob", "agratio"], x: 80, y: 163, box: "56 140 70 50" },
     { id: "sugar", name: "Blood sugar", keys: ["hba1c", "glucose"], x: 124, y: 181, box: "86 160 60 44" },
-    { id: "kidney", name: "Kidneys", keys: ["creatinine", "egfr", "uric"], x: 84, y: 206, box: "66 180 68 48" },
-    { id: "blood", name: "Blood, iron and B12", keys: ["hb", "iron", "ferritin", "b12"], x: 152, y: 150, box: "20 80 160 200" },
+    { id: "kidney", name: "Kidneys", keys: ["creatinine", "egfr", "uric", "urea", "bun"], x: 84, y: 206, box: "66 180 68 48" },
+    { id: "blood", name: "Blood, iron and B12", keys: ["hb", "iron", "ferritin", "b12", "rbc", "hct", "mcv", "mch", "mchc", "rdw", "wbc", "neut", "lymph", "mono", "eos", "baso", "plt"], x: 152, y: 150, box: "20 80 160 200" },
     { id: "bones", name: "Bones and muscles", keys: ["vitd", "calcium", "phosphorus"], x: 82, y: 300, box: "50 250 100 110" },
     { id: "whole", name: "Whole body", keys: ["crp", "esr"], whole: true, box: "0 0 200 440" }
   ];
@@ -24,6 +24,9 @@
   function sysState(s, L) {
     const ts = s.keys.filter(k => L[k]).map(k => ({ ...L[k], key: k }));
     const bad = ts.filter(t => t.phase === "active" && (t.status === "low" || t.status === "high"));
+    // 3.39: a result with no range anywhere (report or app) can't colour the system
+    const judged = ts.filter(t => t.status !== "none");
+    if (ts.length && !judged.length) return { ...s, ts, bad, st: "none", count: "No range on your report" };
     const st = !ts.length ? "none" : bad.some(t => t.status === "high") ? "high" : bad.length ? "low" : ts.some(t => t.phase === "maintain") ? "maint" : "ok";
     const count = !ts.length ? "Not tested yet" : bad.length ? `${bad.length} to look at` : st === "maint" ? "Back in range" : "All in range";
     return { ...s, ts, bad, st, count };
@@ -97,7 +100,7 @@
       <div class="bmsel" aria-live="polite">
         <div class="bmselh"><h3>${esc(cur.name)}</h3><span class="note">${esc(cur.count)}</span></div>
         ${cur.ts.length ? `<div class="rlist">${cur.ts.map(t => rowFn(t.key, L[t.key])).join("")}</div>`
-          : `<p class="note">None of your reports has these tests: ${esc(cur.keys.map(k => R.CATALOG[k].name).join(", "))}. Ask your doctor whether you need them.</p>`}
+          : `<p class="note">None of your reports has these tests: ${esc(cur.keys.filter(k => !R.BATCH1.includes(k)).map(k => R.CATALOG[k].name).join(", "))}. Ask your doctor whether you need them.</p>`}
       </div>
       <div class="bmbtns"><button type="button" class="btn primary" data-bm="tour"${tested ? "" : " disabled"}>Start guided tour</button></div>
     </div>`;

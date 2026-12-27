@@ -27,7 +27,32 @@
     uric: { why: "Purine-rich food, alcohol (especially beer), sugary drinks, dehydration.", risk: "Gout and kidney stones.", act: "More water; less alcohol and sugary drinks.", eat: ["Plenty of water", "Low-fat dairy"], avoid: ["Beer and alcohol", "Sugary drinks", "Red meat and organ meat"], tests: [] },
     hb: { why: "Low iron, B12 or folate, or blood loss.", risk: "Tiredness, breathlessness and paleness (anaemia).", act: "Iron foods with vitamin C; see your doctor.", eat: ["Dal, rajma, greens", "Eggs and meat", "Lemon or amla with meals"], avoid: ["Tea or coffee with meals"], tests: ["Ferritin", "B12 and folate"] },
     iron: { why: "Low iron intake or absorption, or blood loss.", risk: "Can lead to anaemia.", act: "Iron foods with vitamin C.", eat: ["Dal, rajma, greens", "Eggs and meat", "Lemon or amla with meals"], avoid: ["Tea or coffee with meals"], tests: ["Ferritin"] },
-    ferritin: { why: "Low iron stores.", risk: "Tiredness, even before anaemia shows.", act: "Iron foods with vitamin C; ask your doctor about iron.", eat: ["Dal, greens", "Eggs and meat", "Vitamin C with meals"], avoid: ["Tea or coffee with meals"], tests: ["Haemoglobin"] }
+    ferritin: { why: "Low iron stores.", risk: "Tiredness, even before anaemia shows.", act: "Iron foods with vitamin C; ask your doctor about iron.", eat: ["Dal, greens", "Eggs and meat", "Vitamin C with meals"], avoid: ["Tea or coffee with meals"], tests: ["Haemoglobin"] },
+    // 3.39, batch 1: from the MedlinePlus Medical Encyclopedia and Lab Tests pages (normal results, what abnormal results mean).
+    // Only possible causes, never a diagnosis; no habits change for these tests.
+    rbc: { why: "Low: anaemia, blood loss, or too little iron, folic acid or vitamin B12; kidney disease and pregnancy can also lower it. High: dehydration, smoking, living at a high altitude, and some heart, lung and bone marrow conditions.", risk: "A low count can make you tired and short of breath. Many causes are easy to treat once found.", act: "Ask your doctor what is behind it. Drink enough water before a repeat test." },
+    wbc: { why: "Low: some viral infections, some medicines, and problems with the bone marrow, liver or spleen. High: most often an infection or inflammation; smoking, stress and some medicines also raise it.", risk: "A one-off change during an infection is common. A count that stays out of range needs your doctor to look into it.", act: "Ask your doctor whether to repeat it once you are well." },
+    plt: { why: "Low: some medicines, infections, autoimmune conditions and problems with the bone marrow, spleen or liver. High: iron deficiency, after some infections or surgery, inflammation, and some bone marrow conditions.", risk: "A very low count (under 50,000) raises the risk of bleeding.", act: "Ask your doctor what is behind it. If the count is low, ask how to prevent bleeding and what to do if you bleed." },
+    hct: { why: "Low: anaemia, blood loss, long-term illness, kidney disease, or too little iron, folate or B12. High: dehydration, smoking, high altitude, and some heart, lung and bone marrow conditions.", risk: "It usually moves with haemoglobin and red blood cells.", act: "Ask your doctor what it means together with your haemoglobin." },
+    mcv: { why: "Small cells (low): often low iron, sometimes thalassaemia or lead. Large cells (high): low folate or vitamin B12, some medicines, or liver disease.", risk: "It helps tell different kinds of anaemia apart.", act: "Ask your doctor what it means together with your haemoglobin, iron and B12." },
+    mch: { why: "Low: often low iron. High: low folate or vitamin B12, or liver disease.", risk: "It helps tell different kinds of anaemia apart.", act: "Ask your doctor what it means together with your haemoglobin and iron." },
+    mchc: { why: "Low: often low iron. A value outside the range can also come from how the sample was handled.", risk: "It helps tell different kinds of anaemia apart.", act: "Ask your doctor what it means together with your haemoglobin." },
+    rdw: { why: "High: your red blood cells vary in size more than usual. It can go with anaemia, and with long-term liver, heart or kidney disease, diabetes and some cancers.", risk: "A low RDW is not a sign of anaemia and isn't usually something to worry about.", act: "Ask your doctor what it means together with your other blood count results." },
+    neut: { why: "High: an infection, inflammation, stress or smoking. Low: viral infections such as flu, some medicines, and some bone marrow conditions.", risk: "These cells fight infection, so a low count can make infections more likely.", act: "Ask your doctor whether to repeat it once you are well." },
+    lymph: { why: "High: viral infections and some long-term infections. Low: steroids, some infections, severe illness and ageing.", risk: "A rise or fall in one kind of white blood cell changes the percentage of the others.", act: "Ask your doctor whether to repeat it once you are well." },
+    mono: { why: "High: viral infections, long-term inflammation, tuberculosis and some parasite infections.", risk: "A rise or fall in one kind of white blood cell changes the percentage of the others.", act: "Ask your doctor what it means for you." },
+    eos: { why: "High: allergies and infections with worms or other parasites; less often other conditions.", risk: "A rise or fall in one kind of white blood cell changes the percentage of the others.", act: "Ask your doctor whether you need a stool test or allergy check." },
+    baso: { why: "High: allergic reactions, and less often some blood conditions.", risk: "These cells are rare, so small changes are common.", act: "Ask your doctor what it means for you." },
+    bili: { why: "High: red blood cells breaking down faster than usual, liver problems (hepatitis, scarring), Gilbert syndrome (harmless and common), or a blocked bile duct, for example by gallstones.", risk: "High levels can cause jaundice: yellow skin and eyes.", act: "Ask your doctor what is behind it. See a doctor soon if your skin or eyes turn yellow." },
+    dbili: { why: "High: the liver or bile ducts aren't clearing bilirubin well, for example with hepatitis or gallstones.", risk: "It helps your doctor tell liver and bile duct problems apart from red blood cells breaking down.", act: "Ask your doctor what it means together with your other liver tests." },
+    ibili: { why: "High: red blood cells breaking down faster than usual, or Gilbert syndrome (harmless and common).", risk: "It is usually worked out from the total and direct bilirubin.", act: "Ask your doctor what it means together with your other liver tests." },
+    alp: { why: "High: liver or bile duct problems, bone conditions, a healing fracture, or an over-active thyroid. Growing children and pregnant women normally have higher levels. Low: malnutrition, low zinc or an under-active thyroid.", risk: "Your doctor can tell from other tests whether it comes from the liver or the bones.", act: "Ask your doctor what it means together with your other liver tests and vitamin D." },
+    tprot: { why: "High: long-term inflammation or infection, and some blood conditions. Low: liver or kidney disease, poor nutrition or poor absorption of food.", risk: "It is made up of albumin and globulins, which say more.", act: "Ask your doctor what it means together with your albumin." },
+    alb: { why: "Low: liver disease, kidney disease, a low-protein diet, or problems absorbing food. High: usually dehydration.", risk: "Low albumin can let fluid leak out of blood vessels and cause swelling.", act: "Ask your doctor what is behind it." },
+    glob: { why: "High: infection, inflammation, immune conditions or some cancers. Low: liver or kidney disease, or malnutrition.", risk: "Dehydration, pregnancy and some medicines can also change it.", act: "Ask your doctor what it means for you." },
+    agratio: { why: "It changes when albumin or globulin changes.", risk: "Your doctor reads it together with albumin and globulin.", act: "Ask your doctor what it means together with your albumin and globulin." },
+    bun: { why: "High: dehydration, kidney disease, a lot of protein in the diet, bleeding in the stomach or gut, or heart failure. Low: liver disease, a low-protein diet or drinking a lot of water.", risk: "It is read together with creatinine and eGFR to check the kidneys.", act: "Ask your doctor what it means together with your creatinine and eGFR. Drink enough water before a repeat test." },
+    urea: { why: "High: dehydration, kidney disease, a lot of protein in the diet, or bleeding in the stomach or gut. Low: liver disease or a low-protein diet.", risk: "It is read together with creatinine and eGFR to check the kidneys.", act: "Ask your doctor what it means together with your creatinine and eGFR. Drink enough water before a repeat test." }
   };
 
   const HABITS = [
@@ -50,7 +75,7 @@
   }
   // how far outside the range, as a fraction of the limit (for ordering)
   // weights: small changes matter more for some results (HbA1c), less for one-off ones (hs-CRP)
-  const WEIGHT = { vitd: 1.5, b12: 1.5, hba1c: 6, glucose: 3, crp: 0.3, esr: 0.3, tsh: 2, egfr: 3, creatinine: 2, hb: 3 };
+  const WEIGHT = { neut: 0.3, lymph: 0.3, mono: 0.3, eos: 0.3, baso: 0.3, mcv: 0.3, mch: 0.3, mchc: 0.3, rdw: 0.3, tprot: 0.3, glob: 0.3, agratio: 0.3, ibili: 0.3, plt: 1.5, wbc: 1.2, vitd: 1.5, b12: 1.5, hba1c: 6, glucose: 3, crp: 0.3, esr: 0.3, tsh: 2, egfr: 3, creatinine: 2, hb: 3 };
   function severity(t) {
     const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high, v = t.value, w = WEIGHT[t.key] || 1;
     if (t.status === "low") return w * (lo - v) / lo;
@@ -77,7 +102,7 @@
     { id: "c", cls: "rc", title: "Needs a doctor's check", sub: "These have causes the app can't work on by itself",
       keys: ["tsh", "egfr", "creatinine"], leads: [{ keys: ["tsh", "egfr", "creatinine"], text: "Discuss with your doctor" }] }
   ];
-  const SHORTN = { vitd: "Vitamin D", b12: "B12", hba1c: "HbA1c", glucose: "Fasting sugar", chol: "Cholesterol", hdl: "HDL", ldl: "LDL", tg: "Triglycerides", alt: "ALT", ast: "AST", ggt: "GGT", crp: "hs-CRP", esr: "ESR", calcium: "Calcium", phosphorus: "Phosphorus", tsh: "TSH", creatinine: "Creatinine", egfr: "eGFR", uric: "Uric acid", hb: "Haemoglobin", iron: "Iron", ferritin: "Ferritin" };
+  const SHORTN = { vitd: "Vitamin D", b12: "B12", hba1c: "HbA1c", glucose: "Fasting sugar", chol: "Cholesterol", hdl: "HDL", ldl: "LDL", tg: "Triglycerides", alt: "ALT", ast: "AST", ggt: "GGT", crp: "hs-CRP", esr: "ESR", calcium: "Calcium", phosphorus: "Phosphorus", tsh: "TSH", creatinine: "Creatinine", egfr: "eGFR", uric: "Uric acid", hb: "Haemoglobin", iron: "Iron", ferritin: "Ferritin", rbc: "RBC", wbc: "WBC", plt: "Platelets", hct: "Haematocrit", mcv: "MCV", mch: "MCH", mchc: "MCHC", rdw: "RDW", neut: "Neutrophils", lymph: "Lymphocytes", mono: "Monocytes", eos: "Eosinophils", baso: "Basophils", bili: "Bilirubin", dbili: "Direct bilirubin", ibili: "Indirect bilirubin", alp: "ALP", tprot: "Total protein", alb: "Albumin", glob: "Globulin", agratio: "A/G ratio", bun: "BUN", urea: "Urea" };
   function bigPicture(bad) {
     if (bad.length < 2) return "";
     const has = k => bad.find(t => t.key === k);
@@ -109,14 +134,16 @@
     const rows = Object.entries(L).filter(([k]) => own.has(k)).map(([k, t]) => ({ ...t, key: k }));
     const bad = rows.filter(t => t.status === "low" || t.status === "high").sort((a, b) => severity(b) - severity(a));
     const close = rows.filter(t => near(t));
-    const ok = rows.filter(t => t.status === "ok" && !near(t));
-    return { L, rows, bad, close, ok };
+    const ok = rows.filter(t => t.status === "ok" && !near(t)), none = rows.filter(t => t.status === "none");
+    return { L, rows, bad, close, ok, none };
   }
 
   function rangeText(t) {
     const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high;
+    if (lo == null && hi == null) return "not given on your report";
+    if (hi == null) return `${lo}+`;
     if (c.dir === "high" || !lo) return `under ${hi}`;
-    if (c.dir === "low" || hi == null) return `${lo}+`;
+    if (c.dir === "low") return `${lo}+`;
     return `${lo}–${hi}`;
   }
   function trendText(t) {
@@ -128,7 +155,7 @@
   }
 
   function html(report, all, barFn) {
-    const { bad, close, ok } = build(report, all);
+    const { bad, close, ok, none } = build(report, all);
     const above = bad.filter(t => t.status === "high").length, below = bad.filter(t => t.status === "low").length;
     const plan = R.plan(all.filter(r => r.date <= report.date));
     const eat = uniq(bad.flatMap(t => (INFO[t.key] || {}).eat || [])).slice(0, 10);
@@ -159,7 +186,7 @@
       </div>
       ${bad.length ? `<div class="card"><span class="eyebrow">If you read only one thing</span><h3 style="margin:4px 0 8px">What to fix, in order</h3>
         <ol class="prio">${bad.slice(0, 5).map(t => `<li><b>${esc(R.CATALOG[t.key].name)} is ${t.status} (${t.value}, healthy ${esc(rangeText(t))}).</b> ${esc((INFO[t.key] || {}).act || "")}</li>`).join("")}</ol></div>`
-        : `<div class="cheer">Everything the app tracks in this report is in range.</div>`}
+        : (bad.length + close.length + ok.length) ? `<div class="cheer">Everything the app tracks in this report is in range.</div>` : ""}
       ${bigPicture(bad)}
       ${plan.notes.map(n => `<div class="notice"><span><b>${esc(R.CATALOG[n.key].name)}:</b> ${esc(n.text)}</span></div>`).join("")}
       ${bad.length ? `<div class="sect"><span class="eyebrow">Out of range</span>${bad.map(t => card(t, false)).join("")}</div>` : ""}
@@ -172,6 +199,8 @@
       ${retestHTML(R.retest(all.filter(r => r.date <= report.date), report.date), report.date)}
       ${questionsHTML(qs, true)}
       ${ok.length ? `<div class="card"><h3 style="margin-bottom:8px">Comfortably normal</h3><div class="chips">${ok.map(t => `<span>${esc(window.I18N ? I18N.t(R.CATALOG[t.key].name) : R.CATALOG[t.key].name)} ${t.value}</span>`).join("")}</div></div>` : ""}
+      ${(R.stdReport(report).other || []).length ? `<div class="card"><h3 style="margin-bottom:4px">Also on this report</h3><p class="note" style="margin-bottom:8px">The app doesn't explain these tests yet. They are judged only by the range printed on the report. Ask your doctor what they mean for you.</p><div class="chips">${R.stdReport(report).other.map(o => { const st = R.labStatus(o); return `<span${st === "low" ? ' style="color:var(--sky)"' : st === "high" ? ' class="c-bad"' : ""}><span translate="no">${esc(o.name)} ${esc(o.value)}${o.unit ? " " + esc(o.unit) : ""}</span>${st === "low" || st === "high" ? ` (<span>${st}</span>)` : ""}</span>`; }).join("")}</div></div>` : ""}
+      ${none.length ? `<div class="card"><h3 style="margin-bottom:4px">No healthy range on the report</h3><p class="note" style="margin-bottom:8px">The app has no checked range of its own for these, so only the lab's range can say if they are in range. Ask your doctor.</p><div class="chips">${none.map(t => `<span>${esc(window.I18N ? I18N.t(R.CATALOG[t.key].name) : R.CATALOG[t.key].name)} ${t.value}</span>`).join("")}</div></div>` : ""}
       <p class="note">Medicines and doses are your doctor's decision. This summary explains your numbers in plain language and doesn't diagnose anything.</p>
       <div class="sfoot"><button class="btn primary" type="button" data-x="close">Done</button></div>`;
   }

@@ -29,8 +29,37 @@
     uric:      { name: "Uric acid", unit: "mg/dL", low: 3.5, high: 7.2, dir: "high", aka: ["uric"], about: "High levels can cause gout and kidney stones." },
     hb:        { name: "Haemoglobin", unit: "g/dL", get low() { return SEX === "f" ? 12 : 13; }, high: 17, dir: "low", aka: ["haemoglobin", "hemoglobin", "hb"], about: "Carries oxygen in red blood cells. Low means anaemia." },
     iron:      { name: "Iron", unit: "µg/dL", low: 65, high: 175, dir: "low", aka: ["iron", "serum iron"], about: "Needed to make haemoglobin." },
-    ferritin:  { name: "Ferritin (iron stores)", unit: "ng/mL", low: 30, high: 400, dir: "low", aka: ["ferritin"], about: "Your body's iron reserve." }
+    ferritin:  { name: "Ferritin (iron stores)", unit: "ng/mL", low: 30, high: 400, dir: "low", aka: ["ferritin"], about: "Your body's iron reserve." },
+    // 3.39, batch 1: full blood count, liver and kidney. Names are matched by FIRST below (aka stays empty).
+    // Ranges: MedlinePlus Medical Encyclopedia (RBC count, WBC count, platelet count, hematocrit, RBC indices, blood
+    // differential, bilirubin, ALP, total protein, albumin, BUN), checked Dec 2026. labOnly: no checked default, so only
+    // the lab's own range decides (no range on the report: no status).
+    rbc:       { name: "Red blood cells (RBC)", unit: "million/µL", get low() { return SEX === "f" ? 3.8 : 4.2; }, get high() { return SEX === "f" ? 5.1 : 5.7; }, dir: "both", aka: [], cbc: true, about: "How many red blood cells carry oxygen around your body." },
+    wbc:       { name: "White blood cells (WBC)", unit: "thousand/µL", low: 4.5, high: 11, dir: "both", aka: [], cbc: true, about: "Cells that fight infection. The count rises with most infections and inflammation." },
+    plt:       { name: "Platelets", unit: "thousand/µL", low: 150, high: 400, dir: "both", aka: [], cbc: true, about: "Small cells that help your blood clot." },
+    hct:       { name: "Haematocrit (PCV)", unit: "%", get low() { return SEX === "f" ? 34 : 37; }, get high() { return SEX === "f" ? 43 : 48; }, dir: "both", aka: [], cbc: true, about: "How much of your blood is made up of red blood cells." },
+    mcv:       { name: "MCV (red cell size)", unit: "fL", low: 79, high: 95, dir: "both", aka: [], cbc: true, about: "The average size of your red blood cells. It helps tell different kinds of anaemia apart." },
+    mch:       { name: "MCH (haemoglobin per cell)", unit: "pg", get low() { return SEX === "f" ? 26 : 27; }, high: 33, dir: "both", aka: [], cbc: true, about: "The average amount of haemoglobin in each red blood cell." },
+    mchc:      { name: "MCHC (haemoglobin concentration)", unit: "g/dL", low: 32, high: 36, dir: "both", aka: [], cbc: true, about: "How concentrated the haemoglobin is inside your red blood cells." },
+    rdw:       { name: "RDW (red cell size spread)", unit: "%", low: null, high: null, labOnly: true, dir: "high", aka: [], cbc: true, about: "How much your red blood cells vary in size. A low RDW is not a sign of anaemia." },
+    neut:      { name: "Neutrophils", unit: "%", low: 40, high: 60, dir: "both", aka: [], cbc: true, about: "The most common white blood cells. They fight infections, mainly from bacteria." },
+    lymph:     { name: "Lymphocytes", unit: "%", low: 20, high: 40, dir: "both", aka: [], cbc: true, about: "White blood cells that fight infections, mainly from viruses." },
+    mono:      { name: "Monocytes", unit: "%", low: 2, high: 8, dir: "high", aka: [], cbc: true, about: "White blood cells that clear away germs and damaged cells." },
+    eos:       { name: "Eosinophils", unit: "%", low: 1, high: 4, dir: "high", aka: [], cbc: true, about: "White blood cells that rise with allergies and some infections caused by worms or other parasites." },
+    baso:      { name: "Basophils", unit: "%", low: 0.5, high: 1, dir: "high", aka: [], cbc: true, about: "The rarest white blood cells. They take part in allergic reactions." },
+    bili:      { name: "Bilirubin, total (liver)", unit: "mg/dL", low: 0.1, high: 1.2, dir: "high", aka: [], about: "A yellow substance made when old red blood cells break down. The liver clears it. High levels cause jaundice (yellow skin and eyes)." },
+    dbili:     { name: "Bilirubin, direct (liver)", unit: "mg/dL", low: 0, high: 0.3, dir: "high", aka: [], about: "The part of bilirubin the liver has already processed." },
+    ibili:     { name: "Bilirubin, indirect (liver)", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "The part of bilirubin the liver hasn't processed yet." },
+    alp:       { name: "ALP (liver and bone)", unit: "U/L", low: 40, high: 129, dir: "both", aka: [], about: "An enzyme from the liver and bones. Growing children and pregnant women normally have higher levels." },
+    tprot:     { name: "Total protein", unit: "g/dL", low: 6.5, high: 8.1, dir: "both", aka: [], about: "All the protein in the fluid part of your blood: albumin and globulins." },
+    alb:       { name: "Albumin", unit: "g/dL", low: 3.4, high: 5.4, dir: "both", aka: [], about: "A protein made by the liver. It keeps fluid inside blood vessels and carries substances in the blood." },
+    glob:      { name: "Globulin", unit: "g/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "Proteins that help fight infection and carry substances in the blood." },
+    agratio:   { name: "A/G ratio", unit: "", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "Albumin compared with globulin. It is worked out from those two results." },
+    bun:       { name: "BUN (kidney)", unit: "mg/dL", low: 6, high: 20, dir: "both", aka: [], about: "Urea nitrogen: a waste product from protein that the kidneys remove." },
+    urea:      { name: "Urea (kidney)", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A waste product from protein that the kidneys remove. Labs in India often report urea instead of BUN." }
   };
+  // 3.39: tests of batch 1 (shown in the body map, not suggested as tests to ask for)
+  const BATCH1 = ["rbc", "wbc", "plt", "hct", "mcv", "mch", "mchc", "rdw", "neut", "lymph", "mono", "eos", "baso", "bili", "dbili", "ibili", "alp", "tprot", "alb", "glob", "agratio", "bun", "urea"];
 
   // Habits a result can add (beyond the base 12-week plan). from/to are day numbers.
   const EXTRA = {
@@ -89,10 +118,48 @@
     for (const [k, c] of Object.entries(CATALOG)) if (c.aka.some(hit)) return k;
     return null;
   }
+  // 3.39: names of the batch 1 tests, checked before the older ones ("Mean Corpuscular Haemoglobin" is MCH, not haemoglobin).
+  // Absolute counts ("Absolute Neutrophil Count", "AEC") and RDW-SD are different tests: left out.
+  const HB = "(haemoglobin|hemoglobin|hb)";
+  const FIRST = [
+    ["mchc", new RegExp("\\bmchc\\b|\\bmean (corpuscular|cell) " + HB + " concentration\\b")],
+    ["mch", new RegExp("\\bmch\\b|\\bmean (corpuscular|cell) " + HB + "\\b")],
+    ["mcv", /\bmcv\b|\bmean (corpuscular|cell) volume\b/],
+    ["rdw", /\brdw\b|\bred (blood )?cell distribution width\b/],
+    ["hct", /\b(haematocrit|hematocrit|hct|pcv|packed cell volume)\b/],
+    ["rbc", /\b(rbc|rbcs|red blood cells?|red cell count|erythrocytes?|erythrocyte count|total rbc)\b/],
+    ["wbc", /\b(wbc|wbcs|white blood cells?|total leu[ck]ocytes?|leu[ck]ocyte count|tlc|total wbc|total count)\b/],
+    ["plt", /\bplatelets?\b|\bplatelet count\b|\bthrombocyte/],
+    ["neut", /\bneutrophils?\b|\bpolymorphs?\b|\bsegmented\b/],
+    ["lymph", /\blymphocytes?\b/],
+    ["mono", /\bmonocytes?\b/],
+    ["eos", /\beosinophils?\b/],
+    ["baso", /\bbasophils?\b/],
+    ["agratio", /\b(a ?g|alb ?glob|albumin ?globulin)\b.*\bratio\b|\bratio\b.*\b(a ?g|albumin)\b/],
+    ["dbili", /\bbilirubin\b.*\b(direct|conjugated)\b|\b(direct|conjugated) bilirubin\b/],
+    ["ibili", /\bbilirubin\b.*\b(indirect|unconjugated)\b|\b(indirect|unconjugated) bilirubin\b/],
+    ["bili", /\bbilirubin\b/],
+    ["alp", /\balp\b|\balkaline phosphatase\b/],
+    ["tprot", /\b(total proteins?|proteins? total|serum proteins?|proteins? serum)\b/],
+    ["alb", /\balbumin\b/],
+    ["glob", /\bglobulins?\b/],
+    ["bun", /\bbun\b|\burea nitrogen\b/],
+    ["urea", /\burea\b/]
+  ];
+  const NOT_FIRST = /\b(sedimentation|esr|glycated|glycosylated|a1c|platelet distribution|platelet volume|platelet large|absolute|abs|anc|alc|aec|amc|count of|sd|immature|nucleated|nrbc|mpv|pdw|pct|plateletcrit|large|mean platelet|distribution width sd|immunoglobulin|binding|micro ?albumin|microalbumin|urine|urinary|creatinine ratio|bun creatinine|urea creatinine|ratio of)\b/;
+  function first(n) {
+    if (NOT_FIRST.test(n)) return null;
+    for (const [k, re] of FIRST) if (re.test(n)) return k === "agratio" || !/\bratio\b/.test(n) ? k : null;
+    return null;
+  }
   function keyFor(name) {
     // "S.G.P.T" and "S.G.O.T." are SGPT and SGOT: join single letters written with dots
     const raw = String(name || "").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1"), n = clean(raw);
-    if (!n || NOT_TRACKED.test(n)) return null;
+    if (!n) return null;
+    // an RBC or WBC line in a urine test ("RBC 0-2 /hpf") is not a blood count
+    const f = /\bhpf\b/.test(n) ? null : first(n);
+    if (f) return f;
+    if (NOT_TRACKED.test(n)) return null;
     // "SGPT/ALT" is one test; "AST/ALT" or "Microalbumin/Creatinine" compares two tests
     if (raw.includes("/")) {
       const ks = [...new Set(raw.split("/").map(x => match(clean(x))).filter(Boolean))];
@@ -110,8 +177,15 @@
   // Factors checked Dec 2026 against MedlinePlus (ency: blood sugar, triglycerides, calcium, creatinine, serum iron,
   // 25-hydroxy vitamin D, haemoglobin, vitamin B12) and the MSD Manual (lipid levels, dyslipidemia, gout,
   // hypophosphatemia, type 1 diabetes: "7% (53 mmol/mol)"). A unit the app doesn't know is never guessed.
-  const unitKey = u => String(u ?? "").toLowerCase().replace(/^units?\//, "u/").replace(/[µμ]/g, "u").replace(/micro ?mol/g, "umol").replace(/mcg/g, "ug").replace(/gms?\b/g, "g").replace(/\s+/g, "").replace(/\/1\.73(sq\.?)?m(2|²)?$/, "").replace(/litre|liter/g, "l");
+  const unitKey = u => countUnit(String(u ?? "").toLowerCase().replace(/^units?\//, "u/").replace(/[µμ]/g, "u").replace(/micro ?mol/g, "umol").replace(/mcg/g, "ug").replace(/gms?\b/g, "g").replace(/\s+/g, "").replace(/\/1\.73(sq\.?)?m(2|²)?$/, "").replace(/litre|liter/g, "l"));
+  // 3.39: blood count units: "x 10³/µL", "10^9/L", "cells/cumm" (a cubic millimetre is a microlitre), "lakhs/cumm", "million/µL"
+  function countUnit(u) {
+    return u.replace(/[×x]\s*(?=10)/g, "").replace(/³/g, "^3").replace(/⁶/g, "^6").replace(/⁹/g, "^9").replace(/¹²/g, "^12").replace(/10\s*e\s*/g, "10^")
+      .replace(/\/\s*(cumm|cu\.?\s*mm|mm3|mm\^3|cmm)$/, "/ul").replace(/^cells\s*\//, "/").replace(/^(thou|thousands?|k)\s*\//, "10^3/")
+      .replace(/^(mill?|millions?|mil|m)\s*\//, "10^6/").replace(/^lakhs?\s*\//, "lakh/");
+  }
   const same = x => x, by = f => x => x * f;
+  const COUNT = { "10^3/ul": same, "10^9/l": same, "/ul": x => x / 1000 };
   const CHOL = { "mmol/l": by(38.67) };
   const UNITS = {
     glucose: { "mg/dl": same, "mg%": same, "mmol/l": by(18) },
@@ -131,9 +205,18 @@
     esr: { "mm/hr": same, "mm/h": same, "mm/1sthr": same, "mm/1hr": same },
     tsh: { "uiu/ml": same, "miu/l": same, "mu/l": same, "uu/ml": same, "uiu/l": x => x / 1000 },
     egfr: { "ml/min": same, "ml/min/1.73m2": same },
-    alt: { "u/l": same, "iu/l": same }, ast: { "u/l": same, "iu/l": same }, ggt: { "u/l": same, "iu/l": same }
+    alt: { "u/l": same, "iu/l": same }, ast: { "u/l": same, "iu/l": same }, ggt: { "u/l": same, "iu/l": same },
+    // 3.39 (MedlinePlus gives the same ranges in both units: bilirubin 0.1 to 1.2 mg/dL = 1.71 to 20.5 µmol/L,
+    // albumin 3.4 to 5.4 g/dL = 34 to 54 g/L, total protein 6.5 to 8.1 g/dL = 65 to 81 g/L, MCHC 32 to 36 g/dL = 320 to 360 g/L,
+    // WBC 4,500 to 11,000 per microlitre = 4.5 to 11.0 × 10⁹/L, platelets 150,000 to 400,000 per microlitre = 150 to 400 × 10⁹/L)
+    rbc: { "10^6/ul": same, "10^12/l": same }, wbc: { ...COUNT }, plt: { ...COUNT, "lakh/ul": by(100) },
+    hct: { "%": same }, mcv: { "fl": same }, mch: { "pg": same }, mchc: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, rdw: { "%": same },
+    neut: { "%": same }, lymph: { "%": same }, mono: { "%": same }, eos: { "%": same }, baso: { "%": same },
+    bili: { "mg/dl": same, "umol/l": x => x / 17.1 }, dbili: { "mg/dl": same, "umol/l": x => x / 17.1 }, ibili: { "mg/dl": same, "umol/l": x => x / 17.1 },
+    alp: { "u/l": same, "iu/l": same }, tprot: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, alb: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, glob: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 },
+    bun: { "mg/dl": same }, urea: { "mg/dl": same }
   };
-  const DEC = { glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
+  const DEC = { wbc: 2, plt: 0, bili: 2, dbili: 2, ibili: 2, tprot: 1, alb: 1, glob: 1, mchc: 1, glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
   // "known": the unit is the app's own or one it converts; "unknown": left as written (check it on the review screen)
   function unitState(key, unit) {
     if (!CATALOG[key] || unit == null || unit === "") return "known";
@@ -147,7 +230,31 @@
     const d = DEC[t.key] ?? 1, r = x => x == null || x === "" || !isFinite(Number(x)) ? x : Math.round(f(Number(x)) * 10 ** d) / 10 ** d;
     return { ...t, value: r(t.value), unit: c.unit, low: r(t.low), high: r(t.high), orig: t.orig || { value: t.value, unit: t.unit, low: t.low ?? null, high: t.high ?? null } };
   }
-  const stdReport = r => r && Array.isArray(r.tests) && r.tests.some(t => std(t) !== t) ? { ...r, tests: r.tests.map(std) } : r;
+  // 3.39: results the app didn't track when the report was saved (report.other) move into tests once it does,
+  // so a report saved today gets the full treatment when a test is added later. Pure: returns a new report when anything moves.
+  function promote(r) {
+    if (!r || !Array.isArray(r.other) || !r.other.length) return r;
+    const have = new Set((r.tests || []).map(t => t.key)), add = [], keep = [];
+    for (const o of r.other) {
+      const k = o && keyFor(o.name);
+      if (!k) { keep.push(o); continue; }
+      if (have.has(k) || !isFinite(Number(o.value)) || o.value === null || o.value === "") continue;
+      have.add(k);
+      add.push({ key: k, name: o.name, value: Number(o.value), unit: o.unit || CATALOG[k].unit, low: o.low ?? null, high: o.high ?? null });
+    }
+    if (!add.length && keep.length === r.other.length) return r;
+    const out = { ...r, tests: [...(r.tests || []), ...add] };
+    if (keep.length) out.other = keep; else delete out.other;
+    return out;
+  }
+  // 3.39: a result kept as it was read is judged by the lab's range only (none: no status)
+  function labStatus(o) {
+    const v = Number(o && o.value), lo = o && o.low != null ? Number(o.low) : null, hi = o && o.high != null ? Number(o.high) : null;
+    if (!o || o.value === "" || o.value == null || !isFinite(v)) return "unknown";
+    if (lo == null && hi == null) return "none";
+    return lo != null && v < lo ? "low" : hi != null && v > hi ? "high" : "ok";
+  }
+  const stdReport = r0 => { const r = promote(r0); return r && Array.isArray(r.tests) && r.tests.some(t => std(t) !== t) ? { ...r, tests: r.tests.map(std) } : r; };
 
   // status of one test row: uses the lab's own range when present, else the catalog's
   function status(t) {
@@ -155,6 +262,8 @@
     const c = CATALOG[t.key] || {};
     const lo = t.low ?? c.low, hi = t.high ?? c.high, v = Number(t.value);
     if (!isFinite(v)) return "unknown";
+    // 3.39: a test with no checked default range and no range on the report gets no status
+    if (lo == null && hi == null) return "none";
     const dir = c.dir || "both";
     if (lo != null && v < lo && dir !== "high") return "low";
     if (hi != null && v > hi && dir !== "low") return "high";
@@ -215,6 +324,7 @@
     const same = (x, y) => x == null && y == null || x != null && y != null && Math.abs(Number(x) - Number(y)) < 1e-9;
     const differ = !same(a.low ?? c.low, b.low ?? c.low) || !same(a.high ?? c.high, b.high ?? c.high);
     const bad = x => x === "low" || x === "high", d = Number(b.value) - Number(a.value);
+    if (sb === "none" || sa === "none") return { kind: "none", sa, sb, d: Math.round(d * 1000) / 1000, differ };
     const kind = SOON[b.key] && days != null && days < SOON[b.key] ? "soon" : bad(sa) && !bad(sb) ? "back" : !bad(sa) && bad(sb) ? "out" : bad(sb) ? "still" : "ok";
     return { kind, sa, sb, d: Math.round(d * 1000) / 1000, differ };
   }
@@ -409,6 +519,7 @@
     mplabres: { name: "MedlinePlus: How to understand your lab results", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" },
     mpwtloss: { name: "MedlinePlus: Weight loss - unintentional", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003107.htm" },
     mplab: { name: "MedlinePlus Lab Tests", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" },
+    mpency: { name: "MedlinePlus Medical Encyclopedia (normal results for the blood count, liver and kidney tests)", short: "MedlinePlus", url: "https://medlineplus.gov/encyclopedia.html" },
     msd: { name: "MSD Manual, Consumer Version", short: "MSD Manual", url: "https://www.msdmanuals.com/home" }
   };
   // Which sources back each habit. "meds" follows the user's own prescription, so it has none.
@@ -426,11 +537,22 @@
     alt: "alt-blood-test", ast: "ast-test", ggt: "gamma-glutamyl-transferase-ggt-test", crp: "c-reactive-protein-crp-test",
     esr: "erythrocyte-sedimentation-rate-esr", calcium: "calcium-blood-test", phosphorus: "phosphate-in-blood-test",
     tsh: "tsh-thyroid-stimulating-hormone-test", creatinine: "creatinine-test", egfr: "estimated-glomerular-filtration-rate-egfr-and-gfr-tests",
-    uric: "uric-acid-test", hb: "hemoglobin-test", iron: "iron-tests", ferritin: "ferritin-blood-test"
+    uric: "uric-acid-test", hb: "hemoglobin-test", iron: "iron-tests", ferritin: "ferritin-blood-test",
+    rbc: "red-blood-cell-rbc-count", wbc: "white-blood-count-wbc", plt: "platelet-tests", hct: "hematocrit-test",
+    mcv: "complete-blood-count-cbc", mch: "complete-blood-count-cbc", mchc: "complete-blood-count-cbc", rdw: "rdw-red-cell-distribution-width",
+    neut: "blood-differential", lymph: "blood-differential", mono: "blood-differential", eos: "blood-differential", baso: "blood-differential",
+    bili: "bilirubin-blood-test", dbili: "bilirubin-blood-test", ibili: "bilirubin-blood-test", alp: "alkaline-phosphatase",
+    tprot: "total-protein-and-albumin-globulin-a-g-ratio", alb: "albumin-blood-test", glob: "globulin-test", agratio: "total-protein-and-albumin-globulin-a-g-ratio",
+    bun: "bun-blood-urea-nitrogen", urea: "bun-blood-urea-nitrogen"
   };
+  // 3.39: the MedlinePlus Medical Encyclopedia page that gives the default range (labOnly tests have none)
+  const ENCY = { rbc: "003644", wbc: "003643", plt: "003647", hct: "003646", mcv: "003648", mch: "003648", mchc: "003648",
+    neut: "003657", lymph: "003657", mono: "003657", eos: "003657", baso: "003657", bili: "003479", dbili: "003479", ibili: "003479",
+    alp: "003470", tprot: "003483", alb: "003480", bun: "003474" };
   const testRefs = k => {
     const out = [];
     if (LAB[k]) out.push({ name: "MedlinePlus: " + CATALOG[k].name.replace(/ \(.*\)/, "") + " test", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" + LAB[k] + "/" });
+    if (ENCY[k]) out.push({ name: "MedlinePlus: " + CATALOG[k].name.replace(/ \(.*\)/, "") + ", normal results", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/" + ENCY[k] + ".htm" });
     if (k === "hb") out.push(REF.whohb);
     if (k === "hdl") out.push(REF.msdms);
     if (["chol", "ldl", "tg", "hdl"].includes(k)) out.push(REF.msdlip);
@@ -467,6 +589,8 @@
     if (!reports || !reports.length) return null;
     const L = latest(reports), items = [], doctor = [];
     for (const [k, t] of Object.entries(L)) {
+      // 3.39: a test without a checked interval that is out of range: the doctor decides when to test again
+      if (live(t) && !RETEST[k] && t.phase === "active" && BATCH1.includes(k)) { doctor.push({ key: k, text: "Ask your doctor when to test this again.", src: REF.mplabres }); continue; }
       if (!live(t) || !RETEST[k]) continue;
       const rt = RETEST[k];
       if (k === "hba1c" && t.value >= 6.5) { doctor.push({ key: k, text: rt.diabetes, src: SRC[rt.src] }); continue; }
@@ -484,5 +608,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { BATCH1, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();
