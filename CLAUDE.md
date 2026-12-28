@@ -3,7 +3,7 @@
 A habit app that turns a blood report into a 12-week daily routine that starts easy and builds up. Installable web app (PWA) for Android, hosted on GitHub Pages. Owner: Anki (GitHub `ankushrai19`).
 
 - Live: https://ankushrai19.github.io/reset-app/
-- Current version: 3.42 (28 Dec 2026), offline cache `reset-v59`
+- Current version: 3.43 (28 Dec 2026), offline cache `reset-v60`
 - Owner's phone: Android, Samsung Galaxy Watch
 
 ## How to work on this repo

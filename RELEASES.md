@@ -66,6 +66,9 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.43 · 28 Dec 2026
+- No change you can see. A test of the 3D body with reduced motion failed once on GitHub's slower machines and passed when run again. It now waits until the 3D view has drawn before comparing pictures, also checks the camera's angle, and says clearly if a machine can't show 3D.
+
 ## 3.42 · 28 Dec 2026
 - 18 more tests are read and explained: heart extras (Lp(a), ApoB, homocysteine, CK, LDH), hormones (testosterone, FSH, LH, estradiol, prolactin, cortisol, PTH), pancreas (amylase, lipase) and clotting (PT, INR, APTT, fibrinogen). Ranges and sources from MedlinePlus; shown on Results, the body map, Compare and Ask, in Hindi too. They don't change your habits.
 - Tests whose normal level depends on age, sex, the cycle or the time of day (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the range on the report.
