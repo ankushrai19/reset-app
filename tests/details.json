@@ -558,7 +558,12 @@
     "SAF-089",
     "SAF-090",
     "SAF-091",
-    "SAF-092"
+    "SAF-092",
+    "SAF-093",
+    "SAF-094",
+    "SAF-095",
+    "SAF-096",
+    "SAF-097"
    ],
    "gaps": [
     "The 3D body map's tap on a real phone (only the buttons are tested)"
@@ -17580,6 +17585,74 @@
    "expected": [
     "Results → All results is shown and its tab selected",
     "Haemoglobin is listed there"
+   ]
+  },
+  "SAF-093": {
+   "title": "Body map: See all shows only that body system on All results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Tap Blood",
+    "Tap See all 5 in All results"
+   ],
+   "expected": [
+    "A bar says 'Showing Blood, iron and B12: 5 results' with a 'Show all results' button",
+    "Only haemoglobin, RBC, WBC, platelets and MCV are listed",
+    "Needs attention shows 1 and Normal shows 4, both open; TSH, triglycerides and LDL are hidden"
+   ]
+  },
+  "SAF-094": {
+   "title": "Body map filter: Show all results brings everything back",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview. Blood filter on (SAF-093).",
+   "steps": [
+    "Tap Show all results"
+   ],
+   "expected": [
+    "The bar is gone",
+    "All 8 results are listed",
+    "Needs attention 2 (open) and Normal 6 (closed, as before)"
+   ]
+  },
+  "SAF-095": {
+   "title": "Body map filter: switching tabs clears it",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Tap Heart, then See all 2 in All results",
+    "Tap the Overview tab, then the All results tab"
+   ],
+   "expected": [
+    "No bar; all 8 results listed; Normal closed"
+   ]
+  },
+  "SAF-096": {
+   "title": "Body map: a result with no range is counted apart",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Made-up report: ALT 60 (up to 50), GGT 63 (up to 60), AST 30 (up to 40), albumin 4.5 (3.5 to 5), indirect bilirubin 0.5 with no range on the report. Results → Overview.",
+   "steps": [
+    "Tap Liver"
+   ],
+   "expected": [
+    "Line says '2 to look at, 2 in range, 1 with no range' (before: '2 to look at, 3 in range')",
+    "Only ALT and GGT rows",
+    "Button 'See all 5 in All results'"
+   ]
+  },
+  "SAF-097": {
+   "title": "Body map: nothing to look at but one with no range",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up report: AST 30 (up to 40), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Tap Liver"
+   ],
+   "expected": [
+    "Line says '1 in range, 1 with no range', not 'All 2 in range'"
    ]
   }
  },
