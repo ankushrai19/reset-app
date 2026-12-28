@@ -69,6 +69,14 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.46 · 28 Dec 2026
+- Sources: Indian ones come first (ICMR treatment guides for diabetes, hypothyroidism and kidney disease, ICMR–NIN 2024), then WHO and the MSD Manual. MedlinePlus links say "(US source)".
+- Haemoglobin, creatinine and blood sugar are now judged on both sides of the lab's range: haemoglobin 18 with a range of 13–17 shows High (it showed OK before). A high haemoglobin or a low creatinine or sugar has its own explanation and changes no habit.
+- HbA1c and fasting sugar: when your lab's range goes above ICMR's prediabetes cut-off (5.7%, 100 mg/dL), the app tells you, and a result in ICMR's prediabetes range shows "ICMR: prediabetes range". The lab's range still decides OK, high or low.
+- Absolute neutrophil, lymphocyte, monocyte, eosinophil and basophil counts are now tracked tests with explanations.
+- Results the app doesn't explain yet have a "Look it up" link (MSD Manual; only the test name is sent, when you tap it).
+- Food lists are backed by checked sources (ICMR–NIN 2024 first); new lists for low folate, potassium and magnesium; lines no source backed were removed.
+
 ## 3.45 · 28 Dec 2026
 - One report can now be up to 12 photos or screenshots (was 4). If you pick more, the first 12 are read and the app says so.
 - Photos are read one at a time, like a scanned PDF, so a long report doesn't fill the phone's memory. "See your photo" shows every page.
