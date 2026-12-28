@@ -99,7 +99,7 @@ async function write(data, mergeIt) {
 }
 
 // 3.26: for "Get a better read" (health.js): whether someone is signed in, and a fresh ID token for the Cloud Function
-window.ResetAuth = { signedIn: () => !!user, token: () => (user ? user.getIdToken() : Promise.resolve(null)) };
+window.ResetAuth = { signedIn: () => !!user, token: () => (user ? user.getIdToken() : Promise.resolve(null)), signOut: () => signOut(auth) };
 
 // Called by the app after every local change.
 window.onResetChange = (change, state) => {

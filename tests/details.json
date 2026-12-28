@@ -2233,6 +2233,25 @@
     "Hindi text is a draft for a native speaker to check"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-UPD-02",
+   "area": "App updates",
+   "title": "Start fresh: erase this phone's data for testing",
+   "why": "A tester can go back to a new-install state without clearing the browser by hand, and the preview and live copies never erase each other.",
+   "cases": [
+    "UPD-011",
+    "UPD-012",
+    "UPD-013",
+    "UPD-014",
+    "UPD-015",
+    "UPD-016"
+   ],
+   "gaps": [
+    "Signing out of a real Google account on a phone (sign-in isn't tested automatically)",
+    "Erasing on a real phone, including the offline copy being downloaded again"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -16770,6 +16789,81 @@
     "It says warfarin keeps INR between 2 and 3",
     "It says 'Don't change a blood thinner on your own'",
     "Sources: MedlinePlus PT/INR test and the normal results page (003652)"
+   ]
+  },
+  "UPD-011": {
+   "title": "Start fresh button in Settings",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7. Made-up data: 1 report (vitamin D 14), a tick on 5 Jan, dark theme, first-time notice agreed, celebrations seen.",
+   "steps": [
+    "Open Settings"
+   ],
+   "expected": [
+    "'Start fresh' button is visible in the card 'Start fresh on this phone'"
+   ]
+  },
+  "UPD-012": {
+   "title": "Start fresh asks before erasing",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Pixel 7. Made-up data: 1 report (vitamin D 14), a tick on 5 Jan, dark theme, first-time notice agreed, celebrations seen.",
+   "steps": [
+    "Tap Start fresh"
+   ],
+   "expected": [
+    "Nothing is erased yet; 'Keep my data' and 'Erase everything' appear"
+   ]
+  },
+  "UPD-013": {
+   "title": "Keep my data cancels",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Pixel 7. Made-up data: 1 report (vitamin D 14), a tick on 5 Jan, dark theme, first-time notice agreed, celebrations seen.",
+   "steps": [
+    "Tap Start fresh",
+    "Tap Keep my data"
+   ],
+   "expected": [
+    "The 'Start fresh' button is back; still 1 report"
+   ]
+  },
+  "UPD-014": {
+   "title": "Erase everything opens like a new install",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7. Made-up data: 1 report (vitamin D 14), a tick on 5 Jan, dark theme, first-time notice agreed, celebrations seen.",
+   "steps": [
+    "Tap Start fresh",
+    "Tap Erase everything",
+    "Wait for the reload"
+   ],
+   "expected": [
+    "Reports 1 → 0, ticked days → 0, first-time notice shows again"
+   ]
+  },
+  "UPD-015": {
+   "title": "Erase everything clears settings",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7. Made-up data: 1 report (vitamin D 14), a tick on 5 Jan, dark theme, first-time notice agreed, celebrations seen.",
+   "steps": [
+    "Erase everything"
+   ],
+   "expected": [
+    "Saved theme 'dark' → not set (back to match phone)"
+   ]
+  },
+  "UPD-016": {
+   "title": "Start fresh touches only this copy",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Pixel 7. Made-up data: 1 report (vitamin D 14), a tick on 5 Jan, dark theme, first-time notice agreed, celebrations seen. Preview data (rpv84) and preview cache 'reset-preview-v1' exist, plus an old app cache 'reset-vold'.",
+   "steps": [
+    "Erase everything on the live app"
+   ],
+   "expected": [
+    "rpv84 still {\"keep\":1}; 'reset-preview-v1' stays; 'reset-vold' is deleted"
    ]
   }
  },

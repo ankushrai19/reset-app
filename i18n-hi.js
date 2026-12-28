@@ -238,7 +238,10 @@ I18N.load({
   "Weight (kg)": "वज़न (kg)", "Height (cm)": "लंबाई (cm)", "Age": "उम्र", "Sex": "लिंग", "Choose": "चुनें", "Male": "पुरुष", "Female": "महिला",
   "Your 12 weeks": "आपके 12 हफ़्ते", "Start date": "शुरुआत की तारीख", "Backup": "बैकअप", "Backup text": "बैकअप टेक्स्ट",
   "A manual copy of your progress, for use without signing in. Copy it now and then, and paste it here to restore.": "बिना साइन इन के लिए आपकी प्रगति की एक कॉपी। समय-समय पर कॉपी करें, और वापस लाने के लिए यहाँ पेस्ट करें।",
-  "Copy backup": "बैकअप कॉपी करें", "Restore from text above": "ऊपर के टेक्स्ट से वापस लाएँ", "App version {v}": "ऐप वर्ज़न {v}"
+  "Copy backup": "बैकअप कॉपी करें", "Restore from text above": "ऊपर के टेक्स्ट से वापस लाएँ", "App version {v}": "ऐप वर्ज़न {v}",
+  "Start fresh on this phone": "इस फ़ोन पर नए सिरे से शुरू करें",
+  "For testing. Removes everything the app keeps on this phone (reports, ticks, profile, doctor visits, settings) and signs you out, so the app opens like a new install. A copy backed up to your Google account stays there and comes back if you sign in again.": "जाँच के लिए। ऐप इस फ़ोन पर जो कुछ रखता है (रिपोर्ट, टिक, प्रोफ़ाइल, डॉक्टर विज़िट, सेटिंग्स) सब हटा देता है और आपको साइन आउट कर देता है, ताकि ऐप नए इंस्टॉल की तरह खुले। आपके Google खाते में रखी बैकअप कॉपी वहीं रहती है और दोबारा साइन इन करने पर वापस आ जाती है।",
+  "Start fresh": "नए सिरे से शुरू करें", "Keep my data": "मेरा डेटा रखें", "Erase everything": "सब मिटा दें", "Erasing…": "मिटा रहे हैं…"
 });
 
 // ======================================================================
