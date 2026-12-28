@@ -5507,6 +5507,16 @@
    "ver": "3.46"
   },
   {
+   "id": "LOK-087",
+   "suite": "look-check",
+   "name": "chai has a tea cup, no alcohol a crossed-out glass (also the doctor's no alcohol advice) and the other food habits a bowl; all keep the food colour",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.46"
+  },
+  {
    "id": "MED-001",
    "suite": "meds-check",
    "name": "'Metformin Hydrochloride 500 mg SR' is read as metformin 500 mg, slow release",

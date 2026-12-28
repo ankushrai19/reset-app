@@ -1579,7 +1579,8 @@
     "LOK-001",
     "LOK-002",
     "LOK-003",
-    "LOK-004"
+    "LOK-004",
+    "LOK-087"
    ],
    "gaps": [
     "Plan's habit list keeps the plain look (only Today has the colours)"
@@ -17489,6 +17490,19 @@
    "expected": [
     "Sources: ICMR–NIN 2024 and MedlinePlus ALT page",
     "No coffee or detox lines"
+   ]
+  },
+  "LOK-087": {
+   "title": "Chai and alcohol have their own icons",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Habit rows drawn with itemHTML: chai, no alcohol, the doctor's no alcohol advice (dr-alcohol), half plate vegetables.",
+   "steps": [
+    "Compare the icon picture and colour of each row"
+   ],
+   "expected": [
+    "Chai: tea cup; no alcohol and the doctor's no alcohol: crossed-out glass; plate: bowl",
+    "All four keep the food colour (k-food)"
    ]
   }
  },

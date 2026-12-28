@@ -27,6 +27,10 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
   const kindWalk = await p.evaluate(() => kindOf({ id: "walk" }));  // from day 22 Sunday has no walk on Today
   check("every habit on Today has a coloured icon tile", r.n > 3 && r.tiles === r.n && r.sameColour, r);
   check("habits get their kind: water → water, walk → move, sleep → sleep, sun → sun, plate → food, a medicine → medicine, an unknown one → other", r.water === "k-water" && (r.walk === "k-move" || (r.walk === null && kindWalk === "move")) && r.sleep === "k-sleep" && r.sun === "k-sun" && r.plate === "k-food" && r.med === "med" && r.other === "other", r);
+  const ic = await p.evaluate(() => { const d = h => { const x = document.createElement("ul"); x.innerHTML = itemHTML(h, false, false, false, false); return [x.querySelector(".kt path").getAttribute("d"), [...x.firstElementChild.classList].find(c => c.startsWith("k-"))]; };
+    return { chai: d({ id: "chai", t: "Chai with half the sugar", at: "08:00" }), alc: d({ id: "noalcohol", t: "No alcohol", at: "20:00" }), drAlc: d({ id: "dr-alcohol-1", t: "No alcohol (your doctor)", at: "20:00", dr: true }), plate: d({ id: "plate", t: "Half plate vegetables", at: "13:00" }) }; });
+  check("chai has a tea cup, no alcohol a crossed-out glass (also the doctor's no alcohol advice) and the other food habits a bowl; all keep the food colour",
+    ic.chai[0] !== ic.alc[0] && ic.chai[0] !== ic.plate[0] && ic.alc[0] !== ic.plate[0] && ic.drAlc[0] === ic.alc[0] && [ic.chai, ic.alc, ic.drAlc, ic.plate].every(x => x[1] === "k-food"), ic);
   r = await p.evaluate(() => { const li = document.querySelector('#list .item:not(.on), #optList .item:not(.on)'), id = li.dataset.id; li.click();
     const now = document.querySelector(`[data-id="${id}"]`); const pop = !!(now && now.querySelector(".box.pop")); render();
     const after = document.querySelector(`[data-id="${id}"]`); return { id, ticked: (state.days[TODAY] || []).includes(id), pop, popAfter: !!(after && after.querySelector(".box.pop")), bg: after ? getComputedStyle(after).backgroundColor : "" }; });
