@@ -563,7 +563,17 @@
     "SAF-094",
     "SAF-095",
     "SAF-096",
-    "SAF-097"
+    "SAF-097",
+    "SAF-098",
+    "SAF-099",
+    "SAF-100",
+    "SAF-101",
+    "SAF-102",
+    "SAF-103",
+    "SAF-104",
+    "SAF-105",
+    "SAF-106",
+    "SAF-107"
    ],
    "gaps": [
     "The 3D body map's tap on a real phone (only the buttons are tested)"
@@ -17653,6 +17663,132 @@
    ],
    "expected": [
     "Line says '1 in range, 1 with no range', not 'All 2 in range'"
+   ]
+  },
+  "SAF-098": {
+   "title": "Overview lists only the results that need attention",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "'Needs attention' shows only triglycerides (210, high) and haemoglobin (11, low)",
+    "Button 'See all 9 results'"
+   ]
+  },
+  "SAF-099": {
+   "title": "Overview counts match All results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Read the tiles",
+    "Open All results and read the group counts"
+   ],
+   "expected": [
+    "Tiles 2 need attention, 0 back in range, 6 normal",
+    "Note 'Also 1 result with no range on your report.'",
+    "All results: Needs attention 2, Normal 6, No range 1 (2 + 6 + 1 = 9)"
+   ]
+  },
+  "SAF-100": {
+   "title": "Body map card lists no results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Look at the body map card before tapping anything"
+   ],
+   "expected": [
+    "No result rows and no system panel"
+   ]
+  },
+  "SAF-101": {
+   "title": "Tapping a system shows only its name and Explain",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Tap Blood"
+   ],
+   "expected": [
+    "'Blood, iron and B12' and the button 'Explain Blood, iron and B12'",
+    "No result rows and no counts"
+   ]
+  },
+  "SAF-102": {
+   "title": "Explain starts the tour at that system",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview. Blood tapped.",
+   "steps": [
+    "Tap Explain Blood, iron and B12"
+   ],
+   "expected": [
+    "The guided tour opens on Blood, iron and B12"
+   ]
+  },
+  "SAF-103": {
+   "title": "Start guided tour still starts at the first system",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Tap Start guided tour"
+   ],
+   "expected": [
+    "'1 of …' on Thyroid (a first build of this change opened on the last stop, the questions)"
+   ]
+  },
+  "SAF-104": {
+   "title": "An untested system names the tests to ask about",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Tap Bones and muscles"
+   ],
+   "expected": [
+    "'None of your reports has these tests: …' and no Explain button"
+   ]
+  },
+  "SAF-105": {
+   "title": "See all results opens All results",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100), indirect bilirubin 0.5 with no range. Results → Overview.",
+   "steps": [
+    "Tap See all 9 results"
+   ],
+   "expected": [
+    "All results is shown, Overview hidden"
+   ]
+  },
+  "SAF-106": {
+   "title": "All in range: no Needs attention list",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Made-up report: TSH 2 (0.4 to 4.5), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Open Overview"
+   ],
+   "expected": [
+    "Tiles 0, 0, 2",
+    "No 'Needs attention' list and no no-range note"
+   ]
+  },
+  "SAF-107": {
+   "title": "3D body: tapping a label selects that system",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7 with WebGL (software). Made-up report: LDL 128 high, haemoglobin 11.2 low, TSH 2. Results → Overview, body map in view.",
+   "steps": [
+    "Tap the Blood label on the 3D body"
+   ],
+   "expected": [
+    "Label marked selected, name 'Blood, iron and B12' under the picture, Isolate button shown"
    ]
   }
  },

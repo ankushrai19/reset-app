@@ -139,6 +139,7 @@ const SKIP = "script,style,textarea,[hidden],[translate='no'],a[href^='http'],.s
   // body map: each system on the card, every tour stop, the doctor questions
   await p.evaluate(() => show("health"));
   for (const id of ["thyroid", "kidney", "whole"]) { await p.evaluate(id => document.querySelector(`#bmCard [data-bm="${id}"]`).click(), id); await grab("body map: " + id); }
+  await p.evaluate(() => { const e = document.querySelector('#bmCard [data-bm="here"]'); if (e) e.click(); }); await grab("tour from Explain"); await p.evaluate(() => BodyMap.close());
   await p.evaluate(() => { state.reports = state.reports.map(r => ({ ...r, tests: r.tests.filter(t => !["tsh"].includes(t.key)) })); render(); show("health"); document.querySelector('#bmCard [data-bm="thyroid"]').click(); });
   await grab("body map: not tested");
   await p.evaluate(() => document.querySelector('#bmCard [data-bm="tour"]').click());
