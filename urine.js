@@ -276,7 +276,7 @@
     const src = [...new Set(["ua", ...bad.flatMap(u => CAT[u.key].src)])].map(k => SRC[k]);
     const body = `<p class="note">${esc(bad.length ? (bad.length === 1 ? "1 finding to ask your doctor about." : `${bad.length} findings to ask your doctor about.`) : "Nothing unusual found on this urine test.")} <span>Colour and appearance are shown as they are on your report.</span></p>
       <div class="card rlist">${list.map(rowHTML).join("")}</div>
-      <p class="srcs">${src.length > 1 ? "Sources:" : "Source:"} ${src.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" translate="no">${esc(r.name)}</a>`).join(", ")}</p>`;
+      <p class="srcs">${src.length > 1 ? "Sources:" : "Source:"} ${src.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" translate="no">${esc(r.name)}</a>${window.ResetRules ? ResetRules.usTag(r) : ""}`).join(", ")}</p>`;
     if (opts.bare) return body;
     if (opts.card) return `<div class="card ucard"><h3 style="margin-bottom:4px">Urine test</h3>${body}</div>`;
     return `<details class="rgroup rurine"${bad.length ? " open" : ""}><summary><span class="eyebrow">Urine test</span><span class="note">${opts.date ? esc(opts.date) : list.length}</span></summary>${body}</details>`;

@@ -20,10 +20,10 @@ const names = {
 };
 const got = Object.entries(names).map(([n, k]) => [n, R.keyFor(n), k]).filter(x => x[1] !== x[2]);
 check("blood count, liver and kidney names on Indian lab reports are matched to the new tests (25 names)", !got.length, got);
-const nots = ["RDW-SD", "Mean Platelet Volume (MPV)", "Platelet Distribution Width", "Absolute Neutrophil Count", "Absolute Eosinophil Count", "Nucleated RBC (NRBC)",
+const nots = ["RDW-SD", "Mean Platelet Volume (MPV)", "Platelet Distribution Width", "Absolute Reticulocyte Count", "Immature Granulocytes Absolute", "Nucleated RBC (NRBC)",
   "Urea / Creatinine Ratio", "BUN/Creatinine Ratio", "Urine Albumin", "Microalbumin", "Thyroxine Binding Globulin", "Immunoglobulin E", "RBC /hpf"];
 const wrong = nots.map(n => [n, R.keyFor(n)]).filter(x => x[1]);
-check("look-alike tests stay apart: RDW-SD, MPV, PDW, absolute counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC", !wrong.length, wrong);
+check("look-alike tests stay apart: RDW-SD, MPV, PDW, absolute reticulocyte and immature granulocyte counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC", !wrong.length, wrong);
 const old = { "Haemoglobin": "hb", "Erythrocyte Sedimentation Rate": "esr", "Glycated Haemoglobin (HbA1c)": "hba1c", "SGPT": "alt", "Creatinine": "creatinine", "Ferritin": "ferritin" };
 const oldWrong = Object.entries(old).map(([n, k]) => [n, R.keyFor(n), k]).filter(x => x[1] !== x[2]);
 check("the 22 older tests still match as before (haemoglobin, ESR, HbA1c, SGPT, creatinine, ferritin)", !oldWrong.length, oldWrong);
@@ -57,7 +57,7 @@ check("a made-up blood count, liver and kidney page is read: WBC, neutrophils, R
 check("units split by spaces are joined: '10e3 /ul' and 'mg /dl' (WBC 4.94 10e3/µL, urea 26 mg/dL with range 17 to 43)", by.wbc && by.wbc.value === 4.94 && /10e3\/µL/.test(by.wbc.unit) && by.urea && by.urea.unit === "mg/dL" && by.urea.low === 17, [by.wbc, by.urea]);
 check("platelets in lakhs keep the report's unit and range (2.1 lakhs/cumm, 1.5 to 4.1)", by.plt && by.plt.value === 2.1 && by.plt.low === 1.5 && by.plt.high === 4.1, by.plt);
 const on = (res.other || []).map(o => o.name);
-check("results the app doesn't track are kept apart: RDW-SD, MPV, absolute neutrophils, the urea/creatinine ratio, copper", ["RDW - SD", "MPV", "Absolute Neutrophil Count", "Copper"].every(n => on.includes(n)) && on.some(n => /Urea \/ Creatinine Ratio/.test(n)) === false, on);
+check("results the app doesn't track are kept apart: RDW-SD, MPV, the urea/creatinine ratio, copper; the absolute neutrophil count is now a tracked test", ["RDW - SD", "MPV", "Copper"].every(n => on.includes(n)) && !on.includes("Absolute Neutrophil Count") && !!by.anc && on.some(n => /Urea \/ Creatinine Ratio/.test(n)) === false, on);
 check("range labels, IDs and dates are not taken as results (Male : Upto, Borderline High, Before meal, Patient ID, Collected on)", !on.some(n => /Male|Borderline|Before|Patient|Collected/i.test(n)), on);
 const mpv = (res.other || []).find(o => o.name === "MPV");
 check("a kept result has its value, unit and the lab's range (MPV 10.2 fL, 7.5 to 11.5)", mpv && mpv.value === 10.2 && mpv.unit === "fL" && mpv.low === 7.5 && mpv.high === 11.5, mpv);
@@ -106,7 +106,7 @@ check("other units are converted with the MedlinePlus factors: free T4 15.5 pmol
   [s2("ft4", 15.5, "pmol/L"), s2("t3", 1.5, "nmol/L"), s2("t3", 1.1, "ng/mL"), s2("mg", 0.85, "mmol/L"), s2("folate", 13.6, "nmol/L"), s2("ppbs", 7.8, "mmol/L")]);
 check("salts in mEq/L are the same as mmol/L: sodium 130 mEq/L is low, potassium 4.1 mEq/L is in range", st("sodium", 130, "mEq/L") === "low" && st("potassium", 4.1, "mEq/L") === "ok", [st("sodium", 130, "mEq/L"), st("potassium", 4.1, "mEq/L")]);
 check("tests with no checked range of their own (total T4, anti-TPO, UIBC, sugar after a meal, random sugar, insulin) are judged only by the report's range", ["t4", "antitpo", "uibc", "ppbs", "rbs", "insulin"].every(k => st(k, 20, "") === "none") && st("ppbs", 165, "mg/dL", 70, 140) === "high", ["t4", "ppbs"].map(k => st(k, 20, "")));
-check("each batch 2 test links to its MedlinePlus page, and those with a default range to the page that gives it", R.BATCH2.every(k => R.testRefs(k).length >= 1) && R.testRefs("sodium").length === 2 && R.testRefs("ppbs").length === 1, R.BATCH2.filter(k => !R.testRefs(k).length));
+check("each batch 2 test links to its MedlinePlus page, and those with a default range to the page that gives it", R.BATCH2.every(k => R.testRefs(k).length >= 1) && R.testRefs("sodium").length === 2 && R.testRefs("ppbs").length === 2 && R.testRefs("ppbs")[1].url.includes("blood-glucose-test"), R.BATCH2.filter(k => !R.testRefs(k).length));
 const rt2 = R.retest([{ id: "a", date: "2026-10-01", tests: [{ key: "sodium", value: 130, unit: "mmol/L", low: 135, high: 145 }] }], "2026-11-01");
 check("an out-of-range batch 2 test has no made-up retest interval: 'Ask your doctor when to test this again' (sodium 130)", rt2.doctor.some(d => d.key === "sodium" && /Ask your doctor/.test(d.text)), rt2);
 const pl2 = R.plan([{ id: "x", date: "2026-01-01", added: "2026-01-01", tests: [{ key: "sodium", value: 130, unit: "mmol/L" }, { key: "ft4", value: 0.5, unit: "ng/dL" }, { key: "folate", value: 2, unit: "ng/mL" }, { key: "ppbs", value: 190, unit: "mg/dL", low: 70, high: 140 }] }]);
@@ -177,6 +177,49 @@ check("Ask: 'pancreas' covers amylase and lipase", ["amylase", "lipase"].every(k
 check("Ask: a blood thinner dose question gets 'ask your doctor', never a dose ('how much warfarin should i take')", a10.meds === true && a10.kind !== "answer", a10.kind);
 check("Ask: testosterone is no longer a test the app doesn't track: it names the test to ask for", !a11.others.length && a11.missing.some(m => m.name === "Testosterone"), a11);
 
+
+// ---------- 3.46: Indian sources first, both sides of the range, absolute counts, food lists ----------
+{
+  const L1 = (t, sex) => { R.setSex(sex || "m"); const L = R.latest([{ id: "a", date: "2026-12-01", added: "2026-12-01", tests: [t] }]); return L[t.key]; };
+  const P1 = t => R.plan([{ id: "a", date: "2026-12-01", added: "2026-12-01", tests: [t] }]);
+  const hbHi = L1({ key: "hb", value: 18.1, unit: "g/dL", low: 13, high: 17 }), pHb = P1({ key: "hb", value: 18.1, unit: "g/dL", low: 13, high: 17 });
+  check("both sides: haemoglobin 18.1 with the lab's range 13 to 17 is High (it showed OK before, as only a low result counted)", hbHi.status === "high", hbHi.status);
+  check("both sides: a high haemoglobin adds no habit (no iron food), the plan only follows a low one", !pHb.adds.ironfood && !Object.keys(pHb.tags).length, pHb);
+  check("both sides: a low haemoglobin still adds iron food (11.2, range 13 to 17)", !!P1({ key: "hb", value: 11.2, unit: "g/dL", low: 13, high: 17 }).adds.ironfood, null);
+  const cr = L1({ key: "creatinine", value: 0.6, unit: "mg/dL", low: 0.7, high: 1.2 });
+  check("both sides: creatinine 0.6 with the lab's range 0.7 to 1.2 is Low", cr.status === "low", cr.status);
+  const ph = R.phasePlan({ habits: [{ id: "protein", t: "Protein at every meal" }] }, [{ id: "a", date: "2026-12-01", added: "2026-12-01", tests: [{ key: "creatinine", value: 0.6, unit: "mg/dL", low: 0.7, high: 1.2 }] }]);
+  check("both sides: a low creatinine leaves the protein habit as it is (only a high creatinine or low eGFR makes it 'as your doctor advises')", ph.list.find(h => h.id === "protein").t === "Protein at every meal", ph.list);
+  const ph2 = R.phasePlan({ habits: [{ id: "protein", t: "Protein at every meal" }] }, [{ id: "a", date: "2026-12-01", added: "2026-12-01", tests: [{ key: "creatinine", value: 1.6, unit: "mg/dL", low: 0.7, high: 1.2 }] }]);
+  check("both sides: a high creatinine still makes it 'Protein as your doctor advises' (1.6)", ph2.list.find(h => h.id === "protein").t === "Protein as your doctor advises", ph2.list);
+  R.setSex("f"); const crF = R.status({ key: "creatinine", value: 0.55, unit: "mg/dL" }); R.setSex("m"); const crM = R.status({ key: "creatinine", value: 0.55, unit: "mg/dL" });
+  check("both sides: with no range on the report, creatinine 0.55 is OK for a woman (MedlinePlus: from 0.5) and Low for a man (from 0.7)", crF === "ok" && crM === "low", [crF, crM]);
+  const gl = L1({ key: "glucose", value: 60, unit: "mg/dL", low: 70, high: 100 }), pGl = P1({ key: "glucose", value: 60, unit: "mg/dL", low: 70, high: 100 });
+  check("both sides: fasting sugar 60 is Low, and it changes no habit (no sugar taper, no walk reason)", gl.status === "low" && !Object.keys(pGl.tags).length, [gl.status, pGl.tags]);
+  const rtHb = R.retest([{ id: "a", date: "2026-12-01", tests: [{ key: "hb", value: 18.1, unit: "g/dL", low: 13, high: 17 }] }], "2026-12-20");
+  check("both sides: a high haemoglobin gets 'Ask your doctor when to test this again', not the iron retest interval", rtHb.doctor.some(d => d.key === "hb" && /Ask your doctor/.test(d.text)) && !(rtHb.all || []).some(i => i.key === "hb"), rtHb);
+  const N = (k, v, lo, hi) => R.indiaNote({ key: k, value: v, unit: k === "hba1c" ? "%" : "mg/dL", low: lo, high: hi });
+  const n1 = N("glucose", 105, 70, 110), n2 = N("hba1c", 5.9, 4, 6), n3 = N("glucose", 92, 70, 110), n4 = N("glucose", 92, 70, 100), n5 = N("hba1c", 6.6, 4, 7), n6 = N("glucose", 92, null, null);
+  check("ICMR note: fasting sugar 105 inside a lab range of 70 to 110 is flagged as ICMR's prediabetes range (100 to 125)", n1 && n1.kind === "gap" && n1.flag && /100 to 125/.test(n1.text) && n1.src.url.includes("icmr.gov.in"), n1);
+  check("ICMR note: HbA1c 5.9 inside a lab range of 4 to 6 is flagged (ICMR: 5.7 to 6.4 is prediabetes)", n2 && n2.kind === "gap" && /5\.7 to 6\.4/.test(n2.text), n2);
+  check("ICMR note: HbA1c 6.6 inside a lab range up to 7 says ICMR counts 6.5 or more as diabetes, see your doctor", n5 && n5.kind === "dia" && /6\.5 % or more as diabetes/.test(n5.text), n5);
+  check("ICMR note: sugar 92 with a lab range up to 110 gets a quiet note (no flag on the row); a lab range up to 100, or none, gets no note", n3 && n3.kind === "lab" && !n3.flag && n4 === null && n6 === null, [n3, n4, n6]);
+  check("ICMR note: the lab's range still decides (sugar 105 with 70 to 110 stays OK)", R.status({ key: "glucose", value: 105, unit: "mg/dL", low: 70, high: 110 }) === "ok", null);
+  const hr = R.testRefs("hba1c"), gr = R.testRefs("glucose"), tr = R.testRefs("tsh"), kr = R.testRefs("egfr");
+  check("sources: Indian ones come first: ICMR's diabetes workflow for HbA1c and sugar, its hypothyroidism workflow for TSH, its kidney workflow for eGFR", /icmr\.gov\.in/.test(hr[0].url) && /icmr\.gov\.in/.test(gr[0].url) && /hypothyroidism/.test(tr[0].url) && /chronickidney/.test(kr[0].url), [hr[0].url, tr[0].url, kr[0].url]);
+  check("sources: MedlinePlus is marked 'US source'; ICMR and ICMR–NIN are not", /US source/.test(R.usTag(hr[1])) && R.usTag(hr[0]) === "" && R.usTag(R.REF.nin) === "", null);
+  check("sources: a habit's sources list ICMR–NIN before MedlinePlus (water)", R.refsFor("water")[0] === R.REF.nin, R.refsFor("water").map(r => r.short));
+  const absN = { "Absolute Neutrophilic Count": "anc", "Absolute Lymphocyte Count": "alc", "Absolute Monocyte count": "amc", "Absolute Eosinophil Count (AEC)": "aec", "AEC": "aec", "Absolute Basophil count": "abc", "Neutrophils (Absolute)": "anc", "Abs. Neutrophils": "anc", "Neutrophils": "neut", "Eosinophils": "eos", "Absolute Reticulocyte Count": null, "Neutrophil Lymphocyte Ratio": null };
+  const absW = Object.entries(absN).filter(([n, k]) => R.keyFor(n) !== k).map(([n, k]) => [n, R.keyFor(n), k]);
+  check("absolute counts: names are matched (Absolute Neutrophilic Count, AEC, Neutrophils (Absolute)...), the percentages stay apart, reticulocyte counts and ratios are other tests", !absW.length, absW);
+  const aec = R.std({ key: "aec", value: 290, unit: "cells/cumm", low: 40, high: 440 });
+  check("absolute counts: 290 cells/cumm with range 40 to 440 is 0.29 thousand/µL (0.04 to 0.44), what the report said is kept", aec.value === 0.29 && aec.low === 0.04 && aec.high === 0.44 && aec.orig.value === 290, aec);
+  check("absolute counts: judged only by the lab's range; with none, no status (basophil count 0.05)", R.status({ key: "abc", value: 0.05, unit: "10³/µL" }) === "none" && R.status({ key: "aec", value: 0.62, unit: "10³/µL", low: 0.02, high: 0.5 }) === "high", null);
+  const pr = R.promote({ id: "x", date: "2026-05-01", tests: [], other: [{ name: "Absolute Eosinophil Count", value: 0.29, unit: "10³/µL", low: 0.02, high: 0.5 }] });
+  check("absolute counts: a count saved under 'Also on your report' before moves into the tracked results when the app opens", (pr.tests || []).some(t => t.key === "aec") && !(pr.other || []).length, pr);
+  const pA = P1({ key: "aec", value: 0.62, unit: "10³/µL", low: 0.02, high: 0.5 });
+  check("absolute counts: add no habit and change no habit", !Object.keys(pA.adds).length && !Object.keys(pA.tags).length, pA);
+}
 // ---------- screens ----------
 (async () => {
   const b = await chromium.launch(), errs = [];
@@ -299,6 +342,49 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
       (/warfarin/.test(r.t) || /वारफ़रिन/.test(r.t)) && (/between 2 and 3/.test(r.t) || /2 और 3 के बीच/.test(r.t)) && (/Don't change a blood thinner on your own/.test(r.t) || /अपने आप न बदलें/.test(r.t)) && r.links.some(u => /prothrombin-time-test-and-inr/.test(u)) && r.links.some(u => /003652/.test(u)), r);
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/b4-inr-${dev.replace(/ /g, "")}-${scheme}-${lang}.png` });
     await p.click(".panelwrap .pclose"); await p.waitForTimeout(150);
+    await ctx.close();
+  }
+
+  // 3.46 screens
+  for (const [dev, scheme, lang] of [["Pixel 7", "light", "en"], ["Galaxy S8", "dark", "hi"]]) {
+    const tag = dev === "Pixel 7" ? "" : ` (${dev}, ${scheme}, Hindi)`;
+    const ctx = await b.newContext({ ...devices[dev], colorScheme: scheme });
+    await ctx.addInitScript(lang => { localStorage.setItem("reset84cele", "[\"start\",\"phase2\",\"phase3\",\"phase4\"]"); localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84welcome", "1"); localStorage.setItem("reset84lang", lang); }, lang);
+    const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
+    await p.goto(URL); await p.waitForTimeout(500);
+    await p.evaluate(() => {
+      state = shape({ start: add(TODAY, -20), reports: [{ id: "r1", date: add(TODAY, -2), added: add(TODAY, -2), lab: "T", tests: [
+        { key: "hb", name: "Haemoglobin", value: 18.1, unit: "g/dL", low: 13, high: 17 }, { key: "glucose", name: "Glucose", value: 105, unit: "mg/dL", low: 70, high: 110 },
+        { key: "creatinine", name: "Creatinine", value: 0.6, unit: "mg/dL", low: 0.7, high: 1.2 }, { key: "potassium", name: "Potassium", value: 3.2, unit: "mmol/L", low: 3.5, high: 5.1 },
+        { key: "aec", name: "AEC", value: 0.62, unit: "10³/µL", low: 0.02, high: 0.5 }, { key: "alt", name: "SGPT", value: 62, unit: "U/L", low: 10, high: 50 }],
+        other: [{ name: "Copper", value: 95, unit: "µg/dL", low: 70, high: 140 }] }], profile: { sex: "m" }, plan: {} });
+      persist(); render(); show("health"); HealthUI.showPane("all");
+      document.querySelectorAll("#hBody details").forEach(d => { d.open = true; });
+    });
+    await p.waitForTimeout(300);
+    let r = await p.evaluate(() => ({ attn: [...document.querySelectorAll('#hBody [data-pane="all"] .rrow.st-high, #hBody [data-pane="all"] .rrow.st-low')].map(x => x.dataset.m),
+      rin: [...document.querySelectorAll('#hBody [data-pane="all"] .rin')].map(x => x.closest("[data-m]").dataset.m + ":" + x.textContent),
+      look: [...document.querySelectorAll('#hBody .orow a.lookup')].map(a => a.href), wide: document.documentElement.scrollWidth > innerWidth }));
+    check("Results: haemoglobin 18.1, creatinine 0.6, eosinophil count 0.62 are under Needs attention; sugar 105 (lab 70 to 110) is OK with 'ICMR: prediabetes range' under it" + tag,
+      ["hb", "creatinine", "aec"].every(k => r.attn.includes(k)) && !r.attn.includes("glucose") && r.rin.length === 1 && /^glucose:/.test(r.rin[0]) && (/prediabetes/.test(r.rin[0]) || /प्रीडायबिटीज़/.test(r.rin[0])), r);
+    check("Results: a result the app doesn't explain has 'Look it up', a search of the MSD Manual with only its name (Copper)" + tag, r.look.length === 1 && r.look[0] === "https://www.msdmanuals.com/home/searchresults?query=Copper", r.look);
+    check("Results: no sideways scroll" + tag, !r.wide, r.wide);
+    const panel = async k => { await p.click(`#hBody [data-pane="all"] [data-m="${k}"]`); await p.waitForTimeout(300);
+      const o = await p.evaluate(() => { const el = document.getElementById("panelIn"); return { t: el.innerText, links: [...el.querySelectorAll(".srcs a")].map(a => a.href), us: el.querySelectorAll(".srcus").length }; });
+      await p.click(".panelwrap .pclose"); await p.waitForTimeout(150); return o; };
+    r = await panel("hb");
+    check("panel: a high haemoglobin explains a high result (low oxygen, smoking, lung or heart disease, dehydration), has no iron food list and no plan change, sources include MedlinePlus marked US source" + tag,
+      (/low oxygen/.test(r.t) || /ऑक्सीजन की कमी/.test(r.t)) && !/Dal, rajma/.test(r.t) && !/दाल, राजमा/.test(r.t) && !/What changes in your plan/.test(r.t) && r.links.some(u => /003645/.test(u)) && r.us >= 1, r.t.slice(0, 600));
+    r = await panel("glucose");
+    check("panel: sugar 105 with a lab range up to 110 says ICMR counts 100 to 125 as prediabetes, links ICMR's diabetes workflow first" + tag,
+      (/100 to 125 mg\/dL as prediabetes/.test(r.t) || /100 से 125 mg\/dL को प्रीडायबिटीज़/.test(r.t)) && /icmr\.gov\.in/.test(r.links[0]), [r.t.slice(0, 500), r.links]);
+    r = await panel("potassium");
+    check("panel: low potassium lists foods from ICMR–NIN 2024 (beans and lentils, banana, dry fruits, coconut water) with 'ask your doctor before a potassium supplement'" + tag,
+      (/Coconut water/.test(r.t) || /नारियल पानी/.test(r.t)) && (/potassium supplement/.test(r.t) || /पोटैशियम का सप्लीमेंट/.test(r.t)) && r.links.some(u => /DGI_2024/.test(u)), r.t.slice(-500));
+    r = await panel("alt");
+    check("panel: high ALT food list is backed by ICMR–NIN (alcohol, sugar and maida) and MedlinePlus' ALT page; the unsourced coffee and detox lines are gone" + tag,
+      r.links.some(u => /DGI_2024/.test(u)) && r.links.some(u => /003473/.test(u)) && !/Coffee/.test(r.t) && !/detox/i.test(r.t) && !/डिटॉक्स/.test(r.t), r.links);
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/in-all-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
     await ctx.close();
   }
   check("no page errors", !errs.length, errs);

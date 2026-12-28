@@ -39,6 +39,8 @@
     mcv: ["mcv"], mch: ["mch"], mchc: ["mchc"], rdw: ["rdw"],
     neut: ["neutrophil", "neutrophils"], lymph: ["lymphocyte", "lymphocytes"], mono: ["monocyte", "monocytes"],
     eos: ["eosinophil", "eosinophils", "eosinophilia"], baso: ["basophil", "basophils"],
+    anc: ["absolute neutrophil", "absolute neutrophil count", "anc"], alc: ["absolute lymphocyte", "absolute lymphocyte count", "alc"], amc: ["absolute monocyte", "absolute monocyte count", "amc"],
+    aec: ["absolute eosinophil", "absolute eosinophil count", "aec"], abc: ["absolute basophil", "absolute basophil count"],
     bili: ["bilirubin", "total bilirubin", "बिलीरुबिन", "jaundice", "पीलिया", "piliya"], dbili: ["direct bilirubin"], ibili: ["indirect bilirubin"],
     alp: ["alp", "alkaline phosphatase"], tprot: ["total protein"], alb: ["albumin", "एल्ब्यूमिन"], glob: ["globulin"], agratio: ["a/g ratio", "ag ratio", "a g ratio"],
     bun: ["bun", "blood urea nitrogen", "urea nitrogen"], urea: ["urea", "blood urea", "यूरिया"],
@@ -100,6 +102,7 @@
     rbc: "Complete blood count (CBC)", wbc: "Complete blood count (CBC)", plt: "Complete blood count (CBC)", hct: "Complete blood count (CBC)",
     mcv: "Complete blood count (CBC)", mch: "Complete blood count (CBC)", mchc: "Complete blood count (CBC)", rdw: "Complete blood count (CBC)",
     neut: "Complete blood count (CBC)", lymph: "Complete blood count (CBC)", mono: "Complete blood count (CBC)", eos: "Complete blood count (CBC)", baso: "Complete blood count (CBC)",
+    anc: "Complete blood count (CBC)", alc: "Complete blood count (CBC)", amc: "Complete blood count (CBC)", aec: "Complete blood count (CBC)", abc: "Complete blood count (CBC)",
     bili: "Liver function test (LFT)", dbili: "Liver function test (LFT)", ibili: "Liver function test (LFT)", alp: "Liver function test (LFT)",
     tprot: "Liver function test (LFT)", alb: "Liver function test (LFT)", glob: "Liver function test (LFT)", agratio: "Liver function test (LFT)",
     bun: "Kidney function test (KFT) with eGFR", urea: "Kidney function test (KFT) with eGFR",
@@ -268,12 +271,13 @@
       <p><b>${esc(f.verdict)}</b></p>
       <p class="note">From your report of ${esc(H.fmtDate(t.date))}.${esc(trendLine(k, t))}</p>
       <p class="note">${esc(c.about)}</p>
+      ${(() => { const ni = R.indiaNote({ ...t, key: k }); return ni ? `<p class="note"><b>${esc(ni.text)}</b></p>` : ""; })()}
       ${t.phase === "active" && ef.note ? `<p class="note"><b>${esc(ef.note)}</b></p>` : ""}
       ${food ? foodBlock(k, t) : ""}
       <button type="button" class="linkbtn" data-m="${k}">More: what it means, why it happens and what helps</button></div>`;
   }
   function foodBlock(k, t) {
-    const S = window.ReportSummary, h = S && S.foodHTML ? S.foodHTML(k) : "";
+    const S = window.ReportSummary, h = S && S.foodHTML ? S.foodHTML(k, t ? { ...t, key: k } : null) : "";
     if (!h) return `<p class="note">The app has no food list for this test. Ask your doctor what to eat.</p>`;
     return (t && t.status === "ok" && t.phase !== "maintain" ? `<p class="note">This result is in the healthy range. Foods that help keep it there:</p>` : "") + h;
   }
