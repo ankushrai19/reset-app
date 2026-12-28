@@ -521,7 +521,7 @@
   }
   function row(k, t) {
     const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status, pts = points(k), n = Math.max(pts.length, 1);
-    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status === "none" ? "no range" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(t.status === "none" ? "No healthy range on your report" : `Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span></button>`;
+    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status === "none" ? "no range" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(t.status === "none" ? "No healthy range on your report" : `Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span>${(() => { const ni = R.indiaNote({ ...t, key: k }); return ni && ni.flag ? `<span class="rin">${esc(ni.short)}</span>` : ""; })()}</button>`;
   }
   // 3.39, safety net: results the app doesn't track yet, newest per name, from reports of the same kind as the newest
   // (own or sample); judged by the lab's range only
@@ -541,8 +541,9 @@
     const list = others(reports); if (!list.length) return "";
     return `<details class="rgroup rother"${list.some(o => o.st === "low" || o.st === "high") ? " open" : ""}><summary><span class="eyebrow">Also on your report</span><span class="note">${list.length}</span></summary>
       <p class="note">The app doesn't explain these tests yet. They are judged only by the range printed on your report. Ask your doctor what they mean for you.</p>
+      <p class="note" style="margin-top:6px">"Look it up" searches the MSD Manual for the test's name. Only the name is sent, and only when you tap it.</p>
       <div class="card rlist">${list.map(o => `<div class="rrow orow st-${o.st === "unknown" ? "none" : o.st}"><span class="rn" translate="no">${esc(o.name)}</span><span class="rv2"><b>${esc(o.value)}</b> <small translate="no">${esc(o.unit || "")}</small></span><span class="pill2">${o.st === "ok" ? "OK" : /^(low|high)$/.test(o.st) ? o.st : "no range"}</span>
-        <span class="rr"><span class="rrg">${o.low != null || o.high != null ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</span><span class="rrn">${esc(shortDate(o.date))}</span></span></div>`).join("")}</div></details>`;
+        <span class="rr"><span class="rrg">${o.low != null || o.high != null ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</span><span class="rrn">${esc(shortDate(o.date))}</span></span><a class="lookup" href="https://www.msdmanuals.com/home/searchresults?query=${encodeURIComponent(o.name)}" target="_blank" rel="noopener">Look it up</a></div>`).join("")}</div></details>`;
   }
   // batch 3: the newest urine test (same kind as the newest report: own or sample)
   function urineHTML(reports) {

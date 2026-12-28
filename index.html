@@ -224,7 +224,8 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .rgroup>summary .note{margin-left:auto;margin-right:4px}
 .rlist{padding:0 14px}
 .rrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n v" "b p";gap:6px 10px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
-.rrow.orow{cursor:default;grid-template-areas:"n v" "r p"}
+.rrow.orow{cursor:default;grid-template-areas:"n v" "r p" "l l"}
+.rrow .lookup{grid-area:l;justify-self:start;font-size:.8rem;color:var(--acc-fg);text-decoration:underline;text-underline-offset:2px;padding:4px 0}
 .rrow.urow{grid-template-areas:"n v" "r p" "m m"}
 .rrow .umean{grid-area:m;margin:0;font-size:13px;color:var(--muted);line-height:1.4}
 .rrow.st-none .pill2{color:var(--muted)}
@@ -244,6 +245,11 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .rrow .rr{grid-area:r;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);min-width:0}
 .rrow .rrg{flex:1;min-width:0}
 .rrow .rrn{white-space:nowrap}
+.rrow:has(.rin){grid-template-areas:"n v" "b p" "r r" "i i"}
+.rrow .rin{grid-area:i;font-size:.78rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
+.rrow .rin::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.notice.col{flex-direction:column;gap:4px}
+.notice.col .srcs{margin:0}
 .spark{flex:none}
 .spark path{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .spark circle{fill:var(--ink)}
@@ -451,6 +457,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;
 
 /* sources and first-launch agreement */
 .srcs{display:block;font-size:.76rem;color:var(--muted);margin-top:1px}
+.srcus{color:var(--muted);font-size:.92em}
 .srcs a,.srclist a{color:var(--acc-fg);text-decoration:underline;text-underline-offset:2px}
 .srclist{margin:6px 0 0;padding-left:1.1em;font-size:.85rem;display:flex;flex-direction:column;gap:6px}
 .srclist h4{margin:10px 0 2px;font-size:.85rem;list-style:none;margin-left:-1.1em}
@@ -1393,10 +1400,10 @@ function renderProgress(){
 // ---------- sources and the first-launch notice ----------
 function srcHTML(id){const R=window.ResetRules;if(!R)return"";const rs=R.refsFor(id);
   if(!rs.length)return id==="meds"?`<span class="srcs">${esc(T("Follow your doctor's prescription."))}</span>`:"";
-  return `<span class="srcs">${rs.length>1?"Sources:":"Source:"} ${rs.map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.name)}" translate="no">${esc(r.short)}</a>`).join(", ")}</span>`}
-function renderSources(){const R=window.ResetRules;if(!R)return;const seen=new Set(),li=r=>{if(seen.has(r.url))return"";seen.add(r.url);return `<li><a href="${esc(r.url)}" target="_blank" rel="noopener" translate="no">${esc(r.name)}</a></li>`};
-  const hab=[...new Set(Object.values(R.HABIT_REF).flat())].map(k=>R.REF[k]),
-    tests=[R.REF.mplab,R.REF.mpency,R.REF.msd,R.REF.whohb,R.REF.msdms,R.REF.msdlip],
+  return `<span class="srcs">${rs.length>1?"Sources:":"Source:"} ${(window.ResetRules?ResetRules.byOrigin(rs):rs).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.name)}" translate="no">${esc(r.short)}</a>${window.ResetRules?ResetRules.usTag(r):""}`).join(", ")}</span>`}
+function renderSources(){const R=window.ResetRules;if(!R)return;const seen=new Set(),li=r=>{if(seen.has(r.url))return"";seen.add(r.url);return `<li><a href="${esc(r.url)}" target="_blank" rel="noopener" translate="no">${esc(r.name)}</a>${R.usTag(r)}</li>`};
+  const hab=R.byOrigin([...new Set(Object.values(R.HABIT_REF).flat())].map(k=>R.REF[k])),
+    tests=R.byOrigin([R.REF.icmrt2,R.REF.icmrthy,R.REF.icmrckd,R.REF.mplab,R.REF.mpency,R.REF.msd,R.REF.whohb,R.REF.msdms,R.REF.msdlip,R.REF.msdgout,R.REF.mpdiff]),
     retest=Object.values(R.SRC);
   const g=(h,list)=>{const items=list.map(li).join("");return items?`<h4>${esc(T(h))}</h4>${items}`:""};
   const html=g("Daily habits",hab)+g("Healthy ranges and what each test means",tests)+g("Weight goal",[R.REF.nin,R.REF.mpwtloss])+g("Compare reports",[R.REF.mplabres])+g("When to test again",retest)+g("Urine test",window.ResetUrine?Object.values(ResetUrine.SRC):[]);

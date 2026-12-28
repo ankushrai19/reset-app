@@ -1899,7 +1899,8 @@
     "LAB-016",
     "LAB-018",
     "LAB-024",
-    "LAB-025"
+    "LAB-025",
+    "LAB-148"
    ],
    "gaps": [
     "Ranges for RDW, globulin, A/G ratio, indirect bilirubin and urea come only from the lab (no checked default found).",
@@ -1921,7 +1922,8 @@
     "LAB-021",
     "LAB-022",
     "LAB-023",
-    "LAB-114"
+    "LAB-114",
+    "LAB-149"
    ],
    "gaps": [
     "Text results (Negative, Pale yellow, Absent), such as urine tests, are not kept yet.",
@@ -2266,6 +2268,81 @@
    ],
    "gaps": [
     "Reading 12 real photos on an older phone: time and memory (one photo at a time, not measured on a real phone)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-06",
+   "area": "More blood tests",
+   "title": "Both sides of the range: haemoglobin, creatinine, blood sugar",
+   "why": "A high haemoglobin or a low creatinine or sugar used to show OK even when the lab marked it; it must now be flagged and explained, without adding or changing any habit meant for the other side.",
+   "cases": [
+    "LAB-150",
+    "LAB-151",
+    "LAB-152",
+    "LAB-153",
+    "LAB-154",
+    "LAB-155",
+    "LAB-156",
+    "LAB-157",
+    "LAB-158",
+    "LAB-172",
+    "LAB-174",
+    "LAB-175",
+    "LAB-179",
+    "LAB-181",
+    "LAB-182"
+   ],
+   "gaps": [
+    "A woman's haemoglobin default high (15.1) is not tested on screen",
+    "Ask's answer for a high haemoglobin is not tested on screen"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-07",
+   "area": "More blood tests",
+   "title": "Indian sources first and the ICMR note",
+   "why": "The owner asked for Indian references before US ones; where ICMR gives a cut-off for Indians (HbA1c, fasting sugar) and the lab's range is wider, the user must be told, while the lab's range still decides.",
+   "cases": [
+    "LAB-159",
+    "LAB-160",
+    "LAB-161",
+    "LAB-162",
+    "LAB-163",
+    "LAB-164",
+    "LAB-165",
+    "LAB-166",
+    "LAB-176",
+    "LAB-183"
+   ],
+   "gaps": [
+    "Indian reference ranges for other tests (journal studies could not be opened)",
+    "The note on the review screen before saving"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-08",
+   "area": "More blood tests",
+   "title": "Absolute counts, Look it up and food lists",
+   "why": "Indian blood counts print absolute counts next to the percentages; they must be read and explained, an unexplained result must offer a way to read about it, and every food list must have a checked source.",
+   "cases": [
+    "LAB-167",
+    "LAB-168",
+    "LAB-169",
+    "LAB-170",
+    "LAB-171",
+    "LAB-173",
+    "LAB-177",
+    "LAB-178",
+    "LAB-180",
+    "LAB-184",
+    "LAB-185"
+   ],
+   "gaps": [
+    "Food lists for iron studies, thyroid, A/G ratio and batch 4 tests (no checked source)",
+    "Look it up opening on a real phone"
    ],
    "manual": []
   }
@@ -16932,6 +17009,486 @@
    ],
    "expected": [
     "The request carries 1 picture (photo 9); never more than 4"
+   ]
+  },
+  "LAB-148": {
+   "title": "Look-alike tests stay apart (absolute reticulocyte and immature granulocyte counts now in the list)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Match RDW-SD, MPV, PDW, Absolute Reticulocyte Count, Immature Granulocytes Absolute, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, RBC /hpf"
+   ],
+   "expected": [
+    "None of them is matched to a tracked test"
+   ]
+  },
+  "LAB-149": {
+   "title": "Untracked results are kept apart; the absolute neutrophil count is now tracked",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A made-up blood count page read in node",
+   "steps": [
+    "Read the page"
+   ],
+   "expected": [
+    "RDW - SD, MPV and Copper are under 'Also on your report'",
+    "Absolute Neutrophil Count is a tracked test (anc), not under 'Also on your report'"
+   ]
+  },
+  "LAB-150": {
+   "title": "High haemoglobin is High",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Haemoglobin 18.1 g/dL, lab range 13 to 17"
+   ],
+   "expected": [
+    "Status High (before 3.46 it was OK, as only a low result counted)"
+   ]
+  },
+  "LAB-151": {
+   "title": "High haemoglobin changes no habit",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Plan with haemoglobin 18.1, range 13 to 17"
+   ],
+   "expected": [
+    "No habit added (no iron food), no habit reason"
+   ]
+  },
+  "LAB-152": {
+   "title": "Low haemoglobin still adds iron food",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Plan with haemoglobin 11.2, range 13 to 17"
+   ],
+   "expected": [
+    "Iron food is added"
+   ]
+  },
+  "LAB-153": {
+   "title": "Low creatinine is Low",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Creatinine 0.6 mg/dL, lab range 0.7 to 1.2"
+   ],
+   "expected": [
+    "Status Low"
+   ]
+  },
+  "LAB-154": {
+   "title": "Low creatinine leaves the protein habit alone",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Phase plan with protein habit, creatinine 0.6 (0.7 to 1.2)"
+   ],
+   "expected": [
+    "Protein habit is still 'Protein at every meal'"
+   ]
+  },
+  "LAB-155": {
+   "title": "High creatinine still changes the protein habit",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Phase plan with protein habit, creatinine 1.6 (0.7 to 1.2)"
+   ],
+   "expected": [
+    "Protein habit becomes 'Protein as your doctor advises'"
+   ]
+  },
+  "LAB-156": {
+   "title": "Creatinine default range by sex",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Rules in node, no range on the report",
+   "steps": [
+    "Creatinine 0.55 for a woman",
+    "Creatinine 0.55 for a man"
+   ],
+   "expected": [
+    "Woman: OK (MedlinePlus: 0.5 to 0.95)",
+    "Man: Low (MedlinePlus: from 0.7)"
+   ]
+  },
+  "LAB-157": {
+   "title": "Low fasting sugar is Low and changes no habit",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Fasting sugar 60 mg/dL, range 70 to 100"
+   ],
+   "expected": [
+    "Status Low",
+    "No habit reasons (no sugar taper, no walk reason)"
+   ]
+  },
+  "LAB-158": {
+   "title": "High haemoglobin: doctor sets the retest",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Retest schedule with haemoglobin 18.1 (13 to 17)"
+   ],
+   "expected": [
+    "'Ask your doctor when to test this again'",
+    "No 4-week iron retest"
+   ]
+  },
+  "LAB-159": {
+   "title": "ICMR note: fasting sugar in ICMR's prediabetes range but inside the lab's range",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Fasting sugar 105, lab range 70 to 110"
+   ],
+   "expected": [
+    "Note kind 'gap', flagged, text names 100 to 125 as prediabetes, source is ICMR's type 2 diabetes workflow"
+   ]
+  },
+  "LAB-160": {
+   "title": "ICMR note: HbA1c 5.9 inside a lab range up to 6",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "HbA1c 5.9, lab range 4 to 6"
+   ],
+   "expected": [
+    "Flagged; text names 5.7 to 6.4 as prediabetes"
+   ]
+  },
+  "LAB-161": {
+   "title": "ICMR note: HbA1c 6.6 inside a lab range up to 7",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "HbA1c 6.6, lab range 4 to 7"
+   ],
+   "expected": [
+    "Kind 'dia': ICMR counts 6.5 % or more as diabetes, please see your doctor"
+   ]
+  },
+  "LAB-162": {
+   "title": "ICMR note only when the lab's range differs",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Sugar 92 with range up to 110",
+    "Sugar 92 with range up to 100",
+    "Sugar 92 with no range"
+   ],
+   "expected": [
+    "Up to 110: quiet note, not flagged on the row",
+    "Up to 100 or no range: no note"
+   ]
+  },
+  "LAB-163": {
+   "title": "The lab's range still decides",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Status of sugar 105 with range 70 to 110"
+   ],
+   "expected": [
+    "OK"
+   ]
+  },
+  "LAB-164": {
+   "title": "Indian sources come first",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Sources for HbA1c, fasting sugar, TSH, eGFR"
+   ],
+   "expected": [
+    "First link: ICMR type 2 diabetes workflow (HbA1c, sugar), hypothyroidism workflow (TSH), chronic kidney disease workflow (eGFR)"
+   ]
+  },
+  "LAB-165": {
+   "title": "MedlinePlus is marked 'US source'",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Label for a MedlinePlus link, an ICMR link and ICMR–NIN"
+   ],
+   "expected": [
+    "MedlinePlus: '(US source)'; ICMR and ICMR–NIN: no label"
+   ]
+  },
+  "LAB-166": {
+   "title": "Habit sources list ICMR–NIN first",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Sources of the water habit"
+   ],
+   "expected": [
+    "ICMR–NIN before MedlinePlus"
+   ]
+  },
+  "LAB-167": {
+   "title": "Absolute count names",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Match Absolute Neutrophilic Count, Absolute Lymphocyte Count, Absolute Monocyte count, Absolute Eosinophil Count (AEC), AEC, Absolute Basophil count, Neutrophils (Absolute), Abs. Neutrophils, Neutrophils, Eosinophils, Absolute Reticulocyte Count, Neutrophil Lymphocyte Ratio"
+   ],
+   "expected": [
+    "anc, alc, amc, aec, aec, abc, anc, anc; Neutrophils and Eosinophils stay the percentages; reticulocyte count and the ratio match nothing"
+   ]
+  },
+  "LAB-168": {
+   "title": "Absolute count in cells/cumm",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "AEC 290 cells/cumm, range 40 to 440"
+   ],
+   "expected": [
+    "0.29 thousand/µL, range 0.04 to 0.44; the report's value and unit are kept"
+   ]
+  },
+  "LAB-169": {
+   "title": "Absolute counts judged by the lab's range only",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Basophil count 0.05 with no range",
+    "Eosinophil count 0.62 with range 0.02 to 0.5"
+   ],
+   "expected": [
+    "No status ('no range')",
+    "High"
+   ]
+  },
+  "LAB-170": {
+   "title": "Absolute count saved earlier moves into tracked results",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "A report saved in 3.39 to 3.45 with 'Absolute Eosinophil Count' under 'Also on your report'",
+   "steps": [
+    "Open the app (promote at load)"
+   ],
+   "expected": [
+    "It is a tracked aec result; nothing left under 'Also on your report'"
+   ]
+  },
+  "LAB-171": {
+   "title": "Absolute counts change no habit",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Plan with eosinophil count 0.62 (0.02 to 0.5)"
+   ],
+   "expected": [
+    "No habit added or changed"
+   ]
+  },
+  "LAB-172": {
+   "title": "Results: both sides and the ICMR mark",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light, English. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Results → All results, open every group"
+   ],
+   "expected": [
+    "Haemoglobin, creatinine and eosinophil count are under Needs attention",
+    "Fasting sugar is OK with 'ICMR: prediabetes range' under it (the only row with the mark)"
+   ]
+  },
+  "LAB-173": {
+   "title": "Results: Look it up",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light, English. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Look at 'Also on your report'"
+   ],
+   "expected": [
+    "Copper has 'Look it up' linking to https://www.msdmanuals.com/home/searchresults?query=Copper (only the name)"
+   ]
+  },
+  "LAB-174": {
+   "title": "Results: no sideways scroll",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light, English. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Results → All results"
+   ],
+   "expected": [
+    "Page width not wider than the screen"
+   ]
+  },
+  "LAB-175": {
+   "title": "Panel: high haemoglobin",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light, English. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap Haemoglobin"
+   ],
+   "expected": [
+    "Explains a high result (low oxygen, smoking, lung or heart disease, dehydration)",
+    "No iron food list, no 'What changes in your plan'",
+    "MedlinePlus Hemoglobin page linked, marked US source"
+   ]
+  },
+  "LAB-176": {
+   "title": "Panel: ICMR note for fasting sugar",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light, English. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap Fasting glucose"
+   ],
+   "expected": [
+    "'…ICMR's guideline for Indians counts 100 to 125 mg/dL as prediabetes. Ask your doctor what this means for you.'",
+    "First source link is ICMR's type 2 diabetes workflow"
+   ]
+  },
+  "LAB-177": {
+   "title": "Panel: food for low potassium",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light, English. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap Potassium"
+   ],
+   "expected": [
+    "Beans and lentils, banana, dry fruits, coconut water, fresh vegetables and fruit",
+    "'Ask your doctor before you take a potassium supplement.'",
+    "Source ICMR–NIN 2024"
+   ]
+  },
+  "LAB-178": {
+   "title": "Panel: ALT food list with sources",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light, English. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap ALT / SGPT"
+   ],
+   "expected": [
+    "Sources: ICMR–NIN 2024 and MedlinePlus ALT page",
+    "No coffee or detox lines"
+   ]
+  },
+  "LAB-179": {
+   "title": "Results: both sides and the ICMR mark (Galaxy S8, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8, dark, Hindi. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Results → All results, open every group"
+   ],
+   "expected": [
+    "Haemoglobin, creatinine and eosinophil count are under Needs attention",
+    "Fasting sugar is OK with 'ICMR: prediabetes range' under it (the only row with the mark)"
+   ]
+  },
+  "LAB-180": {
+   "title": "Results: Look it up (Galaxy S8, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8, dark, Hindi. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Look at 'Also on your report'"
+   ],
+   "expected": [
+    "Copper has 'Look it up' linking to https://www.msdmanuals.com/home/searchresults?query=Copper (only the name)"
+   ]
+  },
+  "LAB-181": {
+   "title": "Results: no sideways scroll (Galaxy S8, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8, dark, Hindi. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Results → All results"
+   ],
+   "expected": [
+    "Page width not wider than the screen"
+   ]
+  },
+  "LAB-182": {
+   "title": "Panel: high haemoglobin (Galaxy S8, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8, dark, Hindi. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap Haemoglobin"
+   ],
+   "expected": [
+    "Explains a high result (low oxygen, smoking, lung or heart disease, dehydration)",
+    "No iron food list, no 'What changes in your plan'",
+    "MedlinePlus Hemoglobin page linked, marked US source"
+   ]
+  },
+  "LAB-183": {
+   "title": "Panel: ICMR note for fasting sugar (Galaxy S8, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Galaxy S8, dark, Hindi. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap Fasting glucose"
+   ],
+   "expected": [
+    "'…ICMR's guideline for Indians counts 100 to 125 mg/dL as prediabetes. Ask your doctor what this means for you.'",
+    "First source link is ICMR's type 2 diabetes workflow"
+   ]
+  },
+  "LAB-184": {
+   "title": "Panel: food for low potassium (Galaxy S8, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8, dark, Hindi. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap Potassium"
+   ],
+   "expected": [
+    "Beans and lentils, banana, dry fruits, coconut water, fresh vegetables and fruit",
+    "'Ask your doctor before you take a potassium supplement.'",
+    "Source ICMR–NIN 2024"
+   ]
+  },
+  "LAB-185": {
+   "title": "Panel: ALT food list with sources (Galaxy S8, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Galaxy S8, dark, Hindi. Made-up report from 2 days ago: haemoglobin 18.1 (13 to 17), fasting sugar 105 (70 to 110), creatinine 0.6 (0.7 to 1.2), potassium 3.2 (3.5 to 5.1), AEC 0.62 (0.02 to 0.5), SGPT 62 (10 to 50), Copper 95 (70 to 140) under 'Also on your report'.",
+   "steps": [
+    "Tap ALT / SGPT"
+   ],
+   "expected": [
+    "Sources: ICMR–NIN 2024 and MedlinePlus ALT page",
+    "No coffee or detox lines"
    ]
   }
  },

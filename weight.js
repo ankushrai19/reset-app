@@ -85,7 +85,7 @@
   function srcs(keys) {
     const R = window.ResetRules; if (!R) return "";
     const rs = keys.map(k => R.REF[k]).filter(Boolean);
-    return `<span class="srcs">${E(T(rs.length > 1 ? "Sources:" : "Source:"))} ${rs.map(r => `<a href="${E(r.url)}" target="_blank" rel="noopener" title="${E(r.name)}" translate="no">${E(r.short)}</a>`).join(", ")}</span>`;
+    return `<span class="srcs">${E(T(rs.length > 1 ? "Sources:" : "Source:"))} ${(window.ResetRules ? ResetRules.byOrigin(rs) : rs).map(r => `<a href="${E(r.url)}" target="_blank" rel="noopener" title="${E(r.name)}" translate="no">${E(r.short)}</a>${window.ResetRules ? ResetRules.usTag(r) : ""}`).join(", ")}</span>`;
   }
   const P = (t, cls) => `<p class="${cls || "note"}">${E(T(t))}</p>`;
   const BAND = { under: "BMI {b}: below a healthy weight (under 18.5)", healthy: "BMI {b}: a healthy weight for Indians (18.5 to 23)", over: "BMI {b}: overweight for Indians (23 to 27.5)", obese: "BMI {b}: in the obesity range for Indians (over 27.5)" };

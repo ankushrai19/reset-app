@@ -36,7 +36,7 @@ const T = (key, name, value, unit, low = null, high = null) => ({ key, name, val
   const review = () => p.evaluate(res => { show("health"); HealthUI.review(JSON.parse(JSON.stringify(res))); }, res);
   await review(); await p.waitForTimeout(150);
   r = await p.evaluate(() => [...document.querySelectorAll("#rvList .rv")].map(e => ({ t: e.innerText.replace(/\s+/g, " "), v: e.querySelector("input").value })));
-  check("review shows the report's own value, unit and range, and what the app will use", r[0].v === "7.5" && /mmol\/L/.test(r[0].t) && /The app uses 135 mg\/dL/.test(r[0].t) && /high/i.test(r[0].t) && /healthy under 5\.5\b/.test(r[0].t), r[0]);
+  check("review shows the report's own value, unit and range, and what the app will use", r[0].v === "7.5" && /mmol\/L/.test(r[0].t) && /The app uses 135 mg\/dL/.test(r[0].t) && /high/i.test(r[0].t) && /healthy 3\.9–5\.5\b/.test(r[0].t), r[0]);
   check("review: a result already in the app's unit has no extra line", !/The app uses|Unit not recognised/.test(r[1].t), r[1]);
   check("review: an unknown unit asks you to check the value", /Unit not recognised\. Check that this value is in ng\/mL\./.test(r[2].t), r[2]);
   await p.fill("#rv-0", "5.0"); await p.waitForTimeout(80);

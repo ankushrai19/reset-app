@@ -144,7 +144,7 @@
         ${many ? `<p class="note">What changed compares your first and last report with each result.</p>` : ""}</div>
       ${ctx.length ? `<div class="card cmpctx">${ctx.join("")}<p class="note">Results can change for many reasons. This shows what happened, not why.</p></div>` : ""}
       <div class="card cmplist">${many ? `<div class="cmphead" style="--n:${list.length}">${list.map(r => `<span>${esc(H.fmtDate(r.date))}</span>`).join("")}</div>` : ""}${groups.map(g => g.map(r => row(r, many)).join("")).join("")}</div>
-      ${anyRun ? `<p class="note">Source: <a href="${R.REF.mplabres.url}" target="_blank" rel="noopener" translate="no">${esc(R.REF.mplabres.name)}</a></p>` : ""}
+      ${anyRun ? `<p class="note">Source: <a href="${R.REF.mplabres.url}" target="_blank" rel="noopener" translate="no">${esc(R.REF.mplabres.name)}</a>${R.usTag(R.REF.mplabres)}</p>` : ""}
       ${paused_ ? "" : planHTML(reports, b, newest)}
       <p class="note cmpnote">This compares numbers only. It doesn't diagnose anything. Talk to your doctor about your results.</p>
       <div class="sfoot"><button class="btn" type="button" data-cmp-share>Share</button><button class="btn primary" type="button" data-x="close">Done</button></div>`;

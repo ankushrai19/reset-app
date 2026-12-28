@@ -2798,10 +2798,11 @@
    "suite": "labtests-check",
    "name": "look-alike tests stay apart: RDW-SD, MPV, PDW, absolute counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.45"
+   "ver": "3.45",
+   "removed": "next"
   },
   {
    "id": "LAB-003",
@@ -3925,10 +3926,11 @@
    "suite": "labtests-check",
    "name": "results the app doesn't track are kept apart: RDW-SD, MPV, absolute neutrophils, the urea/creatinine ratio, copper",
    "added": "3.41",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.45"
+   "ver": "3.45",
+   "removed": "next"
   },
   {
    "id": "LAB-115",
@@ -4255,6 +4257,386 @@
    "suite": "labtests-check",
    "name": "result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages (Pixel 7, dark, Hindi)",
    "added": "3.42",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-148",
+   "suite": "labtests-check",
+   "name": "look-alike tests stay apart: RDW-SD, MPV, PDW, absolute reticulocyte and immature granulocyte counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-149",
+   "suite": "labtests-check",
+   "name": "results the app doesn't track are kept apart: RDW-SD, MPV, the urea/creatinine ratio, copper; the absolute neutrophil count is now a tracked test",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-150",
+   "suite": "labtests-check",
+   "name": "both sides: haemoglobin 18.1 with the lab's range 13 to 17 is High (it showed OK before, as only a low result counted)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-151",
+   "suite": "labtests-check",
+   "name": "both sides: a high haemoglobin adds no habit (no iron food), the plan only follows a low one",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-152",
+   "suite": "labtests-check",
+   "name": "both sides: a low haemoglobin still adds iron food (11.2, range 13 to 17)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-153",
+   "suite": "labtests-check",
+   "name": "both sides: creatinine 0.6 with the lab's range 0.7 to 1.2 is Low",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-154",
+   "suite": "labtests-check",
+   "name": "both sides: a low creatinine leaves the protein habit as it is (only a high creatinine or low eGFR makes it 'as your doctor advises')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-155",
+   "suite": "labtests-check",
+   "name": "both sides: a high creatinine still makes it 'Protein as your doctor advises' (1.6)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-156",
+   "suite": "labtests-check",
+   "name": "both sides: with no range on the report, creatinine 0.55 is OK for a woman (MedlinePlus: from 0.5) and Low for a man (from 0.7)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-157",
+   "suite": "labtests-check",
+   "name": "both sides: fasting sugar 60 is Low, and it changes no habit (no sugar taper, no walk reason)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-158",
+   "suite": "labtests-check",
+   "name": "both sides: a high haemoglobin gets 'Ask your doctor when to test this again', not the iron retest interval",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-159",
+   "suite": "labtests-check",
+   "name": "ICMR note: fasting sugar 105 inside a lab range of 70 to 110 is flagged as ICMR's prediabetes range (100 to 125)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-160",
+   "suite": "labtests-check",
+   "name": "ICMR note: HbA1c 5.9 inside a lab range of 4 to 6 is flagged (ICMR: 5.7 to 6.4 is prediabetes)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-161",
+   "suite": "labtests-check",
+   "name": "ICMR note: HbA1c 6.6 inside a lab range up to 7 says ICMR counts 6.5 or more as diabetes, see your doctor",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-162",
+   "suite": "labtests-check",
+   "name": "ICMR note: sugar 92 with a lab range up to 110 gets a quiet note (no flag on the row); a lab range up to 100, or none, gets no note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-163",
+   "suite": "labtests-check",
+   "name": "ICMR note: the lab's range still decides (sugar 105 with 70 to 110 stays OK)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-164",
+   "suite": "labtests-check",
+   "name": "sources: Indian ones come first: ICMR's diabetes workflow for HbA1c and sugar, its hypothyroidism workflow for TSH, its kidney workflow for eGFR",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-165",
+   "suite": "labtests-check",
+   "name": "sources: MedlinePlus is marked 'US source'; ICMR and ICMR–NIN are not",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-166",
+   "suite": "labtests-check",
+   "name": "sources: a habit's sources list ICMR–NIN before MedlinePlus (water)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-167",
+   "suite": "labtests-check",
+   "name": "absolute counts: names are matched (Absolute Neutrophilic Count, AEC, Neutrophils (Absolute)...), the percentages stay apart, reticulocyte counts and ratios are other tests",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-168",
+   "suite": "labtests-check",
+   "name": "absolute counts: 290 cells/cumm with range 40 to 440 is 0.29 thousand/µL (0.04 to 0.44), what the report said is kept",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-169",
+   "suite": "labtests-check",
+   "name": "absolute counts: judged only by the lab's range; with none, no status (basophil count 0.05)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-170",
+   "suite": "labtests-check",
+   "name": "absolute counts: a count saved under 'Also on your report' before moves into the tracked results when the app opens",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-171",
+   "suite": "labtests-check",
+   "name": "absolute counts: add no habit and change no habit",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-172",
+   "suite": "labtests-check",
+   "name": "Results: haemoglobin 18.1, creatinine 0.6, eosinophil count 0.62 are under Needs attention; sugar 105 (lab 70 to 110) is OK with 'ICMR: prediabetes range' under it",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-173",
+   "suite": "labtests-check",
+   "name": "Results: a result the app doesn't explain has 'Look it up', a search of the MSD Manual with only its name (Copper)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-174",
+   "suite": "labtests-check",
+   "name": "Results: no sideways scroll",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-175",
+   "suite": "labtests-check",
+   "name": "panel: a high haemoglobin explains a high result (low oxygen, smoking, lung or heart disease, dehydration), has no iron food list and no plan change, sources include MedlinePlus marked US source",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-176",
+   "suite": "labtests-check",
+   "name": "panel: sugar 105 with a lab range up to 110 says ICMR counts 100 to 125 as prediabetes, links ICMR's diabetes workflow first",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-177",
+   "suite": "labtests-check",
+   "name": "panel: low potassium lists foods from ICMR–NIN 2024 (beans and lentils, banana, dry fruits, coconut water) with 'ask your doctor before a potassium supplement'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-178",
+   "suite": "labtests-check",
+   "name": "panel: high ALT food list is backed by ICMR–NIN (alcohol, sugar and maida) and MedlinePlus' ALT page; the unsourced coffee and detox lines are gone",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-179",
+   "suite": "labtests-check",
+   "name": "Results: haemoglobin 18.1, creatinine 0.6, eosinophil count 0.62 are under Needs attention; sugar 105 (lab 70 to 110) is OK with 'ICMR: prediabetes range' under it (Galaxy S8, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-180",
+   "suite": "labtests-check",
+   "name": "Results: a result the app doesn't explain has 'Look it up', a search of the MSD Manual with only its name (Copper) (Galaxy S8, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-181",
+   "suite": "labtests-check",
+   "name": "Results: no sideways scroll (Galaxy S8, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-182",
+   "suite": "labtests-check",
+   "name": "panel: a high haemoglobin explains a high result (low oxygen, smoking, lung or heart disease, dehydration), has no iron food list and no plan change, sources include MedlinePlus marked US source (Galaxy S8, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-183",
+   "suite": "labtests-check",
+   "name": "panel: sugar 105 with a lab range up to 110 says ICMR counts 100 to 125 as prediabetes, links ICMR's diabetes workflow first (Galaxy S8, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-184",
+   "suite": "labtests-check",
+   "name": "panel: low potassium lists foods from ICMR–NIN 2024 (beans and lentils, banana, dry fruits, coconut water) with 'ask your doctor before a potassium supplement' (Galaxy S8, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.45"
+  },
+  {
+   "id": "LAB-185",
+   "suite": "labtests-check",
+   "name": "panel: high ALT food list is backed by ICMR–NIN (alcohol, sugar and maida) and MedlinePlus' ALT page; the unsourced coffee and detox lines are gone (Galaxy S8, dark, Hindi)",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-28",

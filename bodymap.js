@@ -15,7 +15,7 @@
     { id: "liver", name: "Liver", keys: ["alt", "ast", "ggt", "bili", "dbili", "ibili", "alp", "alb", "tprot", "glob", "agratio"], x: 80, y: 163, box: "56 140 70 50" },
     { id: "sugar", name: "Blood sugar", keys: ["hba1c", "glucose", "ppbs", "rbs", "insulin", "cpep", "amylase", "lipase"], x: 124, y: 181, box: "86 160 60 44" },
     { id: "kidney", name: "Kidneys", keys: ["creatinine", "egfr", "uric", "urea", "bun", "sodium", "potassium", "chloride", "bicarb", "mg"], x: 84, y: 206, box: "66 180 68 48" },
-    { id: "blood", name: "Blood, iron and B12", keys: ["hb", "iron", "ferritin", "b12", "rbc", "hct", "mcv", "mch", "mchc", "rdw", "wbc", "neut", "lymph", "mono", "eos", "baso", "plt", "tibc", "tsat", "uibc", "folate", "pt", "inr", "aptt", "fibrinogen"], x: 152, y: 150, box: "20 80 160 200" },
+    { id: "blood", name: "Blood, iron and B12", keys: ["hb", "iron", "ferritin", "b12", "rbc", "hct", "mcv", "mch", "mchc", "rdw", "wbc", "neut", "lymph", "mono", "eos", "baso", "anc", "alc", "amc", "aec", "abc", "plt", "tibc", "tsat", "uibc", "folate", "pt", "inr", "aptt", "fibrinogen"], x: 152, y: 150, box: "20 80 160 200" },
     { id: "bones", name: "Bones and muscles", keys: ["vitd", "calcium", "phosphorus", "pth", "ck"], x: 82, y: 300, box: "50 250 100 110" },
     { id: "whole", name: "Whole body", keys: ["crp", "esr", "ldh", "testo", "fsh", "lh", "e2", "prl", "cortisol"], whole: true, box: "0 0 200 440" }
   ];
@@ -143,9 +143,9 @@
         </div>
         <div class="bmtfoot">${back}${say}${qs.length ? `<button type="button" class="btn" data-bt="share">Share list</button>` : ""}<button type="button" class="btn primary" data-bt="close">Finish</button></div>`;
     }
-    const map = s.map, info = k => S.info(k);
+    const map = s.map, info = (k, t) => S.info(k, t);
     const next = stops[i + 1];
-    const helps = s.bad.map(t => info(t.key).act).filter(Boolean);
+    const helps = s.bad.map(t => info(t.key, t).act).filter(Boolean);
     return `${head}<div class="bmtbody" id="bmSay">
       <span class="eyebrow c-${cls(s.st)}">${esc(s.name)}</span>
       <h2>${esc(s.count)}</h2>

@@ -11,7 +11,7 @@
     vitd:      { name: "Vitamin D", unit: "ng/mL", low: 30, high: 100, dir: "low", aka: ["vitamin d", "25-oh", "25 oh", "25-hydroxy", "cholecalciferol"], about: "Helps you absorb calcium for strong bones, and supports muscles and immunity. Made by your skin in sunlight." },
     b12:       { name: "Vitamin B12", unit: "pg/mL", low: 197, high: 771, dir: "low", aka: ["b12", "b-12", "cobalamin"], about: "Keeps nerves and red blood cells healthy. Found mainly in animal foods: eggs, dairy, fish, meat." },
     hba1c:     { name: "HbA1c", unit: "%", low: 4, high: 5.7, dir: "high", aka: ["hba1c", "hb a1c", "a1c", "glycated", "glycosylated"], about: "Your average blood sugar over the last 3 months. 5.7 to 6.4 is prediabetes; 6.5 and above is diabetes." },
-    glucose:   { name: "Fasting glucose", unit: "mg/dL", low: 70, high: 100, dir: "high", aka: ["fasting blood sugar", "fasting glucose", "glucose fasting", "fbs", "fasting plasma glucose", "blood sugar fasting", "fasting sugar", "bsf", "fpg"], about: "Blood sugar after not eating overnight." },
+    glucose:   { name: "Fasting glucose", unit: "mg/dL", low: 70, high: 100, dir: "both", aka: ["fasting blood sugar", "fasting glucose", "glucose fasting", "fbs", "fasting plasma glucose", "blood sugar fasting", "fasting sugar", "bsf", "fpg"], about: "Blood sugar after not eating overnight." },
     chol:      { name: "Total cholesterol", unit: "mg/dL", low: 0, high: 200, dir: "high", aka: ["total cholesterol", "cholesterol total", "cholesterol - total"], about: "All the cholesterol in your blood. The balance between HDL and LDL matters more than the total." },
     hdl:       { name: "HDL (good) cholesterol", unit: "mg/dL", get low() { return SEX === "f" ? 50 : 40; }, high: 60, dir: "low", aka: ["hdl"], about: "The clean-up cholesterol that carries fat away from arteries. Higher is better." },
     ldl:       { name: "LDL (bad) cholesterol", unit: "mg/dL", low: 0, high: 100, dir: "high", aka: ["ldl"], about: "The cholesterol that builds up in artery walls. Lower is better." },
@@ -24,10 +24,10 @@
     calcium:   { name: "Calcium", unit: "mg/dL", low: 8.8, high: 10.6, dir: "both", aka: ["calcium"], about: "For bones, muscles and nerves. Low calcium often follows low vitamin D." },
     phosphorus:{ name: "Phosphorus", unit: "mg/dL", low: 2.5, high: 4.5, dir: "both", aka: ["phosphorus", "phosphate"], about: "Works with calcium to build bone." },
     tsh:       { name: "TSH (thyroid)", unit: "µIU/mL", low: 0.54, high: 5.3, dir: "both", aka: ["tsh", "thyroid stimulating"], about: "Shows how hard the body is pushing the thyroid. Out of range needs a doctor's review." },
-    creatinine:{ name: "Creatinine (kidney)", unit: "mg/dL", low: 0.7, high: 1.2, dir: "high", aka: ["creatinine"], about: "A waste product filtered by the kidneys." },
+    creatinine:{ name: "Creatinine (kidney)", unit: "mg/dL", get low() { return SEX === "f" ? 0.5 : 0.7; }, high: 1.2, dir: "both", aka: ["creatinine"], about: "A waste product filtered by the kidneys." },
     egfr:      { name: "eGFR (kidney filtering)", unit: "mL/min", low: 90, high: 200, dir: "low", aka: ["egfr", "glomerular"], about: "How well your kidneys filter blood. 90 and above is normal." },
     uric:      { name: "Uric acid", unit: "mg/dL", low: 3.5, high: 7.2, dir: "high", aka: ["uric"], about: "High levels can cause gout and kidney stones." },
-    hb:        { name: "Haemoglobin", unit: "g/dL", get low() { return SEX === "f" ? 12 : 13; }, high: 17, dir: "low", aka: ["haemoglobin", "hemoglobin", "hb"], about: "Carries oxygen in red blood cells. Low means anaemia." },
+    hb:        { name: "Haemoglobin", unit: "g/dL", get low() { return SEX === "f" ? 12 : 13; }, get high() { return SEX === "f" ? 15.1 : 17; }, dir: "both", aka: ["haemoglobin", "hemoglobin", "hb"], about: "Carries oxygen in red blood cells. Low means anaemia." },
     iron:      { name: "Iron", unit: "µg/dL", low: 65, high: 175, dir: "low", aka: ["iron", "serum iron"], about: "Needed to make haemoglobin." },
     ferritin:  { name: "Ferritin (iron stores)", unit: "ng/mL", low: 30, high: 400, dir: "low", aka: ["ferritin"], about: "Your body's iron reserve." },
     // 3.39, batch 1: full blood count, liver and kidney. Names are matched by FIRST below (aka stays empty).
@@ -73,7 +73,7 @@
     bicarb:    { name: "Bicarbonate (CO2)", unit: "mmol/L", low: 23, high: 29, dir: "both", aka: [], about: "Shows the acid balance of your blood. The kidneys and lungs keep it steady." },
     mg:        { name: "Magnesium", unit: "mg/dL", low: 1.7, high: 2.2, dir: "both", aka: [], about: "A mineral that muscles, nerves, the heart and bones need." },
     ppbs:      { name: "Sugar after a meal (PP)", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "Blood sugar about 2 hours after a meal. It shows how well your body handles the sugar from food." },
-    rbs:       { name: "Random blood sugar", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "Blood sugar at any time of day, whenever you last ate." },
+    rbs:       { name: "Random blood sugar", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "Blood sugar at any time of day, whenever you last ate." },
     insulin:   { name: "Insulin, fasting", unit: "µIU/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "The hormone that moves sugar from the blood into the cells. It is read together with your blood sugar." },
     cpep:      { name: "C-peptide", unit: "ng/mL", low: 0.3, high: 3.3, dir: "both", aka: [], about: "Made along with insulin, so it shows how much insulin your body makes. It is not used to diagnose diabetes." },
     folate:    { name: "Folate (folic acid)", unit: "ng/mL", low: 2.7, high: 17, dir: "low", aka: [], about: "A B vitamin the body needs to make red blood cells. Found in green leafy vegetables, dals and beans." },
@@ -97,14 +97,22 @@
     pt:        { name: "Prothrombin time (PT, clotting)", unit: "sec", low: null, high: 13.5, dir: "high", aka: [], about: "How many seconds your blood takes to clot. It is used to check bleeding problems, the liver, and the blood thinner warfarin." },
     inr:       { name: "INR (clotting)", unit: "", low: null, high: 1.1, dir: "high", aka: [], about: "The prothrombin time written in a way that is the same in every lab. If you take warfarin, your doctor keeps it higher on purpose." },
     aptt:      { name: "APTT (clotting)", unit: "sec", low: null, high: 35, dir: "high", aka: [], about: "How many seconds your blood takes to clot, checking a different part of clotting than PT. It is also used with the blood thinner heparin." },
-    fibrinogen:{ name: "Fibrinogen (clotting)", unit: "mg/dL", low: 200, high: 400, dir: "both", aka: [], about: "A protein made by the liver that helps blood clots form and stop bleeding." }
+    fibrinogen:{ name: "Fibrinogen (clotting)", unit: "mg/dL", low: 200, high: 400, dir: "both", aka: [], about: "A protein made by the liver that helps blood clots form and stop bleeding." },
+    // 3.46: absolute counts of each kind of white blood cell (the number per microlitre, not the share). MedlinePlus
+    // gives a default only for the percentages, so these are judged by the range on the report (labOnly).
+    anc:       { name: "Neutrophils, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "both", aka: [], cbc: true, about: "The number of neutrophils, the most common white blood cells. They fight infections, mainly from bacteria." },
+    alc:       { name: "Lymphocytes, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "both", aka: [], cbc: true, about: "The number of lymphocytes, white blood cells that fight viruses and make antibodies." },
+    amc:       { name: "Monocytes, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "high", aka: [], cbc: true, about: "The number of monocytes, white blood cells that clear germs and dead cells." },
+    aec:       { name: "Eosinophils, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "high", aka: [], cbc: true, about: "The number of eosinophils, white blood cells that rise with allergies and parasite infections." },
+    abc:       { name: "Basophils, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "high", aka: [], cbc: true, about: "The number of basophils, the rarest white blood cells. They take part in allergic reactions." }
   };
   // 3.39: tests of batch 1 (shown in the body map, not suggested as tests to ask for)
   const BATCH1 = ["rbc", "wbc", "plt", "hct", "mcv", "mch", "mchc", "rdw", "neut", "lymph", "mono", "eos", "baso", "bili", "dbili", "ibili", "alp", "tprot", "alb", "glob", "agratio", "bun", "urea"];
   // batch 2 (same treatment as batch 1: no habits, no retest interval, not suggested as tests to ask for)
   const BATCH2 = ["ft4", "ft3", "t3", "t4", "antitpo", "tibc", "tsat", "uibc", "sodium", "potassium", "chloride", "bicarb", "mg", "ppbs", "rbs", "insulin", "cpep", "folate"];
   const BATCH4 = ["lpa", "apob", "homocys", "ck", "ldh", "testo", "fsh", "lh", "e2", "prl", "cortisol", "pth", "amylase", "lipase", "pt", "inr", "aptt", "fibrinogen"];
-  const NEWT = [...BATCH1, ...BATCH2, ...BATCH4];
+  const ABS = ["anc", "alc", "amc", "aec", "abc"];
+  const NEWT = [...BATCH1, ...BATCH2, ...BATCH4, ...ABS];
 
   // Habits a result can add (beyond the base 12-week plan). from/to are day numbers.
   const EXTRA = {
@@ -250,7 +258,23 @@
     for (const [k, re, not] of THIRD) if (re.test(n)) return not && not.test(n) ? false : k;
     return null;
   }
+  // 3.46: absolute counts ("Absolute Neutrophil Count", "ANC", "AEC", "Neutrophils (absolute)"), checked before
+  // NOT_FIRST, which keeps them away from the percentages. Absolute reticulocyte or immature granulocyte counts are other tests.
+  const ABSN = [["anc", "neutrophil(ic)?s?"], ["alc", "lymphocytes?"], ["amc", "monocytes?"], ["aec", "eosinophil(ic)?s?"], ["abc", "basophils?"]];
+  const ABSSHORT = { anc: /^(anc|abs neut)$/, alc: /^(alc|abs lymph)$/, amc: /^(amc|abs mono)$/, aec: /^(aec|abs eos|abs eo)$/ };
+  function absolute(n) {
+    if (/(reticulocyte|immature|granulocyte|ratio)/.test(n)) return null;
+    const m = n.match(/^(.*?)\s*\(?\b(aec|anc|alc|amc)\b\)?\s*$/);
+    for (const [k, w] of ABSN) {
+      const re = new RegExp("\\b(absolute|abs)\\.? ?" + w + "( count)?\\b|\\b" + w + "\\.? ?\\(?(absolute|abs)\\b|\\b" + w + " count absolute\\b");
+      if (re.test(n)) return k;
+    }
+    for (const [k, re] of Object.entries(ABSSHORT)) if (re.test(n) || m && m[2] === k && !m[1]) return k;
+    return null;
+  }
   function first(n) {
+    const sa = absolute(n);
+    if (sa) return sa;
     const s3 = third(n);
     if (s3 === false) return false;
     if (s3) return s3;
@@ -324,6 +348,7 @@
     rbc: { "10^6/ul": same, "10^12/l": same }, wbc: { ...COUNT }, plt: { ...COUNT, "lakh/ul": by(100) },
     hct: { "%": same }, mcv: { "fl": same }, mch: { "pg": same }, mchc: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, rdw: { "%": same },
     neut: { "%": same }, lymph: { "%": same }, mono: { "%": same }, eos: { "%": same }, baso: { "%": same },
+    anc: { ...COUNT }, alc: { ...COUNT }, amc: { ...COUNT }, aec: { ...COUNT }, abc: { ...COUNT },
     bili: { "mg/dl": same, "umol/l": x => x / 17.1 }, dbili: { "mg/dl": same, "umol/l": x => x / 17.1 }, ibili: { "mg/dl": same, "umol/l": x => x / 17.1 },
     alp: { "u/l": same, "iu/l": same }, tprot: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, alb: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, glob: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 },
     bun: { "mg/dl": same }, urea: { "mg/dl": same },
@@ -347,7 +372,7 @@
     insulin: { "uiu/ml": same, "uu/ml": same, "miu/l": same, "mu/l": same }, cpep: { "ng/ml": same },
     folate: { "ng/ml": same, "ug/l": same, "nmol/l": x => x / 2.266 }
   };
-  const DEC = { lpa: 0, apob: 0, homocys: 1, ck: 0, ldh: 0, testo: 0, fsh: 1, lh: 1, e2: 0, prl: 1, cortisol: 1, pth: 0, amylase: 0, lipase: 0, pt: 1, inr: 2, aptt: 1, fibrinogen: 0, ft4: 2, ft3: 2, t3: 0, tibc: 0, uibc: 0, sodium: 0, chloride: 0, bicarb: 0, potassium: 1, mg: 1, ppbs: 0, rbs: 0, folate: 1, wbc: 2, plt: 0, bili: 2, dbili: 2, ibili: 2, tprot: 1, alb: 1, glob: 1, mchc: 1, glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
+  const DEC = { anc: 2, alc: 2, amc: 2, aec: 2, abc: 2, lpa: 0, apob: 0, homocys: 1, ck: 0, ldh: 0, testo: 0, fsh: 1, lh: 1, e2: 0, prl: 1, cortisol: 1, pth: 0, amylase: 0, lipase: 0, pt: 1, inr: 2, aptt: 1, fibrinogen: 0, ft4: 2, ft3: 2, t3: 0, tibc: 0, uibc: 0, sodium: 0, chloride: 0, bicarb: 0, potassium: 1, mg: 1, ppbs: 0, rbs: 0, folate: 1, wbc: 2, plt: 0, bili: 2, dbili: 2, ibili: 2, tprot: 1, alb: 1, glob: 1, mchc: 1, glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
   // "known": the unit is the app's own or one it converts; "unknown": left as written (check it on the review screen)
   function unitState(key, unit) {
     if (!CATALOG[key] || unit == null || unit === "") return "known";
@@ -498,7 +523,15 @@
     return { tags, adds, notes, latest: L };
   }
 
-  const live = t => t && (t.phase === "active" || t.phase === "maintain");
+  // 3.46: haemoglobin, creatinine and blood sugar are judged on both sides of the range (MedlinePlus gives a meaning
+  // for a high and a low result), but the plan only follows the side its habits are for: a high haemoglobin or a
+  // low creatinine or sugar adds or keeps no habit; the doctor decides what follows.
+  const PDIR = { hb: "low", creatinine: "high", glucose: "high", rbs: "high" };
+  const pSide = (t, st) => !t || !PDIR[t.key] || PDIR[t.key] === st;
+  const otherSide = t => !!(t && PDIR[t.key] && (t.status === "low" || t.status === "high") && t.status !== PDIR[t.key]);
+  const activeP = t => !!t && t.phase === "active" && pSide(t, t.status);
+  const maintP = t => !!t && t.phase === "maintain" && pSide(t, t.wasStatus);
+  const live = t => activeP(t) || maintP(t);
   function isNeeded(id, L) {
     const need = NEED[id];
     if (!need) return true;
@@ -511,7 +544,7 @@
     const need = NEED[id];
     if (!need) return false;
     const tested = need.filter(k => L[k]);
-    return tested.length > 0 && !tested.some(k => L[k].phase === "active") && tested.some(k => L[k].phase === "maintain");
+    return tested.length > 0 && !tested.some(k => activeP(L[k])) && tested.some(k => maintP(L[k]));
   }
   // maint: kept because a result is back in range but not yet confirmed; lite: a lighter version exists
   const lighten = h => MAINT[h.id] ? { ...h, ...MAINT[h.id], maint: true, lite: true, w: "" } : { ...h, maint: true, lite: false };
@@ -531,13 +564,13 @@
   }
 
   // With high sugar, week 1 tapers chai sugar to none by day 7 (everyone else: half in week 1, none from day 8).
-  const sugarHigh = L => ["hba1c", "glucose"].some(k => L[k] && L[k].phase === "active");
+  const sugarHigh = L => ["hba1c", "glucose"].some(k => activeP(L[k]));
   const TAPER = n => n <= 3 ? "Chai with half the usual sugar" : n <= 6 ? "Chai with a quarter of the usual sugar" : "Chai without sugar";
   const TAPER_PLAN = "Chai sugar: half (days 1–3), a quarter (days 4–6), none from day 7";
   const taperW = "Cutting down over a week is easier to stick with than stopping at once.";
 
   // Kidney filtering low (eGFR) or creatinine high: protein becomes "as your doctor advises" instead of "more protein".
-  const kidneyKey = L => ["egfr", "creatinine"].find(k => L[k] && L[k].phase === "active");
+  const kidneyKey = L => ["egfr", "creatinine"].find(k => activeP(L[k]));
   const KIDNEY = { t: "Protein as your doctor advises", w: "", pw: "Your kidney results need a doctor's review. Don't add protein powders or extra protein without their OK." };
   const kidneySafe = (list, L) => { const k = kidneyKey(L); return k ? list.map(h => h.id === "protein" ? { ...h, ...KIDNEY, pk: k } : h) : list; };
 
@@ -653,8 +686,26 @@
     mpwtloss: { name: "MedlinePlus: Weight loss - unintentional", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003107.htm" },
     mplab: { name: "MedlinePlus Lab Tests", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" },
     mpency: { name: "MedlinePlus Medical Encyclopedia (normal results for the blood count, liver and kidney tests)", short: "MedlinePlus", url: "https://medlineplus.gov/encyclopedia.html" },
-    msd: { name: "MSD Manual, Consumer Version", short: "MSD Manual", url: "https://www.msdmanuals.com/home" }
+    msd: { name: "MSD Manual, Consumer Version", short: "MSD Manual", url: "https://www.msdmanuals.com/home" },
+    // 3.46: Indian sources first (opened and checked 28 Dec 2026)
+    icmrt2: { name: "ICMR Standard Treatment Workflow: Type 2 diabetes", short: "ICMR", url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567245_diabetes_mellitus_type_2.pdf", india: true },
+    icmrthy: { name: "ICMR Standard Treatment Workflow: Hypothyroidism", short: "ICMR", url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_hypothyroidism.pdf", india: true },
+    icmrckd: { name: "ICMR Standard Treatment Workflow: Chronic kidney disease", short: "ICMR", url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1784807344_chronickidneydisease-updated.pdf", india: true },
+    msdgout: { name: "MSD Manual: Gout", short: "MSD Manual", url: "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/gout-and-calcium-pyrophosphate-arthritis/gout" },
+    mpalt: { name: "MedlinePlus: Alanine transaminase (ALT) blood test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003473.htm" },
+    mpdiff: { name: "MedlinePlus: Blood differential test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003657.htm" },
+    mphb: { name: "MedlinePlus: Hemoglobin", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003645.htm" },
+    mpcreat: { name: "MedlinePlus: Creatinine blood test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003475.htm" },
+    mpphos: { name: "MedlinePlus: Phosphorus in diet", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/002424.htm" },
+    mpsugar: { name: "MedlinePlus: Blood sugar test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003482.htm" }
   };
+  for (const r of Object.values(REF)) if (/nin\.res\.in|icmr\.gov\.in/.test(r.url)) r.india = true;
+  // 3.46: where a source comes from. Indian sources are listed first, then international ones (WHO, MSD Manual),
+  // then the rest; MedlinePlus (run by the US National Library of Medicine) is marked "US source".
+  const origin = r => r.india || /nin\.res\.in|icmr\.gov\.in/.test(r.url) ? "in" : /medlineplus\.gov/.test(r.url) ? "us" : "intl";
+  const RANK = { in: 0, intl: 1, us: 2 };
+  const usTag = r => r && origin(r) === "us" ? ' <span class="srcus">(US source)</span>' : "";
+  const byOrigin = rs => rs.map((r, i) => [r, i]).sort((a, b) => RANK[origin(a[0])] - RANK[origin(b[0])] || a[1] - b[1]).map(x => x[0]);
   // Which sources back each habit. "meds" follows the user's own prescription, so it has none.
   const HABIT_REF = {
     water: ["nin", "mpwater"], sun: ["mpvitd", "nin"], walk: ["whopa", "mpdiabex"], chai: ["whodiet", "nin"],
@@ -662,7 +713,7 @@
     strength: ["whopa", "nin"], plate: ["nin", "whodiet"], nofried: ["nin", "whodiet"], screens: ["mpsleephab", "nin"],
     weigh: ["nin"], millet: ["nin"], b12food: ["mpb12"], noalcohol: ["whoalc"], calcium: ["mpcalcium", "nin"], ironfood: ["mpiron"]
   };
-  const refsFor = id => (HABIT_REF[id] || []).map(k => REF[k]);
+  const refsFor = id => byOrigin((HABIT_REF[id] || []).map(k => REF[k]));
   // MedlinePlus page for each test: what it is, why it is done, what results mean.
   const LAB = {
     vitd: "vitamin-d-test", b12: "vitamin-b-test", hba1c: "hemoglobin-a1c-hba1c-test", glucose: "blood-glucose-test",
@@ -706,7 +757,12 @@
     if (k === "hb") out.push(REF.whohb);
     if (k === "hdl") out.push(REF.msdms);
     if (["chol", "ldl", "tg", "hdl"].includes(k)) out.push(REF.msdlip);
-    return out;
+    if (["hba1c", "glucose", "ppbs", "rbs"].includes(k)) out.push(REF.icmrt2);
+    if (["tsh", "ft4", "t4"].includes(k)) out.push(REF.icmrthy);
+    if (["creatinine", "egfr"].includes(k)) out.push(REF.icmrckd);
+    if (k === "uric") out.push(REF.msdgout);
+    if (["anc", "alc", "amc", "aec", "abc"].includes(k)) out.push(REF.mpdiff);
+    return byOrigin(out);
   };
 
   const RETEST = {
@@ -735,11 +791,30 @@
   const addDaysIso = (d, n) => { const [y, m, dd] = d.split("-").map(Number); const x = new Date(y, m - 1, dd + n); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
 
   // Next blood test: items due (each with its own date), the earliest date, and what to repeat together.
+  // 3.46: where an Indian guideline gives its own cut-off, compare it with the lab's range. The lab's range still
+  // decides OK / high / low; the note only says when the lab's range reaches into what ICMR calls prediabetes.
+  // ICMR Standard Treatment Workflow, Type 2 diabetes: prediabetes = HbA1c 5.7-6.4%, fasting glucose 100-125 mg/dL;
+  // diabetes = HbA1c 6.5% or more, fasting glucose 126 mg/dL or more.
+  const INDIA = { hba1c: { high: 5.7, band: "5.7 to 6.4", dia: 6.5, src: "icmrt2" }, glucose: { high: 100, band: "100 to 125", dia: 126, src: "icmrt2" } };
+  function indiaNote(t0) {
+    if (!t0 || !INDIA[t0.key] || unitState(t0.key, t0.unit) === "unknown") return null;
+    const t = std(t0), g = INDIA[t.key], hi = t.high, v = Number(t.value), u = CATALOG[t.key].unit;
+    if (hi == null || !(hi > g.high + 1e-9) || !isFinite(v)) return null;
+    const st = status(t);
+    const kind = st !== "ok" ? "lab" : v >= g.dia ? "dia" : v >= g.high ? "gap" : "lab";
+    const range = (t.low != null ? `${t.low}–${hi}` : `up to ${hi}`) + " " + u;
+    const text = kind === "dia" ? `Your result is inside your lab's range (${range}), but ICMR's guideline for Indians counts ${g.dia} ${u} or more as diabetes. Please see your doctor.`
+      : kind === "gap" ? `Your result is inside your lab's range (${range}), but ICMR's guideline for Indians counts ${g.band} ${u} as prediabetes. Ask your doctor what this means for you.`
+      : `Your lab's healthy range goes up to ${hi} ${u}. ICMR's guideline for Indians counts ${g.band} ${u} as prediabetes. Ask your doctor which applies to you.`;
+    return { kind, flag: kind === "gap" || kind === "dia", text, short: kind === "dia" ? "ICMR: diabetes range" : kind === "gap" ? "ICMR: prediabetes range" : "", src: REF[g.src] };
+  }
+
   function retest(reports, today) {
     if (!reports || !reports.length) return null;
     const L = latest(reports), items = [], doctor = [];
     for (const [k, t] of Object.entries(L)) {
       // 3.39: a test without a checked interval that is out of range: the doctor decides when to test again
+      if (t.phase === "active" && otherSide(t)) { doctor.push({ key: k, text: "Ask your doctor when to test this again.", src: REF.mplabres }); continue; }
       if (live(t) && !RETEST[k] && t.phase === "active" && NEWT.includes(k)) { doctor.push({ key: k, text: "Ask your doctor when to test this again.", src: REF.mplabres }); continue; }
       if (!live(t) || !RETEST[k]) continue;
       const rt = RETEST[k];
@@ -758,5 +833,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { ABS, INDIA, indiaNote, PDIR, otherSide, origin, byOrigin, usTag, BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();
