@@ -124,6 +124,59 @@ const a4 = S.answer("free t4", reps), a5 = S.answer("electrolytes", reps), a6 = 
 check("Ask: Free T4 also shows TSH (they are read together) and names the thyroid test to ask for", a4.understood.keys.includes("ft4") && a4.understood.keys.includes("tsh") && a4.missing.some(x => /Thyroid/.test(x.name)), a4.missing);
 check("Ask: 'electrolytes' covers sodium, potassium and chloride; folate is no longer called a test the app doesn't track", ["sodium", "potassium", "chloride"].every(k => a5.understood.keys.includes(k)) && !a6.others.length && a6.understood.keys.includes("folate"), [a5.understood.keys, a6.others]);
 
+// ---------- batch 4: heart extras, hormones, pancreas, clotting ----------
+const names4 = {
+  "Lipoprotein (a)": "lpa", "Lp(a)": "lpa", "Apolipoprotein B": "apob", "Apo B": "apob", "APO B-100": "apob", "Homocysteine": "homocys", "Serum Homocysteine": "homocys",
+  "CPK": "ck", "CPK Total": "ck", "CK-NAC": "ck", "Creatine Kinase": "ck", "LDH": "ldh", "Lactate Dehydrogenase (LDH)": "ldh",
+  "Testosterone Total": "testo", "Testosterone": "testo", "FSH": "fsh", "Follicle Stimulating Hormone (FSH)": "fsh", "LH": "lh", "Luteinising Hormone": "lh",
+  "Estradiol (E2)": "e2", "Oestradiol": "e2", "Prolactin": "prl", "Serum Prolactin": "prl", "Cortisol Morning": "cortisol", "Serum Cortisol 8 AM": "cortisol",
+  "PTH Intact": "pth", "Parathyroid Hormone": "pth", "Amylase": "amylase", "Serum Lipase": "lipase", "Prothrombin Time (PT)": "pt", "PT": "pt",
+  "INR": "inr", "International Normalised Ratio": "inr", "APTT": "aptt", "Activated Partial Thromboplastin Time": "aptt", "Fibrinogen": "fibrinogen"
+};
+const got4 = Object.entries(names4).map(([n, k]) => [n, R.keyFor(n), k]).filter(x => x[1] !== x[2]);
+check("heart, hormone, pancreas and clotting names on lab reports are matched to the batch 4 tests (36 names)", !got4.length, got4);
+const nots4 = ["Lp-PLA2", "ApoB/ApoA1 Ratio", "Apolipoprotein A1", "CK-MB", "Creatine Kinase MB", "LDH Isoenzymes", "Free Testosterone", "Bioavailable Testosterone", "LH/FSH Ratio",
+  "Macroprolactin", "Cortisol Evening", "Salivary Cortisol", "PTHrP", "Urine Amylase", "Lipoprotein Lipase", "PT Control", "Prothrombin Time Control", "aPTT Control", "Fibrinogen Degradation Products", "Pt Name"];
+const wrong4 = nots4.map(n => [n, R.keyFor(n)]).filter(x => x[1]);
+check("look-alike tests stay apart: Lp-PLA2, ApoB/ApoA1 ratio, ApoA1, CK-MB, LDH isoenzymes, free testosterone, LH/FSH ratio, macroprolactin, evening and salivary cortisol, PTHrP, urine amylase, lipoprotein lipase, the PT and APTT control, FDP, and 'Pt Name'", !wrong4.length, wrong4);
+check("earlier tests keep their names: Platelet Count, SGPT, Haemoglobin, Total Protein, Phosphorus, Free T4", R.keyFor("Platelet Count") === "plt" && R.keyFor("SGPT") === "alt" && R.keyFor("Haemoglobin") === "hb" && R.keyFor("Total Protein") === "tprot" && R.keyFor("Phosphorus") === "phosphorus" && R.keyFor("Free T4") === "ft4", "");
+R.setSex("m"); const m4 = R.CATALOG.prl.high; R.setSex("f"); const f4 = R.CATALOG.prl.high; R.setSex(null);
+check("prolactin uses the MedlinePlus limit for men and women (men under 20, women under 25 ng/mL)", m4 === 20 && f4 === 25, { m4, f4 });
+check("other units are converted with the factors on the MedlinePlus pages: testosterone 6.1 nmol/L → 176 ng/dL, 0.5 ng/mL → 50; estradiol 110 pmol/L → 30 pg/mL; cortisol 276 nmol/L → 10 µg/dL; fibrinogen 3.1 g/L → 310 mg/dL",
+  s2("testo", 6.1, "nmol/L") === 176 && s2("testo", 0.5, "ng/mL") === 50 && s2("e2", 110, "pmol/L") === 30 && s2("cortisol", 276, "nmol/L") === 10 && s2("fibrinogen", 3.1, "g/L") === 310,
+  [s2("testo", 6.1, "nmol/L"), s2("testo", 0.5, "ng/mL"), s2("e2", 110, "pmol/L"), s2("cortisol", 276, "nmol/L"), s2("fibrinogen", 3.1, "g/L")]);
+check("seconds and a plain INR are known units; Lp(a) in nmol/L is never converted (the app has no checked factor) and is marked as a unit to check",
+  R.unitState("pt", "Seconds") === "known" && R.unitState("aptt", "sec") === "known" && R.unitState("inr", "") === "known" && R.unitState("inr", "Ratio") === "known" && R.unitState("lpa", "nmol/L") === "unknown" && s2("lpa", 75, "nmol/L") === 75,
+  [R.unitState("pt", "Seconds"), R.unitState("inr", "Ratio"), R.unitState("lpa", "nmol/L")]);
+check("tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the report's range",
+  ["testo", "fsh", "lh", "e2", "cortisol", "homocys", "ck"].every(k => st(k, 20, "") === "none") && st("testo", 176, "ng/dL", 249, 836) === "low" && st("homocys", 18.6, "µmol/L", 5, 15) === "high", "");
+const d4 = { lpa: st("lpa", 42, "mg/dL"), apob: st("apob", 160, "mg/dL"), ldh: st("ldh", 250, "U/L"), pth: st("pth", 78, "pg/mL"), amylase: st("amylase", 30, "U/L"), lipase: st("lipase", 45, "U/L"),
+  pt: st("pt", 14.2, "sec"), inr: st("inr", 1.21, ""), aptt: st("aptt", 31, "sec"), fibrinogen: st("fibrinogen", 310, "mg/dL") };
+check("with no range on the report, the MedlinePlus defaults judge: Lp(a) 42 high (under 30), ApoB 160 high, LDH 250 high, PTH 78 high, amylase 30 low, lipase 45 OK, PT 14.2 s high, INR 1.21 high, APTT 31 s OK, fibrinogen 310 OK",
+  d4.lpa === "high" && d4.apob === "high" && d4.ldh === "high" && d4.pth === "high" && d4.amylase === "low" && d4.lipase === "ok" && d4.pt === "high" && d4.inr === "high" && d4.aptt === "ok" && d4.fibrinogen === "ok", d4);
+check("each batch 4 test links to its MedlinePlus page (PT and INR to the PT/INR page and the normal results page; homocysteine to its lab test page)",
+  R.BATCH4.every(k => R.testRefs(k).length >= 1) && R.testRefs("inr").length === 2 && R.testRefs("inr")[0].url.includes("prothrombin-time-test-and-inr") && R.testRefs("homocys").length === 1, R.BATCH4.filter(k => !R.testRefs(k).length));
+const rt4 = R.retest([{ id: "a", date: "2026-10-01", tests: [{ key: "inr", value: 1.6, unit: "", low: 0.8, high: 1.1 }] }], "2026-11-01");
+check("an out-of-range batch 4 test has no made-up retest interval: 'Ask your doctor when to test this again' (INR 1.6)", rt4.doctor.some(d => d.key === "inr" && /Ask your doctor/.test(d.text)), rt4);
+const pl4 = R.plan([{ id: "x", date: "2026-01-01", added: "2026-01-01", tests: [{ key: "lpa", value: 80, unit: "mg/dL" }, { key: "prl", value: 60, unit: "ng/mL" }, { key: "inr", value: 2.5, unit: "" }, { key: "lipase", value: 400, unit: "U/L" }, { key: "homocys", value: 25, unit: "µmol/L", low: 5, high: 15 }] }], "2026-01-10", 10);
+check("the batch 4 tests add no habits and change no habit (no checked source for a habit yet)", !Object.keys(pl4.adds).length && !Object.keys(pl4.tags).length, pl4);
+const lines4 = ["COAGULATION PROFILE", "Prothrombin Time (PT) 14.2 Seconds 11.0 - 13.5", "PT Control 12.5 Seconds", "INR 1.21 0.8 - 1.1", "APTT 31.4 sec 25 - 35", "Fibrinogen 310 mg/dL 200 - 400",
+  "Lipoprotein (a) 42 mg/dL < 30", "Apolipoprotein B 118 mg/dL 60 - 130", "Homocysteine 18.6 umol/L 5.0 - 15.0", "CPK Total 210 U/L 39 - 308", "CK-MB 22 U/L 0 - 25", "LDH 190 U/L 125 - 220",
+  "Testosterone Total 6.1 nmol/L 8.6 - 29.0", "FSH 7.2 mIU/mL 1.5 - 12.4", "LH 5.1 mIU/mL 1.7 - 8.6", "Estradiol (E2) 28 pg/mL 10 - 50", "Prolactin 31.5 ng/mL 4.0 - 15.2",
+  "Cortisol Morning 14.2 ug/dL 6.2 - 19.4", "PTH Intact 78 pg/mL 15 - 65", "Amylase 62 U/L 28 - 100", "Lipase 45 U/L 13 - 60"];
+const res4 = P.parse(lines4, {}), by4 = Object.fromEntries(res4.tests.map(t => [t.key, t]));
+check("a made-up clotting, heart, hormone and pancreas page is read: all 18 results with their units and the lab's ranges (PT 14.2 s, 11 to 13.5; INR 1.21 with no unit; Lp(a) under 30)",
+  R.BATCH4.every(k => by4[k]) && by4.pt.value === 14.2 && by4.pt.low === 11 && by4.pt.high === 13.5 && by4.inr.value === 1.21 && by4.inr.high === 1.1 && by4.lpa.high === 30 && by4.lpa.low == null && by4.testo.unit === "nmol/L",
+  R.BATCH4.filter(k => !by4[k]));
+check("on that page the PT control and CK-MB are kept under 'Also on your report', not read as PT or CK", ["PT Control", "CK - MB"].every(n => (res4.other || []).some(o => o.name.replace(/\s+/g, " ") === n)) && by4.pt.value === 14.2 && by4.ck.value === 210, res4.other);
+const a7 = S.answer("what is my inr", [{ id: "b", date: "2026-12-01", tests: [{ key: "inr", value: 1.4, unit: "", low: 0.8, high: 1.1 }, { key: "pt", value: 15, unit: "sec", low: 11, high: 13.5 }] }]);
+const a8 = S.answer("clotting test", []), a9 = S.answer("pancreas", []), a10 = S.answer("how much warfarin should i take", []), a11 = S.answer("testosterone", []);
+check("Ask: 'what is my inr' answers with your INR and PT (read together)", a7.found.map(f => f.key).sort().join() === "inr,pt", a7.found.map(f => f.key));
+check("Ask: 'clotting test' covers PT, INR, APTT and fibrinogen and names the coagulation profile to ask for", ["pt", "inr", "aptt", "fibrinogen"].every(k => a8.understood.keys.includes(k)) && a8.missing.some(m => /Coagulation profile/.test(m.name)), a8.missing);
+check("Ask: 'pancreas' covers amylase and lipase", ["amylase", "lipase"].every(k => a9.understood.keys.includes(k)), a9.understood.keys);
+check("Ask: a blood thinner dose question gets 'ask your doctor', never a dose ('how much warfarin should i take')", a10.meds === true && a10.kind !== "answer", a10.kind);
+check("Ask: testosterone is no longer a test the app doesn't track: it names the test to ask for", !a11.others.length && a11.missing.some(m => m.name === "Testosterone"), a11);
+
 // ---------- screens ----------
 (async () => {
   const b = await chromium.launch(), errs = [];
@@ -217,6 +270,35 @@ check("Ask: 'electrolytes' covers sodium, potassium and chloride; folate is no l
     await p.click('#sheet [data-x="dupsave"]').catch(() => {}); await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(300);
     r = await p.evaluate(() => state.reports.some(x => (x.other || []).some(o => o.name === "Zinc") && !x.tests.length));
     check("save: a report with only kept results is saved" + tag, r, "");
+    // batch 4 on the screens: groups, body map, result panel notes
+    await p.evaluate(() => { document.querySelectorAll(".panelwrap .pclose, #sheet [data-x=close]").forEach(x => x.click());
+      state = shape({ start: add(TODAY, -20), reports: [{ id: "b4", date: add(TODAY, -1), added: add(TODAY, -1), lab: "T", tests: [
+        { key: "inr", name: "INR", value: 1.4, unit: "", low: 0.8, high: 1.1 }, { key: "pt", name: "Prothrombin Time", value: 14.9, unit: "Seconds", low: 11, high: 13.5 },
+        { key: "prl", name: "Prolactin", value: 9, unit: "ng/mL", low: 4, high: 15.2 }, { key: "lpa", name: "Lipoprotein (a)", value: 52, unit: "mg/dL", low: null, high: 30 },
+        { key: "testo", name: "Testosterone Total", value: 500, unit: "ng/dL", low: null, high: null }, { key: "lipase", name: "Lipase", value: 40, unit: "U/L", low: 13, high: 60 },
+        { key: "pth", name: "PTH Intact", value: 40, unit: "pg/mL", low: 15, high: 65 }] }], profile: {}, plan: {} });
+      persist(); render(); show("health"); HealthUI.showPane("all"); });
+    await p.waitForTimeout(300);
+    r = await p.evaluate(() => { const g = [...document.querySelectorAll('#hBody [data-pane="all"] .rgroup')];
+      const grp = t => g.find(x => x.querySelector("summary .eyebrow").textContent.trim() === t);
+      const keys = el => el ? [...el.querySelectorAll("[data-m]")].map(x => x.dataset.m) : [];
+      const L = ResetRules.latest(state.reports), s = id => BodyMap.sysState(BodyMap.SYS.find(x => x.id === id), L);
+      return { attn: keys(grp(I18N.t("Needs attention"))), normal: keys(grp(I18N.t("Normal"))), norange: keys(grp(I18N.t("No range on your report"))),
+        heart: s("heart").ts.map(t => t.key), blood: s("blood").ts.map(t => t.key), sugar: s("sugar").ts.map(t => t.key), bones: s("bones").ts.map(t => t.key), whole: s("whole").ts.map(t => t.key),
+        txt: document.querySelector('#hBody [data-pane="all"]').innerText, ov: document.documentElement.scrollWidth > window.innerWidth };
+    });
+    check("All results: batch 4 tests take their places: INR, PT and Lp(a) under Needs attention, prolactin, lipase and PTH Normal, testosterone with no range in its own group" + tag,
+      ["inr", "pt", "lpa"].every(k => r.attn.includes(k)) && ["prl", "lipase", "pth"].every(k => r.normal.includes(k)) && r.norange.includes("testo"), r);
+    check("body map: Lp(a) under the heart, PT and INR under blood, lipase under blood sugar (the pancreas), PTH under bones, prolactin and testosterone under the whole body" + tag,
+      r.heart.includes("lpa") && r.blood.includes("inr") && r.blood.includes("pt") && r.sugar.includes("lipase") && r.bones.includes("pth") && r.whole.includes("prl") && r.whole.includes("testo"), r);
+    check("All results: an INR with no unit shows no 'undefined' or 'null', and the page has no sideways scroll" + tag, !/undefined|null|NaN/.test(r.txt) && !r.ov, r.txt.slice(0, 300));
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/b4-all-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
+    await p.click('#hBody [data-pane="all"] [data-m="inr"]'); await p.waitForTimeout(250);
+    r = await p.evaluate(() => { const el = document.getElementById("panelIn"); return { t: el.innerText, links: [...el.querySelectorAll(".srcs a")].map(a => a.href) }; });
+    check("result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages" + tag,
+      (/warfarin/.test(r.t) || /वारफ़रिन/.test(r.t)) && (/between 2 and 3/.test(r.t) || /2 और 3 के बीच/.test(r.t)) && (/Don't change a blood thinner on your own/.test(r.t) || /अपने आप न बदलें/.test(r.t)) && r.links.some(u => /prothrombin-time-test-and-inr/.test(u)) && r.links.some(u => /003652/.test(u)), r);
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/b4-inr-${dev.replace(/ /g, "")}-${scheme}-${lang}.png` });
+    await p.click(".panelwrap .pclose"); await p.waitForTimeout(150);
     await ctx.close();
   }
   check("no page errors", !errs.length, errs);

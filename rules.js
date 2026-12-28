@@ -76,13 +76,35 @@
     rbs:       { name: "Random blood sugar", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "Blood sugar at any time of day, whenever you last ate." },
     insulin:   { name: "Insulin, fasting", unit: "µIU/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "The hormone that moves sugar from the blood into the cells. It is read together with your blood sugar." },
     cpep:      { name: "C-peptide", unit: "ng/mL", low: 0.3, high: 3.3, dir: "both", aka: [], about: "Made along with insulin, so it shows how much insulin your body makes. It is not used to diagnose diabetes." },
-    folate:    { name: "Folate (folic acid)", unit: "ng/mL", low: 2.7, high: 17, dir: "low", aka: [], about: "A B vitamin the body needs to make red blood cells. Found in green leafy vegetables, dals and beans." }
+    folate:    { name: "Folate (folic acid)", unit: "ng/mL", low: 2.7, high: 17, dir: "low", aka: [], about: "A B vitamin the body needs to make red blood cells. Found in green leafy vegetables, dals and beans." },
+    // batch 4: heart extras, hormones, pancreas, clotting. Ranges: MedlinePlus Medical Encyclopedia (Lp(a), ApoB, LDH, prolactin,
+    // PTH, amylase, lipase, PT and INR, PTT, fibrinogen), checked Dec 2026. Tests whose range depends on age, sex, the time of day
+    // or the menstrual cycle (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the lab's range.
+    lpa:       { name: "Lipoprotein(a) (heart)", unit: "mg/dL", low: null, high: 30, dir: "high", aka: [], about: "A kind of fat-carrying particle in the blood. Your level is inherited through your genes and is not changed by weight, diet or exercise." },
+    apob:      { name: "ApoB (heart)", unit: "mg/dL", low: null, high: 150, dir: "high", aka: [], about: "The protein in LDL and similar particles that carry cholesterol around the body. It helps your doctor see the type of high cholesterol." },
+    homocys:   { name: "Homocysteine", unit: "µmol/L", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "A substance that vitamins B6, B12 and folic acid break down. It goes up when you are short of one of them." },
+    ck:        { name: "Creatine kinase (CK)", unit: "U/L", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "An enzyme found mainly in the muscles, heart and brain. It leaks into the blood when muscle is injured or stressed." },
+    ldh:       { name: "Lactate dehydrogenase (LDH)", unit: "U/L", low: null, high: 220, dir: "high", aka: [], about: "A protein found in many tissues. A raised level shows that some tissue in the body is damaged, not which one." },
+    testo:     { name: "Testosterone, total", unit: "ng/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A hormone made by both men and women, mostly by the testicles in men and the ovaries in women. The normal level depends on your age and sex." },
+    fsh:       { name: "FSH (hormone)", unit: "mIU/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A hormone from the pituitary gland. In women it helps manage the menstrual cycle and the ovaries; in men it helps make sperm. The normal level depends on your age, sex and cycle." },
+    lh:        { name: "LH (hormone)", unit: "mIU/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A hormone from the pituitary gland. In women it starts the release of an egg; in men it is checked for fertility. The normal level depends on your age, sex and cycle." },
+    e2:        { name: "Estradiol (hormone)", unit: "pg/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "The main form of the hormone estrogen. The normal level depends on your sex, age, menstrual cycle and menopause." },
+    prl:       { name: "Prolactin (hormone)", unit: "ng/mL", low: null, get high() { return SEX === "f" ? 25 : 20; }, dir: "high", aka: [], about: "A hormone from the pituitary gland that helps make breast milk. It is checked for irregular periods, fertility, low sex drive and pituitary problems." },
+    cortisol:  { name: "Cortisol (hormone)", unit: "µg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A stress hormone made by the adrenal glands. Its level changes through the day, so the time the blood was taken matters." },
+    pth:       { name: "Parathyroid hormone (PTH)", unit: "pg/mL", low: 10, high: 65, dir: "both", aka: [], about: "A hormone from four small glands in the neck. It controls the calcium, phosphorus and vitamin D in your blood." },
+    amylase:   { name: "Amylase (pancreas)", unit: "U/L", low: 40, high: 140, dir: "both", aka: [], about: "An enzyme that helps digest starch, made mostly in the pancreas and the glands that make saliva. It is checked mainly for pancreatitis." },
+    lipase:    { name: "Lipase (pancreas)", unit: "U/L", low: null, high: 160, dir: "high", aka: [], about: "An enzyme the pancreas makes to help the body take in fat. It rises when the pancreas is damaged, most often in pancreatitis." },
+    pt:        { name: "Prothrombin time (PT, clotting)", unit: "sec", low: null, high: 13.5, dir: "high", aka: [], about: "How many seconds your blood takes to clot. It is used to check bleeding problems, the liver, and the blood thinner warfarin." },
+    inr:       { name: "INR (clotting)", unit: "", low: null, high: 1.1, dir: "high", aka: [], about: "The prothrombin time written in a way that is the same in every lab. If you take warfarin, your doctor keeps it higher on purpose." },
+    aptt:      { name: "APTT (clotting)", unit: "sec", low: null, high: 35, dir: "high", aka: [], about: "How many seconds your blood takes to clot, checking a different part of clotting than PT. It is also used with the blood thinner heparin." },
+    fibrinogen:{ name: "Fibrinogen (clotting)", unit: "mg/dL", low: 200, high: 400, dir: "both", aka: [], about: "A protein made by the liver that helps blood clots form and stop bleeding." }
   };
   // 3.39: tests of batch 1 (shown in the body map, not suggested as tests to ask for)
   const BATCH1 = ["rbc", "wbc", "plt", "hct", "mcv", "mch", "mchc", "rdw", "neut", "lymph", "mono", "eos", "baso", "bili", "dbili", "ibili", "alp", "tprot", "alb", "glob", "agratio", "bun", "urea"];
   // batch 2 (same treatment as batch 1: no habits, no retest interval, not suggested as tests to ask for)
   const BATCH2 = ["ft4", "ft3", "t3", "t4", "antitpo", "tibc", "tsat", "uibc", "sodium", "potassium", "chloride", "bicarb", "mg", "ppbs", "rbs", "insulin", "cpep", "folate"];
-  const NEWT = [...BATCH1, ...BATCH2];
+  const BATCH4 = ["lpa", "apob", "homocys", "ck", "ldh", "testo", "fsh", "lh", "e2", "prl", "cortisol", "pth", "amylase", "lipase", "pt", "inr", "aptt", "fibrinogen"];
+  const NEWT = [...BATCH1, ...BATCH2, ...BATCH4];
 
   // Habits a result can add (beyond the base 12-week plan). from/to are day numbers.
   const EXTRA = {
@@ -200,7 +222,38 @@
     for (const [k, re, not] of SECOND) if (re.test(n)) return not && not.test(n) ? false : k;
     return null;
   }
+  // batch 4, checked first: heart extras, hormones, pancreas, clotting. A look-alike returns false (CK-MB, free testosterone,
+  // PT control, lipoprotein lipase, Lp-PLA2...). Short names (PT, LH, CK, LD) count only on their own, never inside a longer name.
+  const THIRD = [
+    ["lpa", /\b(lp ?a|lipoprotein ?a|lipo protein a)\b/, /\b(pla2|phospholipase|associated)\b/],
+    ["apob", /\b(apo ?b|apolipoprotein ?b|apo ?b ?100|apob100)\b/, /\b(apo ?a\w*|a1|ai)\b/],
+    ["homocys", /\bhomocyste?ine\b/, null],
+    ["ck", /^(serum |s |total )?(ck|cpk)( nac| total| serum)?$|\bcreatine (phospho)?kinase\b/, /\b(mb|ckmb|mm|bb|iso\w*|mass)\b/],
+    ["ldh", /\b(ldh|lactate dehydrogenase|lactic (acid )?dehydrogenase)\b|^(serum |s )?ld$/, /\biso\w*\b|\bld ?[1-5]\b/],
+    ["testo", /\btestosterone\b/, /\b(free|bioavailable|bio|dht|dihydro\w*|ft|weakly|index|shbg)\b/],
+    ["fsh", /\b(fsh|follicle stimulating hormone|follicular stimulating hormone)\b/, null],
+    ["lh", /^(serum |s )?lh( hormone)?$|\bluteini[sz]ing hormone\b/, null],
+    ["e2", /\b(estradiol|oestradiol|e2)\b/, /\b(free|estriol|estrone|oestriol|oestrone)\b/],
+    ["prl", /\b(prolactin|prl)\b/, /\b(macro\w*|peg|monomeric|pooled)\b/],
+    ["cortisol", /\bcortisol\b/, /\b(free|saliva\w*|dexamethasone|suppression|stimulat\w*|synacthen|cosyntropin|acth|midnight|evening|pm)\b/],
+    ["pth", /\b(pth|ipth|intact pth|pth intact|parathyroid hormone|parathormone)\b/, /\b(pthrp|related|rp)\b/],
+    ["amylase", /\bamylase\b/, /\b(pancreatic|iso\w*|macro\w*|salivary)\b/],
+    ["lipase", /\blipase\b/, /\b(lipoprotein|hepatic)\b/],
+    ["inr", /\b(inr|international normali[sz]ed ratio)\b/, /\b(isi|control|mnpt)\b/],
+    ["pt", /^(pt|pt test|pt patient|patient pt|pt time|pt value|pt result)$|\bpro ?thrombin time\b/, /\b(control|isi|index|ratio|activity|percent\w*|mnpt|mean normal)\b/],
+    ["aptt", /\b(aptt|a ptt|ptt|activated partial thromboplastin time|partial thromboplastin time|kaolin cephalin time|kctt)\b/, /\b(control|ratio|mixing|mix|correction|index)\b/],
+    ["fibrinogen", /\bfibrinogen\b/, /\b(degradation|fdp|split|antigen)\b/]
+  ];
+  const NOT_THIRD = /\b(urine|urinary|24 ?h(ou)?r?s?|spot|ratio|excretion|clearance|stool|csf|sweat|saliva|fluid|ascitic|pleural)\b/;
+  function third(n) {
+    if (NOT_THIRD.test(n.replace(/\bnormali[sz]ed ratio\b/, ""))) return null;
+    for (const [k, re, not] of THIRD) if (re.test(n)) return not && not.test(n) ? false : k;
+    return null;
+  }
   function first(n) {
+    const s3 = third(n);
+    if (s3 === false) return false;
+    if (s3) return s3;
     const s2 = second(n);
     if (s2 === false) return false;
     if (s2) return s2;
@@ -284,10 +337,17 @@
     sodium: { "mmol/l": same, "meq/l": same }, potassium: { "mmol/l": same, "meq/l": same }, chloride: { "mmol/l": same, "meq/l": same }, bicarb: { "mmol/l": same, "meq/l": same },
     mg: { "mg/dl": same, "mmol/l": by(2.431) },
     ppbs: { "mg/dl": same, "mg%": same, "mmol/l": by(18) }, rbs: { "mg/dl": same, "mg%": same, "mmol/l": by(18) },
+    // batch 4 (factors from the MedlinePlus pages that give both units: testosterone, estradiol, cortisol, fibrinogen)
+    lpa: { "mg/dl": same }, apob: { "mg/dl": same }, homocys: { "umol/l": same },
+    ck: { "u/l": same, "iu/l": same }, ldh: { "u/l": same, "iu/l": same }, amylase: { "u/l": same, "iu/l": same }, lipase: { "u/l": same, "iu/l": same },
+    testo: { "ng/dl": same, "ng/ml": by(100), "nmol/l": by(28.84) }, fsh: { "miu/ml": same, "iu/l": same, "mu/ml": same }, lh: { "miu/ml": same, "iu/l": same, "mu/ml": same },
+    e2: { "pg/ml": same, "pmol/l": x => x / 3.671 }, prl: { "ng/ml": same, "ug/l": same }, cortisol: { "ug/dl": same, "nmol/l": x => x / 27.6 },
+    pth: { "pg/ml": same, "ng/l": same }, fibrinogen: { "mg/dl": same, "g/l": by(100) },
+    pt: { sec: same, secs: same, seconds: same, s: same }, aptt: { sec: same, secs: same, seconds: same, s: same }, inr: { ratio: same },
     insulin: { "uiu/ml": same, "uu/ml": same, "miu/l": same, "mu/l": same }, cpep: { "ng/ml": same },
     folate: { "ng/ml": same, "ug/l": same, "nmol/l": x => x / 2.266 }
   };
-  const DEC = { ft4: 2, ft3: 2, t3: 0, tibc: 0, uibc: 0, sodium: 0, chloride: 0, bicarb: 0, potassium: 1, mg: 1, ppbs: 0, rbs: 0, folate: 1, wbc: 2, plt: 0, bili: 2, dbili: 2, ibili: 2, tprot: 1, alb: 1, glob: 1, mchc: 1, glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
+  const DEC = { lpa: 0, apob: 0, homocys: 1, ck: 0, ldh: 0, testo: 0, fsh: 1, lh: 1, e2: 0, prl: 1, cortisol: 1, pth: 0, amylase: 0, lipase: 0, pt: 1, inr: 2, aptt: 1, fibrinogen: 0, ft4: 2, ft3: 2, t3: 0, tibc: 0, uibc: 0, sodium: 0, chloride: 0, bicarb: 0, potassium: 1, mg: 1, ppbs: 0, rbs: 0, folate: 1, wbc: 2, plt: 0, bili: 2, dbili: 2, ibili: 2, tprot: 1, alb: 1, glob: 1, mchc: 1, glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
   // "known": the unit is the app's own or one it converts; "unknown": left as written (check it on the review screen)
   function unitState(key, unit) {
     if (!CATALOG[key] || unit == null || unit === "") return "known";
@@ -620,16 +680,25 @@
     ft4: "thyroxine-t4-test", t4: "thyroxine-t4-test", ft3: "triiodothyronine-t3-tests", t3: "triiodothyronine-t3-tests", antitpo: "thyroid-antibody-tests",
     tibc: "iron-tests", tsat: "iron-tests", uibc: "iron-tests",
     sodium: "sodium-blood-test", potassium: "potassium-blood-test", chloride: "chloride-blood-test", bicarb: "carbon-dioxide-co2-in-blood", mg: "magnesium-blood-test",
-    ppbs: "blood-glucose-test", rbs: "blood-glucose-test", insulin: "insulin-in-blood-test", cpep: "c-peptide-test"
+    ppbs: "blood-glucose-test", rbs: "blood-glucose-test", insulin: "insulin-in-blood-test", cpep: "c-peptide-test",
+    lpa: "lipoprotein-a-blood-test", homocys: "homocysteine-test", ck: "creatine-kinase-test", ldh: "lactate-dehydrogenase-ldh-test",
+    testo: "testosterone-levels-test", fsh: "follicle-stimulating-hormone-fsh-levels-test", lh: "luteinizing-hormone-lh-levels-test", e2: "estrogen-levels-test",
+    prl: "prolactin-levels", cortisol: "cortisol-test", pth: "parathyroid-hormone-pth-test", amylase: "amylase-test", lipase: "lipase-tests",
+    pt: "prothrombin-time-test-and-inr-ptinr", inr: "prothrombin-time-test-and-inr-ptinr", aptt: "partial-thromboplastin-time-ptt-test"
   };
   // 3.39: the MedlinePlus Medical Encyclopedia page that gives the default range (labOnly tests have none)
   const ENCY = { rbc: "003644", wbc: "003643", plt: "003647", hct: "003646", mcv: "003648", mch: "003648", mchc: "003648",
     neut: "003657", lymph: "003657", mono: "003657", eos: "003657", baso: "003657", bili: "003479", dbili: "003479", ibili: "003479",
     alp: "003470", tprot: "003483", alb: "003480", bun: "003474",
     ft4: "003517", ft3: "003687", t3: "003687", tibc: "003489", tsat: "003489", sodium: "003481", potassium: "003484", chloride: "003485",
-    bicarb: "003469", mg: "003487", rbs: "003482", cpep: "003701", folate: "003686" };
+    bicarb: "003469", mg: "003487", rbs: "003482", cpep: "003701", folate: "003686",
+    lpa: "007262", apob: "003502", ck: "003503", ldh: "003471", testo: "003707", fsh: "003710", lh: "003708", e2: "003711", prl: "003718",
+    cortisol: "003693", pth: "003690", amylase: "003464", lipase: "003465", pt: "003652", inr: "003652", aptt: "003653", fibrinogen: "003650" };
   // batch 2: tests shown on a MedlinePlus page with a wider name
-  const LABNAME = { ppbs: "Blood glucose", rbs: "Blood glucose", tibc: "Iron", tsat: "Iron", uibc: "Iron", antitpo: "Thyroid antibody", bicarb: "Carbon dioxide (CO2)", t3: "T3", ft3: "T3", t4: "T4", ft4: "T4", insulin: "Insulin", folate: "Folic acid" };
+  const LABNAME = { ppbs: "Blood glucose", rbs: "Blood glucose", tibc: "Iron", tsat: "Iron", uibc: "Iron", antitpo: "Thyroid antibody", bicarb: "Carbon dioxide (CO2)", t3: "T3", ft3: "T3", t4: "T4", ft4: "T4", insulin: "Insulin", folate: "Folic acid",
+    lpa: "Lipoprotein (a)", ck: "Creatine kinase", ldh: "Lactate dehydrogenase (LDH)", testo: "Testosterone levels", fsh: "Follicle-stimulating hormone (FSH) levels",
+    lh: "Luteinizing hormone (LH) levels", e2: "Estrogen levels", prl: "Prolactin levels", pth: "Parathyroid hormone (PTH)", amylase: "Amylase", lipase: "Lipase",
+    pt: "Prothrombin time (PT/INR)", inr: "Prothrombin time (PT/INR)", aptt: "Partial thromboplastin time (PTT)", cortisol: "Cortisol", homocys: "Homocysteine" };
   const testRefs = k => {
     const out = [];
     if (LAB[k]) out.push({ name: "MedlinePlus: " + (LABNAME[k] || CATALOG[k].name.replace(/ \(.*\)/, "")) + " test", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" + LAB[k] + "/" });
@@ -689,5 +758,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { BATCH1, BATCH2, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();

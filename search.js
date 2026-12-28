@@ -51,10 +51,18 @@
     ppbs: ["ppbs", "post meal sugar", "sugar after meal", "after food sugar", "pp sugar", "post prandial", "postprandial", "खाने के बाद शुगर"],
     rbs: ["rbs", "random sugar", "random blood sugar", "random glucose"],
     insulin: ["insulin", "इंसुलिन"], cpep: ["c peptide", "cpeptide"],
-    folate: ["folate", "folic acid", "folic", "फोलेट", "फोलिक एसिड"]
+    folate: ["folate", "folic acid", "folic", "फोलेट", "फोलिक एसिड"],
+    // batch 4
+    lpa: ["lp a", "lpa", "lipoprotein a"], apob: ["apob", "apo b", "apolipoprotein b", "apolipoprotein"],
+    homocys: ["homocysteine", "homocystine", "होमोसिस्टीन"], ck: ["cpk", "ck", "creatine kinase", "muscle enzyme"],
+    ldh: ["ldh", "lactate dehydrogenase"], testo: ["testosterone", "टेस्टोस्टेरोन"], fsh: ["fsh", "follicle stimulating"],
+    lh: ["lh", "luteinizing", "luteinising"], e2: ["estradiol", "oestradiol", "estrogen", "oestrogen", "एस्ट्रोजन"],
+    prl: ["prolactin", "प्रोलैक्टिन"], cortisol: ["cortisol", "कोर्टिसोल"], pth: ["pth", "parathyroid", "पैराथायरॉइड"],
+    amylase: ["amylase", "एमाइलेज"], lipase: ["lipase", "लाइपेज"], pt: ["prothrombin", "pt test", "prothrombin time"], inr: ["inr", "आईएनआर"],
+    aptt: ["aptt", "ptt"], fibrinogen: ["fibrinogen", "फाइब्रिनोजन"]
   };
   // tests read together: asking about one also shows the other (MedlinePlus: T3 and T4 are read with TSH)
-  const WITH = { ft4: "tsh", ft3: "tsh", t3: "tsh", t4: "tsh", antitpo: "tsh" };
+  const WITH = { ft4: "tsh", ft3: "tsh", t3: "tsh", t4: "tsh", antitpo: "tsh", inr: "pt", pt: "inr", fsh: "lh", lh: "fsh", amylase: "lipase", lipase: "amylase" };
 
   // Everyday topics that cover several tests.
   const TOPICS = [
@@ -67,6 +75,8 @@
     { id: "iron", words: ["iron", "anaemia", "anemia", "anaemic", "anemic", "cbc", "blood count", "khoon ki kami", "khun ki kami", "आयरन", "एनीमिया", "खून की कमी", "लोहा"], keys: ["hb", "iron", "ferritin"], cond: true },
     { id: "inflammation", words: ["inflammation", "inflammatory", "sujan", "soojan", "सूजन"], keys: ["crp", "esr"] },
     { id: "bones", words: ["bone", "bones", "haddi", "haddiyan", "हड्डी", "हड्डियां", "हड्डियाँ"], keys: ["calcium", "phosphorus", "vitd"] },
+    { id: "clotting", words: ["clotting", "blood clotting", "coagulation", "coag", "bleeding test", "clotting test", "खून जमना", "खून का जमना"], keys: ["pt", "inr", "aptt", "fibrinogen"] },
+    { id: "pancreas", words: ["pancreas", "pancreatitis", "अग्न्याशय", "पैंक्रियास"], keys: ["amylase", "lipase"], cond: true },
     { id: "salts", words: ["electrolytes", "electrolyte", "salts", "lytes"], keys: ["sodium", "potassium", "chloride"] },
     { id: "gout", words: ["gout", "गाउट", "गठिया"], keys: ["uric"] }
   ];
@@ -96,7 +106,11 @@
     ft4: "Thyroid test: TSH, often with Free T4", ft3: "Thyroid profile: TSH, T3 and T4", t3: "Thyroid profile: TSH, T3 and T4", t4: "Thyroid profile: TSH, T3 and T4", antitpo: "Thyroid antibodies (anti-TPO)",
     tibc: "Iron studies with ferritin", tsat: "Iron studies with ferritin", uibc: "Iron studies with ferritin",
     sodium: "Electrolytes (sodium, potassium, chloride)", potassium: "Electrolytes (sodium, potassium, chloride)", chloride: "Electrolytes (sodium, potassium, chloride)", bicarb: "Electrolytes (sodium, potassium, chloride)",
-    mg: "Magnesium", ppbs: "Blood sugar 2 hours after a meal (PP)", rbs: "Random blood sugar", insulin: "Fasting insulin", cpep: "C-peptide", folate: "Folate"
+    mg: "Magnesium", ppbs: "Blood sugar 2 hours after a meal (PP)", rbs: "Random blood sugar", insulin: "Fasting insulin", cpep: "C-peptide", folate: "Folate",
+    lpa: "Lipoprotein(a)", apob: "Apolipoprotein B (ApoB)", homocys: "Homocysteine", ck: "CK (creatine kinase)", ldh: "LDH",
+    testo: "Testosterone", fsh: "FSH and LH", lh: "FSH and LH", e2: "Estradiol", prl: "Prolactin", cortisol: "Cortisol (morning)",
+    pth: "Parathyroid hormone (PTH)", amylase: "Amylase and lipase", lipase: "Amylase and lipase",
+    pt: "Coagulation profile (PT/INR and APTT)", inr: "Coagulation profile (PT/INR and APTT)", aptt: "Coagulation profile (PT/INR and APTT)", fibrinogen: "Fibrinogen"
   };
   // A common basic check-up, for "which tests haven't I done?"
   const BASIC = ["hb", "hba1c", "glucose", "chol", "alt", "creatinine", "tsh", "vitd", "b12"];
