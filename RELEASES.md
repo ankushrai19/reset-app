@@ -72,6 +72,10 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.49 · 28 Dec 2026
+- Body map: a result with no range on your report is now counted on its own ("3 to look at, 7 in range, 1 with no range"). Before, it was counted as in range.
+- "See all … in All results" now opens All results showing only that organ's results, with a "Show all results" button. Switching tabs shows everything again.
+
 ## 3.48 · 28 Dec 2026
 - Results → Overview, body map: tapping an organ now shows a short line ("2 to look at, 16 in range"), only the results that are high or low, and a "See all … in All results" button. Before, it listed every result again (up to 25 for blood). The guided tour is unchanged.
 
