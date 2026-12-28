@@ -71,6 +71,9 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.48 · 28 Dec 2026
+- Results → Overview, body map: tapping an organ now shows a short line ("2 to look at, 16 in range"), only the results that are high or low, and a "See all … in All results" button. Before, it listed every result again (up to 25 for blood). The guided tour is unchanged.
+
 ## 3.47 · 28 Dec 2026
 - Chai and "No alcohol" no longer share the food icon on Today: chai has a tea cup, no alcohol (also the doctor's) a crossed-out glass. Both keep the food colour; other food habits keep the bowl.
 
