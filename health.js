@@ -29,7 +29,8 @@
   // On the phone first (free, nothing sent): a PDF's own text, or the text the phone reads in photos and screenshots
   // (ocr.js), then fixed rules (reportparse.js) find the results. When the phone isn't sure, "Get a better read" can send
   // the pictures to Claude through the app's Cloud Function (needs sign-in and a one-time consent).
-  const MAXP = 4;   // pages (photos) in one report
+  const MAXP = 4;   // pages sent for a better read (cost)
+  const MAXPH = 12;   // 3.45: photos or screenshots read on the phone (was 4, the same number as MAXP)
   const MAXSCAN = 12;   // 3.38: pages of a scanned PDF read on the phone
   const isPdf = f => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
   async function canvasOf(file) {
@@ -43,7 +44,7 @@
     return d.toDataURL("image/jpeg", 0.85);
   }
   async function prepare(files, onStep) {
-    const pdf = files.find(isPdf), imgs = files.filter(f => f.type.startsWith("image/")).slice(0, MAXP);
+    const pdf = files.find(isPdf), imgs = files.filter(f => f.type.startsWith("image/")).slice(0, MAXPH);
     if (pdf) {
       onStep("open", "ok"); onStep("pages", "run");
       const pdfjs = await import("./vendor/pdf.min.mjs");
@@ -67,10 +68,11 @@
     }
     if (imgs.length) {
       onStep("open", "ok"); onStep("pages", "run");
-      const pages = [];
-      for (const f of imgs) pages.push(await canvasOf(f));
-      onStep("pages", "ok", pages.length > 1 ? `${pages.length} photos prepared` : "Photo prepared", small(pages[0], 600));
-      return { kind: "image", pages };
+      // 3.45: up to 12 photos, read one at a time like a scanned PDF (12 full-size photos at once could fill a phone's memory);
+      // a small copy of each is kept, and a better read gets the pages with results (up to MAXP)
+      const first = await canvasOf(imgs[0]);
+      onStep("pages", "ok", imgs.length > 1 ? `${imgs.length} photos prepared` : "Photo prepared", small(first, 600));
+      return { kind: "image", pages: [first], scan: { n: imgs.length, render: i => canvasOf(imgs[i - 1]) } };
     }
     throw new Error("type");
   }
@@ -107,13 +109,13 @@
 
   async function startUpload(files) {
     files = [...files];
-    const many = files.filter(f => f.type.startsWith("image/")).length, extra = !files.some(isPdf) && many > MAXP;
+    const many = files.filter(f => f.type.startsWith("image/")).length, extra = !files.some(isPdf) && many > MAXPH;
     const steps = { open: "Opening file", pages: isPdf(files[0]) ? "Finding the pages with results" : many > 1 ? "Preparing photos" : "Preparing photo", read: "Reading your results on this phone" };
     openSheet(`<div class="shead"><h2 id="sheetTitle">Reading your report</h2><button class="btn" type="button" data-x="close">Cancel</button></div>
-      <p class="note">${files.length > 1 ? esc(T(`${Math.min(files.length, MAXP)} files`)) : esc(files[0].name)}</p>
+      <p class="note">${files.length > 1 ? esc(T(`${Math.min(files.length, MAXPH)} files`)) : esc(files[0].name)}</p>
       <ul class="steps">${Object.entries(steps).map(([k, t]) => `<li id="st-${k}"><i></i><span>${esc(T(t))}</span></li>`).join("")}</ul>
       <div id="thumbWrap"></div>
-      <p class="note">${esc(T("Read on this phone: nothing is sent anywhere."))}${extra ? " " + esc(T(`Only the first ${MAXP} photos are read.`)) : ""}</p>`);
+      <p class="note">${esc(T("Read on this phone: nothing is sent anywhere."))}${extra ? " " + esc(T(`Only the first ${MAXPH} photos are read.`)) : ""}</p>`);
     const step = (k, st, label, img) => {
       const li = $("st-" + k); if (!li) return;
       li.className = st; if (label) li.querySelector("span").textContent = T(label);
@@ -571,7 +573,7 @@
     if (!reports.length) {
       $("hSub").textContent = "";
       $("hBody").innerHTML = `<div class="card empty"><h2>Read your blood report</h2>
-        <p class="note">Upload a PDF, photo or screenshot of a lab report (up to 4 pages). The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.</p>
+        <p class="note">Upload a PDF, photo or screenshot of a lab report (up to 12 pages). The app picks out each result, shows which are out of range, and adjusts your daily habits to match. You can check and correct every number before it's saved.</p>
         <p class="note">Want to see how it works first? Tap <b>Try sample reports</b> for two made-up reports.</p></div>`;
       return;
     }
@@ -611,7 +613,7 @@
         ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results${(r.urine || []).length ? " · <span>urine test</span>" : ""}</div>${attention(r)}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div></div>`)(e.r)).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
-      <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 4 pages. You check every number before it's saved.</span></button>`;
+      <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 12 pages. You check every number before it's saved.</span></button>`;
     $("hBody").innerHTML = `<div class="view" data-pane="ov">${ov}</div><div class="view" data-pane="all">${all}</div><div class="view" data-pane="tests">${tests}</div>`;
     showPane(pane); pickState();
   }

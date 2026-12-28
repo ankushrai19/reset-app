@@ -259,6 +259,35 @@ function pdf(lines) {
       check("a scanned PDF of 6 pages with the results on page 6: those results are read", ["SGOT", "SGPT", "Creatinine"].every(k => Object.keys(r.vals).some(n => n.includes(k))), r);
       const pics = await p.evaluate(() => document.querySelectorAll(".rvpics img").length);
       check("'See your photo' shows every scanned page (6)", pics === 6, pics);
+      // 3.45: up to 12 photos or screenshots, read one at a time; a 13th is left out and the sheet says so;
+      // a better read sends only the photos with results (at most 4)
+      const photos = await p.evaluate(() => {
+        const page = lines => { const c = document.createElement("canvas"); c.width = 1240; c.height = 1754; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+          g.fillStyle = "#000"; g.font = "40px Arial"; lines.forEach((l, i) => g.fillText(l, 90, 160 + i * 70)); return c.toDataURL("image/jpeg", 0.9).split(",")[1]; };
+        const out = [];
+        for (let i = 1; i <= 13; i++) out.push(page(i === 9 ? ["BIOCHEMISTRY", "Test Result Unit Range", "SGOT 33.0 U/L 0 - 40", "SGPT 47.5 U/L 0 - 41", "Creatinine 0.92 mg/dl 0.7 - 1.2"]
+          : i === 13 ? ["THYROID PROFILE", "TSH 3.10 uIU/mL 0.7 - 6.0"] : ["DISCHARGE SUMMARY", "Page " + i + " of 13", "The patient was advised rest and fluids."]));
+        return out;
+      });
+      const pf = photos.map((b64, i) => { const f = F_(`photo${String(i + 1).padStart(2, "0")}.jpg`); fs.writeFileSync(f, Buffer.from(b64, "base64")); return f; });
+      await upload(pf, "#sheet .steps");
+      const note13 = await sheet();
+      await p.waitForFunction(() => document.getElementById("rvList") || document.querySelector('#sheet [data-x="check"]'), null, { timeout: 240000 });
+      const s13 = await sheet();
+      await toReview();
+      r = await reviewed();
+      const pics13 = await p.evaluate(() => document.querySelectorAll(".rvpics img").length);
+      check("13 photos picked: the sheet says only the first 12 are read", /Only the first 12 photos are read/.test(note13) && /12 files/.test(note13), note13.slice(0, 200));
+      check("12 photos with the results on photo 9: those results are read, the 13th photo (TSH) is not", ["SGOT", "SGPT", "Creatinine"].every(k => Object.keys(r.vals).some(n => n.includes(k))) && !Object.keys(r.vals).some(n => /TSH/.test(n)), r);
+      check("'See your photo' shows the 12 photos that were read", pics13 === 12, pics13);
+      let sent = null;
+      await p.route("**/readReport", route => { sent = JSON.parse(route.request().postData() || "{}"); route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ date: "2026-11-12", lab: "Sample Lab", tests: [{ name: "SGPT", value: 47.5, unit: "U/L", low: 0, high: 41 }] }) }); });
+      await p.evaluate(() => { window.__auth = window.ResetAuth; window.ResetAuth = { signedIn: () => true, token: async () => "test-token" }; localStorage.setItem("reset84aiok", "1"); });
+      await upload(pf.slice(0, 12), '#sheet [data-x="better"], #rvList');
+      if (await p.$('#sheet [data-x="better"]')) { await p.click('#sheet [data-x="better"]'); await p.waitForSelector("#rvList", { timeout: 15000 }); }
+      check("a better read of 12 photos sends only the photo with results (1 picture, never more than 4)", !!sent && Array.isArray(sent.images) && sent.images.length === 1, sent && sent.images ? sent.images.length : /better/.test(s13) ? "not sent" : "no better button");
+      await p.unroute("**/readReport");
+      await p.evaluate(() => { window.ResetAuth = window.__auth; localStorage.removeItem("reset84aiok"); });
     }
 
     // a rough photo: the phone isn't sure

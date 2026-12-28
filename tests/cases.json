@@ -7078,6 +7078,46 @@
    "ver": "3.44"
   },
   {
+   "id": "RDP-118",
+   "suite": "read-check",
+   "name": "13 photos picked: the sheet says only the first 12 are read",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.44"
+  },
+  {
+   "id": "RDP-119",
+   "suite": "read-check",
+   "name": "12 photos with the results on photo 9: those results are read, the 13th photo (TSH) is not",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.44"
+  },
+  {
+   "id": "RDP-120",
+   "suite": "read-check",
+   "name": "'See your photo' shows the 12 photos that were read",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.44"
+  },
+  {
+   "id": "RDP-121",
+   "suite": "read-check",
+   "name": "a better read of 12 photos sends only the photo with results (1 picture, never more than 4)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.44"
+  },
+  {
    "id": "RUL-001",
    "suite": "rules-check",
    "name": "name: Haemoglobin",
