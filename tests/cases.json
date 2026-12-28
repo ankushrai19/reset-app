@@ -3088,10 +3088,11 @@
    "suite": "labtests-check",
    "name": "All results: a kept result with no range says so (Free T3)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-27",
-   "ver": "3.39"
+   "ver": "3.39",
+   "removed": "next"
   },
   {
    "id": "LAB-032",
@@ -3288,10 +3289,11 @@
    "suite": "labtests-check",
    "name": "All results: a kept result with no range says so (Free T3) (Galaxy S8, dark)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-27",
-   "ver": "3.39"
+   "ver": "3.39",
+   "removed": "next"
   },
   {
    "id": "LAB-052",
@@ -3488,10 +3490,11 @@
    "suite": "labtests-check",
    "name": "All results: a kept result with no range says so (Free T3) (Pixel 7, dark, Hindi)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-27",
-   "ver": "3.39"
+   "ver": "3.39",
+   "removed": "next"
   },
   {
    "id": "LAB-072",
@@ -3678,6 +3681,236 @@
    "suite": "labtests-check",
    "name": "Ask: platelets are no longer called a test the app doesn't track",
    "added": "3.39",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-091",
+   "suite": "labtests-check",
+   "name": "thyroid, iron, salt, sugar and folate names on Indian lab reports are matched to the batch 2 tests (31 names)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-092",
+   "suite": "labtests-check",
+   "name": "look-alike tests stay apart: free T4 index, reverse T3, T3 uptake, thyroglobulin antibody, urine and 24-hour salts, ratios, RBC folate, insulin after a meal, IGF-1, OGTT, eAG, pCO2, SHBG, urine sugar",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-093",
+   "suite": "labtests-check",
+   "name": "a lab method in brackets is not part of the name: 'Haemoglobin (Sodium lauryl sulphate)' is haemoglobin, 'Sodium (ISE)' is sodium, 'Bilirubin (Direct)' stays direct bilirubin",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-094",
+   "suite": "labtests-check",
+   "name": "TIBC and transferrin saturation use MedlinePlus ranges for men and women (men 171, 20 to 50 %; women 149, 15 to 45 %)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-095",
+   "suite": "labtests-check",
+   "name": "other units are converted with the MedlinePlus factors: free T4 15.5 pmol/L → 1.2 ng/dL, total T3 1.5 nmol/L → 98 ng/dL, T3 1.1 ng/mL → 110 ng/dL, magnesium 0.85 mmol/L → 2.1 mg/dL, folate 13.6 nmol/L → 6 ng/mL, PP sugar 7.8 mmol/L → 140 mg/dL",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-096",
+   "suite": "labtests-check",
+   "name": "salts in mEq/L are the same as mmol/L: sodium 130 mEq/L is low, potassium 4.1 mEq/L is in range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-097",
+   "suite": "labtests-check",
+   "name": "tests with no checked range of their own (total T4, anti-TPO, UIBC, sugar after a meal, random sugar, insulin) are judged only by the report's range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-098",
+   "suite": "labtests-check",
+   "name": "each batch 2 test links to its MedlinePlus page, and those with a default range to the page that gives it",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-099",
+   "suite": "labtests-check",
+   "name": "an out-of-range batch 2 test has no made-up retest interval: 'Ask your doctor when to test this again' (sodium 130)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-100",
+   "suite": "labtests-check",
+   "name": "the batch 2 tests add no habits and change no habit (no checked source for a habit yet)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-101",
+   "suite": "labtests-check",
+   "name": "a made-up thyroid, iron, salts, sugar and folate page is read: all 20 results with their units and the lab's ranges (TIBC 420, 250 to 450; sodium 138 mEq/L; PP sugar 152, 70 to 140)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-102",
+   "suite": "labtests-check",
+   "name": "on that page the look-alikes are kept under 'Also on your report' instead (insulin after a meal, RBC folate)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-103",
+   "suite": "labtests-check",
+   "name": "Ask: Free T4 also shows TSH (they are read together) and names the thyroid test to ask for",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-104",
+   "suite": "labtests-check",
+   "name": "Ask: 'electrolytes' covers sodium, potassium and chloride; folate is no longer called a test the app doesn't track",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-105",
+   "suite": "labtests-check",
+   "name": "All results: a kept result with no range says so (Zinc)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-106",
+   "suite": "labtests-check",
+   "name": "All results: batch 2 tests take their places: folate 2.1 low under Needs attention, free T4 Normal, insulin with no range in its own group",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-107",
+   "suite": "labtests-check",
+   "name": "body map: the thyroid lists free T4 (in range, green) and blood sugar with only insulin (no range) is grey",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-108",
+   "suite": "labtests-check",
+   "name": "All results: a kept result with no range says so (Zinc) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-109",
+   "suite": "labtests-check",
+   "name": "All results: batch 2 tests take their places: folate 2.1 low under Needs attention, free T4 Normal, insulin with no range in its own group (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-110",
+   "suite": "labtests-check",
+   "name": "body map: the thyroid lists free T4 (in range, green) and blood sugar with only insulin (no range) is grey (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-111",
+   "suite": "labtests-check",
+   "name": "All results: a kept result with no range says so (Zinc) (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-112",
+   "suite": "labtests-check",
+   "name": "All results: batch 2 tests take their places: folate 2.1 low under Needs attention, free T4 Normal, insulin with no range in its own group (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-27",
+   "ver": "3.39"
+  },
+  {
+   "id": "LAB-113",
+   "suite": "labtests-check",
+   "name": "body map: the thyroid lists free T4 (in range, green) and blood sugar with only insulin (no range) is grey (Pixel 7, dark, Hindi)",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-27",

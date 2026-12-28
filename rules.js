@@ -56,10 +56,33 @@
     glob:      { name: "Globulin", unit: "g/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "Proteins that help fight infection and carry substances in the blood." },
     agratio:   { name: "A/G ratio", unit: "", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "Albumin compared with globulin. It is worked out from those two results." },
     bun:       { name: "BUN (kidney)", unit: "mg/dL", low: 6, high: 20, dir: "both", aka: [], about: "Urea nitrogen: a waste product from protein that the kidneys remove." },
-    urea:      { name: "Urea (kidney)", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A waste product from protein that the kidneys remove. Labs in India often report urea instead of BUN." }
+    urea:      { name: "Urea (kidney)", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A waste product from protein that the kidneys remove. Labs in India often report urea instead of BUN." },
+    // batch 2: thyroid, iron studies, salts (electrolytes), sugar after meals and insulin, folate. Ranges: MedlinePlus Medical
+    // Encyclopedia (free T4, T3, TIBC, sodium, potassium, chloride, CO2, magnesium, folic acid, C-peptide), checked Dec 2026.
+    ft4:       { name: "Free T4 (thyroid)", unit: "ng/dL", low: 0.8, high: 1.9, dir: "both", aka: [], about: "The main hormone the thyroid makes, the part that is free to act in the body. It is read together with TSH." },
+    ft3:       { name: "Free T3 (thyroid)", unit: "pg/mL", low: 2.1, high: 4.4, dir: "both", aka: [], about: "The active thyroid hormone, the part that is free to act in the body. It is read together with TSH and T4." },
+    t3:        { name: "T3, total (thyroid)", unit: "ng/dL", low: 78, high: 158, dir: "both", aka: [], about: "All the T3 thyroid hormone in your blood. It is read together with TSH and T4." },
+    t4:        { name: "T4, total (thyroid)", unit: "µg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "All the T4 thyroid hormone in your blood. It is read together with TSH." },
+    antitpo:   { name: "Anti-TPO (thyroid antibodies)", unit: "IU/mL", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "Antibodies against the thyroid. A raised level may mean the immune system is attacking the thyroid (Hashimoto's disease)." },
+    tibc:      { name: "TIBC (iron binding)", unit: "µg/dL", get low() { return SEX === "f" ? 149 : 171; }, get high() { return SEX === "f" ? 492 : 505; }, dir: "both", aka: [], about: "How much iron your blood could carry. It usually goes up when the body is short of iron." },
+    tsat:      { name: "Transferrin saturation (iron)", unit: "%", get low() { return SEX === "f" ? 15 : 20; }, get high() { return SEX === "f" ? 45 : 50; }, dir: "both", aka: [], about: "How much of the blood's iron-carrying protein is filled with iron." },
+    uibc:      { name: "UIBC (iron binding)", unit: "µg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "The part of the blood's iron-carrying capacity that is still free. It is read with iron and TIBC." },
+    sodium:    { name: "Sodium (salt)", unit: "mmol/L", low: 135, high: 145, dir: "both", aka: [], about: "A salt that keeps the balance of water in your body and helps nerves and muscles work." },
+    potassium: { name: "Potassium", unit: "mmol/L", low: 3.7, high: 5.2, dir: "both", aka: [], about: "A salt that the heart, nerves and muscles need to work. The kidneys keep its level steady." },
+    chloride:  { name: "Chloride", unit: "mmol/L", low: 98, high: 107, dir: "both", aka: [], about: "A salt that works with sodium to keep fluids and the acid balance of the blood steady." },
+    bicarb:    { name: "Bicarbonate (CO2)", unit: "mmol/L", low: 23, high: 29, dir: "both", aka: [], about: "Shows the acid balance of your blood. The kidneys and lungs keep it steady." },
+    mg:        { name: "Magnesium", unit: "mg/dL", low: 1.7, high: 2.2, dir: "both", aka: [], about: "A mineral that muscles, nerves, the heart and bones need." },
+    ppbs:      { name: "Sugar after a meal (PP)", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "Blood sugar about 2 hours after a meal. It shows how well your body handles the sugar from food." },
+    rbs:       { name: "Random blood sugar", unit: "mg/dL", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "Blood sugar at any time of day, whenever you last ate." },
+    insulin:   { name: "Insulin, fasting", unit: "µIU/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "The hormone that moves sugar from the blood into the cells. It is read together with your blood sugar." },
+    cpep:      { name: "C-peptide", unit: "ng/mL", low: 0.3, high: 3.3, dir: "both", aka: [], about: "Made along with insulin, so it shows how much insulin your body makes. It is not used to diagnose diabetes." },
+    folate:    { name: "Folate (folic acid)", unit: "ng/mL", low: 2.7, high: 17, dir: "low", aka: [], about: "A B vitamin the body needs to make red blood cells. Found in green leafy vegetables, dals and beans." }
   };
   // 3.39: tests of batch 1 (shown in the body map, not suggested as tests to ask for)
   const BATCH1 = ["rbc", "wbc", "plt", "hct", "mcv", "mch", "mchc", "rdw", "neut", "lymph", "mono", "eos", "baso", "bili", "dbili", "ibili", "alp", "tprot", "alb", "glob", "agratio", "bun", "urea"];
+  // batch 2 (same treatment as batch 1: no habits, no retest interval, not suggested as tests to ask for)
+  const BATCH2 = ["ft4", "ft3", "t3", "t4", "antitpo", "tibc", "tsat", "uibc", "sodium", "potassium", "chloride", "bicarb", "mg", "ppbs", "rbs", "insulin", "cpep", "folate"];
+  const NEWT = [...BATCH1, ...BATCH2];
 
   // Habits a result can add (beyond the base 12-week plan). from/to are day numbers.
   const EXTRA = {
@@ -147,17 +170,53 @@
     ["urea", /\burea\b/]
   ];
   const NOT_FIRST = /\b(sedimentation|esr|glycated|glycosylated|a1c|platelet distribution|platelet volume|platelet large|absolute|abs|anc|alc|aec|amc|count of|sd|immature|nucleated|nrbc|mpv|pdw|pct|plateletcrit|large|mean platelet|distribution width sd|immunoglobulin|binding|micro ?albumin|microalbumin|urine|urinary|creatinine ratio|bun creatinine|urea creatinine|ratio of)\b/;
+  // batch 2 names, checked before NOT_FIRST (which keeps "binding" and "saturation" out of the batch 1 tests).
+  // Urine, 24-hour, ratio and index tests, reverse T3, T3 uptake, RBC folate and stimulated or post-meal insulin are different tests.
+  const SUGAR = "(sugar|glucose|bs|bg)";
+  const SECOND = [
+    ["ft4", /\b(free t4|ft4|f t4|free thyroxine|thyroxine free|t4 free)\b/, /\bindex\b|\bfti\b|\bt7\b/],
+    ["ft3", /\b(free t3|ft3|f t3|free triiodothyronine|triiodothyronine free|t3 free)\b/, /\breverse\b|\brt3\b/],
+    ["t3", /\b(total t3|t3 total|tt3|t3|triiodothyronine)\b/, /\breverse\b|\brt3\b|\buptake\b|\bt3ru\b|\bresin\b/],
+    ["t4", /\b(total t4|t4 total|tt4|t4|thyroxine)\b/, /\bindex\b|\bfti\b|\bt7\b|\bbinding\b|\btbg\b/],
+    ["antitpo", /\b(anti ?tpo|tpo ?ab|tpo antibod\w*|thyroid peroxidase|microsomal)\b/, /\bthyroglobulin\b/],
+    ["tibc", /\b(tibc|total iron binding( capacity)?)\b/, null],
+    ["uibc", /\b(uibc|unsaturated iron binding( capacity)?)\b/, null],
+    ["tsat", /\b(transferrin saturation|iron saturation|saturation of transferrin|tsat|t sat)\b|^% ?saturation$|^saturation$/, null],
+    ["sodium", /\bsodium\b|^(serum |s )?na$/, null],
+    ["potassium", /\bpotassium\b|^(serum |s )?k$/, null],
+    ["chloride", /\bchlorides?\b|^(serum |s )?cl$/, null],
+    ["bicarb", /\b(bicarbonate|hco3|total co2|tco2|co2)\b/, /\bpco2\b|\bpartial\b/],
+    ["mg", /\bmagnesium\b/, null],
+    ["ppbs", new RegExp("\\b(ppbs|ppbg|pp bs|pp " + SUGAR + "|" + SUGAR + " pp|post ?prandial|post meal|after (a )?meals?|2 ?h(ou)?rs? (after|post|pp))\\b"), /\b(ogtt|tolerance|gtt|insulin|c peptide)\b/],
+    ["rbs", new RegExp("\\b(rbs|rbg|random " + SUGAR + "|random blood " + SUGAR + "|" + SUGAR + " random|blood " + SUGAR + " random)\\b"), /\b(urine|insulin)\b/],
+    ["insulin", /\binsulin\b/, /\b(like|igf|anti|antibod\w*|resistance|homa|pp|post|stimulated|after|peptide)\b/],
+    ["cpep", /\bc ?peptide\b/, /\b(pp|post|stimulated|after|glucagon)\b/],
+    ["folate", /\b(folate|folic acid|serum folate)\b/, /\b(rbc|red cell|red blood cell|erythrocyte)\b/]
+  ];
+  const NOT_SECOND = /\b(urine|urinary|24 ?h(ou)?r?s?|spot|ratio|excretion|fractional|clearance|stool|csf|sweat)\b/;
+  function second(n) {
+    if (NOT_SECOND.test(n)) return null;
+    // a look-alike ("RBC Folate", "Insulin PP") is a different test: false, so no other test claims it either
+    for (const [k, re, not] of SECOND) if (re.test(n)) return not && not.test(n) ? false : k;
+    return null;
+  }
   function first(n) {
+    const s2 = second(n);
+    if (s2 === false) return false;
+    if (s2) return s2;
     if (NOT_FIRST.test(n)) return null;
     for (const [k, re] of FIRST) if (re.test(n)) return k === "agratio" || !/\bratio\b/.test(n) ? k : null;
     return null;
   }
+  // batch 2: a bracket that only names the lab's method ("Haemoglobin (Sodium lauryl sulphate)", "Sodium (ISE)") is not part of the name
+  const METHOD = /\((?=[^()]*\b(sulphate|sulfate|lauryl|sls|method|calculated|calc|photometr\w*|colorimetr\w*|enzymatic|kinetic|clia|eclia|cmia|hplc|immuno\w*|ise|turbidimetr\w*|spectrophotometr\w*|electrode|impedance|cyanmeth\w*|derived|computed|jaffe|ifcc|uricase|oxidase|god ?pod|hexokinase|biuret|bcg|bcp)\b)[^()]*\)/gi;
   function keyFor(name) {
     // "S.G.P.T" and "S.G.O.T." are SGPT and SGOT: join single letters written with dots
-    const raw = String(name || "").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1"), n = clean(raw);
+    const raw = String(name || "").replace(METHOD, " ").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1"), n = clean(raw);
     if (!n) return null;
     // an RBC or WBC line in a urine test ("RBC 0-2 /hpf") is not a blood count
     const f = /\bhpf\b/.test(n) ? null : first(n);
+    if (f === false) return null;
     if (f) return f;
     if (NOT_TRACKED.test(n)) return null;
     // "SGPT/ALT" is one test; "AST/ALT" or "Microalbumin/Creatinine" compares two tests
@@ -214,9 +273,21 @@
     neut: { "%": same }, lymph: { "%": same }, mono: { "%": same }, eos: { "%": same }, baso: { "%": same },
     bili: { "mg/dl": same, "umol/l": x => x / 17.1 }, dbili: { "mg/dl": same, "umol/l": x => x / 17.1 }, ibili: { "mg/dl": same, "umol/l": x => x / 17.1 },
     alp: { "u/l": same, "iu/l": same }, tprot: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, alb: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, glob: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 },
-    bun: { "mg/dl": same }, urea: { "mg/dl": same }
+    bun: { "mg/dl": same }, urea: { "mg/dl": same },
+    // batch 2 (MedlinePlus gives both units: free T4 0.8 to 1.9 ng/dL = 10.3 to 24.5 pmol/L; total T3 78 to 158 ng/dL = 1.2 to 2.4 nmol/L;
+    // free T3 210 to 440 pg/dL = 3.2 to 6.8 pmol/L; TIBC 171 to 505 mcg/dL = 30.6 to 90.3 micromol/L; magnesium 1.7 to 2.2 mg/dL = 0.70 to 0.91 mmol/L;
+    // folic acid 2.7 to 17.0 ng/mL = 6.12 to 38.52 nmol/L; sodium, potassium, chloride and CO2: mEq/L = mmol/L)
+    ft4: { "ng/dl": same, "pmol/l": x => x / 12.89 }, ft3: { "pg/ml": same, "pg/dl": x => x / 100, "pmol/l": x => x * 0.651 },
+    t3: { "ng/dl": same, "ng/ml": by(100), "nmol/l": x => x * 65.1 }, t4: { "ug/dl": same },
+    antitpo: { "iu/ml": same, "u/ml": same },
+    tibc: { "ug/dl": same, "umol/l": by(5.585) }, uibc: { "ug/dl": same, "umol/l": by(5.585) }, tsat: { "%": same },
+    sodium: { "mmol/l": same, "meq/l": same }, potassium: { "mmol/l": same, "meq/l": same }, chloride: { "mmol/l": same, "meq/l": same }, bicarb: { "mmol/l": same, "meq/l": same },
+    mg: { "mg/dl": same, "mmol/l": by(2.431) },
+    ppbs: { "mg/dl": same, "mg%": same, "mmol/l": by(18) }, rbs: { "mg/dl": same, "mg%": same, "mmol/l": by(18) },
+    insulin: { "uiu/ml": same, "uu/ml": same, "miu/l": same, "mu/l": same }, cpep: { "ng/ml": same },
+    folate: { "ng/ml": same, "ug/l": same, "nmol/l": x => x / 2.266 }
   };
-  const DEC = { wbc: 2, plt: 0, bili: 2, dbili: 2, ibili: 2, tprot: 1, alb: 1, glob: 1, mchc: 1, glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
+  const DEC = { ft4: 2, ft3: 2, t3: 0, tibc: 0, uibc: 0, sodium: 0, chloride: 0, bicarb: 0, potassium: 1, mg: 1, ppbs: 0, rbs: 0, folate: 1, wbc: 2, plt: 0, bili: 2, dbili: 2, ibili: 2, tprot: 1, alb: 1, glob: 1, mchc: 1, glucose: 0, chol: 0, hdl: 0, ldl: 0, tg: 0, b12: 0, iron: 0, ferritin: 0, hba1c: 1, vitd: 1, calcium: 1, phosphorus: 1, uric: 1, hb: 1, crp: 1, creatinine: 2 };
   // "known": the unit is the app's own or one it converts; "unknown": left as written (check it on the review screen)
   function unitState(key, unit) {
     if (!CATALOG[key] || unit == null || unit === "") return "known";
@@ -543,15 +614,23 @@
     neut: "blood-differential", lymph: "blood-differential", mono: "blood-differential", eos: "blood-differential", baso: "blood-differential",
     bili: "bilirubin-blood-test", dbili: "bilirubin-blood-test", ibili: "bilirubin-blood-test", alp: "alkaline-phosphatase",
     tprot: "total-protein-and-albumin-globulin-a-g-ratio", alb: "albumin-blood-test", glob: "globulin-test", agratio: "total-protein-and-albumin-globulin-a-g-ratio",
-    bun: "bun-blood-urea-nitrogen", urea: "bun-blood-urea-nitrogen"
+    bun: "bun-blood-urea-nitrogen", urea: "bun-blood-urea-nitrogen",
+    ft4: "thyroxine-t4-test", t4: "thyroxine-t4-test", ft3: "triiodothyronine-t3-tests", t3: "triiodothyronine-t3-tests", antitpo: "thyroid-antibody-tests",
+    tibc: "iron-tests", tsat: "iron-tests", uibc: "iron-tests",
+    sodium: "sodium-blood-test", potassium: "potassium-blood-test", chloride: "chloride-blood-test", bicarb: "carbon-dioxide-co2-in-blood", mg: "magnesium-blood-test",
+    ppbs: "blood-glucose-test", rbs: "blood-glucose-test", insulin: "insulin-in-blood-test", cpep: "c-peptide-test"
   };
   // 3.39: the MedlinePlus Medical Encyclopedia page that gives the default range (labOnly tests have none)
   const ENCY = { rbc: "003644", wbc: "003643", plt: "003647", hct: "003646", mcv: "003648", mch: "003648", mchc: "003648",
     neut: "003657", lymph: "003657", mono: "003657", eos: "003657", baso: "003657", bili: "003479", dbili: "003479", ibili: "003479",
-    alp: "003470", tprot: "003483", alb: "003480", bun: "003474" };
+    alp: "003470", tprot: "003483", alb: "003480", bun: "003474",
+    ft4: "003517", ft3: "003687", t3: "003687", tibc: "003489", tsat: "003489", sodium: "003481", potassium: "003484", chloride: "003485",
+    bicarb: "003469", mg: "003487", rbs: "003482", cpep: "003701", folate: "003686" };
+  // batch 2: tests shown on a MedlinePlus page with a wider name
+  const LABNAME = { ppbs: "Blood glucose", rbs: "Blood glucose", tibc: "Iron", tsat: "Iron", uibc: "Iron", antitpo: "Thyroid antibody", bicarb: "Carbon dioxide (CO2)", t3: "T3", ft3: "T3", t4: "T4", ft4: "T4", insulin: "Insulin", folate: "Folic acid" };
   const testRefs = k => {
     const out = [];
-    if (LAB[k]) out.push({ name: "MedlinePlus: " + CATALOG[k].name.replace(/ \(.*\)/, "") + " test", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" + LAB[k] + "/" });
+    if (LAB[k]) out.push({ name: "MedlinePlus: " + (LABNAME[k] || CATALOG[k].name.replace(/ \(.*\)/, "")) + " test", short: "MedlinePlus", url: "https://medlineplus.gov/lab-tests/" + LAB[k] + "/" });
     if (ENCY[k]) out.push({ name: "MedlinePlus: " + CATALOG[k].name.replace(/ \(.*\)/, "") + ", normal results", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/" + ENCY[k] + ".htm" });
     if (k === "hb") out.push(REF.whohb);
     if (k === "hdl") out.push(REF.msdms);
@@ -590,7 +669,7 @@
     const L = latest(reports), items = [], doctor = [];
     for (const [k, t] of Object.entries(L)) {
       // 3.39: a test without a checked interval that is out of range: the doctor decides when to test again
-      if (live(t) && !RETEST[k] && t.phase === "active" && BATCH1.includes(k)) { doctor.push({ key: k, text: "Ask your doctor when to test this again.", src: REF.mplabres }); continue; }
+      if (live(t) && !RETEST[k] && t.phase === "active" && NEWT.includes(k)) { doctor.push({ key: k, text: "Ask your doctor when to test this again.", src: REF.mplabres }); continue; }
       if (!live(t) || !RETEST[k]) continue;
       const rt = RETEST[k];
       if (k === "hba1c" && t.value >= 6.5) { doctor.push({ key: k, text: rt.diabetes, src: SRC[rt.src] }); continue; }
@@ -608,5 +687,5 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { BATCH1, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { BATCH1, BATCH2, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();

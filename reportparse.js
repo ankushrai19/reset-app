@@ -11,13 +11,17 @@
   const VAL_CONF = 85;   // below this the phone wasn't sure of a number
   const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
   // units the app's conversions know, as they are printed (case doesn't matter); µ is often read as u or p
-  const UNIT = /^(?:mg\/dl|g\/dl|gm\/dl|gms\/dl|gm%|g%|mg%|ng\/ml|pg\/ml|[µuμ]g\/dl|[µuμ]gm\/dl|mcg\/dl|units?\/l|mmol\/l|mmol\/mol|[µuμ]mol\/l|nmol\/l|pmol\/l|mg\/l|ng\/l|[µuμ]g\/l|u\/l|iu\/l|[µuμp]iu\/ml|[µuμp]u\/ml|miu\/l|mu\/l|mm\/hr|mm\/h|mm\/1st ?hr|mm\/1hr|miu\/ml|fl|pg|cells?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|\/(?:cumm|[µuμ]l|cmm|mm3|cu\.?mm)|(?:x ?)?10(?:\^|\*|e)?(?:3|6|9|12|³|⁶|⁹|¹²)\/(?:[µuμ]l|l|cumm|mm3|cmm)|mill?(?:ions?)?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|thou(?:sands?)?\/(?:cumm|[µuμ]l|mm3)|lakhs?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|ml\/min(?:\/1\.73 ?(?:sq\.? ?)?m(?:2|²|\^2)?)?|%)$/i;
+  const UNIT = /^(?:mg\/dl|g\/dl|gm\/dl|gms\/dl|gm%|g%|mg%|ng\/ml|pg\/ml|ng\/dl|pg\/dl|meq\/l|iu\/ml|u\/ml|[µuμ]g\/dl|[µuμ]gm\/dl|mcg\/dl|units?\/l|mmol\/l|mmol\/mol|[µuμ]mol\/l|nmol\/l|pmol\/l|mg\/l|ng\/l|[µuμ]g\/l|u\/l|iu\/l|[µuμp]iu\/ml|[µuμp]u\/ml|miu\/l|mu\/l|mm\/hr|mm\/h|mm\/1st ?hr|mm\/1hr|miu\/ml|fl|pg|cells?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|\/(?:cumm|[µuμ]l|cmm|mm3|cu\.?mm)|(?:x ?)?10(?:\^|\*|e)?(?:3|6|9|12|³|⁶|⁹|¹²)\/(?:[µuμ]l|l|cumm|mm3|cmm)|mill?(?:ions?)?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|thou(?:sands?)?\/(?:cumm|[µuμ]l|mm3)|lakhs?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|ml\/min(?:\/1\.73 ?(?:sq\.? ?)?m(?:2|²|\^2)?)?|%)$/i;
   const FLAG = /^(?:h|l|high|low|\*|\*h|\*l|\(h\)|\(l\)|↑|↓)$/i;
   // how far a result can plausibly be, in the app's units: outside this the number was most likely misread
   const SANE = { vitd: [2, 200], b12: [50, 4000], hba1c: [3, 20], glucose: [20, 700], chol: [40, 700], hdl: [5, 150], ldl: [5, 500], tg: [10, 5000],
     alt: [1, 3000], ast: [1, 3000], ggt: [1, 3000], crp: [0, 400], esr: [0, 160], calcium: [3, 18], phosphorus: [0.5, 15], tsh: [0.001, 200],
     creatinine: [0.1, 25], egfr: [2, 200], uric: [0.5, 25], hb: [3, 25], iron: [5, 600], ferritin: [1, 10000],
     // 3.39, in the app's units (counts in thousand/µL)
+    // batch 2
+    ft4: [0.05, 10], ft3: [0.3, 30], t3: [10, 800], t4: [0.5, 30], antitpo: [0, 5000], tibc: [50, 800], tsat: [1, 100], uibc: [10, 700],
+    sodium: [100, 180], potassium: [1.5, 9], chloride: [60, 140], bicarb: [5, 50], mg: [0.3, 6], ppbs: [30, 800], rbs: [20, 800],
+    insulin: [0.1, 500], cpep: [0.01, 30], folate: [0.3, 60],
     rbc: [1, 9], wbc: [0.5, 200], plt: [5, 2000], hct: [10, 75], mcv: [50, 140], mch: [12, 50], mchc: [20, 45], rdw: [8, 35],
     neut: [0, 100], lymph: [0, 100], mono: [0, 40], eos: [0, 60], baso: [0, 20], bili: [0, 40], dbili: [0, 30], ibili: [0, 30],
     alp: [10, 3000], tprot: [2, 14], alb: [1, 7], glob: [0.5, 9], agratio: [0.1, 5], bun: [1, 200], urea: [2, 400] };

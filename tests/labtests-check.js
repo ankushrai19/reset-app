@@ -62,8 +62,8 @@ check("range labels, IDs and dates are not taken as results (Male : Upto, Border
 const mpv = (res.other || []).find(o => o.name === "MPV");
 check("a kept result has its value, unit and the lab's range (MPV 10.2 fL, 7.5 to 11.5)", mpv && mpv.value === 10.2 && mpv.unit === "fL" && mpv.low === 7.5 && mpv.high === 11.5, mpv);
 check("a kept result is judged by the lab's range only: 12 above 11 is high, 9 is OK, no range is no status", R.labStatus({ value: 12, low: 7, high: 11 }) === "high" && R.labStatus({ value: 9, low: 7, high: 11 }) === "ok" && R.labStatus({ value: 9 }) === "none", "");
-const fr = P.fromRead({ date: "2026-11-12", tests: [{ name: "Haemoglobin", value: 13 }, { name: "MPV", value: 10.2, unit: "fL", low: 7.5, high: 11.5 }, { name: "Free T4 <b>", value: 1.1, unit: "ng/dL" }, { name: "Urine colour", value: "Pale yellow" }] });
-check("the better read keeps untracked tests apart too, numbers only, without < or > in the name", fr.count === 1 && fr.other.length === 2 && fr.other[1].name === "Free T4 b" && !fr.other.some(o => /Urine/.test(o.name)), fr.other);
+const fr = P.fromRead({ date: "2026-11-12", tests: [{ name: "Haemoglobin", value: 13 }, { name: "MPV", value: 10.2, unit: "fL", low: 7.5, high: 11.5 }, { name: "Zinc <b>", value: 80, unit: "µg/dL" }, { name: "Urine colour", value: "Pale yellow" }] });
+check("the better read keeps untracked tests apart too, numbers only, without < or > in the name", fr.count === 1 && fr.other.length === 2 && fr.other[1].name === "Zinc b" && !fr.other.some(o => /Urine/.test(o.name)), fr.other);
 const pr = R.stdReport({ id: "x", date: "2026-01-01", tests: [{ key: "hb", value: 13, unit: "g/dL" }], other: [{ name: "MCV", value: 90, unit: "fL", low: 83, high: 101 }, { name: "MPV", value: 10, unit: "fL" }, { name: "Haemoglobin", value: 9 }] });
 check("a saved result moves into the tracked tests once the app knows the test (MCV), the rest stays kept (MPV), a test already there isn't added twice", pr.tests.length === 2 && pr.tests[1].key === "mcv" && pr.tests[1].low === 83 && pr.other.length === 1 && pr.other[0].name === "MPV", pr);
 const L = R.latest([{ id: "x", date: "2026-01-01", tests: [], other: [{ name: "Platelet Count", value: 90, unit: "10^3/µL", low: 150, high: 410 }] }]);
@@ -83,6 +83,47 @@ check("Ask: a result with no range says the report gave none, never 'in the heal
 check("Ask: a new test not in your reports names the test to ask for (bilirubin → Liver function test)", a3.missing.length === 1 && a3.missing[0].name === "Liver function test (LFT)", a3.missing);
 check("Ask: platelets are no longer called a test the app doesn't track", !a1.others.length, a1.others);
 
+// ---------- batch 2: thyroid, iron studies, salts, sugar after meals and insulin, folate ----------
+const names2 = {
+  "Free T4": "ft4", "FT4 (Free Thyroxine)": "ft4", "Free T3": "ft3", "T3 Total": "t3", "Triiodothyronine (T3)": "t3", "Thyroxine (T4)": "t4", "Total T4": "t4",
+  "Anti TPO Antibodies": "antitpo", "Anti-Thyroid Peroxidase": "antitpo", "Total Iron Binding Capacity (TIBC)": "tibc", "UIBC": "uibc", "Transferrin Saturation": "tsat", "% Saturation": "tsat",
+  "Sodium": "sodium", "Serum Sodium (Na+)": "sodium", "Potassium (K+)": "potassium", "Chloride": "chloride", "Bicarbonate": "bicarb", "Total CO2": "bicarb", "Magnesium": "mg",
+  "Glucose PP": "ppbs", "Post Prandial Blood Sugar": "ppbs", "Blood Sugar (Post Prandial)": "ppbs", "Random Blood Sugar": "rbs", "Glucose (Random)": "rbs",
+  "Insulin Fasting": "insulin", "C-Peptide": "cpep", "Serum Folate": "folate", "Folic Acid": "folate"
+};
+const got2 = Object.entries(names2).map(([n, k]) => [n, R.keyFor(n), k]).filter(x => x[1] !== x[2]);
+check("thyroid, iron, salt, sugar and folate names on Indian lab reports are matched to the batch 2 tests (31 names)", !got2.length, got2);
+const nots2 = ["Free Thyroxine Index", "Reverse T3", "T3 Uptake", "Thyroglobulin Antibody", "Urine Sodium", "24 Hour Urine Potassium", "Sodium/Potassium Ratio", "RBC Folate",
+  "Insulin PP", "Insulin like growth factor 1", "C-Peptide Post Prandial", "Glucose Tolerance Test 2 hr", "Estimated Average Glucose", "pCO2", "Sex Hormone Binding Globulin", "Urine Sugar Random"];
+const wrong2 = nots2.map(n => [n, R.keyFor(n)]).filter(x => x[1]);
+check("look-alike tests stay apart: free T4 index, reverse T3, T3 uptake, thyroglobulin antibody, urine and 24-hour salts, ratios, RBC folate, insulin after a meal, IGF-1, OGTT, eAG, pCO2, SHBG, urine sugar", !wrong2.length, wrong2);
+check("a lab method in brackets is not part of the name: 'Haemoglobin (Sodium lauryl sulphate)' is haemoglobin, 'Sodium (ISE)' is sodium, 'Bilirubin (Direct)' stays direct bilirubin", R.keyFor("Haemoglobin(Sodium lauryl sulphate)") === "hb" && R.keyFor("Sodium (ISE)") === "sodium" && R.keyFor("Bilirubin (Direct)") === "dbili", [R.keyFor("Haemoglobin(Sodium lauryl sulphate)"), R.keyFor("Sodium (ISE)")]);
+R.setSex("m"); const m2 = [R.CATALOG.tibc.low, R.CATALOG.tsat.low, R.CATALOG.tsat.high]; R.setSex("f"); const f2 = [R.CATALOG.tibc.low, R.CATALOG.tsat.low, R.CATALOG.tsat.high]; R.setSex(null);
+check("TIBC and transferrin saturation use MedlinePlus ranges for men and women (men 171, 20 to 50 %; women 149, 15 to 45 %)", m2.join() === "171,20,50" && f2.join() === "149,15,45", { m2, f2 });
+const s2 = (key, value, unit, low, high) => R.std({ key, value, unit, low, high }).value;
+check("other units are converted with the MedlinePlus factors: free T4 15.5 pmol/L → 1.2 ng/dL, total T3 1.5 nmol/L → 98 ng/dL, T3 1.1 ng/mL → 110 ng/dL, magnesium 0.85 mmol/L → 2.1 mg/dL, folate 13.6 nmol/L → 6 ng/mL, PP sugar 7.8 mmol/L → 140 mg/dL",
+  s2("ft4", 15.5, "pmol/L") === 1.2 && s2("t3", 1.5, "nmol/L") === 98 && s2("t3", 1.1, "ng/mL") === 110 && s2("mg", 0.85, "mmol/L") === 2.1 && s2("folate", 13.6, "nmol/L") === 6 && s2("ppbs", 7.8, "mmol/L") === 140,
+  [s2("ft4", 15.5, "pmol/L"), s2("t3", 1.5, "nmol/L"), s2("t3", 1.1, "ng/mL"), s2("mg", 0.85, "mmol/L"), s2("folate", 13.6, "nmol/L"), s2("ppbs", 7.8, "mmol/L")]);
+check("salts in mEq/L are the same as mmol/L: sodium 130 mEq/L is low, potassium 4.1 mEq/L is in range", st("sodium", 130, "mEq/L") === "low" && st("potassium", 4.1, "mEq/L") === "ok", [st("sodium", 130, "mEq/L"), st("potassium", 4.1, "mEq/L")]);
+check("tests with no checked range of their own (total T4, anti-TPO, UIBC, sugar after a meal, random sugar, insulin) are judged only by the report's range", ["t4", "antitpo", "uibc", "ppbs", "rbs", "insulin"].every(k => st(k, 20, "") === "none") && st("ppbs", 165, "mg/dL", 70, 140) === "high", ["t4", "ppbs"].map(k => st(k, 20, "")));
+check("each batch 2 test links to its MedlinePlus page, and those with a default range to the page that gives it", R.BATCH2.every(k => R.testRefs(k).length >= 1) && R.testRefs("sodium").length === 2 && R.testRefs("ppbs").length === 1, R.BATCH2.filter(k => !R.testRefs(k).length));
+const rt2 = R.retest([{ id: "a", date: "2026-10-01", tests: [{ key: "sodium", value: 130, unit: "mmol/L", low: 135, high: 145 }] }], "2026-11-01");
+check("an out-of-range batch 2 test has no made-up retest interval: 'Ask your doctor when to test this again' (sodium 130)", rt2.doctor.some(d => d.key === "sodium" && /Ask your doctor/.test(d.text)), rt2);
+const pl2 = R.plan([{ id: "x", date: "2026-01-01", added: "2026-01-01", tests: [{ key: "sodium", value: 130, unit: "mmol/L" }, { key: "ft4", value: 0.5, unit: "ng/dL" }, { key: "folate", value: 2, unit: "ng/mL" }, { key: "ppbs", value: 190, unit: "mg/dL", low: 70, high: 140 }] }]);
+check("the batch 2 tests add no habits and change no habit (no checked source for a habit yet)", !Object.keys(pl2.adds).length && !Object.keys(pl2.tags).length, pl2);
+const lines2 = ["THYROID PROFILE", "T3 Total 112 ng/dL 80 - 200", "T4 Total 8.4 µg/dL 5.1 - 14.1", "TSH 3.2 µIU/mL 0.27 - 4.2", "Free T4 1.21 ng/dL 0.93 - 1.7", "Free T3 3.1 pg/mL 2.0 - 4.4", "Anti TPO Antibodies 12 IU/mL < 34",
+  "Serum Iron 60 µg/dL 60 - 170", "TIBC 420 µg/dL 250 - 450", "UIBC 360 µg/dL 110 - 370", "Transferrin Saturation 14 % 20 - 50",
+  "Sodium 138 mEq/L 136 - 145", "Potassium 4.1 mEq/L 3.5 - 5.1", "Chloride 101 mmol/L 98 - 107", "Bicarbonate 24 mmol/L 22 - 29", "Magnesium 2.0 mg/dL 1.6 - 2.6",
+  "Glucose PP 152 mg/dL 70 - 140", "Random Blood Sugar 118 mg/dL 70 - 140", "Insulin Fasting 9.2 µIU/mL 2.6 - 24.9", "C-Peptide 1.8 ng/mL 1.1 - 4.4", "Serum Folate 5.4 ng/mL 3.1 - 20.5",
+  "Insulin PP 40 µIU/mL", "RBC Folate 400 ng/mL 280 - 900"];
+const res2 = P.parse(lines2, {}), by2 = Object.fromEntries(res2.tests.map(t => [t.key, t]));
+check("a made-up thyroid, iron, salts, sugar and folate page is read: all 20 results with their units and the lab's ranges (TIBC 420, 250 to 450; sodium 138 mEq/L; PP sugar 152, 70 to 140)",
+  ["t3", "t4", "tsh", "ft4", "ft3", "antitpo", "iron", "tibc", "uibc", "tsat", "sodium", "potassium", "chloride", "bicarb", "mg", "ppbs", "rbs", "insulin", "cpep", "folate"].every(k => by2[k]) && by2.tibc.low === 250 && by2.sodium.unit === "mEq/L" && by2.ppbs.high === 140, Object.keys(by2));
+check("on that page the look-alikes are kept under 'Also on your report' instead (insulin after a meal, RBC folate)", ["Insulin PP", "RBC Folate"].every(n => (res2.other || []).some(o => o.name === n)), res2.other);
+const a4 = S.answer("free t4", reps), a5 = S.answer("electrolytes", reps), a6 = S.answer("what is folate", reps);
+check("Ask: Free T4 also shows TSH (they are read together) and names the thyroid test to ask for", a4.understood.keys.includes("ft4") && a4.understood.keys.includes("tsh") && a4.missing.some(x => /Thyroid/.test(x.name)), a4.missing);
+check("Ask: 'electrolytes' covers sodium, potassium and chloride; folate is no longer called a test the app doesn't track", ["sodium", "potassium", "chloride"].every(k => a5.understood.keys.includes(k)) && !a6.others.length && a6.understood.keys.includes("folate"), [a5.understood.keys, a6.others]);
+
 // ---------- screens ----------
 (async () => {
   const b = await chromium.launch(), errs = [];
@@ -96,11 +137,11 @@ check("Ask: platelets are no longer called a test the app doesn't track", !a1.ot
     await p.evaluate(tests => {
       state = shape({ start: add(TODAY, -20), reports: [
         { id: "r1", date: add(TODAY, -60), added: add(TODAY, -60), lab: "T", tests: [tests.hb, tests.plt1], other: [{ name: "MPV", value: 10, unit: "fL", low: 7.5, high: 11.5 }] },
-        { id: "r2", date: add(TODAY, -2), added: add(TODAY, -2), lab: "T", tests: [tests.hb, tests.plt2, tests.wbc, tests.urea, tests.alb, tests.bili],
-          other: [{ name: "MPV", value: 12.6, unit: "fL", low: 7.5, high: 11.5 }, { name: "Specific Gravity", value: 1.015, unit: "", low: 1.005, high: 1.03 }, { name: "Free T3", value: 3.1, unit: "pg/mL", low: null, high: null }, { name: "MCV", value: 70, unit: "fL", low: 83, high: 101 }] }],
+        { id: "r2", date: add(TODAY, -2), added: add(TODAY, -2), lab: "T", tests: [tests.hb, tests.plt2, tests.wbc, tests.urea, tests.alb, tests.bili, tests.ft4, tests.folate, tests.insulin],
+          other: [{ name: "MPV", value: 12.6, unit: "fL", low: 7.5, high: 11.5 }, { name: "Specific Gravity", value: 1.015, unit: "", low: 1.005, high: 1.03 }, { name: "Zinc", value: 90, unit: "µg/dL", low: null, high: null }, { name: "MCV", value: 70, unit: "fL", low: 83, high: 101 }] }],
         profile: {}, plan: {} });
       persist(); render(); show("health");
-    }, { hb: T("hb", 13.5, 13, 17, "g/dL"), plt1: T("plt", 220, 150, 410, "10^3/µL"), plt2: T("plt", 120, 150, 410, "10^3/µL"), wbc: T("wbc", 6.2, 4, 10, "10^3/µL"), urea: T("urea", 30, null, null, "mg/dL"), alb: T("alb", 4.4, 3.5, 5.2, "g/dL"), bili: T("bili", 0.8, 0.3, 1.2, "mg/dL") });
+    }, { hb: T("hb", 13.5, 13, 17, "g/dL"), plt1: T("plt", 220, 150, 410, "10^3/µL"), plt2: T("plt", 120, 150, 410, "10^3/µL"), wbc: T("wbc", 6.2, 4, 10, "10^3/µL"), urea: T("urea", 30, null, null, "mg/dL"), alb: T("alb", 4.4, 3.5, 5.2, "g/dL"), bili: T("bili", 0.8, 0.3, 1.2, "mg/dL"), ft4: T("ft4", 1.2, 0.93, 1.7, "ng/dL"), folate: T("folate", 2.1, 3.1, 20.5, "ng/mL"), insulin: T("insulin", 9.2, null, null, "µIU/mL") });
     await p.waitForTimeout(300);
     await p.evaluate(() => HealthUI.showPane("all")); await p.waitForTimeout(200);
     let r = await p.evaluate(() => { const g = [...document.querySelectorAll('#hBody [data-pane="all"] .rgroup')];
@@ -115,7 +156,8 @@ check("Ask: platelets are no longer called a test the app doesn't track", !a1.ot
     check("All results: a test with no range anywhere is in its own group, never called normal (urea)" + tag, r.norange.includes("urea") && !r.normal.includes("urea"), r);
     check("All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range" + tag, r.other.length === 3 && /MPV/.test(r.other[0]) && /12\.6/.test(r.other[0]) && r.otherOpen === true, r.other);
     check("All results: a kept result the app now knows moved into the tracked list (MCV 70 is low), not under 'Also on your report'" + tag, r.attn.includes("mcv") && !r.other.some(x => /^MCV/.test(x)), r);
-    check("All results: a kept result with no range says so (Free T3)" + tag, r.other.some(x => /Free T3/.test(x) && (/No range on your report/.test(x) || /सीमा नहीं/.test(x))), r.other);
+    check("All results: a kept result with no range says so (Zinc)" + tag, r.other.some(x => /Zinc/.test(x) && (/No range on your report/.test(x) || /सीमा नहीं/.test(x))), r.other);
+    check("All results: batch 2 tests take their places: folate 2.1 low under Needs attention, free T4 Normal, insulin with no range in its own group" + tag, r.attn.includes("folate") && r.normal.includes("ft4") && r.norange.includes("insulin"), r);
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/lt-all-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
     await p.click('#hBody [data-pane="all"] [data-m="plt"]'); await p.waitForTimeout(250);
     r = await p.evaluate(() => { const el = document.getElementById("panelIn"); return { t: el.innerText, links: [...el.querySelectorAll(".srcs a")].map(a => a.href) }; });
@@ -129,10 +171,11 @@ check("Ask: platelets are no longer called a test the app doesn't track", !a1.ot
     // body map: the blood system lists the new tests; the liver and kidney too
     await p.evaluate(() => HealthUI.showPane("ov")); await p.waitForTimeout(200);
     r = await p.evaluate(() => { const L = ResetRules.latest(state.reports); const s = id => BodyMap.sysState(BodyMap.SYS.find(x => x.id === id), L);
-      return { blood: s("blood").ts.map(t => t.key), bloodSt: s("blood").st, kidney: s("kidney").st, kidneyCount: s("kidney").count, liver: s("liver").ts.map(t => t.key) }; });
+      return { blood: s("blood").ts.map(t => t.key), bloodSt: s("blood").st, kidney: s("kidney").st, kidneyCount: s("kidney").count, liver: s("liver").ts.map(t => t.key), thyroid: s("thyroid").ts.map(t => t.key), thyroidSt: s("thyroid").st, sugar: s("sugar").st }; });
     check("body map: blood shows the new blood count tests (platelets low → the blood system is coloured low)" + tag, r.blood.includes("plt") && r.blood.includes("wbc") && r.bloodSt === "low", r);
     check("body map: a system with only a no-range result is grey with 'No range on your report' (kidneys with urea only)" + tag, r.kidney === "none" && r.kidneyCount === "No range on your report", r);
     check("body map: the liver lists albumin and bilirubin" + tag, r.liver.includes("alb") && r.liver.includes("bili"), r);
+    check("body map: the thyroid lists free T4 (in range, green) and blood sugar with only insulin (no range) is grey" + tag, r.thyroid.includes("ft4") && r.thyroidSt === "ok" && r.sugar === "none", r);
     // Overview: Questions for your doctor doesn't flood with the new tests
     r = await p.evaluate(() => document.querySelectorAll("#hBody .qcard .bmqs li").length);
     check("Questions for your doctor: one question for the low platelets, no list of extra tests" + tag, r >= 1 && r <= 4, r);
@@ -168,11 +211,11 @@ check("Ask: platelets are no longer called a test the app doesn't track", !a1.ot
       check("save: the report keeps the tracked tests and the kept results (MPV 11, specific gravity), not the removed one (PDW)" + tag, r.keys.includes("plt") && r.keys.includes("wbc") && r.other && r.other.length === 2 && r.other[0].name === "MPV" && r.other[0].value === 11 && !r.other.some(o => o.name === "PDW"), r);
     } else check("review: the review screen opens for a read report" + tag, false, "HealthUI.review missing");
     // a page with no tracked tests but other results can still be checked and saved
-    await p.evaluate(() => HealthUI.review({ date: TODAY, lab: "", tests: [], other: [{ name: "Free T3", value: 3.1, unit: "pg/mL", low: 2.3, high: 4.2 }], count: 0, doubtful: 0 }));
+    await p.evaluate(() => HealthUI.review({ date: TODAY, lab: "", tests: [], other: [{ name: "Zinc", value: 90, unit: "µg/dL", low: 70, high: 120 }], count: 0, doubtful: 0 }));
     r = await p.evaluate(() => document.getElementById("rvList").innerText);
     check("review: a report with only untracked tests says none of the tracked tests were found, and can still be saved" + tag, /(None of the tests the app tracks were found|कोई नहीं मिला)/.test(r), r);
     await p.click('#sheet [data-x="dupsave"]').catch(() => {}); await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(300);
-    r = await p.evaluate(() => state.reports.some(x => (x.other || []).some(o => o.name === "Free T3") && !x.tests.length));
+    r = await p.evaluate(() => state.reports.some(x => (x.other || []).some(o => o.name === "Zinc") && !x.tests.length));
     check("save: a report with only kept results is saved" + tag, r, "");
     await ctx.close();
   }

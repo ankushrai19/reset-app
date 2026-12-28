@@ -1998,10 +1998,47 @@
     "LAB-087",
     "LAB-088",
     "LAB-089",
-    "LAB-090"
+    "LAB-090",
+    "LAB-105",
+    "LAB-108",
+    "LAB-111"
    ],
    "gaps": [
     "Hindi health text for the new tests is a draft and needs a native speaker's review."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-04",
+   "area": "More blood tests",
+   "title": "Batch 2: thyroid, iron studies, salts, sugar after meals, insulin and folate",
+   "why": "Thyroid profiles, iron studies, electrolytes and post-meal sugar are on most Indian check-up reports; they must be read, judged by the right range and explained without new habits or made-up advice.",
+   "cases": [
+    "LAB-091",
+    "LAB-092",
+    "LAB-093",
+    "LAB-094",
+    "LAB-095",
+    "LAB-096",
+    "LAB-097",
+    "LAB-098",
+    "LAB-099",
+    "LAB-100",
+    "LAB-101",
+    "LAB-102",
+    "LAB-103",
+    "LAB-104",
+    "LAB-106",
+    "LAB-107",
+    "LAB-109",
+    "LAB-110",
+    "LAB-112",
+    "LAB-113"
+   ],
+   "gaps": [
+    "Total T4, anti-TPO, UIBC, sugar after a meal, random sugar and insulin have no checked default range: only the report's range decides",
+    "Text results (anti-TPO 'Negative') are not kept",
+    "Hindi text is a draft for a native speaker to check"
    ],
    "manual": []
   }
@@ -14741,6 +14778,282 @@
    ],
    "expected": [
     "No 'the app doesn't track this test' note"
+   ]
+  },
+  "LAB-105": {
+   "title": "All results: a kept result with no range says so (Zinc)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Zinc 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Zinc says 'No range on your report'"
+   ]
+  },
+  "LAB-108": {
+   "title": "All results: a kept result with no range says so (Zinc) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Zinc 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Zinc says 'No range on your report'"
+   ]
+  },
+  "LAB-111": {
+   "title": "All results: a kept result with no range says so (Zinc) (Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, MPV 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results MPV 12.6, specific gravity 1.015, Zinc 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Zinc says 'No range on your report'"
+   ]
+  },
+  "LAB-091": {
+   "title": "Batch 2 names on Indian lab reports are matched (31 names)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Match names such as 'FT4 (Free Thyroxine)', 'Potassium (K+)', 'Glucose PP', 'Glucose (Random)', 'Total CO2', '% Saturation', 'Folic Acid'"
+   ],
+   "expected": [
+    "Each name gives its test: free T4, potassium, sugar after a meal, random sugar, bicarbonate, transferrin saturation, folate"
+   ]
+  },
+  "LAB-092": {
+   "title": "Look-alike thyroid, salt, sugar and folate tests stay apart",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Match 16 look-alike names: free T4 index, reverse T3, T3 uptake, thyroglobulin antibody, urine sodium, 24-hour urine potassium, sodium/potassium ratio, RBC folate, insulin PP, IGF-1, C-peptide PP, OGTT 2 hr, eAG, pCO2, SHBG, urine sugar"
+   ],
+   "expected": [
+    "None of them is matched to a tracked test"
+   ]
+  },
+  "LAB-093": {
+   "title": "A lab method in brackets is not part of the name",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Match 'Haemoglobin (Sodium lauryl sulphate)', 'Sodium (ISE)', 'Bilirubin (Direct)'"
+   ],
+   "expected": [
+    "Haemoglobin (not sodium), sodium, direct bilirubin. Found on a real report layout: before this fix the haemoglobin line was read as sodium."
+   ]
+  },
+  "LAB-094": {
+   "title": "TIBC and transferrin saturation ranges for men and women",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read the default ranges with sex set to man, then woman"
+   ],
+   "expected": [
+    "Men: TIBC from 171, saturation 20 to 50 %. Women: TIBC from 149, saturation 15 to 45 % (MedlinePlus)"
+   ]
+  },
+  "LAB-095": {
+   "title": "Other units are converted with the MedlinePlus factors",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Convert free T4 15.5 pmol/L, total T3 1.5 nmol/L and 1.1 ng/mL, magnesium 0.85 mmol/L, folate 13.6 nmol/L, PP sugar 7.8 mmol/L"
+   ],
+   "expected": [
+    "1.2 ng/dL, 98 ng/dL, 110 ng/dL, 2.1 mg/dL, 6 ng/mL, 140 mg/dL"
+   ]
+  },
+  "LAB-096": {
+   "title": "Salts in mEq/L are the same as mmol/L",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Judge sodium 130 mEq/L and potassium 4.1 mEq/L"
+   ],
+   "expected": [
+    "Sodium low (healthy 135 to 145), potassium in range (3.7 to 5.2)"
+   ]
+  },
+  "LAB-097": {
+   "title": "Tests with no checked range are judged only by the report's range",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Judge total T4, anti-TPO, UIBC, PP sugar, random sugar and insulin at 20 with no range; then PP sugar 165 with range 70 to 140"
+   ],
+   "expected": [
+    "No status without a range (never 'normal'); 165 with the lab's range is high"
+   ]
+  },
+  "LAB-098": {
+   "title": "Each batch 2 test links to its MedlinePlus pages",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "List the sources for each of the 18 tests"
+   ],
+   "expected": [
+    "Every test has at least one source; sodium has the test page and the page with the normal range; PP sugar only the blood glucose page"
+   ]
+  },
+  "LAB-099": {
+   "title": "No made-up retest interval for batch 2",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Work out when to test again after sodium 130 (range 135 to 145)"
+   ],
+   "expected": [
+    "'Ask your doctor when to test this again', no date"
+   ]
+  },
+  "LAB-100": {
+   "title": "Batch 2 tests add or change no habits",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Build the plan from sodium 130, free T4 0.5, folate 2 and PP sugar 190"
+   ],
+   "expected": [
+    "No habit added, no habit reason added"
+   ]
+  },
+  "LAB-101": {
+   "title": "A made-up thyroid, iron, salts, sugar and folate page is read",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read 23 lines: thyroid profile, iron studies, electrolytes, PP and random sugar, insulin, C-peptide, folate, plus two look-alikes"
+   ],
+   "expected": [
+    "All 20 results with their units and the lab's ranges (TIBC 420 with 250 to 450, sodium 138 mEq/L, PP sugar 152 with 70 to 140)"
+   ]
+  },
+  "LAB-102": {
+   "title": "Look-alikes on that page are kept under 'Also on your report'",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Same page as above"
+   ],
+   "expected": [
+    "Insulin PP and RBC Folate are kept as other results, not tracked tests"
+   ]
+  },
+  "LAB-103": {
+   "title": "Ask: Free T4 also shows TSH",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the Ask answers directly.",
+   "steps": [
+    "Ask 'free t4' with a report that has neither"
+   ],
+   "expected": [
+    "Free T4 and TSH are both covered; the thyroid test to ask for is named"
+   ]
+  },
+  "LAB-104": {
+   "title": "Ask: electrolytes and folate",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the Ask answers directly.",
+   "steps": [
+    "Ask 'electrolytes' and 'what is folate'"
+   ],
+   "expected": [
+    "Electrolytes covers sodium, potassium and chloride; folate is a tracked test (no 'the app doesn't track this' note)"
+   ]
+  },
+  "LAB-106": {
+   "title": "All results: batch 2 tests in their groups (Pixel 7, light, English)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app on Pixel 7, light, English with made-up reports: the newest has folate 2.1 (lab range 3.1 to 20.5), free T4 1.2 (0.93 to 1.7) and insulin 9.2 with no range.",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Folate under Needs attention, free T4 under Normal, insulin under 'No range on your report'"
+   ]
+  },
+  "LAB-107": {
+   "title": "Body map: thyroid and blood sugar with batch 2 tests (Pixel 7, light, English)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app on Pixel 7, light, English with made-up reports: the newest has folate 2.1 (lab range 3.1 to 20.5), free T4 1.2 (0.93 to 1.7) and insulin 9.2 with no range.",
+   "steps": [
+    "Open Results → Overview, read the body map systems"
+   ],
+   "expected": [
+    "Thyroid lists free T4 and is green; blood sugar with only insulin (no range) is grey"
+   ]
+  },
+  "LAB-109": {
+   "title": "All results: batch 2 tests in their groups (Galaxy S8, dark, English)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app on Galaxy S8, dark, English with made-up reports: the newest has folate 2.1 (lab range 3.1 to 20.5), free T4 1.2 (0.93 to 1.7) and insulin 9.2 with no range.",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Folate under Needs attention, free T4 under Normal, insulin under 'No range on your report'"
+   ]
+  },
+  "LAB-110": {
+   "title": "Body map: thyroid and blood sugar with batch 2 tests (Galaxy S8, dark, English)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app on Galaxy S8, dark, English with made-up reports: the newest has folate 2.1 (lab range 3.1 to 20.5), free T4 1.2 (0.93 to 1.7) and insulin 9.2 with no range.",
+   "steps": [
+    "Open Results → Overview, read the body map systems"
+   ],
+   "expected": [
+    "Thyroid lists free T4 and is green; blood sugar with only insulin (no range) is grey"
+   ]
+  },
+  "LAB-112": {
+   "title": "All results: batch 2 tests in their groups (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app on Pixel 7, dark, Hindi with made-up reports: the newest has folate 2.1 (lab range 3.1 to 20.5), free T4 1.2 (0.93 to 1.7) and insulin 9.2 with no range.",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Folate under Needs attention, free T4 under Normal, insulin under 'No range on your report'"
+   ]
+  },
+  "LAB-113": {
+   "title": "Body map: thyroid and blood sugar with batch 2 tests (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app on Pixel 7, dark, Hindi with made-up reports: the newest has folate 2.1 (lab range 3.1 to 20.5), free T4 1.2 (0.93 to 1.7) and insulin 9.2 with no range.",
+   "steps": [
+    "Open Results → Overview, read the body map systems"
+   ],
+   "expected": [
+    "Thyroid lists free T4 and is green; blood sugar with only insulin (no range) is grey"
    ]
   }
  },
