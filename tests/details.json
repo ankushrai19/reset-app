@@ -5963,12 +5963,16 @@
    "type": "Positive",
    "pre": "Phone set to reduce motion, with 3D support. A report saved.",
    "steps": [
-    "Open Results → Overview",
-    "Compare two pictures half a second apart"
+    "Open Results → Overview and scroll the 3D body into view",
+    "Wait until the 3D view has drawn 10 frames (up to 30 seconds; a slow machine draws in software)",
+    "Take a picture, wait at least half a second and 10 more frames, take another; read the camera's angle both times",
+    "Do the same with the setting off"
    ],
    "expected": [
-    "They are the same",
-    "With the setting off, the body turns"
+    "With reduce motion: the two pictures are the same and the angle doesn't change",
+    "With the setting off: the pictures differ and the angle changes",
+    "Both times frames were drawn between the pictures, so a view that stopped drawing can't pass",
+    "If the machine has no WebGL or the 3D view doesn't start, the check fails and says why"
    ]
   },
   "DOC-068": {

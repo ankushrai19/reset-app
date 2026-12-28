@@ -276,6 +276,7 @@ function resize() { if (!host) return; const w = host.clientWidth, h = host.clie
 const ro = new ResizeObserver(resize);
 const io = new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); loop(); });
 const clock = new THREE.Clock();
+let frames = 0;   // frames drawn so far (tests wait for the view to draw before they compare pictures)
 function frame() {
   const t = clock.getElapsedTime(), still = reduce.matches;
   tU.value = still ? 0 : t;
@@ -301,8 +302,10 @@ function frame() {
   if (!still) dust.rotation.y = t * 0.02;
   renderer.render(scene, camera);
   placeLabels();
+  frames++;
 }
-function loop() { renderer.setAnimationLoop(host && host.isConnected && visible && !document.hidden ? frame : null); }
+let looping = false;
+function loop() { looping = !!(host && host.isConnected && visible && !document.hidden); renderer.setAnimationLoop(looping ? frame : null); }
 document.addEventListener("visibilitychange", loop);
 reduce.addEventListener("change", () => { spin = !reduce.matches && !focusId && mode === "card"; });
 
@@ -320,4 +323,5 @@ function attach(el, opts = {}) {
 }
 function detach(el) { if (host === el) { ro.unobserve(el); io.unobserve(el); host = null; loop(); } }
 
-window.Body3D = { ready, attach, detach, focus, SYS };
+window.Body3D = { ready, attach, detach, focus, SYS, // for tests: frames drawn, whether the loop runs, and which way the camera faces (radians)
+  get frames() { return frames; }, get looping() { return looping; }, get turn() { return controls.getAzimuthalAngle(); } };

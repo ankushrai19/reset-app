@@ -314,17 +314,38 @@ const URL = process.env.URL || "http://localhost:8790/";
     s = await q5.evaluate(() => { const a = [...document.querySelectorAll("#bmCard .heart, #bmCard .bmscan")]; return { n: a.length, moving: a.filter(e => getComputedStyle(e).animationName !== "none" && getComputedStyle(e).display !== "none").length }; });
     check("reduced motion: the body drawing's heartbeat and scan line stop", s.n > 0 && s.moving === 0, s);
     await c5.close();
-    // ... and the 3D body stands still (two pictures half a second apart are the same); without the setting it turns
+    // ... and the 3D body stands still (two pictures 10+ drawn frames apart are the same, and the camera keeps its angle); without the setting it turns.
+    // Waits for the view itself, not a fixed time: on a slow machine (GitHub's runners draw WebGL in software) the model loads late
+    // and few frames are drawn, so the pictures are taken only once the view is on screen and has drawn 10 frames (Dec 2026, 3.42 run 52280506733).
     const still = async (rm) => {
       const cx = await b3.newContext({ ...devices["Pixel 7"], reducedMotion: rm }); await cx.addInitScript(() => localStorage.setItem("reset84cele", localStorage.getItem("reset84cele") || "[\"start\",\"phase2\",\"phase3\",\"phase4\"]") || localStorage.setItem("reset84agree", "{\"v\":1}"));
       const qx = await cx.newPage(); qx.on("pageerror", e => errs.push(e.message));
-      await qx.goto(URL); await qx.waitForTimeout(400); await qx.evaluate(sample);
-      await qx.waitForFunction(() => document.querySelector("#bmCard .bmstage.is3d canvas"), null, { timeout: 20000 }).catch(() => {});
-      await qx.waitForTimeout(1500); const el = await qx.$("#bmCard .bmstage.is3d canvas"); if (!el) { await cx.close(); return null; }
-      const a = await el.screenshot(); await qx.waitForTimeout(600); const bb = await el.screenshot(); await cx.close(); return a.equals(bb);
+      const warn = []; qx.on("console", m => { if (/3D body unavailable/.test(m.text())) warn.push(m.text().slice(0, 200)); });
+      const out = { webgl: null };
+      try {
+        await qx.goto(URL); await qx.waitForTimeout(400);
+        out.webgl = await qx.evaluate(() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } });
+        await qx.evaluate(sample);
+        const ok = await qx.waitForFunction(() => document.querySelector("#bmCard .bmstage.is3d canvas") && window.Body3D, null, { timeout: 30000 }).then(() => true, () => false);
+        if (!ok) { out.why = out.webgl ? "the 3D view didn't start within 30 s" : "no WebGL on this machine"; if (warn.length) out.warn = warn; return out; }
+        const el = await qx.$("#bmCard .bmstage.is3d canvas"); await el.scrollIntoViewIfNeeded();
+        const f0 = await qx.evaluate(() => Body3D.frames);
+        const drew = n => qx.waitForFunction(n => Body3D.frames >= n, n, { timeout: 30000, polling: 50 }).then(() => true, () => false);
+        if (!await drew(f0 + 10)) { Object.assign(out, await qx.evaluate(() => ({ frames: Body3D.frames, looping: Body3D.looping })), { why: "the 3D view drew fewer than 10 frames in 30 s" }); return out; }
+        const at = () => qx.evaluate(() => ({ f: Body3D.frames, turn: Body3D.turn }));
+        const s1 = await at(), a = await el.screenshot();
+        await qx.waitForTimeout(600); await drew(s1.f + 10);
+        const bb = await el.screenshot(), s2 = await at();
+        Object.assign(out, { same: a.equals(bb), frames: s2.f - s1.f, turned: +(s2.turn - s1.turn).toFixed(4) });
+        return out;
+      } finally { await cx.close(); }
     };
     const [sReduce, sNormal] = [await still("reduce"), await still("no-preference")];
-    check("reduced motion: the 3D body stands still (it turns without the setting)", sReduce === true && sNormal === false, { sReduce, sNormal });
+    if (sReduce.webgl === false || sNormal.webgl === false) console.log("3D body: this machine has no WebGL, so the 3D checks can't run here");
+    // drawn: frames were drawn between the two pictures, so a stopped view can't pass as standing still
+    const drawn = o => o.frames >= 10;
+    check("reduced motion: the 3D body stands still (it turns without the setting)",
+      drawn(sReduce) && sReduce.same === true && sReduce.turned === 0 && drawn(sNormal) && sNormal.same === false && sNormal.turned !== 0, { sReduce, sNormal });
     await b3.close();
   }
 
