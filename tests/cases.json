@@ -9620,6 +9620,56 @@
    "ver": "3.47"
   },
   {
+   "id": "SAF-088",
+   "suite": "safety-check",
+   "name": "body map: tapping Blood (haemoglobin 11 low, 4 others in range) shows '1 to look at, 4 in range', only the haemoglobin row and 'See all 5 in All results'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.47"
+  },
+  {
+   "id": "SAF-089",
+   "suite": "safety-check",
+   "name": "body map: Heart with triglycerides high and LDL in range shows '1 to look at, 1 in range' and only the triglycerides row",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.47"
+  },
+  {
+   "id": "SAF-090",
+   "suite": "safety-check",
+   "name": "body map: Thyroid with only TSH in range shows 'In range', no rows, and 'See it in All results'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.47"
+  },
+  {
+   "id": "SAF-091",
+   "suite": "safety-check",
+   "name": "body map: an untested system (Bones and muscles) names the tests to ask about and has no 'See all' button",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.47"
+  },
+  {
+   "id": "SAF-092",
+   "suite": "safety-check",
+   "name": "body map: 'See all' opens Results → All results (the tab is selected and haemoglobin is listed)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.47"
+  },
+  {
    "id": "STP-001",
    "suite": "steps-check",
    "name": "walking 2 steps/s",
