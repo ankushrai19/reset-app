@@ -73,6 +73,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.50 · 28 Dec 2026
+- Results → Overview shows only what needs attention: a "Needs attention" list of the high and low results, with "See all … results" to open All results.
+- The counts on Overview match All results, with a note for results that have no range on the report.
+- Body map: tapping an organ no longer lists results. It shows the organ's name and "Explain …", which starts the guided tour there. The lists and filter from 3.48 and 3.49 are gone.
+
 ## 3.49 · 28 Dec 2026
 - Body map: a result with no range on your report is now counted on its own ("3 to look at, 7 in range, 1 with no range"). Before, it was counted as in range.
 - "See all … in All results" now opens All results showing only that organ's results, with a "Show all results" button. Switching tabs shows everything again.
