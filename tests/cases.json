@@ -9670,6 +9670,56 @@
    "ver": "3.48"
   },
   {
+   "id": "SAF-093",
+   "suite": "safety-check",
+   "name": "body map: 'See all 5' from Blood shows only the 5 blood results on All results, each group open with its own count, and a bar 'Showing Blood, iron and B12: 5 results'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.48"
+  },
+  {
+   "id": "SAF-094",
+   "suite": "safety-check",
+   "name": "body map: 'Show all results' brings back every result (8), the usual counts, Normal closed again and no bar",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.48"
+  },
+  {
+   "id": "SAF-095",
+   "suite": "safety-check",
+   "name": "body map: switching tabs (Overview, then All results) clears the body-system filter",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.48"
+  },
+  {
+   "id": "SAF-096",
+   "suite": "safety-check",
+   "name": "body map: Liver with 2 high, 2 in range and indirect bilirubin with no range shows '2 to look at, 2 in range, 1 with no range' (a result with no range isn't counted as in range)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.48"
+  },
+  {
+   "id": "SAF-097",
+   "suite": "safety-check",
+   "name": "body map: Liver with AST in range and one result with no range shows '1 in range, 1 with no range', not 'All 2 in range'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.48"
+  },
+  {
    "id": "STP-001",
    "suite": "steps-check",
    "name": "walking 2 steps/s",

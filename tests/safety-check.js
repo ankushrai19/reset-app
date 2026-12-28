@@ -160,6 +160,26 @@ const URL = process.env.URL || "http://localhost:8790/";
     const go = await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); document.querySelector('#bmCard [data-bm="blood"]').click(); document.querySelector('#bmCard [data-bm="all"]').click();
       const v = d => !document.querySelector(`#hBody [data-pane="${d}"]`).hidden; return { all: v("all"), ov: v("ov"), tab: document.querySelector('#hSeg [data-pane="all"]').getAttribute("aria-selected"), hb: !!document.querySelector('#hBody [data-pane="all"] [data-m="hb"]') }; });
     check("body map: 'See all' opens Results → All results (the tab is selected and haemoglobin is listed)", go.all && !go.ov && go.tab === "true" && go.hb, go);
+    // 3.49: All results opened from the body map shows only that system, with a bar to show everything
+    const vis = () => p.evaluate(() => { const box = document.querySelector('#hBody [data-pane="all"]'), bar = box.querySelector(".fbar");
+      return { bar: bar ? bar.querySelector("span").textContent : null, rows: [...box.querySelectorAll(".rrow[data-m]")].filter(r => !r.hidden).map(r => r.dataset.m).sort(),
+        groups: [...box.querySelectorAll(":scope > details.rgroup")].filter(g => !g.hidden).map(g => g.querySelector("summary .eyebrow").textContent + " " + g.querySelector("summary .note").textContent + (g.open ? " open" : " closed")) }; });
+    let f = await vis();
+    check("body map: 'See all 5' from Blood shows only the 5 blood results on All results, each group open with its own count, and a bar 'Showing Blood, iron and B12: 5 results'",
+      f.bar === "Showing Blood, iron and B12: 5 results" && JSON.stringify(f.rows) === '["hb","mcv","plt","rbc","wbc"]' && JSON.stringify(f.groups) === '["Needs attention 1 open","Normal 4 open"]', f);
+    await p.evaluate(() => document.querySelector("#hBody [data-fclear]").click());
+    f = await vis();
+    check("body map: 'Show all results' brings back every result (8), the usual counts, Normal closed again and no bar", f.bar === null && f.rows.length === 8 && JSON.stringify(f.groups) === '["Needs attention 2 open","Normal 6 closed"]', f);
+    await p.evaluate(() => { HealthUI.showPane("ov"); document.querySelector('#bmCard [data-bm="heart"]').click(); document.querySelector('#bmCard [data-bm="all"]').click(); document.querySelector('#hSeg [data-pane="ov"]').click(); document.querySelector('#hSeg [data-pane="all"]').click(); });
+    f = await vis();
+    check("body map: switching tabs (Overview, then All results) clears the body-system filter", f.bar === null && f.rows.length === 8 && JSON.stringify(f.groups) === '["Needs attention 2 open","Normal 6 closed"]', f);
+    await reset({ reports: [RR([["alt", 60, 0, 50], ["ggt", 63, 0, 60], ["ast", 30, 0, 40], ["alb", 4.5, 3.5, 5], ["ibili", 0.5, null, null]])] });
+    b = await sysOf("liver");
+    check("body map: Liver with 2 high, 2 in range and indirect bilirubin with no range shows '2 to look at, 2 in range, 1 with no range' (a result with no range isn't counted as in range)",
+      b.line === "2 to look at, 2 in range, 1 with no range" && JSON.stringify(b.rows) === '["alt","ggt"]' && b.all === "See all 5 in All results", b);
+    await reset({ reports: [RR([["ast", 30, 0, 40], ["ibili", 0.5, null, null]])] });
+    b = await sysOf("liver");
+    check("body map: Liver with AST in range and one result with no range shows '1 in range, 1 with no range', not 'All 2 in range'", b.line === "1 in range, 1 with no range", b);
   }
 
   // ---- one "Questions for your doctor" list (3.14; it replaced "Tests to ask your doctor about") ----

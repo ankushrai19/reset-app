@@ -457,10 +457,36 @@
   // ---------- Health tab: a live summary of the latest results ----------
   let showAllPrio = false, banner = null, pane = "ov";
   // Results has three sections; switching only shows/hides, nothing re-renders
-  function showPane(p) {
+  function showPane(p, f) {
     pane = p;
     document.querySelectorAll("#hSeg [data-pane]").forEach(b => b.setAttribute("aria-selected", b.dataset.pane === p));
     document.querySelectorAll("#hBody [data-pane]").forEach(d => { d.hidden = d.dataset.pane !== p; });
+    filterAll(p === "all" ? f : null);
+  }
+  // 3.49: the body map's "See all" shows only that body system's results on All results, with a bar to show everything
+  function filterAll(f) {
+    const box = document.querySelector('#hBody [data-pane="all"]'); if (!box) return;
+    box.querySelector(".fbar")?.remove();
+    box.querySelectorAll(".rrow[data-m]").forEach(r => { r.hidden = false; });
+    box.querySelectorAll(":scope > details.rgroup").forEach(g => {
+      g.hidden = false;
+      if (g.dataset.was != null) { g.open = g.dataset.was === "1"; delete g.dataset.was; }
+      const nt = g.querySelector(":scope > summary .note"); if (nt && nt.dataset.n) { nt.textContent = nt.dataset.n; delete nt.dataset.n; }
+    });
+    if (!f || !f.keys) return;
+    const T = x => (window.I18N ? I18N.t(x) : x);
+    let n = 0;
+    box.querySelectorAll(":scope > details.rgroup").forEach(g => {
+      const rows = [...g.querySelectorAll(".rrow[data-m]")];
+      rows.forEach(r => { r.hidden = !f.keys.includes(r.dataset.m); });
+      const v = rows.filter(r => !r.hidden).length; n += v;
+      if (!v) { g.hidden = true; return; }
+      g.dataset.was = g.open ? "1" : "0"; g.open = true;
+      const nt = g.querySelector(":scope > summary .note"); if (nt) { nt.dataset.n = nt.textContent; nt.textContent = v; }
+    });
+    const bar = document.createElement("div"); bar.className = "card fbar";
+    bar.innerHTML = `<span>${esc(T("Showing {name}: {n} results").replace("{name}", T(f.name)).replace("{n}", n))}</span><button type="button" class="btn" data-fclear>${esc(T("Show all results"))}</button>`;
+    box.prepend(bar);
   }
   function changesSince(before, after) {
     const Lb = R.latest(before), La = R.latest(after), out = { worse: 0, back: 0, still: 0, newOut: 0, first: !before.length };
@@ -687,6 +713,7 @@
   };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 
+  $("hBody").addEventListener("click", e => { if (e.target.closest("[data-fclear]")) filterAll(null); });
   $("hSeg").addEventListener("click", e => { const b = e.target.closest("[data-pane]"); if (b) showPane(b.dataset.pane); });
   window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary, review, openSheet };
   render();

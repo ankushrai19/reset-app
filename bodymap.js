@@ -107,16 +107,22 @@
   }
   // 3.48: only the results to look at; the full list is on All results (a system can hold 25 tests)
   function sysLine(cur) {
-    const n = cur.ts.length, ok = n - cur.bad.length;
+    const n = cur.ts.length, look = cur.bad.length, none = cur.ts.filter(t => t.status === "none").length, ok = n - look - none;
     if (!n) return T(cur.count);
-    if (cur.bad.length) return ok ? T("{n} to look at, {m} in range").replace("{n}", cur.bad.length).replace("{m}", ok) : T(cur.count).replace("{n}", cur.bad.length);
-    return cur.st === "none" ? T("No range on your report") : n === 1 ? T("In range") : T("All {n} in range").replace("{n}", n);
+    if (!look && !ok) return T("No range on your report");
+    if (!look && !none) return n === 1 ? T("In range") : T("All {n} in range").replace("{n}", n);
+    // 3.49: a result with no range is neither "to look at" nor "in range"
+    const parts = [];
+    if (look) parts.push(T("{n} to look at").replace("{n}", look));
+    if (ok) parts.push(T("{n} in range").replace("{n}", ok));
+    if (none) parts.push(T("{n} with no range").replace("{n}", none));
+    return parts.join(", ");
   }
   function sysList(cur, L, rowFn) {
     const n = cur.ts.length;
     const all = n === 1 ? T("See it in All results") : T("See all {n} in All results").replace("{n}", n);
     return `${cur.bad.length ? `<div class="rlist">${cur.bad.map(t => rowFn(t.key, L[t.key])).join("")}</div>` : ""}
-      <button type="button" class="btn bmall" data-bm="all">${esc(all)}</button>`;
+      <button type="button" class="btn bmall" data-bm="all" data-sys="${esc(cur.id)}">${esc(all)}</button>`;
   }
   // card() returns HTML that health.js puts on the page; the 3D view moves in once it is there
   const card3d = (L, rowFn) => { requestAnimationFrame(mount); return card(L, rowFn); };
@@ -247,7 +253,7 @@
     const b = e.target.closest("[data-bm]"); if (!b || !b.closest("#bmCard")) return;
     const a = b.dataset.bm;
     if (a === "tour") open(false);
-    else if (a === "all") { window.HealthUI.showPane("all"); $("v-health").scrollIntoView({ block: "start" }); window.scrollTo({ top: 0 }); }
+    else if (a === "all") { const sy = SYS.find(x => x.id === b.dataset.sys); window.HealthUI.showPane("all", sy ? { keys: sy.keys, name: sy.name } : null); $("v-health").scrollIntoView({ block: "start" }); window.scrollTo({ top: 0 }); }
     else pick(a);
   });
   window.addEventListener("langchange", () => { if (!wrap.hidden) draw(); });
