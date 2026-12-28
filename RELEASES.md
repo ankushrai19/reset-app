@@ -64,6 +64,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.41 · 28 Dec 2026
+- The urine routine test is read and explained: colour, appearance, specific gravity, pH, protein, sugar, ketones, blood, bilirubin, urobilinogen, nitrite, leukocyte esterase, pus cells, red cells, epithelial cells, casts, crystals, bacteria, yeast and mucus. Word results ("Negative", "Nil", "Trace", "1+") and counts ("2-4 /hpf") are kept as printed.
+- Each result is judged by the lab's range first, then MedlinePlus; a finding says what it may mean and to ask your doctor. Colour and appearance are shown without a judgment. No habits change.
+- Shown on Results → All results ("Urine test"), each report's Summary, the review before saving (correct or remove), and Ask ("pus cells in urine", "पेशाब की जांच"). A report with only a urine test can be saved. In Hindi too.
+- Urine rows kept as other results in 3.39–3.40 (pH, specific gravity, pus cells) now show under the urine test. Fixed: "WBC No abnormal cells seen" (a blood smear) is not read as a result.
+
 ## 3.40 · 28 Dec 2026
 - 18 more tests are read and explained: thyroid (free T4, free T3, total T3 and T4, anti-TPO), iron studies (TIBC, transferrin saturation, UIBC), salts (sodium, potassium, chloride, bicarbonate, magnesium), sugar after a meal, random sugar, fasting insulin, C-peptide and folate. Ranges from MedlinePlus; they show on Results, the body map, Compare and Ask, in Hindi too. They don't change your habits.
 - Tests without a checked range of their own (total T4, anti-TPO, UIBC, sugar after a meal, random sugar, insulin) are judged only by the range on the report.
