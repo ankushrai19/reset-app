@@ -4,9 +4,12 @@ const UNIT = /(mg\/dl|ng\/ml|pg\/ml|g\/dl|gm\/dl|u\/l|iu\/l|mmol\/l|µmol\/l|umo
 const NUM = /(^|\s)[<>]?\d+(\.\d+)?(\s|$)/;
 const NAMES = /(vitamin|hba1c|haemoglobin|hemoglobin|cholesterol|triglyceride|hdl|ldl|creatinine|urea|bilirubin|sgpt|sgot|alt\b|ast\b|tsh|t3|t4|glucose|calcium|ferritin|iron|platelet|crp|esr|sodium|potassium|uric|albumin|egfr)/i;
 
+// batch 3: a urine routine page has few numbers ("Pus cells 1-2 /hpf", "Ketones Negative")
+const URINE = /\b(pus cells?|specific gravity|urobilinogen|epithelial cells?|ketones?|nitrites?|leu[ck]ocyte esterase)\b/i;
+
 export function scorePage(lines) {
   let hits = 0;
-  for (const l of lines) if (NUM.test(l) && (UNIT.test(l) || NAMES.test(l))) hits++;
+  for (const l of lines) if ((NUM.test(l) && (UNIT.test(l) || NAMES.test(l))) || URINE.test(l)) hits++;
   return hits;
 }
 

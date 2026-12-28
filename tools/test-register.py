@@ -27,6 +27,7 @@ AREAS = {  # suite: (ID prefix, area, what it covers)
     "compare-check": ("CMP", "Compare reports", "Two reports side by side: what counts as a change, lab ranges, units, banner, trend lines"),
     "meds-check": ("MED", "Medicines", "What's in each medicine, the same salt twice, and the Jan Aushadhi medicine with the same salts and its price"),
     "read-check": ("RDP", "Reading photos and screenshots", "Reports read from photos, screenshots and PDFs on the phone; a better read with Claude when the phone isn't sure"),
+    "urine-check": ("URI", "Urine test", "The urine routine test read from words and counts, kept apart from blood tests, judged by the lab's range and MedlinePlus, and shown on Results, the review, the report summary and Ask"),
     "labtests-check": ("LAB", "More blood tests", "Full blood count, liver and kidney tests read and explained, and results the app does not track yet kept and shown with the lab's range"),
     "update-check": ("UPD", "App updates", "A new version reaches a phone that keeps the app open; never reloads in the middle of something"),
     "look-check": ("LOK", "Look and colour", "Colour and icon for each kind of habit, Next up by time of day, rings, streak bar, phase colours, result tiles"),

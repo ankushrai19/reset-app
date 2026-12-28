@@ -140,7 +140,9 @@
   const TIPS = "For a clearer read: lay the page flat in good light, hold the phone straight above it, and fit the whole table in the photo. A screenshot of the lab's PDF reads best.";
   // what the phone read decides the next screen: the review, or a choice to check it or get a better read
   function afterRead(res) {
-    const nOther = (res.other || []).length;
+    const nOther = (res.other || []).length + (res.urine || []).length;
+    // batch 3: a urine test on its own (5 or more urine results read): straight to the review
+    if (!res.count && (res.urine || []).length >= 5) { review(res); return; }
     // 3.39: none of the tracked tests, but other results: they can still be checked and saved
     if (!res.count && nOther) {
       openSheet(`<div class="shead"><h2 id="sheetTitle">Some results need a closer look</h2></div>
@@ -167,7 +169,7 @@
   // ---------- a better read with Claude (3.26) ----------
   function msgSheet(title, text, back) {
     openSheet(`<div class="shead"><h2 id="sheetTitle">${esc(T(title))}</h2></div><p>${esc(T(text))}</p>
-      <div class="sfoot">${back && last && (last.res.count || (last.res.other || []).length) ? `<button class="btn" type="button" data-x="check">Check what the phone read</button>` : ""}<button class="btn primary" type="button" data-x="close">Close</button></div>`);
+      <div class="sfoot">${back && last && (last.res.count || (last.res.other || []).length || (last.res.urine || []).length) ? `<button class="btn" type="button" data-x="check">Check what the phone read</button>` : ""}<button class="btn primary" type="button" data-x="close">Close</button></div>`);
   }
   async function betterRead() {
     if (!last) return;
@@ -205,7 +207,7 @@
       if ($("sheet").hidden) return;
       return msgSheet("Couldn't get a better read", e.name === "AbortError" ? "It took too long. Please try again." : "Something went wrong. Please try again in a while.", true);
     } finally { clearTimeout(timer); }
-    if (!res.count && !(res.other || []).length) return msgSheet("No results found", "The better read didn't find any test results either. Check that the picture shows the results table.", true);
+    if (!res.count && !(res.other || []).length && !(res.urine || []).length) return msgSheet("No results found", "The better read didn't find any test results either. Check that the picture shows the results table.", true);
     res.by = "claude";
     review(res);
   }
@@ -213,7 +215,7 @@
   function statusOf(t) { return num(t.value) == null ? "none" : R.status({ ...t, value: num(t.value) }); }   // no value yet: no status
   // the review screen for what the reader returned: { date, lab, tests:[{ key, name, value, unit, low, high }], test? }
   function review(res) {
-    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date, age: res.age ?? null, other: (res.other || []).map(o => ({ ...o })) };
+    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date, age: res.age ?? null, other: (res.other || []).map(o => ({ ...o })), urine: (res.urine || []).map(u => ({ ...u })) };
     showReview();
   }
   function showReview() {
@@ -230,6 +232,7 @@
       <div class="dup" id="dupBox" hidden></div>
       <div class="card" style="padding:4px 14px" id="rvList"></div>
       <p class="note" id="rvCount"></p>
+      <div id="rvUrine"></div>
       <div id="rvOther"></div>
       <div class="sfoot"><button class="btn" type="button" data-x="close">Cancel</button><button class="btn primary" type="button" data-x="save">Save report</button></div>`);
     renderReviewRows();
@@ -245,10 +248,10 @@
         <div class="sm">${esc(t.unit || c.unit)} · healthy ${esc(range)}</div>${unitNote(t)}${doubtNote(t)}</div>
         <input type="number" inputmode="decimal" step="any" id="rv-${i}" data-i="${i}" value="${esc(t.value)}" aria-label="${esc(c.name)} value">
         <button class="x" type="button" data-rm="${i}" aria-label="Remove ${esc(c.name)}">×</button></div>`;
-    }).join("") || ((draft.other || []).length ? `<p class="note" style="padding:10px 0">None of the tests the app tracks were found.</p>` : `<p class="note" style="padding:10px 0">No results left. Cancel and try again.</p>`);
-    renderOther();
-    const other = (draft.other || []).length, check = known.filter(t => t.doubt).length;
-    $("rvCount").innerHTML = `<span>${esc(`${known.length} result${known.length === 1 ? "" : "s"} the app tracks.`)}</span>` + (other ? ` <span>${esc(other === 1 ? "1 more result is kept below." : `${other} more results are kept below.`)}</span>` : "") + (check ? ` <span>${esc(check === 1 ? "1 value is marked to check." : `${check} values are marked to check.`)}</span>` : "");
+    }).join("") || ((draft.other || []).length || (draft.urine || []).length ? `<p class="note" style="padding:10px 0">None of the tests the app tracks were found.</p>` : `<p class="note" style="padding:10px 0">No results left. Cancel and try again.</p>`);
+    renderOther(); renderUrine();
+    const other = (draft.other || []).length, ur = (draft.urine || []).length, check = known.filter(t => t.doubt).length;
+    $("rvCount").innerHTML = `<span>${esc(`${known.length} result${known.length === 1 ? "" : "s"} the app tracks.`)}</span>` + (ur ? ` <span>${esc(ur === 1 ? "1 urine result is kept below." : `${ur} urine results are kept below.`)}</span>` : "") + (other ? ` <span>${esc(other === 1 ? "1 more result is kept below." : `${other} more results are kept below.`)}</span>` : "") + (check ? ` <span>${esc(check === 1 ? "1 value is marked to check." : `${check} values are marked to check.`)}</span>` : "");
   }
   // 3.39, safety net: results the app doesn't track yet, kept with the lab's range and shown under "Also on your report"
   function renderOther() {
@@ -262,6 +265,20 @@
           <div class="sm">${o.unit ? `<span translate="no">${esc(o.unit)}</span> · ` : ""}${lr ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</div>${o.doubt ? `<div class="sm doubtw">${esc(T(DOUBT.unsure))}</div>` : ""}</div>
           <input type="number" inputmode="decimal" step="any" data-oi="${i}" value="${esc(o.value)}" aria-label="${esc(o.name)}">
           <button class="x" type="button" data-orm="${i}" aria-label="${esc(T("Remove this result"))}">×</button></div>`;
+      }).join("")}</div></div>` : "";
+  }
+  // batch 3: urine results, as words or counts; the person can correct or remove each one
+  function renderUrine() {
+    const box = $("rvUrine"); if (!box) return;
+    const U = window.ResetUrine, list = draft.urine || [];
+    box.innerHTML = U && list.length ? `<div class="sect"><h3 class="h3">Urine test</h3>
+      <p class="note">Check each result against your report. Type it as printed, for example Negative, Nil, Trace, 1+ or 2‑4.</p>
+      <div class="card" style="padding:4px 14px" id="rvUrineList">${list.map((u, i) => {
+        const st = U.status(u), e = U.CAT[u.key], cls = { found: "high", high: "high", low: "low", ok: "ok", none: "none" }[st];
+        return `<div class="rv st-${cls}"><div><div style="font-weight:700">${esc(e.name)}<span class="pill2">${{ found: "Found", high: "high", low: "low", ok: "OK", none: "" }[st]}</span></div>
+          <div class="sm">${u.unit ? `<span translate="no">${esc(u.unit)}</span> · ` : ""}${u.low != null || u.high != null || u.ref ? `<span>Lab range</span> <span translate="no">${esc(u.low != null && u.high != null ? `${u.low}–${u.high}` : u.high != null ? T(`under ${u.high}`) : U.word(u.ref))}</span>` : e.kind === "look" ? `<span>Shown as on your report</span>` : `<span>No range on your report</span>`}</div>${u.doubt ? `<div class="sm doubtw">${esc(T(DOUBT.unsure))}</div>` : ""}</div>
+          <input type="text" data-ui="${i}" value="${esc(u.text)}" maxlength="40" autocomplete="off" aria-label="${esc(e.name)}">
+          <button class="x" type="button" data-urm="${i}" aria-label="${esc(T("Remove this result"))}">×</button></div>`;
       }).join("")}</div></div>` : "";
   }
   const labRange = o => o.low != null && o.high != null ? `${o.low}–${o.high}` : o.high != null ? `under ${o.high}` : `${o.low}+`;
@@ -291,7 +308,8 @@
   }
 
   $("sheet").addEventListener("click", e => {
-    const x = e.target.closest("[data-x]"), rm = e.target.closest("[data-rm]"), orm = e.target.closest("[data-orm]");
+    const x = e.target.closest("[data-x]"), rm = e.target.closest("[data-rm]"), orm = e.target.closest("[data-orm]"), urm = e.target.closest("[data-urm]");
+    if (urm) { draft.urine.splice(+urm.dataset.urm, 1); renderReviewRows(); return; }
     if (rm) { draft.tests.splice(+rm.dataset.rm, 1); renderReviewRows(); return; }
     if (orm) { draft.other.splice(+orm.dataset.orm, 1); renderReviewRows(); return; }
     if (!x) return;
@@ -304,6 +322,13 @@
     if (x.dataset.x === "betterok") { try { localStorage.setItem("reset84aiok", "1"); } catch (e) {} betterRead(); }
   });
   $("sheet").addEventListener("input", e => {
+    if (e.target.dataset.ui != null && draft && draft.urine && window.ResetUrine) {
+      const u = draft.urine[+e.target.dataset.ui]; u.text = e.target.value; delete u.doubt;
+      const st = ResetUrine.status(u), row = e.target.closest(".rv");
+      row.className = "rv st-" + { found: "high", high: "high", low: "low", ok: "ok", none: "none" }[st];
+      row.querySelector(".pill2").textContent = T({ found: "Found", high: "high", low: "low", ok: "OK", none: "" }[st]);
+      row.querySelectorAll(".doubtw").forEach(w => w.remove());
+    }
     if (e.target.dataset.oi != null && draft && draft.other) {
       const o = draft.other[+e.target.dataset.oi]; o.value = e.target.value; delete o.doubt;
       const row = e.target.closest(".rv"), st = R.labStatus({ ...o, value: num(o.value) });
@@ -321,7 +346,8 @@
   function saveDraft() {
     const date = $("rvDate").value, lab = $("rvLab").value.trim();
     if (!date) { app.toast("Add the test date first"); $("rvDate").focus(); return; }
-    if (!draft.tests.some(t => t.key) && !(draft.other || []).some(o => num(o.value) != null)) { app.toast("No results to save"); return; }
+    const urine = window.ResetUrine ? (draft.urine || []).map(ResetUrine.tidy).filter(Boolean).slice(0, 30) : [];
+    if (!draft.tests.some(t => t.key) && !(draft.other || []).some(o => num(o.value) != null) && !urine.length) { app.toast("No results to save"); return; }
     const bad = draft.tests.find(t => t.key && num(t.value) == null);
     if (bad) { app.toast("One value is empty. Fix it or remove that row."); return; }
     const sv = x => R.std({ key: x.key, value: num(x.value), unit: x.unit }).value;  // compared in the app's units, like saved reports
@@ -347,6 +373,7 @@
     const other = (draft.other || []).filter(o => num(o.value) != null).slice(0, 60)
       .map(o => ({ name: String(o.name).replace(/[<>]/g, "").slice(0, 60), value: num(o.value), unit: String(o.unit || "").slice(0, 20), low: num(o.low), high: num(o.high) }));
     if (other.length) report.other = other;
+    if (urine.length) report.urine = urine;
     const st = app.getState(), before = [...(st.reports || [])];
     st.reports = [...before, report];
     banner = { date: report.date, id: report.sample ? null : report.id, ...changesSince(before, st.reports) }; pane = "ov";
@@ -515,6 +542,11 @@
       <div class="card rlist">${list.map(o => `<div class="rrow orow st-${o.st === "unknown" ? "none" : o.st}"><span class="rn" translate="no">${esc(o.name)}</span><span class="rv2"><b>${esc(o.value)}</b> <small translate="no">${esc(o.unit || "")}</small></span><span class="pill2">${o.st === "ok" ? "OK" : /^(low|high)$/.test(o.st) ? o.st : "no range"}</span>
         <span class="rr"><span class="rrg">${o.low != null || o.high != null ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</span><span class="rrn">${esc(shortDate(o.date))}</span></span></div>`).join("")}</div></details>`;
   }
+  // batch 3: the newest urine test (same kind as the newest report: own or sample)
+  function urineHTML(reports) {
+    const u = window.ResetUrine && ResetUrine.latest(reports);
+    return u ? ResetUrine.cardHTML(u.list, { date: shortDate(u.date) }) : "";
+  }
   // 3.28: Your reports as a timeline, newest first, with doctor visits between them
   function timeline(reports) {
     const vs = window.ResetDoctor ? ResetDoctor.visits() : [];
@@ -571,12 +603,12 @@
       ${S.questionsHTML(window.BodyMap ? BodyMap.questionsFor(L) : S.questions(Object.values(L), Object.keys(L)))}
       ${planLine}`;
     const all = `<p class="note">Tap a result for what it means, why it happens and what helps.</p>
-      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}${group("No range on your report", norange, false)}${otherHTML(reports)}`;
+      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}${group("No range on your report", norange, false)}${urineHTML(reports)}${otherHTML(reports)}`;
     const tests = `${window.ResetDoctor ? ResetDoctor.testsHTML() : ""}<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
       <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2>${canPick ? `<div class="cmpbar" data-cmpbar><button type="button" class="btn" data-cmp></button><span class="note" data-cmphint></span></div>` : window.ResetCompare && reports.length === 1 ? `<p class="note">Upload one more report to compare them.</p>` : ""}<div class="card" style="padding:2px 14px">
-        ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results</div>${attention(r)}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
+        ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results${(r.urine || []).length ? " · <span>urine test</span>" : ""}</div>${attention(r)}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div></div>`)(e.r)).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
       <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 4 pages. You check every number before it's saved.</span></button>`;

@@ -75,7 +75,6 @@
   const OTHER = [
     { words: ["vitamin c", "विटामिन सी", "विटामिन c"], name: "Vitamin C" },
     { words: ["psa"], name: "PSA" },
-    { words: ["urine", "यूरिन", "पेशाब"], name: "Urine tests" },
     { words: ["zinc"], name: "Zinc" }
   ];
 
@@ -113,6 +112,10 @@
   // ---------- understanding the question ----------
   const phrases = [];
   for (const o of OTHER) for (const w of o.words) phrases.push({ w: clean(w), kind: "other", ref: o });
+  // batch 3: the urine test (answered from report.urine)
+  const URINE = ["urine", "urine test", "urine routine", "urinalysis", "pus cells", "pus cell", "pus", "nitrite", "urobilinogen", "specific gravity",
+    "leukocyte esterase", "leucocyte esterase", "epithelial cells", "ketones in urine", "peshab", "pesab", "yurin", "यूरिन", "पेशाब", "मूत्र"];
+  for (const w of URINE) phrases.push({ w: clean(w), kind: "urine" });
   for (const [k, ws] of Object.entries(MARKER)) for (const w of ws) phrases.push({ w: clean(w), kind: "marker", ref: k });
   for (const t of TOPICS) for (const w of t.words) phrases.push({ w: clean(w), kind: "topic", ref: t });
   phrases.sort((a, b) => b.w.length - a.w.length);
@@ -140,6 +143,7 @@
   function understand(q) {
     let s = " " + clean(q).split(" ").filter(Boolean).map(correct).join(" ") + " ";
     const raw = s, keys = [], topics = [], others = [];
+    let urine = false;
     for (const p of phrases) {
       const pat = " " + p.w + " ";
       if (!s.includes(pat)) continue;
@@ -147,13 +151,14 @@
       if (p.kind === "marker" && !keys.includes(p.ref)) keys.push(p.ref);
       if (p.kind === "topic" && !topics.includes(p.ref)) topics.push(p.ref);
       if (p.kind === "other" && !others.includes(p.ref)) others.push(p.ref);
+      if (p.kind === "urine") urine = true;
     }
     for (const t of topics) for (const k of t.keys) if (!keys.includes(k)) keys.push(k);
     for (const k of [...keys]) if (WITH[k] && !keys.includes(WITH[k])) keys.push(WITH[k]);
     for (const o of others) if (o.topic === "thyroid" && !keys.includes("tsh")) keys.push("tsh");
     const has = re => re.test(raw);
     return {
-      keys, topics, others,
+      keys, topics, others, urine,
       condition: has(/ (have|got|am i|do i|is it|suffer|suffering|problem|problems|disease|issue|issues|deficient|deficiency|diabetic|anaemic|anemic|hai kya|kya mujhe|samasya|bimari|bimaari|kami|है क्या|हैं क्या|क्या मुझे|समस्या|बीमारी|कमी|रोग|तकलीफ) /) || topics.some(t => t.cond && / (diabetes|anaemia|anemia|hypothyroid|hyperthyroid|hypothyroidism|hyperthyroidism) /.test(raw)),
       meds: has(/ (medicine|medicines|medication|tablet|tablets|capsule|capsules|dose|dosage|supplement|supplements|injection|pill|pills|dawa|dawai|davai|goli|दवा|दवाई|गोली|इंजेक्शन|सप्लीमेंट|खुराक|डोज) /),
       // dose and stop/start questions, even without the word "medicine" ("how much d3 should i take", "can i stop metformin")
@@ -194,6 +199,11 @@
     const dose = u.dose && !u.testWord;  // "which tests should i take" is about tests, not doses
     if (u.meds || dose) out.meds = true;
     if (u.food) out.food = true;
+    // batch 3: a urine question ("sugar in urine", "pus cells") is answered from the urine test, not the blood tests
+    if (u.urine && !u.meds && !dose) {
+      const ur = window.ResetUrine && ResetUrine.latest(reports || []);
+      return { ...out, kind: "urine", urine: ur, found: [], missing: [] };
+    }
     if (u.keys.length) return out;
     // 3.37: "what should I eat" with no test named: foods for the results out of range now
     if (u.food && !u.meds && !dose) {
@@ -273,6 +283,9 @@
     if (a.kind === "answer" || a.kind === "other") {
       parts.push(...a.found.map(f => foundCard(f, a.food)), ...a.missing.map(m => missingCard(m, a.hasReports, a.food)), ...a.others.map(otherCard));
       if (!a.hasReports && a.found.length === 0 && a.missing.length) parts.push(`<button type="button" class="btn primary" data-ask-upload style="align-self:flex-start">Upload a report</button>`);
+    } else if (a.kind === "urine") {
+      parts.push(a.urine ? `<div class="card ans"><b>Your urine test from ${esc(H.fmtDate(a.urine.date))}</b>${ResetUrine.cardHTML(a.urine.list, { bare: true })}</div>`
+        : `<div class="card ans"><b>${a.hasReports ? "Your reports don't have a urine test" : "You haven't added a report yet"}</b><p><b>Test to ask for:</b> Urine routine (urinalysis). Ask your doctor whether you need it.</p>${a.hasReports ? "" : `<button type="button" class="btn primary" data-ask-upload style="align-self:flex-start">Upload a report</button>`}</div>`);
     } else if (a.kind === "food") {
       if (!a.found.length) parts.push(`<div class="card ans"><b>${a.hasReports ? "None of your results needs a food change right now" : "You haven't added a report yet"}</b><p class="note">${a.hasReports ? "Keep to the plate in your plan: half vegetables and fruit, some protein, whole grains. Ask about one test, like \u201cwhat to eat for low vitamin D\u201d." : "Ask about one test, like \u201cwhat to eat for low vitamin D\u201d, or upload your report."}</p></div>`);
       else parts.push(...a.found.map(f => foundCard(f, true)));

@@ -225,6 +225,8 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .rlist{padding:0 14px}
 .rrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n v" "b p";gap:6px 10px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 .rrow.orow{cursor:default;grid-template-areas:"n v" "r p"}
+.rrow.urow{grid-template-areas:"n v" "r p" "m m"}
+.rrow .umean{grid-area:m;margin:0;font-size:13px;color:var(--muted);line-height:1.4}
 .rrow.st-none .pill2{color:var(--muted)}
 .rlist .rrow:first-child{border-top:0}
 .rrow:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
@@ -412,6 +414,7 @@ select{border:1px solid var(--line);background:var(--paper);border-radius:10px;p
 .rv>div{min-width:0}
 .rv .unitw{font-weight:700;color:var(--ink)}.rv .unitc{font-weight:600}
 .rv input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px;text-align:right;font-variant-numeric:tabular-nums}
+.rv input[type=text]{text-align:left}
 .rv .x{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--muted)}
 .rv .sm{font-size:.78rem;color:var(--muted)}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1391,7 +1394,7 @@ function renderSources(){const R=window.ResetRules;if(!R)return;const seen=new S
     tests=[R.REF.mplab,R.REF.mpency,R.REF.msd,R.REF.whohb,R.REF.msdms,R.REF.msdlip],
     retest=Object.values(R.SRC);
   const g=(h,list)=>{const items=list.map(li).join("");return items?`<h4>${esc(T(h))}</h4>${items}`:""};
-  const html=g("Daily habits",hab)+g("Healthy ranges and what each test means",tests)+g("Weight goal",[R.REF.nin,R.REF.mpwtloss])+g("Compare reports",[R.REF.mplabres])+g("When to test again",retest);
+  const html=g("Daily habits",hab)+g("Healthy ranges and what each test means",tests)+g("Weight goal",[R.REF.nin,R.REF.mpwtloss])+g("Compare reports",[R.REF.mplabres])+g("When to test again",retest)+g("Urine test",window.ResetUrine?Object.values(ResetUrine.SRC):[]);
   document.getElementById("srcList").innerHTML=html;
   document.getElementById("srcSum").textContent=T("All sources ({n})").replace("{n}",seen.size)}
 const AGREE="reset84agree",consent=document.getElementById("consent");
@@ -1702,6 +1705,7 @@ document.getElementById("appVer").textContent="App version "+APP_VERSION;
 <script src="medicines.js"></script>
 <script src="doctor.js"></script>
 <script src="medspage.js"></script>
+<script src="urine.js"></script>
 <script src="reportparse.js"></script>
 <script src="ocr.js"></script>
 <script src="health.js"></script>

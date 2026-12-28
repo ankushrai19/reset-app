@@ -1920,7 +1920,8 @@
     "LAB-020",
     "LAB-021",
     "LAB-022",
-    "LAB-023"
+    "LAB-023",
+    "LAB-114"
    ],
    "gaps": [
     "Text results (Negative, Pale yellow, Absent), such as urine tests, are not kept yet.",
@@ -2001,7 +2002,10 @@
     "LAB-090",
     "LAB-105",
     "LAB-108",
-    "LAB-111"
+    "LAB-111",
+    "LAB-115",
+    "LAB-116",
+    "LAB-117"
    ],
    "gaps": [
     "Hindi health text for the new tests is a draft and needs a native speaker's review."
@@ -2039,6 +2043,148 @@
     "Total T4, anti-TPO, UIBC, sugar after a meal, random sugar and insulin have no checked default range: only the report's range decides",
     "Text results (anti-TPO 'Negative') are not kept",
     "Hindi text is a draft for a native speaker to check"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-URI-01",
+   "area": "Urine test",
+   "title": "Read the urine routine: words, counts, and urine kept apart from blood tests",
+   "why": "Urine results are words (Negative, Trace, 1+) or counts (2-4 /hpf); the same names (glucose, protein, RBC) are also blood tests, so a urine row must never change a blood result and a blood result must never become a urine one.",
+   "cases": [
+    "URI-001",
+    "URI-002",
+    "URI-003",
+    "URI-004",
+    "URI-005",
+    "URI-006",
+    "URI-007",
+    "URI-008",
+    "URI-009",
+    "URI-010",
+    "URI-011",
+    "URI-012",
+    "URI-028",
+    "URI-029",
+    "URI-030",
+    "URI-031",
+    "URI-032",
+    "URI-033",
+    "URI-034",
+    "URI-035",
+    "URI-038"
+   ],
+   "gaps": [
+    "Real phone camera photos of urine pages are not tested (only text lines).",
+    "A urine section without a heading, or one that runs into another section without a heading, may stop early or late.",
+    "The better read (Claude) is not deployed, so urine text from it is checked only with made-up replies."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-URI-02",
+   "area": "Urine test",
+   "title": "Judge each urine result by the lab's range and MedlinePlus, and say what a finding may mean",
+   "why": "A finding (protein, sugar, nitrite, pus cells) is worth asking a doctor about; a wrong 'OK' or a made-up limit would mislead.",
+   "cases": [
+    "URI-013",
+    "URI-014",
+    "URI-015",
+    "URI-016",
+    "URI-017",
+    "URI-018",
+    "URI-019",
+    "URI-020",
+    "URI-021",
+    "URI-022",
+    "URI-023",
+    "URI-024",
+    "URI-025",
+    "URI-026",
+    "URI-027"
+   ],
+   "gaps": [
+    "Pus cells with no range on the report are not judged: no checked number source.",
+    "No urine habits: no checked source for one."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-URI-03",
+   "area": "Urine test",
+   "title": "Check, correct and save urine results with the report",
+   "why": "The person must be able to fix what was read before saving; reports saved in 3.39 and 3.40 kept some urine rows as other results.",
+   "cases": [
+    "URI-036",
+    "URI-037",
+    "URI-052",
+    "URI-053",
+    "URI-054",
+    "URI-055",
+    "URI-067",
+    "URI-068",
+    "URI-069",
+    "URI-070",
+    "URI-082",
+    "URI-083",
+    "URI-084",
+    "URI-085"
+   ],
+   "gaps": [
+    "Sync of report.urine between two phones is not tested on real phones (it is inside the report, so the usual report sync carries it)."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-URI-04",
+   "area": "Urine test",
+   "title": "See the urine test on Results, the report Summary and Ask, in English and Hindi",
+   "why": "The results must be visible where the person looks, with sources, on narrow phones, in both languages.",
+   "cases": [
+    "URI-039",
+    "URI-040",
+    "URI-041",
+    "URI-042",
+    "URI-043",
+    "URI-044",
+    "URI-045",
+    "URI-046",
+    "URI-047",
+    "URI-048",
+    "URI-049",
+    "URI-050",
+    "URI-051",
+    "URI-056",
+    "URI-057",
+    "URI-058",
+    "URI-059",
+    "URI-060",
+    "URI-061",
+    "URI-062",
+    "URI-063",
+    "URI-064",
+    "URI-065",
+    "URI-066",
+    "URI-071",
+    "URI-072",
+    "URI-073",
+    "URI-074",
+    "URI-075",
+    "URI-076",
+    "URI-077",
+    "URI-078",
+    "URI-079",
+    "URI-080",
+    "URI-081",
+    "URI-086",
+    "URI-087",
+    "URI-088",
+    "URI-089",
+    "URI-090"
+   ],
+   "gaps": [
+    "Urine results are not compared between reports and are not on the body map or Trends.",
+    "Hindi is a draft: a native speaker should review the health text."
    ],
    "manual": []
   }
@@ -15054,6 +15200,1134 @@
    ],
    "expected": [
     "Thyroid lists free T4 and is green; blood sugar with only insulin (no range) is grey"
+   ]
+  },
+  "LAB-114": {
+   "title": "results the app doesn't track are kept apart: RDW-SD, MPV, absolute neutrophils, the urea/creatinine ratio, copper",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Read the same page"
+   ],
+   "expected": [
+    "RDW-SD, MPV, Absolute Neutrophil Count and Copper are kept under other results; the urea/creatinine ratio (no unit, no range) isn't"
+   ]
+  },
+  "LAB-115": {
+   "title": "save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: MPV 11 and copper; PDW isn't saved"
+   ]
+  },
+  "LAB-116": {
+   "title": "save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: MPV 11 and copper; PDW isn't saved"
+   ]
+  },
+  "LAB-117": {
+   "title": "save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW) (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: MPV 11 and copper; PDW isn't saved"
+   ]
+  },
+  "URI-001": {
+   "title": "inside a urine section, 25 names are read as urine tests (pus cells, WBC, RBC's, sugar, albumin, reaction (pH) and more)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Inside a urine section, 25 names are read as urine tests (pus cells, WBC, RBC's, sugar, albumin, reaction (pH) and more)"
+   ]
+  },
+  "URI-002": {
+   "title": "outside a urine section, only names that can't be a blood test count (urine sugar, pus cells, specific gravity, urobilinogen…)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Outside a urine section, only names that can't be a blood test count (urine sugar, pus cells, specific gravity, urobilinogen…)"
+   ]
+  },
+  "URI-003": {
+   "title": "outside a urine section, glucose, protein, albumin, bilirubin, WBC, RBC, haemoglobin, colour and pH are not taken as urine",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Outside a urine section, glucose, protein, albumin, bilirubin, WBC, RBC, haemoglobin, colour and pH are not taken as urine"
+   ]
+  },
+  "URI-004": {
+   "title": "a count with its unit and range is read: pus cells 1-2 /hpf, lab range 0 to 5",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A count with its unit and range is read: pus cells 1-2 /hpf, lab range 0 to 5"
+   ]
+  },
+  "URI-005": {
+   "title": "words are kept as printed, tidied: NIL → Nil, NEGATIVE → Negative, with the lab's word range",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Words are kept as printed, tidied: NIL → Nil, NEGATIVE → Negative, with the lab's word range"
+   ]
+  },
+  "URI-006": {
+   "title": "a number with a range is read: pH 6.0, 4.6 to 8.0",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A number with a range is read: pH 6.0, 4.6 to 8.0"
+   ]
+  },
+  "URI-007": {
+   "title": "a value glued to its unit (1-2/hpf) and 'Cells/hpf' are read",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A value glued to its unit (1-2/hpf) and 'Cells/hpf' are read"
+   ]
+  },
+  "URI-008": {
+   "title": "a name on one line and its value after the lab's method on the next line is read (Urine glucose: Negative)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A name on one line and its value after the lab's method on the next line is read (Urine glucose: Negative)"
+   ]
+  },
+  "URI-009": {
+   "title": "colour, Trace, 2+ and ++ are read (Pale yellow; protein Trace; sugar 2+; urine albumin ++)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Colour, Trace, 2+ and ++ are read (Pale yellow; protein Trace; sugar 2+; urine albumin ++)"
+   ]
+  },
+  "URI-010": {
+   "title": "outside a urine section, blood results and a smear note are not read as urine (glucose 95, albumin 4.2, WBC 7.2, 'WBC No abnormal cells seen')",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Outside a urine section, blood results and a smear note are not read as urine (glucose 95, albumin 4.2, WBC 7.2, 'WBC No abnormal cells seen')"
+   ]
+  },
+  "URI-011": {
+   "title": "outside a urine section, a word result with a urine-only meaning is read (Blood Negative, Pus cells 2-3 /hpf)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Outside a urine section, a word result with a urine-only meaning is read (Blood Negative, Pus cells 2-3 /hpf)"
+   ]
+  },
+  "URI-012": {
+   "title": "inside a urine section, a blood count like 'WBC 7.2 10^3/uL' is still not a urine count",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Inside a urine section, a blood count like 'WBC 7.2 10^3/uL' is still not a urine count"
+   ]
+  },
+  "URI-013": {
+   "title": "Negative, Nil, Absent, Not seen are normal (OK)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Negative, Nil, Absent, Not seen are normal (OK)"
+   ]
+  },
+  "URI-014": {
+   "title": "Trace, 1+, ++, Positive, Present are 'Found' for protein, sugar, ketones, blood, nitrite",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Trace, 1+, ++, Positive, Present are 'Found' for protein, sugar, ketones, blood, nitrite"
+   ]
+  },
+  "URI-015": {
+   "title": "pus cells 8-10 with the lab's range 0 to 5 are high; 1-2 are OK",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Pus cells 8-10 with the lab's range 0 to 5 are high; 1-2 are OK"
+   ]
+  },
+  "URI-016": {
+   "title": "pus cells 6-8 with no range on the report: no judgment (no checked number to compare with)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Pus cells 6-8 with no range on the report: no judgment (no checked number to compare with)"
+   ]
+  },
+  "URI-017": {
+   "title": "red blood cells with no range: up to 4 per field is OK, 6-8 is high (MedlinePlus: 4 or less)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Red blood cells with no range: up to 4 per field is OK, 6-8 is high (MedlinePlus: 4 or less)"
+   ]
+  },
+  "URI-018": {
+   "title": "pH with no range uses 4.6 to 8.0 (MedlinePlus): 8.5 high, 4.2 low, 6 OK; the lab's range wins (8.5 with 5 to 9 is OK)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "PH with no range uses 4.6 to 8.0 (MedlinePlus): 8.5 high, 4.2 low, 6 OK; the lab's range wins (8.5 with 5 to 9 is OK)"
+   ]
+  },
+  "URI-019": {
+   "title": "specific gravity with no range uses 1.005 to 1.030 (MedlinePlus): 1.040 high, 1.002 low, 1.015 OK",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Specific gravity with no range uses 1.005 to 1.030 (MedlinePlus): 1.040 high, 1.002 low, 1.015 OK"
+   ]
+  },
+  "URI-020": {
+   "title": "epithelial cells: Few is OK, Many is Found (MedlinePlus); a count with no number range isn't judged",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Epithelial cells: Few is OK, Many is Found (MedlinePlus); a count with no number range isn't judged"
+   ]
+  },
+  "URI-021": {
+   "title": "casts: a few hyaline casts are normal, granular casts present are Found (MedlinePlus)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Casts: a few hyaline casts are normal, granular casts present are Found (MedlinePlus)"
+   ]
+  },
+  "URI-022": {
+   "title": "mucus: small or moderate is normal, large is Found (MedlinePlus)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Mucus: small or moderate is normal, large is Found (MedlinePlus)"
+   ]
+  },
+  "URI-023": {
+   "title": "colour and appearance are never judged (shown as on the report)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Colour and appearance are never judged (shown as on the report)"
+   ]
+  },
+  "URI-024": {
+   "title": "an unknown word is not judged (no guessing)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "An unknown word is not judged (no guessing)"
+   ]
+  },
+  "URI-025": {
+   "title": "a finding says what it may mean and to ask the doctor (nitrite: urinary tract infection); a normal result says nothing",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A finding says what it may mean and to ask the doctor (nitrite: urinary tract infection); a normal result says nothing"
+   ]
+  },
+  "URI-026": {
+   "title": "ketones found: says to talk to your doctor soon, mentions diabetes (MedlinePlus)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Ketones found: says to talk to your doctor soon, mentions diabetes (MedlinePlus)"
+   ]
+  },
+  "URI-027": {
+   "title": "every urine test has a MedlinePlus source",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Every urine test has a MedlinePlus source"
+   ]
+  },
+  "URI-028": {
+   "title": "a made-up urine routine page is read: all 18 urine results, each once",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A made-up urine routine page is read: all 18 urine results, each once"
+   ]
+  },
+  "URI-029": {
+   "title": "blood tests around the urine section are read as before (haemoglobin and RBC count above; fasting glucose, bilirubin and albumin below)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Blood tests around the urine section are read as before (haemoglobin and RBC count above; fasting glucose, bilirubin and albumin below)"
+   ]
+  },
+  "URI-030": {
+   "title": "no urine row is read as a blood test or kept under 'Also on your report' (urine RBC 1-2, urine bilirubin, protein Trace)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "No urine row is read as a blood test or kept under 'Also on your report' (urine RBC 1-2, urine bilirubin, protein Trace)"
+   ]
+  },
+  "URI-031": {
+   "title": "on that page: protein Trace, nitrite and leukocyte esterase Positive and bacteria Present are Found; pus cells 10-12 above 0 to 5 are high",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "On that page: protein Trace, nitrite and leukocyte esterase Positive and bacteria Present are Found; pus cells 10-12 above 0 to 5 are high"
+   ]
+  },
+  "URI-032": {
+   "title": "a photo read with single spaces: 7 urine results, then the lipid profile is read as blood tests (cholesterol 182, HDL 48)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A photo read with single spaces: 7 urine results, then the lipid profile is read as blood tests (cholesterol 182, HDL 48)"
+   ]
+  },
+  "URI-033": {
+   "title": "'Urine Sugar NIL' outside any section is urine; the haemoglobin after it is blood",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "'Urine Sugar NIL' outside any section is urine; the haemoglobin after it is blood"
+   ]
+  },
+  "URI-034": {
+   "title": "the better read: urine results come back as text (pus cells 8-10, glucose Negative) and stay apart from the blood glucose (96)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "The better read: urine results come back as text (pus cells 8-10, glucose Negative) and stay apart from the blood glucose (96)"
+   ]
+  },
+  "URI-035": {
+   "title": "server: a word or count is kept only for a urine name ('Urine pus cells' 2-4); other text values are still dropped",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "Server: a word or count is kept only for a urine name ('Urine pus cells' 2-4); other text values are still dropped"
+   ]
+  },
+  "URI-036": {
+   "title": "a report saved before (pH, specific gravity, pus cells kept as other results) shows them as urine results; MPV stays",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A report saved before (pH, specific gravity, pus cells kept as other results) shows them as urine results; MPV stays"
+   ]
+  },
+  "URI-037": {
+   "title": "saved values are plain: no < or >, at most 40 letters, numbers as numbers",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Saved values are plain: no < or >, at most 40 letters, numbers as numbers"
+   ]
+  },
+  "URI-038": {
+   "title": "a PDF page with only a urine test is kept for reading (it has words, not numbers)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A PDF page with only a urine test is kept for reading (it has words, not numbers)"
+   ]
+  },
+  "URI-039": {
+   "title": "Ask: 'pus cells in urine' and 'sugar in urine' answer from the urine test, not the blood sugar test",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: 'pus cells in urine' and 'sugar in urine' answer from the urine test, not the blood sugar test"
+   ]
+  },
+  "URI-040": {
+   "title": "Ask: no urine test in the reports → names the test to ask for (urine routine)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: no urine test in the reports → names the test to ask for (urine routine)"
+   ]
+  },
+  "URI-041": {
+   "title": "Ask: Hindi 'पेशाब की जांच' is understood as the urine test",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: Hindi 'पेशाब की जांच' is understood as the urine test"
+   ]
+  },
+  "URI-042": {
+   "title": "Ask: a medicine question about urine gets the ask-your-doctor note, never a medicine",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: a medicine question about urine gets the ask-your-doctor note, never a medicine"
+   ]
+  },
+  "URI-043": {
+   "title": "Ask: a finding on the urine test is listed first (pus cells high before glucose Nil)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: a finding on the urine test is listed first (pus cells high before glucose Nil)"
+   ]
+  },
+  "URI-044": {
+   "title": "All results: a 'Urine test' group shows the newest urine test, open when something was found",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: a 'Urine test' group shows the newest urine test, open when something was found"
+   ]
+  },
+  "URI-045": {
+   "title": "All results: findings come first (pus cells high, protein Trace Found), each with what it may mean",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: findings come first (pus cells high, protein Trace Found), each with what it may mean"
+   ]
+  },
+  "URI-046": {
+   "title": "All results: the specific gravity saved before as an other result is in the urine group now, not under 'Also on your report'",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the specific gravity saved before as an other result is in the urine group now, not under 'Also on your report'"
+   ]
+  },
+  "URI-047": {
+   "title": "All results: colour is shown without a judgment, glucose Negative is OK",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: colour is shown without a judgment, glucose Negative is OK"
+   ]
+  },
+  "URI-048": {
+   "title": "All results: the urine group links its MedlinePlus sources (urinalysis, protein, nitrite pages)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the urine group links its MedlinePlus sources (urinalysis, protein, nitrite pages)"
+   ]
+  },
+  "URI-049": {
+   "title": "All results: the blood tests are unchanged (haemoglobin 14.1 Normal)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the blood tests are unchanged (haemoglobin 14.1 Normal)"
+   ]
+  },
+  "URI-050": {
+   "title": "Your reports: a report with a urine test says so",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Your reports: a report with a urine test says so"
+   ]
+  },
+  "URI-051": {
+   "title": "report summary: the urine test card lists that report's urine results with what a finding may mean",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Report summary: the urine test card lists that report's urine results with what a finding may mean"
+   ]
+  },
+  "URI-052": {
+   "title": "review: the urine results are listed to check, and the count line says they are kept below",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Review: the urine results are listed to check, and the count line says they are kept below"
+   ]
+  },
+  "URI-053": {
+   "title": "review: correcting protein to 1+ turns it into a finding at once",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Review: correcting protein to 1+ turns it into a finding at once"
+   ]
+  },
+  "URI-054": {
+   "title": "save: the report keeps its urine results as corrected (protein 1+), without the removed one (colour), next to the blood tests",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Save: the report keeps its urine results as corrected (protein 1+), without the removed one (colour), next to the blood tests"
+   ]
+  },
+  "URI-055": {
+   "title": "save: a report with only a urine test can be saved",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Save: a report with only a urine test can be saved"
+   ]
+  },
+  "URI-056": {
+   "title": "All results: after a urine-only report, the urine group shows that newest urine test (glucose Nil)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: after a urine-only report, the urine group shows that newest urine test (glucose Nil)"
+   ]
+  },
+  "URI-057": {
+   "title": "Ask: 'pus cells in urine' shows your urine test with its date",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: 'pus cells in urine' shows your urine test with its date"
+   ]
+  },
+  "URI-058": {
+   "title": "Results has no sideways scroll with the urine group",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Results has no sideways scroll with the urine group"
+   ]
+  },
+  "URI-059": {
+   "title": "All results: a 'Urine test' group shows the newest urine test, open when something was found (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: a 'Urine test' group shows the newest urine test, open when something was found (Galaxy S8, dark)"
+   ]
+  },
+  "URI-060": {
+   "title": "All results: findings come first (pus cells high, protein Trace Found), each with what it may mean (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: findings come first (pus cells high, protein Trace Found), each with what it may mean (Galaxy S8, dark)"
+   ]
+  },
+  "URI-061": {
+   "title": "All results: the specific gravity saved before as an other result is in the urine group now, not under 'Also on your report' (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the specific gravity saved before as an other result is in the urine group now, not under 'Also on your report' (Galaxy S8, dark)"
+   ]
+  },
+  "URI-062": {
+   "title": "All results: colour is shown without a judgment, glucose Negative is OK (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: colour is shown without a judgment, glucose Negative is OK (Galaxy S8, dark)"
+   ]
+  },
+  "URI-063": {
+   "title": "All results: the urine group links its MedlinePlus sources (urinalysis, protein, nitrite pages) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the urine group links its MedlinePlus sources (urinalysis, protein, nitrite pages) (Galaxy S8, dark)"
+   ]
+  },
+  "URI-064": {
+   "title": "All results: the blood tests are unchanged (haemoglobin 14.1 Normal) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the blood tests are unchanged (haemoglobin 14.1 Normal) (Galaxy S8, dark)"
+   ]
+  },
+  "URI-065": {
+   "title": "Your reports: a report with a urine test says so (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Your reports: a report with a urine test says so (Galaxy S8, dark)"
+   ]
+  },
+  "URI-066": {
+   "title": "report summary: the urine test card lists that report's urine results with what a finding may mean (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Report summary: the urine test card lists that report's urine results with what a finding may mean (Galaxy S8, dark)"
+   ]
+  },
+  "URI-067": {
+   "title": "review: the urine results are listed to check, and the count line says they are kept below (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Review: the urine results are listed to check, and the count line says they are kept below (Galaxy S8, dark)"
+   ]
+  },
+  "URI-068": {
+   "title": "review: correcting protein to 1+ turns it into a finding at once (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Review: correcting protein to 1+ turns it into a finding at once (Galaxy S8, dark)"
+   ]
+  },
+  "URI-069": {
+   "title": "save: the report keeps its urine results as corrected (protein 1+), without the removed one (colour), next to the blood tests (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Save: the report keeps its urine results as corrected (protein 1+), without the removed one (colour), next to the blood tests (Galaxy S8, dark)"
+   ]
+  },
+  "URI-070": {
+   "title": "save: a report with only a urine test can be saved (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Save: a report with only a urine test can be saved (Galaxy S8, dark)"
+   ]
+  },
+  "URI-071": {
+   "title": "All results: after a urine-only report, the urine group shows that newest urine test (glucose Nil) (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: after a urine-only report, the urine group shows that newest urine test (glucose Nil) (Galaxy S8, dark)"
+   ]
+  },
+  "URI-072": {
+   "title": "Ask: 'pus cells in urine' shows your urine test with its date (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: 'pus cells in urine' shows your urine test with its date (Galaxy S8, dark)"
+   ]
+  },
+  "URI-073": {
+   "title": "Results has no sideways scroll with the urine group (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The app open on Galaxy S8, dark with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Results has no sideways scroll with the urine group (Galaxy S8, dark)"
+   ]
+  },
+  "URI-074": {
+   "title": "All results: a 'Urine test' group shows the newest urine test, open when something was found (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: a 'Urine test' group shows the newest urine test, open when something was found (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-075": {
+   "title": "All results: findings come first (pus cells high, protein Trace Found), each with what it may mean (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: findings come first (pus cells high, protein Trace Found), each with what it may mean (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-076": {
+   "title": "All results: the specific gravity saved before as an other result is in the urine group now, not under 'Also on your report' (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the specific gravity saved before as an other result is in the urine group now, not under 'Also on your report' (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-077": {
+   "title": "All results: colour is shown without a judgment, glucose Negative is OK (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: colour is shown without a judgment, glucose Negative is OK (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-078": {
+   "title": "All results: the urine group links its MedlinePlus sources (urinalysis, protein, nitrite pages) (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the urine group links its MedlinePlus sources (urinalysis, protein, nitrite pages) (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-079": {
+   "title": "All results: the blood tests are unchanged (haemoglobin 14.1 Normal) (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: the blood tests are unchanged (haemoglobin 14.1 Normal) (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-080": {
+   "title": "Your reports: a report with a urine test says so (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Your reports: a report with a urine test says so (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-081": {
+   "title": "report summary: the urine test card lists that report's urine results with what a finding may mean (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Report summary: the urine test card lists that report's urine results with what a finding may mean (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-082": {
+   "title": "review: the urine results are listed to check, and the count line says they are kept below (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Review: the urine results are listed to check, and the count line says they are kept below (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-083": {
+   "title": "review: correcting protein to 1+ turns it into a finding at once (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Review: correcting protein to 1+ turns it into a finding at once (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-084": {
+   "title": "save: the report keeps its urine results as corrected (protein 1+), without the removed one (colour), next to the blood tests (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Save: the report keeps its urine results as corrected (protein 1+), without the removed one (colour), next to the blood tests (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-085": {
+   "title": "save: a report with only a urine test can be saved (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Save: a report with only a urine test can be saved (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-086": {
+   "title": "All results: after a urine-only report, the urine group shows that newest urine test (glucose Nil) (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "All results: after a urine-only report, the urine group shows that newest urine test (glucose Nil) (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-087": {
+   "title": "Ask: 'pus cells in urine' shows your urine test with its date (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Ask: 'pus cells in urine' shows your urine test with its date (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-088": {
+   "title": "Results has no sideways scroll with the urine group (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The app open on Pixel 7, dark, Hindi with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Results has no sideways scroll with the urine group (Pixel 7, dark, Hindi)"
+   ]
+  },
+  "URI-089": {
+   "title": "Hindi: the urine group has no English left (apart from pH and units)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "Hindi: the urine group has no English left (apart from pH and units)"
+   ]
+  },
+  "URI-090": {
+   "title": "no page errors",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "The app open on Pixel 7, light, English with made-up reports (one with a urine test).",
+   "steps": [
+    "Open Results, the review, the report Summary or Ask as named in the title"
+   ],
+   "expected": [
+    "No page errors"
    ]
   }
  },
