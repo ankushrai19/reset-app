@@ -67,6 +67,10 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.44 · 28 Dec 2026
+- Settings has a "Start fresh on this phone" button, for testing. It asks first ("Keep my data" or "Erase everything"), then removes everything the app keeps on this phone, signs you out and reopens like a new install. A copy backed up to your Google account stays and comes back if you sign in again.
+- The live app and the preview copy erase only their own data. This card is temporary and comes out before the app goes public.
+
 ## 3.43 · 28 Dec 2026
 - No change you can see. A test of the 3D body with reduced motion failed once on GitHub's slower machines and passed when run again. It now waits until the 3D view has drawn before comparing pictures, also checks the camera's angle, and says clearly if a machine can't show 3D.
 
