@@ -553,9 +553,16 @@
     "SAF-046",
     "SAF-047",
     "SAF-059",
-    "SAF-060"
+    "SAF-060",
+    "SAF-088",
+    "SAF-089",
+    "SAF-090",
+    "SAF-091",
+    "SAF-092"
    ],
-   "gaps": [],
+   "gaps": [
+    "The 3D body map's tap on a real phone (only the buttons are tested)"
+   ],
    "manual": [
     "MAN-07",
     "MAN-08",
@@ -17503,6 +17510,76 @@
    "expected": [
     "Chai: tea cup; no alcohol and the doctor's no alcohol: crossed-out glass; plate: bowl",
     "All four keep the food colour (k-food)"
+   ]
+  },
+  "SAF-088": {
+   "title": "Body map shows only the blood results to look at",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Tap Blood on the body map"
+   ],
+   "expected": [
+    "'1 to look at, 4 in range'",
+    "Only the haemoglobin row",
+    "'See all 5 in All results'"
+   ]
+  },
+  "SAF-089": {
+   "title": "Body map: heart with one high result",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Tap Heart and blood vessels"
+   ],
+   "expected": [
+    "'1 to look at, 1 in range'",
+    "Only the triglycerides row",
+    "'See all 2 in All results'"
+   ]
+  },
+  "SAF-090": {
+   "title": "Body map: a system all in range shows no rows",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Tap Thyroid"
+   ],
+   "expected": [
+    "'In range'",
+    "No rows",
+    "'See it in All results' (one test)"
+   ]
+  },
+  "SAF-091": {
+   "title": "Body map: an untested system",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Tap Bones and muscles"
+   ],
+   "expected": [
+    "'Not tested yet'",
+    "'None of your reports has these tests: …'",
+    "No See all button"
+   ]
+  },
+  "SAF-092": {
+   "title": "Body map: See all opens All results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up report: haemoglobin 11 (13 to 17), RBC 4.8, WBC 7, platelets 250, MCV 88 (all in range), TSH 2 (0.4 to 4.5), triglycerides 210 (up to 150), LDL 90 (up to 100). Results → Overview.",
+   "steps": [
+    "Tap Blood",
+    "Tap See all 5 in All results"
+   ],
+   "expected": [
+    "Results → All results is shown and its tab selected",
+    "Haemoglobin is listed there"
    ]
   }
  },

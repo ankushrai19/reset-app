@@ -98,12 +98,25 @@
         <span class="bmnote">Illustration, not a scan of you</span>
       </div>
       <div class="bmsel" aria-live="polite">
-        <div class="bmselh"><h3>${esc(cur.name)}</h3><span class="note">${esc(cur.count)}</span></div>
-        ${cur.ts.length ? `<div class="rlist">${cur.ts.map(t => rowFn(t.key, L[t.key])).join("")}</div>`
+        <div class="bmselh"><h3>${esc(cur.name)}</h3><span class="note">${esc(sysLine(cur))}</span></div>
+        ${cur.ts.length ? sysList(cur, L, rowFn)
           : `<p class="note">None of your reports has these tests: ${esc(cur.keys.filter(k => !R.NEWT.includes(k)).map(k => R.CATALOG[k].name).join(", "))}. Ask your doctor whether you need them.</p>`}
       </div>
       <div class="bmbtns"><button type="button" class="btn primary" data-bm="tour"${tested ? "" : " disabled"}>Start guided tour</button></div>
     </div>`;
+  }
+  // 3.48: only the results to look at; the full list is on All results (a system can hold 25 tests)
+  function sysLine(cur) {
+    const n = cur.ts.length, ok = n - cur.bad.length;
+    if (!n) return T(cur.count);
+    if (cur.bad.length) return ok ? T("{n} to look at, {m} in range").replace("{n}", cur.bad.length).replace("{m}", ok) : T(cur.count).replace("{n}", cur.bad.length);
+    return cur.st === "none" ? T("No range on your report") : n === 1 ? T("In range") : T("All {n} in range").replace("{n}", n);
+  }
+  function sysList(cur, L, rowFn) {
+    const n = cur.ts.length;
+    const all = n === 1 ? T("See it in All results") : T("See all {n} in All results").replace("{n}", n);
+    return `${cur.bad.length ? `<div class="rlist">${cur.bad.map(t => rowFn(t.key, L[t.key])).join("")}</div>` : ""}
+      <button type="button" class="btn bmall" data-bm="all">${esc(all)}</button>`;
   }
   // card() returns HTML that health.js puts on the page; the 3D view moves in once it is there
   const card3d = (L, rowFn) => { requestAnimationFrame(mount); return card(L, rowFn); };
@@ -234,6 +247,7 @@
     const b = e.target.closest("[data-bm]"); if (!b || !b.closest("#bmCard")) return;
     const a = b.dataset.bm;
     if (a === "tour") open(false);
+    else if (a === "all") { window.HealthUI.showPane("all"); $("v-health").scrollIntoView({ block: "start" }); window.scrollTo({ top: 0 }); }
     else pick(a);
   });
   window.addEventListener("langchange", () => { if (!wrap.hidden) draw(); });

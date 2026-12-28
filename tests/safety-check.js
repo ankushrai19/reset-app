@@ -142,6 +142,26 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => { document.querySelector('#bmCard [data-bm="tour"]').click(); const n = document.querySelectorAll("#bmTour .bmprog span").length; BodyMap.close(); BodyMap.open(true); const t = document.getElementById("bmTour").innerText, q = [...document.querySelectorAll("#bmTour .bmqs li")].map(x => x.textContent).join(" | "); BodyMap.close(); return { n, t, q, closed: document.getElementById("bmTour").hidden }; });
   check("body map tour: stops, doctor questions, no medicine advice", r.n >= 2 && /Questions for your doctor/.test(r.t) && /only your doctor can advise on medicines/.test(r.t) && r.q.length > 0 && !/\b(take|start|stop|dose|tablet|medicine|supplement|injection)/i.test(r.q) && r.closed, r);
 
+  // ---- body map card shows only what to look at (3.48) ----
+  {
+    const RR = rows => ({ id: "bm", date: "2026-02-01", added: "2026-02-01", lab: "T", tests: rows.map(([k, v, lo, hi]) => ({ key: k, name: k, value: v, unit: "", low: lo, high: hi })) });
+    await reset({ reports: [RR([["hb", 11, 13, 17], ["rbc", 4.8, 4.5, 5.5], ["wbc", 7, 4, 10], ["plt", 250, 150, 410], ["mcv", 88, 83, 101], ["tsh", 2, 0.4, 4.5], ["tg", 210, 0, 150], ["ldl", 90, 0, 100]])] });
+    const sysOf = id => p.evaluate(id => { show("health"); HealthUI.showPane("ov"); document.querySelector(`#bmCard [data-bm="${id}"]`).click();
+      const c = document.querySelector("#bmCard .bmsel"); return { h: c.querySelector("h3").textContent, line: c.querySelector(".bmselh .note").textContent, rows: [...c.querySelectorAll(".rrow")].map(x => x.dataset.m), all: (c.querySelector('[data-bm="all"]') || {}).textContent || null, text: c.textContent }; }, id);
+    let b = await sysOf("blood");
+    check("body map: tapping Blood (haemoglobin 11 low, 4 others in range) shows '1 to look at, 4 in range', only the haemoglobin row and 'See all 5 in All results'",
+      b.line === "1 to look at, 4 in range" && JSON.stringify(b.rows) === '["hb"]' && b.all === "See all 5 in All results", b);
+    b = await sysOf("heart");
+    check("body map: Heart with triglycerides high and LDL in range shows '1 to look at, 1 in range' and only the triglycerides row", b.line === "1 to look at, 1 in range" && JSON.stringify(b.rows) === '["tg"]' && b.all === "See all 2 in All results", b);
+    b = await sysOf("thyroid");
+    check("body map: Thyroid with only TSH in range shows 'In range', no rows, and 'See it in All results'", b.line === "In range" && !b.rows.length && b.all === "See it in All results", b);
+    b = await sysOf("bones");
+    check("body map: an untested system (Bones and muscles) names the tests to ask about and has no 'See all' button", b.line === "Not tested yet" && /None of your reports has these tests/.test(b.text) && b.all === null, b);
+    const go = await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); document.querySelector('#bmCard [data-bm="blood"]').click(); document.querySelector('#bmCard [data-bm="all"]').click();
+      const v = d => !document.querySelector(`#hBody [data-pane="${d}"]`).hidden; return { all: v("all"), ov: v("ov"), tab: document.querySelector('#hSeg [data-pane="all"]').getAttribute("aria-selected"), hb: !!document.querySelector('#hBody [data-pane="all"] [data-m="hb"]') }; });
+    check("body map: 'See all' opens Results → All results (the tab is selected and haemoglobin is listed)", go.all && !go.ov && go.tab === "true" && go.hb, go);
+  }
+
   // ---- one "Questions for your doctor" list (3.14; it replaced "Tests to ask your doctor about") ----
   const R2 = (id, date, rows) => ({ id, date, added: date, lab: "T", tests: rows.map(([k, v, lo, hi]) => ({ key: k, name: k, value: v, unit: "", low: lo ?? null, high: hi ?? null })) });
   const qsOf = sel => [...document.querySelectorAll(sel + " .bmqs li")].map(x => x.textContent);
