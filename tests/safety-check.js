@@ -142,44 +142,36 @@ const URL = process.env.URL || "http://localhost:8790/";
   r = await p.evaluate(() => { document.querySelector('#bmCard [data-bm="tour"]').click(); const n = document.querySelectorAll("#bmTour .bmprog span").length; BodyMap.close(); BodyMap.open(true); const t = document.getElementById("bmTour").innerText, q = [...document.querySelectorAll("#bmTour .bmqs li")].map(x => x.textContent).join(" | "); BodyMap.close(); return { n, t, q, closed: document.getElementById("bmTour").hidden }; });
   check("body map tour: stops, doctor questions, no medicine advice", r.n >= 2 && /Questions for your doctor/.test(r.t) && /only your doctor can advise on medicines/.test(r.t) && r.q.length > 0 && !/\b(take|start|stop|dose|tablet|medicine|supplement|injection)/i.test(r.q) && r.closed, r);
 
-  // ---- body map card shows only what to look at (3.48) ----
+  // ---- Overview shows only what needs attention; the body map card lists no results (3.50, replaced 3.48-3.49) ----
   {
     const RR = rows => ({ id: "bm", date: "2026-02-01", added: "2026-02-01", lab: "T", tests: rows.map(([k, v, lo, hi]) => ({ key: k, name: k, value: v, unit: "", low: lo, high: hi })) });
-    await reset({ reports: [RR([["hb", 11, 13, 17], ["rbc", 4.8, 4.5, 5.5], ["wbc", 7, 4, 10], ["plt", 250, 150, 410], ["mcv", 88, 83, 101], ["tsh", 2, 0.4, 4.5], ["tg", 210, 0, 150], ["ldl", 90, 0, 100]])] });
-    const sysOf = id => p.evaluate(id => { show("health"); HealthUI.showPane("ov"); document.querySelector(`#bmCard [data-bm="${id}"]`).click();
-      const c = document.querySelector("#bmCard .bmsel"); return { h: c.querySelector("h3").textContent, line: c.querySelector(".bmselh .note").textContent, rows: [...c.querySelectorAll(".rrow")].map(x => x.dataset.m), all: (c.querySelector('[data-bm="all"]') || {}).textContent || null, text: c.textContent }; }, id);
-    let b = await sysOf("blood");
-    check("body map: tapping Blood (haemoglobin 11 low, 4 others in range) shows '1 to look at, 4 in range', only the haemoglobin row and 'See all 5 in All results'",
-      b.line === "1 to look at, 4 in range" && JSON.stringify(b.rows) === '["hb"]' && b.all === "See all 5 in All results", b);
-    b = await sysOf("heart");
-    check("body map: Heart with triglycerides high and LDL in range shows '1 to look at, 1 in range' and only the triglycerides row", b.line === "1 to look at, 1 in range" && JSON.stringify(b.rows) === '["tg"]' && b.all === "See all 2 in All results", b);
-    b = await sysOf("thyroid");
-    check("body map: Thyroid with only TSH in range shows 'In range', no rows, and 'See it in All results'", b.line === "In range" && !b.rows.length && b.all === "See it in All results", b);
-    b = await sysOf("bones");
-    check("body map: an untested system (Bones and muscles) names the tests to ask about and has no 'See all' button", b.line === "Not tested yet" && /None of your reports has these tests/.test(b.text) && b.all === null, b);
-    const go = await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); document.querySelector('#bmCard [data-bm="blood"]').click(); document.querySelector('#bmCard [data-bm="all"]').click();
-      const v = d => !document.querySelector(`#hBody [data-pane="${d}"]`).hidden; return { all: v("all"), ov: v("ov"), tab: document.querySelector('#hSeg [data-pane="all"]').getAttribute("aria-selected"), hb: !!document.querySelector('#hBody [data-pane="all"] [data-m="hb"]') }; });
-    check("body map: 'See all' opens Results → All results (the tab is selected and haemoglobin is listed)", go.all && !go.ov && go.tab === "true" && go.hb, go);
-    // 3.49: All results opened from the body map shows only that system, with a bar to show everything
-    const vis = () => p.evaluate(() => { const box = document.querySelector('#hBody [data-pane="all"]'), bar = box.querySelector(".fbar");
-      return { bar: bar ? bar.querySelector("span").textContent : null, rows: [...box.querySelectorAll(".rrow[data-m]")].filter(r => !r.hidden).map(r => r.dataset.m).sort(),
-        groups: [...box.querySelectorAll(":scope > details.rgroup")].filter(g => !g.hidden).map(g => g.querySelector("summary .eyebrow").textContent + " " + g.querySelector("summary .note").textContent + (g.open ? " open" : " closed")) }; });
-    let f = await vis();
-    check("body map: 'See all 5' from Blood shows only the 5 blood results on All results, each group open with its own count, and a bar 'Showing Blood, iron and B12: 5 results'",
-      f.bar === "Showing Blood, iron and B12: 5 results" && JSON.stringify(f.rows) === '["hb","mcv","plt","rbc","wbc"]' && JSON.stringify(f.groups) === '["Needs attention 1 open","Normal 4 open"]', f);
-    await p.evaluate(() => document.querySelector("#hBody [data-fclear]").click());
-    f = await vis();
-    check("body map: 'Show all results' brings back every result (8), the usual counts, Normal closed again and no bar", f.bar === null && f.rows.length === 8 && JSON.stringify(f.groups) === '["Needs attention 2 open","Normal 6 closed"]', f);
-    await p.evaluate(() => { HealthUI.showPane("ov"); document.querySelector('#bmCard [data-bm="heart"]').click(); document.querySelector('#bmCard [data-bm="all"]').click(); document.querySelector('#hSeg [data-pane="ov"]').click(); document.querySelector('#hSeg [data-pane="all"]').click(); });
-    f = await vis();
-    check("body map: switching tabs (Overview, then All results) clears the body-system filter", f.bar === null && f.rows.length === 8 && JSON.stringify(f.groups) === '["Needs attention 2 open","Normal 6 closed"]', f);
-    await reset({ reports: [RR([["alt", 60, 0, 50], ["ggt", 63, 0, 60], ["ast", 30, 0, 40], ["alb", 4.5, 3.5, 5], ["ibili", 0.5, null, null]])] });
-    b = await sysOf("liver");
-    check("body map: Liver with 2 high, 2 in range and indirect bilirubin with no range shows '2 to look at, 2 in range, 1 with no range' (a result with no range isn't counted as in range)",
-      b.line === "2 to look at, 2 in range, 1 with no range" && JSON.stringify(b.rows) === '["alt","ggt"]' && b.all === "See all 5 in All results", b);
-    await reset({ reports: [RR([["ast", 30, 0, 40], ["ibili", 0.5, null, null]])] });
-    b = await sysOf("liver");
-    check("body map: Liver with AST in range and one result with no range shows '1 in range, 1 with no range', not 'All 2 in range'", b.line === "1 in range, 1 with no range", b);
+    await reset({ reports: [RR([["hb", 11, 13, 17], ["rbc", 4.8, 4.5, 5.5], ["wbc", 7, 4, 10], ["plt", 250, 150, 410], ["mcv", 88, 83, 101], ["tsh", 2, 0.4, 4.5], ["tg", 210, 0, 150], ["ldl", 90, 0, 100], ["ibili", 0.5, null, null]])] });
+    const ov = () => p.evaluate(() => { show("health"); HealthUI.showPane("ov"); const box = document.querySelector('#hBody [data-pane="ov"]'), all = document.querySelector('#hBody [data-pane="all"]');
+      const grp = t => { const g = [...all.querySelectorAll(":scope > details.rgroup")].find(d => d.querySelector(".eyebrow").textContent === t); return g ? +g.querySelector("summary .note").textContent : 0; };
+      return { crit: [...box.querySelectorAll(".crit .rrow")].map(r => r.dataset.m), tiles: [...box.querySelectorAll(".glance .gt b")].map(b => +b.textContent), note: (box.querySelector(".gtnote") || {}).textContent || null,
+        btn: (box.querySelector(".crit [data-x=all]") || {}).textContent || null, bmRows: box.querySelectorAll("#bmCard .rrow").length, sel: (box.querySelector("#bmCard .bmsel") || {}).textContent.trim(),
+        groups: { att: grp("Needs attention"), back: grp("Back in range"), normal: grp("Normal"), none: grp("No range on your report") } }; });
+    let o = await ov();
+    check("Overview: 'Needs attention' lists only the out-of-range results (triglycerides 210 high, haemoglobin 11 low), with 'See all 9 results'",
+      JSON.stringify([...o.crit].sort()) === '["hb","tg"]' && o.btn === "See all 9 results", o);
+    check("Overview: the counts match All results (2 need attention, 0 back in range, 6 normal, and 'Also 1 result with no range on your report.')",
+      JSON.stringify(o.tiles) === "[2,0,6]" && o.groups.att === 2 && o.groups.normal === 6 && o.groups.none === 1 && o.note === "Also 1 result with no range on your report.", o);
+    check("Overview: the body map card lists no results and shows no system until one is tapped", o.bmRows === 0 && o.sel === "", o);
+    const tap = id => p.evaluate(id => { show("health"); HealthUI.showPane("ov"); document.querySelector(`#bmCard [data-bm="${id}"]`).click(); const c = document.querySelector("#bmCard .bmsel");
+      return { h: (c.querySelector("h3") || {}).textContent, rows: c.querySelectorAll(".rrow").length, exp: (c.querySelector('[data-bm="here"]') || {}).textContent || null, text: c.textContent }; }, id);
+    let b = await tap("blood");
+    check("body map: tapping Blood shows its name and 'Explain Blood, iron and B12', no results and no counts", b.h === "Blood, iron and B12" && b.rows === 0 && b.exp === "Explain Blood, iron and B12" && !/in range|to look at/.test(b.text), b);
+    const t = await p.evaluate(() => { document.querySelector('#bmCard [data-bm="here"]').click(); const r = { open: !document.getElementById("bmTour").hidden, h: document.getElementById("bmTour").innerText }; BodyMap.close(); return r; });
+    check("body map: 'Explain' starts the guided tour at that system", t.open && /Blood, iron and B12/i.test(t.h || "") && !/Triglycerides/i.test(t.h || ""), t);
+    const st = await p.evaluate(() => { document.querySelector('#bmCard [data-bm="tour"]').click(); const r = document.getElementById("bmTour").innerText; BodyMap.close(); return r; });
+    check("body map: 'Start guided tour' still starts at the first system (Thyroid), not at the questions", /^1 of /.test(st) && /thyroid/i.test(st.split("\n").slice(0, 3).join(" ")), st.slice(0, 80));
+    b = await tap("bones");
+    check("body map: an untested system (Bones and muscles) names the tests to ask about and has no Explain button", /None of your reports has these tests/.test(b.text) && b.exp === null, b);
+    const go = await p.evaluate(() => { show("health"); HealthUI.showPane("ov"); document.querySelector('#hBody .crit [data-x="all"]').click(); const v = d => !document.querySelector(`#hBody [data-pane="${d}"]`).hidden; return { all: v("all"), ov: v("ov") }; });
+    check("Overview: 'See all 9 results' opens All results", go.all && !go.ov, go);
+    await reset({ reports: [RR([["tsh", 2, 0.4, 4.5], ["ldl", 90, 0, 100]])] });
+    o = await ov();
+    check("Overview: everything in range: no 'Needs attention' list and no no-range note", !o.crit.length && o.btn === null && o.note === null && JSON.stringify(o.tiles) === "[0,0,2]", o);
   }
 
   // ---- one "Questions for your doctor" list (3.14; it replaced "Tests to ask your doctor about") ----
@@ -331,9 +323,9 @@ const URL = process.env.URL || "http://localhost:8790/";
     });
     check("3D body: loads, 7 labels, credit and illustration note", s.is3d && s.labs === 7 && s.cred && s.note && s.drawingHidden, s);
     check("3D body: label colours follow results (high, low, ok, not tested)", /s-high/.test(s.heart) && /s-low/.test(s.blood) && /s-ok/.test(s.thyroid) && /s-none/.test(s.kidney), s);
-    await q.evaluate(() => document.querySelector('#bmCard .bmlab[data-lab="blood"]').click()); await q.waitForTimeout(300);
+    await q.evaluate(() => { document.getElementById("bmCard").scrollIntoView(); document.querySelector('#bmCard .bmlab[data-lab="blood"]').click(); }); await q.waitForTimeout(300);
     s = await q.evaluate(() => ({ h: document.querySelector("#bmCard .bmselh h3").textContent, sel: document.querySelector('#bmCard .bmlab[data-lab="blood"]').classList.contains("sel"), iso: !document.querySelector('#bmCard [data-b3="iso"]').hidden }));
-    check("3D body: tapping a label shows that system's results", /Blood, iron and B12/.test(s.h) && s.sel && s.iso, s);
+    check("3D body: tapping a label selects that system (its name and Explain button)", /Blood, iron and B12/.test(s.h) && s.sel && s.iso, s);
     await q.evaluate(() => document.querySelector('#bmCard [data-bm="tour"]').click()); await q.waitForTimeout(300);
     s = await q.evaluate(() => ({ t: !!document.querySelector("#bmTour .bmzoom.is3d canvas") }));
     await q.evaluate(() => BodyMap.close()); await q.waitForTimeout(200);

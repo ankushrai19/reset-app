@@ -9194,10 +9194,11 @@
    "suite": "safety-check",
    "name": "3D body: tapping a label shows that system's results",
    "added": "3.5",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-046",
@@ -9624,96 +9625,206 @@
    "suite": "safety-check",
    "name": "body map: tapping Blood (haemoglobin 11 low, 4 others in range) shows '1 to look at, 4 in range', only the haemoglobin row and 'See all 5 in All results'",
    "added": "3.48",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-089",
    "suite": "safety-check",
    "name": "body map: Heart with triglycerides high and LDL in range shows '1 to look at, 1 in range' and only the triglycerides row",
    "added": "3.48",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-090",
    "suite": "safety-check",
    "name": "body map: Thyroid with only TSH in range shows 'In range', no rows, and 'See it in All results'",
    "added": "3.48",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-091",
    "suite": "safety-check",
    "name": "body map: an untested system (Bones and muscles) names the tests to ask about and has no 'See all' button",
    "added": "3.48",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-092",
    "suite": "safety-check",
    "name": "body map: 'See all' opens Results → All results (the tab is selected and haemoglobin is listed)",
    "added": "3.48",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-093",
    "suite": "safety-check",
    "name": "body map: 'See all 5' from Blood shows only the 5 blood results on All results, each group open with its own count, and a bar 'Showing Blood, iron and B12: 5 results'",
    "added": "3.49",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-094",
    "suite": "safety-check",
    "name": "body map: 'Show all results' brings back every result (8), the usual counts, Normal closed again and no bar",
    "added": "3.49",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-095",
    "suite": "safety-check",
    "name": "body map: switching tabs (Overview, then All results) clears the body-system filter",
    "added": "3.49",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-096",
    "suite": "safety-check",
    "name": "body map: Liver with 2 high, 2 in range and indirect bilirubin with no range shows '2 to look at, 2 in range, 1 with no range' (a result with no range isn't counted as in range)",
    "added": "3.49",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-28",
-   "ver": "3.49"
+   "ver": "3.49",
+   "removed": "next"
   },
   {
    "id": "SAF-097",
    "suite": "safety-check",
    "name": "body map: Liver with AST in range and one result with no range shows '1 in range, 1 with no range', not 'All 2 in range'",
    "added": "3.49",
+   "status": "Removed",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49",
+   "removed": "next"
+  },
+  {
+   "id": "SAF-098",
+   "suite": "safety-check",
+   "name": "Overview: 'Needs attention' lists only the out-of-range results (triglycerides 210 high, haemoglobin 11 low), with 'See all 9 results'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-099",
+   "suite": "safety-check",
+   "name": "Overview: the counts match All results (2 need attention, 0 back in range, 6 normal, and 'Also 1 result with no range on your report.')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-100",
+   "suite": "safety-check",
+   "name": "Overview: the body map card lists no results and shows no system until one is tapped",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-101",
+   "suite": "safety-check",
+   "name": "body map: tapping Blood shows its name and 'Explain Blood, iron and B12', no results and no counts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-102",
+   "suite": "safety-check",
+   "name": "body map: 'Explain' starts the guided tour at that system",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-103",
+   "suite": "safety-check",
+   "name": "body map: 'Start guided tour' still starts at the first system (Thyroid), not at the questions",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-104",
+   "suite": "safety-check",
+   "name": "body map: an untested system (Bones and muscles) names the tests to ask about and has no Explain button",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-105",
+   "suite": "safety-check",
+   "name": "Overview: 'See all 9 results' opens All results",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-106",
+   "suite": "safety-check",
+   "name": "Overview: everything in range: no 'Needs attention' list and no no-range note",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.49"
+  },
+  {
+   "id": "SAF-107",
+   "suite": "safety-check",
+   "name": "3D body: tapping a label selects that system (its name and Explain button)",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-28",

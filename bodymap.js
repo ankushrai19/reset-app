@@ -97,32 +97,13 @@
         <div class="bmscan" aria-hidden="true"></div>
         <span class="bmnote">Illustration, not a scan of you</span>
       </div>
-      <div class="bmsel" aria-live="polite">
-        <div class="bmselh"><h3>${esc(cur.name)}</h3><span class="note">${esc(sysLine(cur))}</span></div>
-        ${cur.ts.length ? sysList(cur, L, rowFn)
-          : `<p class="note">None of your reports has these tests: ${esc(cur.keys.filter(k => !R.NEWT.includes(k)).map(k => R.CATALOG[k].name).join(", "))}. Ask your doctor whether you need them.</p>`}
+      <div class="bmsel" aria-live="polite">${picked ? `
+        <div class="bmselh"><h3>${esc(cur.name)}</h3></div>
+        ${cur.ts.length ? `<button type="button" class="btn bmexp" data-bm="here" data-sys="${esc(cur.id)}">${esc(T("Explain {name}").replace("{name}", T(cur.name)))}</button>`
+          : `<p class="note">None of your reports has these tests: ${esc(cur.keys.filter(k => !R.NEWT.includes(k)).map(k => R.CATALOG[k].name).join(", "))}. Ask your doctor whether you need them.</p>`}` : ""}
       </div>
       <div class="bmbtns"><button type="button" class="btn primary" data-bm="tour"${tested ? "" : " disabled"}>Start guided tour</button></div>
     </div>`;
-  }
-  // 3.48: only the results to look at; the full list is on All results (a system can hold 25 tests)
-  function sysLine(cur) {
-    const n = cur.ts.length, look = cur.bad.length, none = cur.ts.filter(t => t.status === "none").length, ok = n - look - none;
-    if (!n) return T(cur.count);
-    if (!look && !ok) return T("No range on your report");
-    if (!look && !none) return n === 1 ? T("In range") : T("All {n} in range").replace("{n}", n);
-    // 3.49: a result with no range is neither "to look at" nor "in range"
-    const parts = [];
-    if (look) parts.push(T("{n} to look at").replace("{n}", look));
-    if (ok) parts.push(T("{n} in range").replace("{n}", ok));
-    if (none) parts.push(T("{n} with no range").replace("{n}", none));
-    return parts.join(", ");
-  }
-  function sysList(cur, L, rowFn) {
-    const n = cur.ts.length;
-    const all = n === 1 ? T("See it in All results") : T("See all {n} in All results").replace("{n}", n);
-    return `${cur.bad.length ? `<div class="rlist">${cur.bad.map(t => rowFn(t.key, L[t.key])).join("")}</div>` : ""}
-      <button type="button" class="btn bmall" data-bm="all" data-sys="${esc(cur.id)}">${esc(all)}</button>`;
   }
   // card() returns HTML that health.js puts on the page; the 3D view moves in once it is there
   const card3d = (L, rowFn) => { requestAnimationFrame(mount); return card(L, rowFn); };
@@ -186,12 +167,13 @@
     if (h && ok3d) window.Body3D.attach(h, { states: states(s.map), focus: s.whole ? null : s.id, mode: "tour" });
     const f = wrap.querySelector("[data-bt='next'],[data-bt='close']:not(.iconbtn)"); if (f) f.focus({ preventScroll: true });
   }
-  function open(toEnd) {
+  function open(toEnd, id) {
     if (!last) return;
     const list = SYS.map(s => sysState(s, last.L)), map = Object.fromEntries(list.map(s => [s.id, s]));
     const tested = list.filter(s => s.ts.length).map(s => ({ ...s, map, L: last.L, rowFn: last.rowFn }));
     stops = [...tested, { end: true, list: tested }];
-    at = toEnd ? stops.length - 1 : 0;
+    // 3.50: "Explain {name}" on the card starts the tour at that system
+    at = toEnd ? stops.length - 1 : id ? Math.max(0, stops.findIndex(x => x.id === id)) : 0;
     prevFocus = document.activeElement;
     wrap.hidden = false; document.body.style.overflow = "hidden";
     draw();
@@ -253,7 +235,7 @@
     const b = e.target.closest("[data-bm]"); if (!b || !b.closest("#bmCard")) return;
     const a = b.dataset.bm;
     if (a === "tour") open(false);
-    else if (a === "all") { const sy = SYS.find(x => x.id === b.dataset.sys); window.HealthUI.showPane("all", sy ? { keys: sy.keys, name: sy.name } : null); $("v-health").scrollIntoView({ block: "start" }); window.scrollTo({ top: 0 }); }
+    else if (a === "here") open(false, b.dataset.sys);
     else pick(a);
   });
   window.addEventListener("langchange", () => { if (!wrap.hidden) draw(); });
