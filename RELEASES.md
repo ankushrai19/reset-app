@@ -68,6 +68,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.45 · 28 Dec 2026
+- One report can now be up to 12 photos or screenshots (was 4). If you pick more, the first 12 are read and the app says so.
+- Photos are read one at a time, like a scanned PDF, so a long report doesn't fill the phone's memory. "See your photo" shows every page.
+- "Get a better read" still sends at most 4 pictures, only the pages where results were found, so its cost per report is unchanged.
+
 ## 3.44 · 28 Dec 2026
 - Settings has a "Start fresh on this phone" button, for testing. It asks first ("Keep my data" or "Erase everything"), then removes everything the app keeps on this phone, signs you out and reopens like a new install. A copy backed up to your Google account stays and comes back if you sign in again.
 - The live app and the preview copy erase only their own data. This card is temporary and comes out before the app goes public.
