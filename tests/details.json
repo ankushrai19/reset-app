@@ -2252,6 +2252,22 @@
     "Erasing on a real phone, including the offline copy being downloaded again"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-RDP-06",
+   "area": "Reading photos and screenshots",
+   "title": "Up to 12 photos or screenshots in one report",
+   "why": "Long reports photographed page by page are read in full on the phone, while a better read still sends at most 4 pages, so its cost doesn't grow.",
+   "cases": [
+    "RDP-118",
+    "RDP-119",
+    "RDP-120",
+    "RDP-121"
+   ],
+   "gaps": [
+    "Reading 12 real photos on an older phone: time and memory (one photo at a time, not measured on a real phone)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -16864,6 +16880,58 @@
    ],
    "expected": [
     "rpv84 still {\"keep\":1}; 'reset-preview-v1' stays; 'reset-vold' is deleted"
+   ]
+  },
+  "RDP-118": {
+   "title": "13 photos: only the first 12 are read, and the sheet says so",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Pixel 7, light. 13 made-up photos drawn in the browser: photos 1-8 and 10-12 are discharge-summary text, photo 9 has SGOT 33.0, SGPT 47.5, Creatinine 0.92 with ranges, photo 13 has TSH 3.10.",
+   "steps": [
+    "Pick all 13 photos to upload"
+   ],
+   "expected": [
+    "The reading sheet says '12 files' and 'Only the first 12 photos are read.'"
+   ]
+  },
+  "RDP-119": {
+   "title": "Results on photo 9 of 12 are read; the 13th photo is left out",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. 13 made-up photos drawn in the browser: photos 1-8 and 10-12 are discharge-summary text, photo 9 has SGOT 33.0, SGPT 47.5, Creatinine 0.92 with ranges, photo 13 has TSH 3.10.",
+   "steps": [
+    "Pick all 13 photos",
+    "Open the review"
+   ],
+   "expected": [
+    "SGOT, SGPT and Creatinine are on the review; TSH (photo 13) is not"
+   ]
+  },
+  "RDP-120": {
+   "title": "See your photo shows all 12 photos that were read",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7, light. 13 made-up photos drawn in the browser: photos 1-8 and 10-12 are discharge-summary text, photo 9 has SGOT 33.0, SGPT 47.5, Creatinine 0.92 with ranges, photo 13 has TSH 3.10.",
+   "steps": [
+    "Pick 13 photos",
+    "Open the review",
+    "Open See your photo"
+   ],
+   "expected": [
+    "12 pictures"
+   ]
+  },
+  "RDP-121": {
+   "title": "A better read of 12 photos sends only the photos with results",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Pixel 7, light. 13 made-up photos drawn in the browser: photos 1-8 and 10-12 are discharge-summary text, photo 9 has SGOT 33.0, SGPT 47.5, Creatinine 0.92 with ranges, photo 13 has TSH 3.10. Signed in (stand-in), notice already agreed, Cloud Function replaced by a stand-in.",
+   "steps": [
+    "Pick photos 1-12",
+    "Tap Get a better read"
+   ],
+   "expected": [
+    "The request carries 1 picture (photo 9); never more than 4"
    ]
   }
  },
