@@ -3961,6 +3961,306 @@
    "ver": "3.41"
   },
   {
+   "id": "LAB-118",
+   "suite": "labtests-check",
+   "name": "heart, hormone, pancreas and clotting names on lab reports are matched to the batch 4 tests (36 names)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-119",
+   "suite": "labtests-check",
+   "name": "look-alike tests stay apart: Lp-PLA2, ApoB/ApoA1 ratio, ApoA1, CK-MB, LDH isoenzymes, free testosterone, LH/FSH ratio, macroprolactin, evening and salivary cortisol, PTHrP, urine amylase, lipoprotein lipase, the PT and APTT control, FDP, and 'Pt Name'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-120",
+   "suite": "labtests-check",
+   "name": "earlier tests keep their names: Platelet Count, SGPT, Haemoglobin, Total Protein, Phosphorus, Free T4",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-121",
+   "suite": "labtests-check",
+   "name": "prolactin uses the MedlinePlus limit for men and women (men under 20, women under 25 ng/mL)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-122",
+   "suite": "labtests-check",
+   "name": "other units are converted with the factors on the MedlinePlus pages: testosterone 6.1 nmol/L → 176 ng/dL, 0.5 ng/mL → 50; estradiol 110 pmol/L → 30 pg/mL; cortisol 276 nmol/L → 10 µg/dL; fibrinogen 3.1 g/L → 310 mg/dL",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-123",
+   "suite": "labtests-check",
+   "name": "seconds and a plain INR are known units; Lp(a) in nmol/L is never converted (the app has no checked factor) and is marked as a unit to check",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-124",
+   "suite": "labtests-check",
+   "name": "tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the report's range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-125",
+   "suite": "labtests-check",
+   "name": "with no range on the report, the MedlinePlus defaults judge: Lp(a) 42 high (under 30), ApoB 160 high, LDH 250 high, PTH 78 high, amylase 30 low, lipase 45 OK, PT 14.2 s high, INR 1.21 high, APTT 31 s OK, fibrinogen 310 OK",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-126",
+   "suite": "labtests-check",
+   "name": "each batch 4 test links to its MedlinePlus page (PT and INR to the PT/INR page and the normal results page; homocysteine to its lab test page)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-127",
+   "suite": "labtests-check",
+   "name": "an out-of-range batch 4 test has no made-up retest interval: 'Ask your doctor when to test this again' (INR 1.6)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-128",
+   "suite": "labtests-check",
+   "name": "the batch 4 tests add no habits and change no habit (no checked source for a habit yet)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-129",
+   "suite": "labtests-check",
+   "name": "a made-up clotting, heart, hormone and pancreas page is read: all 18 results with their units and the lab's ranges (PT 14.2 s, 11 to 13.5; INR 1.21 with no unit; Lp(a) under 30)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-130",
+   "suite": "labtests-check",
+   "name": "on that page the PT control and CK-MB are kept under 'Also on your report', not read as PT or CK",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-131",
+   "suite": "labtests-check",
+   "name": "Ask: 'what is my inr' answers with your INR and PT (read together)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-132",
+   "suite": "labtests-check",
+   "name": "Ask: 'clotting test' covers PT, INR, APTT and fibrinogen and names the coagulation profile to ask for",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-133",
+   "suite": "labtests-check",
+   "name": "Ask: 'pancreas' covers amylase and lipase",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-134",
+   "suite": "labtests-check",
+   "name": "Ask: a blood thinner dose question gets 'ask your doctor', never a dose ('how much warfarin should i take')",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-135",
+   "suite": "labtests-check",
+   "name": "Ask: testosterone is no longer a test the app doesn't track: it names the test to ask for",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-136",
+   "suite": "labtests-check",
+   "name": "All results: batch 4 tests take their places: INR, PT and Lp(a) under Needs attention, prolactin, lipase and PTH Normal, testosterone with no range in its own group",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-137",
+   "suite": "labtests-check",
+   "name": "body map: Lp(a) under the heart, PT and INR under blood, lipase under blood sugar (the pancreas), PTH under bones, prolactin and testosterone under the whole body",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-138",
+   "suite": "labtests-check",
+   "name": "All results: an INR with no unit shows no 'undefined' or 'null', and the page has no sideways scroll",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-139",
+   "suite": "labtests-check",
+   "name": "result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-140",
+   "suite": "labtests-check",
+   "name": "All results: batch 4 tests take their places: INR, PT and Lp(a) under Needs attention, prolactin, lipase and PTH Normal, testosterone with no range in its own group (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-141",
+   "suite": "labtests-check",
+   "name": "body map: Lp(a) under the heart, PT and INR under blood, lipase under blood sugar (the pancreas), PTH under bones, prolactin and testosterone under the whole body (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-142",
+   "suite": "labtests-check",
+   "name": "All results: an INR with no unit shows no 'undefined' or 'null', and the page has no sideways scroll (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-143",
+   "suite": "labtests-check",
+   "name": "result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-144",
+   "suite": "labtests-check",
+   "name": "All results: batch 4 tests take their places: INR, PT and Lp(a) under Needs attention, prolactin, lipase and PTH Normal, testosterone with no range in its own group (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-145",
+   "suite": "labtests-check",
+   "name": "body map: Lp(a) under the heart, PT and INR under blood, lipase under blood sugar (the pancreas), PTH under bones, prolactin and testosterone under the whole body (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-146",
+   "suite": "labtests-check",
+   "name": "All results: an INR with no unit shows no 'undefined' or 'null', and the page has no sideways scroll (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
+   "id": "LAB-147",
+   "suite": "labtests-check",
+   "name": "result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.41"
+  },
+  {
    "id": "LOK-001",
    "suite": "look-check",
    "name": "every habit on Today has a coloured icon tile",

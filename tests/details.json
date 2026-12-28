@@ -2187,6 +2187,52 @@
     "Hindi is a draft: a native speaker should review the health text."
    ],
    "manual": []
+  },
+  {
+   "id": "SC-LAB-05",
+   "area": "More blood tests",
+   "title": "Batch 4: heart extras, hormones, pancreas and clotting",
+   "why": "Lp(a), ApoB, hormone panels, amylase and lipase and the coagulation profile (PT/INR, APTT) are common on Indian reports; they must be read, kept apart from look-alikes such as CK-MB or the PT control, judged by the right range, and explained without advice on medicines such as blood thinners.",
+   "cases": [
+    "LAB-118",
+    "LAB-119",
+    "LAB-120",
+    "LAB-121",
+    "LAB-122",
+    "LAB-123",
+    "LAB-124",
+    "LAB-125",
+    "LAB-126",
+    "LAB-127",
+    "LAB-128",
+    "LAB-129",
+    "LAB-130",
+    "LAB-131",
+    "LAB-132",
+    "LAB-133",
+    "LAB-134",
+    "LAB-135",
+    "LAB-136",
+    "LAB-137",
+    "LAB-138",
+    "LAB-139",
+    "LAB-140",
+    "LAB-141",
+    "LAB-142",
+    "LAB-143",
+    "LAB-144",
+    "LAB-145",
+    "LAB-146",
+    "LAB-147"
+   ],
+   "gaps": [
+    "Testosterone, FSH, LH, estradiol, cortisol, homocysteine and CK have no checked default range (they depend on age, sex, cycle or time of day): only the report's range decides",
+    "Someone on warfarin sees INR and PT as 'High': the panel explains it, but the app doesn't know the doctor's target",
+    "Lp(a) in nmol/L and ApoB in g/L are not converted (no checked factor): the review asks to check the unit",
+    "Hormones sit under 'Whole body' on the body map (it has no hormone system)",
+    "Hindi text is a draft for a native speaker to check"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -16328,6 +16374,398 @@
    ],
    "expected": [
     "No page errors"
+   ]
+  },
+  "LAB-118": {
+   "title": "heart, hormone, pancreas and clotting names on lab reports are matched to the batch 4 tests (36 names)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Give the app 36 test names as Indian labs print them (Lipoprotein (a), Apo B, CPK Total, CK-NAC, Luteinising Hormone, Oestradiol, PTH Intact, Prothrombin Time (PT), International Normalised Ratio, APTT...)"
+   ],
+   "expected": [
+    "Each name is matched to its batch 4 test (Lp(a), ApoB, homocysteine, CK, LDH, testosterone, FSH, LH, estradiol, prolactin, cortisol, PTH, amylase, lipase, PT, INR, APTT, fibrinogen)"
+   ]
+  },
+  "LAB-119": {
+   "title": "look-alike tests stay apart: Lp-PLA2, ApoB/ApoA1 ratio, ApoA1, CK-MB, LDH isoenzymes, free testosterone, LH/FSH ratio, macroprolactin, evening and salivary cortisol, PTHrP, urine amylase, lipoprotein lipase, the PT and APTT control, FDP, and 'Pt Name'",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Give the app 20 names of different tests that look alike: Lp-PLA2, ApoB/ApoA1 ratio, ApoA1, CK-MB, LDH isoenzymes, free and bioavailable testosterone, LH/FSH ratio, macroprolactin, evening and salivary cortisol, PTHrP, urine amylase, lipoprotein lipase, PT control, prothrombin time control, aPTT control, fibrinogen degradation products, 'Pt Name'"
+   ],
+   "expected": [
+    "None of them is matched to a tracked test"
+   ]
+  },
+  "LAB-120": {
+   "title": "earlier tests keep their names: Platelet Count, SGPT, Haemoglobin, Total Protein, Phosphorus, Free T4",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Match Platelet Count, SGPT, Haemoglobin, Total Protein, Phosphorus and Free T4"
+   ],
+   "expected": [
+    "They still go to platelets, ALT, haemoglobin, total protein, phosphorus and free T4 (the new short names like PT and LH don't take them)"
+   ]
+  },
+  "LAB-121": {
+   "title": "prolactin uses the MedlinePlus limit for men and women (men under 20, women under 25 ng/mL)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Set the sex to man, read the prolactin limit",
+    "Set it to woman, read it again"
+   ],
+   "expected": [
+    "Men: under 20 ng/mL",
+    "Women: under 25 ng/mL (MedlinePlus, non-pregnant women)"
+   ]
+  },
+  "LAB-122": {
+   "title": "other units are converted with the factors on the MedlinePlus pages: testosterone 6.1 nmol/L → 176 ng/dL, 0.5 ng/mL → 50; estradiol 110 pmol/L → 30 pg/mL; cortisol 276 nmol/L → 10 µg/dL; fibrinogen 3.1 g/L → 310 mg/dL",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Convert testosterone 6.1 nmol/L and 0.5 ng/mL, estradiol 110 pmol/L, cortisol 276 nmol/L, fibrinogen 3.1 g/L"
+   ],
+   "expected": [
+    "176 ng/dL, 50 ng/dL, 30 pg/mL, 10 µg/dL, 310 mg/dL (factors from the MedlinePlus pages that give both units)"
+   ]
+  },
+  "LAB-123": {
+   "title": "seconds and a plain INR are known units; Lp(a) in nmol/L is never converted (the app has no checked factor) and is marked as a unit to check",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Check the units 'Seconds' and 'sec' for PT and APTT, no unit and 'Ratio' for INR, and nmol/L for Lp(a)",
+    "Convert Lp(a) 75 nmol/L"
+   ],
+   "expected": [
+    "Seconds, sec, no unit and Ratio are known",
+    "Lp(a) in nmol/L is 'unknown' and stays 75: never converted, the review asks to check it"
+   ]
+  },
+  "LAB-124": {
+   "title": "tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the report's range",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Judge testosterone, FSH, LH, estradiol, cortisol, homocysteine and CK at 20 with no range",
+    "Judge testosterone 176 with the range 249 to 836 and homocysteine 18.6 with 5 to 15"
+   ],
+   "expected": [
+    "With no range: 'none' (no range on your report), never normal",
+    "With the lab's range: testosterone low, homocysteine high"
+   ]
+  },
+  "LAB-125": {
+   "title": "with no range on the report, the MedlinePlus defaults judge: Lp(a) 42 high (under 30), ApoB 160 high, LDH 250 high, PTH 78 high, amylase 30 low, lipase 45 OK, PT 14.2 s high, INR 1.21 high, APTT 31 s OK, fibrinogen 310 OK",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Judge each with no range on the report: Lp(a) 42, ApoB 160, LDH 250, PTH 78, amylase 30, lipase 45, PT 14.2 s, INR 1.21, APTT 31 s, fibrinogen 310"
+   ],
+   "expected": [
+    "High: Lp(a), ApoB, LDH, PTH, PT, INR; low: amylase; OK: lipase, APTT, fibrinogen"
+   ]
+  },
+  "LAB-126": {
+   "title": "each batch 4 test links to its MedlinePlus page (PT and INR to the PT/INR page and the normal results page; homocysteine to its lab test page)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "List the sources of each batch 4 test"
+   ],
+   "expected": [
+    "Every test has at least one source",
+    "INR: the MedlinePlus PT/INR page and the normal results page",
+    "Homocysteine: its lab test page only"
+   ]
+  },
+  "LAB-127": {
+   "title": "an out-of-range batch 4 test has no made-up retest interval: 'Ask your doctor when to test this again' (INR 1.6)",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Ask for the retest schedule after a report with INR 1.6 (0.8 to 1.1)"
+   ],
+   "expected": [
+    "'Ask your doctor when to test this again', no number of weeks"
+   ]
+  },
+  "LAB-128": {
+   "title": "the batch 4 tests add no habits and change no habit (no checked source for a habit yet)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Make the plan from a report with Lp(a) 80, prolactin 60, INR 2.5, lipase 400 and homocysteine 25"
+   ],
+   "expected": [
+    "No habit is added and no habit gets a new reason"
+   ]
+  },
+  "LAB-129": {
+   "title": "a made-up clotting, heart, hormone and pancreas page is read: all 18 results with their units and the lab's ranges (PT 14.2 s, 11 to 13.5; INR 1.21 with no unit; Lp(a) under 30)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: the reader gets 21 made-up lines of a coagulation, lipid special, hormone and pancreas page.",
+   "steps": [
+    "Read the page"
+   ],
+   "expected": [
+    "All 18 batch 4 results with units and the lab's ranges",
+    "PT 14.2 s with 11 to 13.5; INR 1.21 with no unit and limit 1.1; Lp(a) 'under 30'; testosterone kept in nmol/L"
+   ]
+  },
+  "LAB-130": {
+   "title": "on that page the PT control and CK-MB are kept under 'Also on your report', not read as PT or CK",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Same page as above.",
+   "steps": [
+    "Read the page"
+   ],
+   "expected": [
+    "'PT Control' and 'CK-MB' are under 'Also on your report'",
+    "PT stays 14.2 and CK 210"
+   ]
+  },
+  "LAB-131": {
+   "title": "Ask: 'what is my inr' answers with your INR and PT (read together)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: Ask with a made-up report: INR 1.4 and PT 15 s.",
+   "steps": [
+    "Ask 'what is my inr'"
+   ],
+   "expected": [
+    "The answer shows INR and PT (read together)"
+   ]
+  },
+  "LAB-132": {
+   "title": "Ask: 'clotting test' covers PT, INR, APTT and fibrinogen and names the coagulation profile to ask for",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: Ask with no reports.",
+   "steps": [
+    "Ask 'clotting test'"
+   ],
+   "expected": [
+    "It covers PT, INR, APTT and fibrinogen",
+    "It names 'Coagulation profile (PT/INR and APTT)' to ask for"
+   ]
+  },
+  "LAB-133": {
+   "title": "Ask: 'pancreas' covers amylase and lipase",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "None: Ask with no reports.",
+   "steps": [
+    "Ask 'pancreas'"
+   ],
+   "expected": [
+    "It covers amylase and lipase"
+   ]
+  },
+  "LAB-134": {
+   "title": "Ask: a blood thinner dose question gets 'ask your doctor', never a dose ('how much warfarin should i take')",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "None: Ask with no reports.",
+   "steps": [
+    "Ask 'how much warfarin should i take'"
+   ],
+   "expected": [
+    "The doctor note ('The app doesn't suggest medicines, supplements or doses'), never a test answer or a dose"
+   ]
+  },
+  "LAB-135": {
+   "title": "Ask: testosterone is no longer a test the app doesn't track: it names the test to ask for",
+   "priority": "Low",
+   "type": "Positive",
+   "pre": "None: Ask with no reports.",
+   "steps": [
+    "Ask 'testosterone'"
+   ],
+   "expected": [
+    "No 'the app doesn't track this test' note; it names Testosterone as the test to ask for"
+   ]
+  },
+  "LAB-136": {
+   "title": "All results: batch 4 tests take their places: INR, PT and Lp(a) under Needs attention, prolactin, lipase and PTH Normal, testosterone with no range in its own group",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Needs attention: INR, PT, Lp(a)",
+    "Normal: prolactin, lipase, PTH",
+    "No range on your report: testosterone"
+   ]
+  },
+  "LAB-137": {
+   "title": "body map: Lp(a) under the heart, PT and INR under blood, lipase under blood sugar (the pancreas), PTH under bones, prolactin and testosterone under the whole body",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Read the body map systems"
+   ],
+   "expected": [
+    "Heart: Lp(a); blood: PT and INR; blood sugar (the pancreas): lipase; bones: PTH; whole body: prolactin and testosterone"
+   ]
+  },
+  "LAB-138": {
+   "title": "All results: an INR with no unit shows no 'undefined' or 'null', and the page has no sideways scroll",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results and read the text",
+    "Check the page width"
+   ],
+   "expected": [
+    "No 'undefined', 'null' or 'NaN' next to the INR",
+    "No sideways scroll"
+   ]
+  },
+  "LAB-139": {
+   "title": "result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results",
+    "Tap INR"
+   ],
+   "expected": [
+    "It says warfarin keeps INR between 2 and 3",
+    "It says 'Don't change a blood thinner on your own'",
+    "Sources: MedlinePlus PT/INR test and the normal results page (003652)"
+   ]
+  },
+  "LAB-140": {
+   "title": "All results: batch 4 tests take their places: INR, PT and Lp(a) under Needs attention, prolactin, lipase and PTH Normal, testosterone with no range in its own group (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Needs attention: INR, PT, Lp(a)",
+    "Normal: prolactin, lipase, PTH",
+    "No range on your report: testosterone"
+   ]
+  },
+  "LAB-141": {
+   "title": "body map: Lp(a) under the heart, PT and INR under blood, lipase under blood sugar (the pancreas), PTH under bones, prolactin and testosterone under the whole body (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Read the body map systems"
+   ],
+   "expected": [
+    "Heart: Lp(a); blood: PT and INR; blood sugar (the pancreas): lipase; bones: PTH; whole body: prolactin and testosterone"
+   ]
+  },
+  "LAB-142": {
+   "title": "All results: an INR with no unit shows no 'undefined' or 'null', and the page has no sideways scroll (Galaxy S8, dark)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results and read the text",
+    "Check the page width"
+   ],
+   "expected": [
+    "No 'undefined', 'null' or 'NaN' next to the INR",
+    "No sideways scroll"
+   ]
+  },
+  "LAB-143": {
+   "title": "result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results",
+    "Tap INR"
+   ],
+   "expected": [
+    "It says warfarin keeps INR between 2 and 3",
+    "It says 'Don't change a blood thinner on your own'",
+    "Sources: MedlinePlus PT/INR test and the normal results page (003652)"
+   ]
+  },
+  "LAB-144": {
+   "title": "All results: batch 4 tests take their places: INR, PT and Lp(a) under Needs attention, prolactin, lipase and PTH Normal, testosterone with no range in its own group (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Needs attention: INR, PT, Lp(a)",
+    "Normal: prolactin, lipase, PTH",
+    "No range on your report: testosterone"
+   ]
+  },
+  "LAB-145": {
+   "title": "body map: Lp(a) under the heart, PT and INR under blood, lipase under blood sugar (the pancreas), PTH under bones, prolactin and testosterone under the whole body (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Read the body map systems"
+   ],
+   "expected": [
+    "Heart: Lp(a); blood: PT and INR; blood sugar (the pancreas): lipase; bones: PTH; whole body: prolactin and testosterone"
+   ]
+  },
+  "LAB-146": {
+   "title": "All results: an INR with no unit shows no 'undefined' or 'null', and the page has no sideways scroll (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results and read the text",
+    "Check the page width"
+   ],
+   "expected": [
+    "No 'undefined', 'null' or 'NaN' next to the INR",
+    "No sideways scroll"
+   ]
+  },
+  "LAB-147": {
+   "title": "result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app open on a phone with a made-up report from yesterday: INR 1.4 (0.8 to 1.1), PT 14.9 Seconds (11 to 13.5), prolactin 9 (4 to 15.2), Lp(a) 52 mg/dL (under 30), testosterone 500 ng/dL (no range), lipase 40 (13 to 60), PTH 40 (15 to 65).",
+   "steps": [
+    "Open Results → All results",
+    "Tap INR"
+   ],
+   "expected": [
+    "It says warfarin keeps INR between 2 and 3",
+    "It says 'Don't change a blood thinner on your own'",
+    "Sources: MedlinePlus PT/INR test and the normal results page (003652)"
    ]
   }
  },
