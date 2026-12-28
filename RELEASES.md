@@ -63,6 +63,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.40 · 28 Dec 2026
+- 18 more tests are read and explained: thyroid (free T4, free T3, total T3 and T4, anti-TPO), iron studies (TIBC, transferrin saturation, UIBC), salts (sodium, potassium, chloride, bicarbonate, magnesium), sugar after a meal, random sugar, fasting insulin, C-peptide and folate. Ranges from MedlinePlus; they show on Results, the body map, Compare and Ask, in Hindi too. They don't change your habits.
+- Tests without a checked range of their own (total T4, anti-TPO, UIBC, sugar after a meal, random sugar, insulin) are judged only by the range on the report.
+- Fixed: a test name with the lab's method in brackets ("Haemoglobin (Sodium lauryl sulphate)") was read as sodium.
+- Ask understands "electrolytes", "PP sugar" and "folic acid"; a T3 or T4 question also shows your TSH.
+
 ## 3.39 · 27 Dec 2026
 - The app now reads and explains 23 more tests: the full blood count (red and white cells, platelets, haematocrit, MCV, MCH, MCHC, RDW and the white cell types), liver tests (bilirubin, ALP, total protein, albumin, globulin, A/G ratio) and kidney tests (urea, BUN). Healthy ranges from MedlinePlus, for men and women where they differ; they show on Results, the body map, Compare, Ask and the report summary, in Hindi too. They don't change your habits.
 - A test with no range on the report and none the app has checked (urea, RDW, globulin, A/G ratio, indirect bilirubin) is never called normal: it goes under "No range on your report".
