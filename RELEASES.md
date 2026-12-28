@@ -70,6 +70,9 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.47 · 28 Dec 2026
+- Chai and "No alcohol" no longer share the food icon on Today: chai has a tea cup, no alcohol (also the doctor's) a crossed-out glass. Both keep the food colour; other food habits keep the bowl.
+
 ## 3.46 · 28 Dec 2026
 - Sources: Indian ones come first (ICMR treatment guides for diabetes, hypothyroidism and kidney disease, ICMR–NIN 2024), then WHO and the MSD Manual. MedlinePlus links say "(US source)".
 - Haemoglobin, creatinine and blood sugar are now judged on both sides of the lab's range: haemoglobin 18 with a range of 13–17 shows High (it showed OK before). A high haemoglobin or a low creatinine or sugar has its own explanation and changes no habit.
