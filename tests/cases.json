@@ -9378,6 +9378,66 @@
    "ver": "3.43"
   },
   {
+   "id": "UPD-011",
+   "suite": "update-check",
+   "name": "Settings has a 'Start fresh' button",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.42"
+  },
+  {
+   "id": "UPD-012",
+   "suite": "update-check",
+   "name": "Start fresh asks first: 'Keep my data' or 'Erase everything'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.42"
+  },
+  {
+   "id": "UPD-013",
+   "suite": "update-check",
+   "name": "'Keep my data' changes nothing (1 report, button back)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.42"
+  },
+  {
+   "id": "UPD-014",
+   "suite": "update-check",
+   "name": "after Erase everything: no reports, no ticks, the first-time notice shows again",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.42"
+  },
+  {
+   "id": "UPD-015",
+   "suite": "update-check",
+   "name": "after Erase everything: settings such as the dark theme are gone",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.42"
+  },
+  {
+   "id": "UPD-016",
+   "suite": "update-check",
+   "name": "Start fresh leaves the preview copy's data and cache alone and drops the app's old cache",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-28",
+   "ver": "3.42"
+  },
+  {
    "id": "URI-001",
    "suite": "urine-check",
    "name": "inside a urine section, 25 names are read as urine tests (pus cells, WBC, RBC's, sugar, albumin, reaction (pH) and more)",

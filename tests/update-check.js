@@ -77,6 +77,36 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     v = null; for (let i = 0; i < 40; i++) { await wait(250); v = await p.evaluate(() => APP_VERSION).catch(() => null); if (v === "9.97 (test)") break; }
     const keys = await p.evaluate(() => caches.keys());
     check("an app update keeps the preview copy's own cache", v === "9.97 (test)" && keys.includes("reset-preview-v1") && !keys.includes("reset-vtest2"), [v, keys]);
+    // Start fresh (Settings): erases only this copy's data and caches, then opens like a new install
+    const ctx2 = await b.newContext({ ...devices["Pixel 7"] });
+    const q = await ctx2.newPage(); q.on("pageerror", e => errs.push(e.message));
+    await q.goto(URL); await q.waitForTimeout(600);
+    await q.evaluate(async () => {
+      localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84welcome", "1"); localStorage.setItem("reset84theme", "dark");
+      localStorage.setItem("reset84cele", "[\"start\",\"phase2\",\"phase3\",\"phase4\"]"); localStorage.setItem("rpv84", "{\"keep\":1}");
+      const T = (key, value, low, high) => ({ key, name: key, value, unit: "", low, high });
+      localStorage.setItem("reset84", JSON.stringify({ start: "2026-01-05", days: { "2026-01-05": ["water"] }, reports: [{ id: "f1", date: "2026-01-04", added: "2026-01-04", lab: "Sample Lab", tests: [T("vitd", 14, 30, 100)] }] }));
+      await caches.open("reset-vold").then(c => c.put("/x", new Response("x")));
+      await caches.open("reset-preview-v1").then(c => c.put("/x", new Response("x")));
+    });
+    await q.reload(); await q.waitForTimeout(800);
+    const before = await q.evaluate(() => ({ n: state.reports.length, consent: !document.getElementById("consent").hidden, theme: document.documentElement.dataset.theme }));
+    await q.evaluate(() => resetApp.showSettings());
+    const fresh = q.locator("#freshAsk");
+    check("Settings has a 'Start fresh' button", await fresh.isVisible(), before);
+    await fresh.click();
+    check("Start fresh asks first: 'Keep my data' or 'Erase everything'", await q.locator("#freshKeep").isVisible() && await q.locator("#freshGo").isVisible(), "");
+    await q.locator("#freshKeep").click();
+    check("'Keep my data' changes nothing (1 report, button back)", await q.locator("#freshAsk").isVisible() && (await q.evaluate(() => state.reports.length)) === 1, "");
+    await q.locator("#freshAsk").click(); await q.locator("#freshGo").click();
+    await q.waitForFunction(() => typeof state !== "undefined" && state.reports.length === 0 && !document.getElementById("consent").hidden, null, { timeout: 15000 }).catch(() => {});
+    await q.waitForTimeout(1000);
+    const after = await q.evaluate(async () => ({ n: state.reports.length, ticks: Object.keys(state.days).length, consent: !document.getElementById("consent").hidden,
+      theme: localStorage.getItem("reset84theme"), keep: localStorage.getItem("rpv84"), caches: await caches.keys() }));
+    check("after Erase everything: no reports, no ticks, the first-time notice shows again", before.n === 1 && !before.consent && after.n === 0 && after.ticks === 0 && after.consent, [before, after]);
+    check("after Erase everything: settings such as the dark theme are gone", before.theme === "dark" && after.theme === null, [before.theme, after.theme]);
+    check("Start fresh leaves the preview copy's data and cache alone and drops the app's old cache", after.keep === "{\"keep\":1}" && after.caches.includes("reset-preview-v1") && !after.caches.includes("reset-vold"), after);
+    await ctx2.close();
     check("no page errors", errs.length === 0, errs);
   } finally {
     await b.close(); server.kill(); fs.rmSync(dir, { recursive: true, force: true });
