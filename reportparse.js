@@ -242,8 +242,18 @@
     opts = opts || {};
     const L = (lines || []).map(l => (typeof l === "string" ? { text: l } : l)).filter(l => l && l.text && l.text.trim());
     const tests = [], seen = new Map(), isRes = new Array(L.length).fill(false);
+    // batch 3: urine results (words and counts), inside a urine section or with a name that can only be urine
+    const U = typeof window !== "undefined" && window.ResetUrine ? window.ResetUrine : (typeof require === "function" ? require("./urine.js") : null);
+    const inUrine = U ? U.sections(L.map(l => l.text)) : [], urine = [], ukeys = new Set();
     for (let n = 0; n < L.length; n++) {
       const nameAt = n;
+      const u = U && U.line(L[n].text, inUrine[n], L[n + 1] && L[n + 1].text);
+      if (u) {
+        isRes[n] = true;
+        if (u.used) { isRes[n + 1] = true; n++; delete u.used; }
+        if (!ukeys.has(u.key)) { ukeys.add(u.key); if (L[n].conf != null && L[n].conf < 70) u.doubt = "unsure"; urine.push(u); }
+        continue;
+      }
       let got = parseLine(L[n].text, L[n].conf, L[n].words, opts);
       // a long name on its own line, the value on the next line
       if (!got.length && n + 1 < L.length && R().keyFor(L[n].text) && /^\s*[<>]?\d/.test(L[n + 1].text)) {
@@ -282,13 +292,13 @@
     // 3.39: what else is on the report (not a tracked test), first of each name, at most 60
     const other = [], names = new Set();
     for (let n = 0; n < L.length && other.length < 60; n++) {
-      if (isRes[n]) continue;
+      if (isRes[n] || inUrine[n]) continue;
       const o = otherLine(L[n].text); if (!o) continue;
       const k = o.name.toLowerCase(); if (names.has(k) || R().keyFor(o.name)) continue;
       names.add(k); if (L[n].p) o.page = L[n].p; if (L[n].conf != null && L[n].conf < 70) o.doubt = "unsure";
       other.push(o);
     }
-    return { date: findDate(texts, opts.today), lab: findLab(texts), age: findAge(texts), tests, other, count: tests.length, doubtful };
+    return { date: findDate(texts, opts.today), lab: findLab(texts), age: findAge(texts), tests, other, urine, count: tests.length, doubtful };
   }
   // 3.39, safety net: a result the app doesn't track yet ("MPV 10.2 fL 7.5 - 11.5"), kept with the lab's own range so
   // nothing on a report is thrown away. Needs a name, one number, and a unit or a range (so narrative text isn't caught).
@@ -324,8 +334,17 @@
   function fromRead(j, today) {
     j = j || {};
     const tests = [], seen = new Set(), n = x => (x == null || x === "" || !isFinite(Number(x)) ? null : Number(x));
-    const other = [], names = new Set();
+    const other = [], names = new Set(), urine = [], ukeys = new Set();
+    const U = typeof window !== "undefined" && window.ResetUrine ? window.ResetUrine : (typeof require === "function" ? require("./urine.js") : null);
     for (const x of Array.isArray(j.tests) ? j.tests.slice(0, 80) : []) {
+      // batch 3: a urine result ("Urine pus cells" 2-4, "Glucose" Negative): kept as text in urine
+      const nm0 = x && String(x.name || "").slice(0, 80), txt = x && x.value != null ? String(x.value).trim() : "";
+      const uk = U && nm0 && txt && (U.key(nm0, true) || (!/^\d+(\.\d+)?$/.test(txt) && U.key(nm0, false)));
+      if (uk) {
+        const u = U.tidy({ key: uk, name: nm0.replace(/^urine\s+/i, ""), text: txt, unit: x.unit, low: n(x.low), high: n(x.high) });
+        if (u && !ukeys.has(uk) && urine.length < 30) { ukeys.add(uk); urine.push(u); }
+        continue;
+      }
       const key = x && R().keyFor(String(x.name || "").slice(0, 80));
       // 3.39: a test the app doesn't track is kept as it is (numbers only)
       if (!key && x && x.name && n(x.value) != null && other.length < 60) {
@@ -341,7 +360,7 @@
       seen.add(key); tests.push(t);
     }
     const d = /^\d{4}-\d{2}-\d{2}$/.test(j.date || "") && j.date >= "2000-01-01" && (!today || j.date <= today) ? j.date : "";
-    return { date: d, lab: String(j.lab || "").replace(/[<>]/g, "").slice(0, 60), tests, other, count: tests.length, doubtful: tests.filter(t => t.doubt).length };
+    return { date: d, lab: String(j.lab || "").replace(/[<>]/g, "").slice(0, 60), tests, other, urine, count: tests.length, doubtful: tests.filter(t => t.doubt).length };
   }
 
   const api = { otherLine, fromRead, parse, parseLine, unsure, MIN, value, range, findDate, findLab, findAge, rangeLine, sexRange };

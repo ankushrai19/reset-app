@@ -325,7 +325,9 @@
     if (lo == null && hi == null) return "none";
     return lo != null && v < lo ? "low" : hi != null && v > hi ? "high" : "ok";
   }
-  const stdReport = r0 => { const r = promote(r0); return r && Array.isArray(r.tests) && r.tests.some(t => std(t) !== t) ? { ...r, tests: r.tests.map(std) } : r; };
+  // batch 3: urine rows kept as "other" before (pH, specific gravity, pus cells) move into report.urine
+  const urineUp = r => (typeof window !== "undefined" && window.ResetUrine ? window.ResetUrine.promote(r) : r);
+  const stdReport = r0 => { const r = promote(urineUp(r0)); return r && Array.isArray(r.tests) && r.tests.some(t => std(t) !== t) ? { ...r, tests: r.tests.map(std) } : r; };
 
   // status of one test row: uses the lab's own range when present, else the catalog's
   function status(t) {

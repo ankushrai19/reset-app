@@ -49,7 +49,7 @@ check("an out-of-range new test has no made-up retest interval: 'Ask your doctor
 const lines = ["Hemoglobin 13.1 g/dL 13.0 - 17.0", "Total Leucocyte Count (TLC) 4.94 10e3 /ul 5.2 - 12.4", "Neutrophils 58 % 40 - 80", "RBC Count 4.80 mill/cumm 4.5 - 5.5",
   "MCV 87.5 fL 83 - 101", "MCH 27.3 pg 27 - 32", "MCHC 31.2 gm% 31.5 - 34.5", "RDW-CV 13.6 % 11.6 - 14.0", "RDW-SD 44.1 fL 39 - 46", "Platelet Count 2.10 lakhs/cumm 1.5 - 4.1",
   "MPV 10.2 fL 7.5 - 11.5", "Absolute Neutrophil Count 4.29 10^3/uL 2 - 7", "Bilirubin Total 0.86 mg/dL 0.3 - 1.2", "Alkaline Phosphatase 88 U/L 30 - 120",
-  "Albumin 4.4 g/dL 3.5 - 5.2", "A/G Ratio 1.57 1.0 - 2.1", "BLOOD UREA 26 mg /dl 17 - 43", "Urea / Creatinine Ratio 30.2", "Specific Gravity 1.015 1.005 - 1.030",
+  "Albumin 4.4 g/dL 3.5 - 5.2", "A/G Ratio 1.57 1.0 - 2.1", "BLOOD UREA 26 mg /dl 17 - 43", "Urea / Creatinine Ratio 30.2", "Copper 95 µg/dL 70 - 140",
   "Male : Upto 45 U/L", "Borderline High 200 - 239 mg/dL", "Before meal 70 - 100 mg/dL", "Patient ID 12345 Age 45 Years", "Collected on 12/03/2026 10:30 AM"];
 const res = P.parse(lines, {});
 const by = Object.fromEntries(res.tests.map(t => [t.key, t]));
@@ -57,7 +57,7 @@ check("a made-up blood count, liver and kidney page is read: WBC, neutrophils, R
 check("units split by spaces are joined: '10e3 /ul' and 'mg /dl' (WBC 4.94 10e3/µL, urea 26 mg/dL with range 17 to 43)", by.wbc && by.wbc.value === 4.94 && /10e3\/µL/.test(by.wbc.unit) && by.urea && by.urea.unit === "mg/dL" && by.urea.low === 17, [by.wbc, by.urea]);
 check("platelets in lakhs keep the report's unit and range (2.1 lakhs/cumm, 1.5 to 4.1)", by.plt && by.plt.value === 2.1 && by.plt.low === 1.5 && by.plt.high === 4.1, by.plt);
 const on = (res.other || []).map(o => o.name);
-check("results the app doesn't track are kept apart: RDW-SD, MPV, absolute neutrophils, the urea/creatinine ratio, specific gravity", ["RDW - SD", "MPV", "Absolute Neutrophil Count", "Specific Gravity"].every(n => on.includes(n)) && on.some(n => /Urea \/ Creatinine Ratio/.test(n)) === false, on);
+check("results the app doesn't track are kept apart: RDW-SD, MPV, absolute neutrophils, the urea/creatinine ratio, copper", ["RDW - SD", "MPV", "Absolute Neutrophil Count", "Copper"].every(n => on.includes(n)) && on.some(n => /Urea \/ Creatinine Ratio/.test(n)) === false, on);
 check("range labels, IDs and dates are not taken as results (Male : Upto, Borderline High, Before meal, Patient ID, Collected on)", !on.some(n => /Male|Borderline|Before|Patient|Collected/i.test(n)), on);
 const mpv = (res.other || []).find(o => o.name === "MPV");
 check("a kept result has its value, unit and the lab's range (MPV 10.2 fL, 7.5 to 11.5)", mpv && mpv.value === 10.2 && mpv.unit === "fL" && mpv.low === 7.5 && mpv.high === 11.5, mpv);
@@ -138,7 +138,7 @@ check("Ask: 'electrolytes' covers sodium, potassium and chloride; folate is no l
       state = shape({ start: add(TODAY, -20), reports: [
         { id: "r1", date: add(TODAY, -60), added: add(TODAY, -60), lab: "T", tests: [tests.hb, tests.plt1], other: [{ name: "MPV", value: 10, unit: "fL", low: 7.5, high: 11.5 }] },
         { id: "r2", date: add(TODAY, -2), added: add(TODAY, -2), lab: "T", tests: [tests.hb, tests.plt2, tests.wbc, tests.urea, tests.alb, tests.bili, tests.ft4, tests.folate, tests.insulin],
-          other: [{ name: "MPV", value: 12.6, unit: "fL", low: 7.5, high: 11.5 }, { name: "Specific Gravity", value: 1.015, unit: "", low: 1.005, high: 1.03 }, { name: "Zinc", value: 90, unit: "µg/dL", low: null, high: null }, { name: "MCV", value: 70, unit: "fL", low: 83, high: 101 }] }],
+          other: [{ name: "MPV", value: 12.6, unit: "fL", low: 7.5, high: 11.5 }, { name: "Copper", value: 95, unit: "µg/dL", low: 70, high: 140 }, { name: "Zinc", value: 90, unit: "µg/dL", low: null, high: null }, { name: "MCV", value: 70, unit: "fL", low: 83, high: 101 }] }],
         profile: {}, plan: {} });
       persist(); render(); show("health");
     }, { hb: T("hb", 13.5, 13, 17, "g/dL"), plt1: T("plt", 220, 150, 410, "10^3/µL"), plt2: T("plt", 120, 150, 410, "10^3/µL"), wbc: T("wbc", 6.2, 4, 10, "10^3/µL"), urea: T("urea", 30, null, null, "mg/dL"), alb: T("alb", 4.4, 3.5, 5.2, "g/dL"), bili: T("bili", 0.8, 0.3, 1.2, "mg/dL"), ft4: T("ft4", 1.2, 0.93, 1.7, "ng/dL"), folate: T("folate", 2.1, 3.1, 20.5, "ng/mL"), insulin: T("insulin", 9.2, null, null, "µIU/mL") });
@@ -194,7 +194,7 @@ check("Ask: 'electrolytes' covers sodium, potassium and chloride; folate is no l
     const ov = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     check("Results has no sideways scroll with the new rows" + tag, !ov, "");
     // review screen: a read report with kept results, remove one, edit one, save
-    await p.evaluate(() => { const res = ResetParse.parse(["Haemoglobin 12.1 g/dL 13 - 17", "Platelet Count 1.2 lakhs/cumm 1.5 - 4.1", "Total Leucocyte Count 7.4 10e3 /ul 4 - 10", "Neutrophils 60 % 40 - 80", "Albumin 4.1 g/dL 3.5 - 5.2", "MPV 12.6 fL 7.5 - 11.5", "PDW 18 fL 9 - 17", "Specific Gravity 1.015 1.005 - 1.030"], {});
+    await p.evaluate(() => { const res = ResetParse.parse(["Haemoglobin 12.1 g/dL 13 - 17", "Platelet Count 1.2 lakhs/cumm 1.5 - 4.1", "Total Leucocyte Count 7.4 10e3 /ul 4 - 10", "Neutrophils 60 % 40 - 80", "Albumin 4.1 g/dL 3.5 - 5.2", "MPV 12.6 fL 7.5 - 11.5", "PDW 18 fL 9 - 17", "Copper 95 µg/dL 70 - 140"], {});
       window.__res = res; });
     await p.evaluate(() => HealthUI.review(window.__res));
     const hasReview = await p.evaluate(() => !!document.getElementById("rvOther"));
@@ -208,7 +208,7 @@ check("Ask: 'electrolytes' covers sodium, potassium and chloride; folate is no l
       check("review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK)" + tag, r.n === 2 && /st-ok/.test(r.cls), r);
       await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(400);
       r = await p.evaluate(() => { const rep = state.reports[state.reports.length - 1]; return { other: rep.other, keys: rep.tests.map(t => t.key) }; });
-      check("save: the report keeps the tracked tests and the kept results (MPV 11, specific gravity), not the removed one (PDW)" + tag, r.keys.includes("plt") && r.keys.includes("wbc") && r.other && r.other.length === 2 && r.other[0].name === "MPV" && r.other[0].value === 11 && !r.other.some(o => o.name === "PDW"), r);
+      check("save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW)" + tag, r.keys.includes("plt") && r.keys.includes("wbc") && r.other && r.other.length === 2 && r.other[0].name === "MPV" && r.other[0].value === 11 && !r.other.some(o => o.name === "PDW"), r);
     } else check("review: the review screen opens for a read report" + tag, false, "HealthUI.review missing");
     // a page with no tracked tests but other results can still be checked and saved
     await p.evaluate(() => HealthUI.review({ date: TODAY, lab: "", tests: [], other: [{ name: "Zinc", value: 90, unit: "µg/dL", low: 70, high: 120 }], count: 0, doubtful: 0 }));

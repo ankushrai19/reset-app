@@ -11,7 +11,7 @@ import json, subprocess, sys, urllib.request, urllib.error, concurrent.futures, 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = """global.window={};require('./rules.js');const R=window.ResetRules,u=new Map();
 const add=x=>x&&x.url&&!u.has(x.url)&&u.set(x.url,x.title||x.name||'');
-Object.values(R.REF).forEach(add);Object.keys(R.CATALOG).forEach(k=>R.testRefs(k).forEach(add));Object.values(R.SRC||{}).forEach(add);
+Object.values(R.REF).forEach(add);Object.keys(R.CATALOG).forEach(k=>R.testRefs(k).forEach(add));Object.values(R.SRC||{}).forEach(add);require('./urine.js');Object.values(window.ResetUrine.SRC).forEach(add);
 console.log(JSON.stringify([...u]))"""
 links = json.loads(subprocess.run(["node", "-e", JS], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 

@@ -22,7 +22,7 @@ function checkBody(b) {
 // how many pictures (or 1 for a PDF's text) a request uses from the daily limit
 const cost = b => (Array.isArray(b.images) ? b.images.length : 1);
 
-const SYSTEM = `You read Indian blood test reports. Copy the test results exactly as printed: the test name, the result, its unit, and the lab's reference range. Copy only what is printed; never guess, calculate or correct a value. If a value can't be read clearly, leave it out. Leave out the patient's name, age, ID, doctor and address. "date" is the sample collection date (else the report date) as YYYY-MM-DD, or "" if none. "lab" is the laboratory's name, or "". For a range like "13.0 - 17.0" give low 13 and high 17; "< 200" gives low null and high 200; "> 40" gives low 40 and high null; no range gives both null. Ignore ratios, calculated averages (eAG) and comments.`;
+const SYSTEM = `You read Indian blood test reports. Copy the test results exactly as printed: the test name, the result, its unit, and the lab's reference range. Copy only what is printed; never guess, calculate or correct a value. If a value can't be read clearly, leave it out. Leave out the patient's name, age, ID, doctor and address. "date" is the sample collection date (else the report date) as YYYY-MM-DD, or "" if none. "lab" is the laboratory's name, or "". For a range like "13.0 - 17.0" give low 13 and high 17; "< 200" gives low null and high 200; "> 40" gives low 40 and high null; no range gives both null. Ignore ratios, calculated averages (eAG) and comments. For a urine test, start each name with "Urine" (for example "Urine pH", "Urine pus cells") and give word results such as Negative, Nil, Trace, 1+ or Pale yellow, and counts such as 2-4, as text.`;
 
 const num = { anyOf: [{ type: "number" }, { type: "null" }] };
 const SCHEMA = {
@@ -30,7 +30,7 @@ const SCHEMA = {
   properties: {
     date: { type: "string" }, lab: { type: "string" },
     tests: { type: "array", items: { type: "object", additionalProperties: false, required: ["name", "value", "unit", "low", "high"],
-      properties: { name: { type: "string" }, value: { type: "number" }, unit: { type: "string" }, low: num, high: num } } },
+      properties: { name: { type: "string" }, value: { anyOf: [{ type: "number" }, { type: "string" }] }, unit: { type: "string" }, low: num, high: num } } },
   },
 };
 
@@ -46,13 +46,17 @@ function content(b) {
   return [{ type: "text", text: "Read the results in this report's text:\n\n" + b.text }];
 }
 
+const URINE = /\burin|pus cell|epithelial|urobilinogen|nitrite|esterase|specific gravity/i;
+
 // the reply is checked again here (and again on the phone): only plain values of the right types go back
 function clean(j) {
   const s = (x, n) => (typeof x === "string" ? x.replace(/[<>]/g, "").slice(0, n) : "");
   const n = x => (typeof x === "number" && isFinite(x) ? x : null);
+  // a urine result can be a word or a count ("Negative", "2-4"): kept as short text, only for urine names
+  const word = t => typeof t.value === "string" && URINE.test(t.name) && t.value.trim() && t.value.length <= 40;
   const tests = (j && Array.isArray(j.tests) ? j.tests : []).slice(0, 80)
-    .filter(t => t && typeof t.name === "string" && t.name.trim() && n(t.value) != null)
-    .map(t => ({ name: s(t.name, 80), value: n(t.value), unit: s(t.unit, 20), low: n(t.low), high: n(t.high) }));
+    .filter(t => t && typeof t.name === "string" && t.name.trim() && (n(t.value) != null || word(t)))
+    .map(t => ({ name: s(t.name, 80), value: n(t.value) ?? s(t.value, 40).trim(), unit: s(t.unit, 20), low: n(t.low), high: n(t.high) }));
   const date = j && /^\d{4}-\d{2}-\d{2}$/.test(j.date) ? j.date : "";
   return { date, lab: s(j && j.lab, 60), tests };
 }
