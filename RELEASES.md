@@ -65,6 +65,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.42 · 28 Dec 2026
+- 18 more tests are read and explained: heart extras (Lp(a), ApoB, homocysteine, CK, LDH), hormones (testosterone, FSH, LH, estradiol, prolactin, cortisol, PTH), pancreas (amylase, lipase) and clotting (PT, INR, APTT, fibrinogen). Ranges and sources from MedlinePlus; shown on Results, the body map, Compare and Ask, in Hindi too. They don't change your habits.
+- Tests whose normal level depends on age, sex, the cycle or the time of day (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the range on the report.
+- Look-alikes are kept apart: CK-MB, free testosterone, the PT control and similar lines go under "Also on your report".
+- INR and PT explain that warfarin keeps them higher on purpose and say not to change a blood thinner on your own. Ask understands "clotting" and "pancreas".
+
 ## 3.41 · 28 Dec 2026
 - The urine routine test is read and explained: colour, appearance, specific gravity, pH, protein, sugar, ketones, blood, bilirubin, urobilinogen, nitrite, leukocyte esterase, pus cells, red cells, epithelial cells, casts, crystals, bacteria, yeast and mucus. Word results ("Negative", "Nil", "Trace", "1+") and counts ("2-4 /hpf") are kept as printed.
 - Each result is judged by the lab's range first, then MedlinePlus; a finding says what it may mean and to ask your doctor. Colour and appearance are shown without a judgment. No habits change.
