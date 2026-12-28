@@ -262,6 +262,7 @@ Done: Overview shows only what needs attention, counts match All results, body m
 - Share with your doctor: a one-page PDF of results, trends and habits followed, to take to an appointment.
 
 Open (owner decides order):
+0. **Next: happy birthday wishes (owner asked, 28 Dec 2026; idea 45).** Not built yet; the owner approves the plan first. Proposed: optional birthday (day and month, no year) in Settings → Your profile, saved in `profile` (no Firestore rules change); a card in `#cele` with a buzz on the day, once a year per phone; 29 February shown on 28 February in other years; English and Hindi.
 1. **Stage 2 (owner decided, 23 Dec 2026: two parts).**
    a. **Real report reading:** phone reading done in 3.26; the Cloud Function is written (`functions/`), owner still has to create the Anthropic account, add credit, save the key and deploy (`functions/README.md`). Original plan: a Firebase Cloud Function (Blaze plan is on) that sends the trimmed PDF text or photo to Claude and returns `{date, lab, tests:[{name, value, unit, low, high}]}`; the Anthropic API key goes in Firebase Secret Manager, never in the repo or chat. (`READER_MODE` was removed in 3.26.)
    b. **Android app with Health Connect** (was "Option B"): wrap the app with Capacitor + `@capgo/capacitor-health` to read steps, distance, active calories and heart rate (Galaxy Watch via Samsung Health). Exact steps for Start walk even with the screen off. Build the APK with GitHub Actions (this environment can't download the Android SDK). This replaces the PWABuilder route for the Play Store.
