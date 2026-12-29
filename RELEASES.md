@@ -76,6 +76,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.53 · 29 Dec 2026
+
+- A result in a unit the app doesn't know now counts the same on every screen: Your reports said "All in range" where Overview said "1 needs attention".
+- Such a result is judged only by the range printed beside it on the report. With no range there, it goes under "No range on your report" instead of being compared with the app's own range (a different unit).
+- For the plan it counts as not tested, so it never switches a habit off.
+
 ## 3.52 · 29 Dec 2026
 - Sample reports no longer count once you have your own report: Results, Today, Plan and Ask use only your own reports. The samples stay listed, marked "Not counted". Days before your own report keep the plan they had.
 - A result that comes from an older report than your newest says so: "From your report of …".
