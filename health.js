@@ -598,7 +598,8 @@
     return `<div class="tl tlv"><button type="button" class="tlvb" data-x="doctor"><b>${esc(fmtDate(v.date))}</b><span class="note"><span>${soon ? "Coming doctor visit" : "Doctor visit"}</span>${v.doctor ? `<span> · ${esc(v.doctor)}</span>` : ""}</span></button></div>`;
   }
   function attention(r) {
-    const n = (r.tests || []).filter(t => R.unitState(t.key, t.unit) !== "unknown" && /^(low|high)$/.test(R.status(t))).length;
+    // 3.53: counted like Overview and the Summary (a result in a unit the app doesn't know is judged by the lab's range printed beside it)
+    const n = (r.tests || []).filter(t => /^(low|high)$/.test(R.status(t))).length;
     return n ? `<span class="tlbad">${n === 1 ? "1 needs attention" : `${n} need attention`}</span>` : `<span class="tlok">All in range</span>`;
   }
   function render() {

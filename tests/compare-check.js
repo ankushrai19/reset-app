@@ -294,7 +294,7 @@ const check = (label, ok, info) => { if (!ok) fail++; require("./log")(ok, label
         att: els.filter(e => !e.classList.contains("tlv")).map(e => (e.querySelector(".tlbad,.tlok") || {}).textContent), picks: document.querySelectorAll('#hBody [data-pick]').length };
     }, [add0(-100), add0(-10), add0(-50), add0(12)]);
     check("Your reports is a timeline, newest first, with doctor visits between the reports (a coming visit on top, a removed one left out)", r.order.length === 4 && /^visit:.*Coming doctor visit/.test(r.order[0]) && r.order[1] === "report:t2" && /^visit:.*Doctor visit · Dr Test/.test(r.order[2]) && r.order[3] === "report:t1", r.order);
-    check("each report says how many results need attention ('2 need attention': LDL 130 and vitamin D 12; TSH in range and a unit the app doesn't know don't count) or 'All in range'", r.att[0] === "2 need attention" && r.att[1] === "All in range", r.att);
+    check("each report says how many results need attention, counted like Overview ('3 need attention': LDL 130, vitamin D 12, and haemoglobin 2 in a unit the app doesn't know, below the lab's range 13 to 17; TSH in range doesn't count) or 'All in range'", r.att[0] === "3 need attention" && r.att[1] === "All in range", r.att);
     check("the tick boxes to compare stay on each report (2)", r.picks === 2, r.picks);
     const v = await p.evaluate(() => { document.querySelector('#hBody .tlv [data-x="doctor"]').click(); return !document.getElementById("v-doctor").hidden; });
     check("tapping a doctor visit opens the Doctor visit screen", v, v);

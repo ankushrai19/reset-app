@@ -1948,10 +1948,11 @@
    "suite": "compare-check",
    "name": "each report says how many results need attention ('2 need attention': LDL 130 and vitamin D 12; TSH in range and a unit the app doesn't know don't count) or 'All in range'",
    "added": "3.28",
-   "status": "Pass",
-   "info": "",
+   "status": "Removed",
+   "info": "[\"3 need attention\",\"All in range\"]",
    "last": "2026-12-29",
-   "ver": "3.52"
+   "ver": "3.52",
+   "removed": "next"
   },
   {
    "id": "CMP-091",
@@ -1978,6 +1979,16 @@
    "suite": "compare-check",
    "name": "Hindi: visits and counts are in Hindi",
    "added": "3.28",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-29",
+   "ver": "3.52"
+  },
+  {
+   "id": "CMP-094",
+   "suite": "compare-check",
+   "name": "each report says how many results need attention, counted like Overview ('3 need attention': LDL 130, vitamin D 12, and haemoglobin 2 in a unit the app doesn't know, below the lab's range 13 to 17; TSH in range doesn't count) or 'All in range'",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-29",
@@ -9054,6 +9065,46 @@
    "suite": "rules-check",
    "name": "name: GGTP (Gamma GT), Serum",
    "added": "3.38",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-29",
+   "ver": "3.52"
+  },
+  {
+   "id": "RUL-125",
+   "suite": "units-check",
+   "name": "unknown unit with the lab's range: vitamin D 12 (range 30 to 100 on the report) is low",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-29",
+   "ver": "3.52"
+  },
+  {
+   "id": "RUL-126",
+   "suite": "units-check",
+   "name": "unknown unit with no range on the report: no status, never judged by the app's own range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-29",
+   "ver": "3.52"
+  },
+  {
+   "id": "RUL-127",
+   "suite": "units-check",
+   "name": "unknown unit: Overview, Your reports and the Summary all count it as needing attention",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-29",
+   "ver": "3.52"
+  },
+  {
+   "id": "RUL-128",
+   "suite": "units-check",
+   "name": "unknown unit with no range: the sun habit stays, as if vitamin D wasn't tested",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-29",

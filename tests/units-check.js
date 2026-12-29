@@ -57,6 +57,30 @@ const T = (key, name, value, unit, low = null, high = null) => ({ key, name, val
   r = await p.evaluate(() => ResetSearch.answer("sugar", state.reports).found.map(f => f.key + " " + f.t.value).join());
   check("Ask uses the converted value (glucose 135)", r === "glucose 135", r);
 
+  // 3.53: a unit the app doesn't know: judged only by the lab's range beside it, the same on every screen, and never drops a habit
+  r = await p.evaluate(() => {
+    const keep = JSON.stringify(state), T_ = (key, value, low, high, unit) => ({ key, name: key, value, low, high, unit });
+    const S = R => ResetRules.status(R);
+    const out = { lab: S(T_("vitd", 12, 30, 100, "weird/L")), noRange: S(T_("vitd", 75, null, null, "weird/L")), noRangeLow: S(T_("vitd", 12, null, null, "weird/L")), known: S(T_("vitd", 12, null, null, "ng/mL")) };
+    state = shape({ start: add(TODAY, -10), profile: { sex: "m" }, plan: {}, reports: [{ id: "u1", date: add(TODAY, -6), added: add(TODAY, -5), lab: "L", tests: [T_("vitd", 12, 30, 100, "weird/L"), T_("hb", 14, 13, 17, "g/dL")] }] }); persist(); render(); show("health");
+    const ov = document.querySelector('#hBody [data-pane="ov"]');
+    out.tiles = [...ov.querySelectorAll(".glance .gt b")].map(x => x.textContent).join();
+    out.list = (document.querySelector('#hBody [data-pane="tests"] .tlbad, #hBody [data-pane="tests"] .tlok') || {}).textContent;
+    HealthUI.showSummary("u1"); out.sum = [...document.querySelectorAll("#sheetIn .hsum .stat b")].map(x => x.textContent).join();
+    document.querySelector('#sheet [data-x="close"]') && document.querySelector('#sheet [data-x="close"]').click();
+    // no range and an unknown unit: vitamin D counts as not tested, so the sun habit stays (as with no vitamin D test)
+    state = shape({ start: add(TODAY, -10), profile: { sex: "m" }, plan: {}, reports: [{ id: "u2", date: add(TODAY, -6), added: add(TODAY, -5), lab: "L", tests: [T_("vitd", 75, null, null, "weird/L"), T_("hb", 14, 13, 17, "g/dL")] }] }); persist(); render();
+    out.sun = habits(TODAY).list.some(h => h.id === "sun");
+    state = shape({ start: add(TODAY, -10), profile: { sex: "m" }, plan: {}, reports: [{ id: "u3", date: add(TODAY, -6), added: add(TODAY, -5), lab: "L", tests: [T_("hb", 14, 13, 17, "g/dL")] }] }); persist(); render();
+    out.sunNoTest = habits(TODAY).list.some(h => h.id === "sun");
+    state = JSON.parse(keep); persist(); render();
+    return out;
+  });
+  check("unknown unit with the lab's range: vitamin D 12 (range 30 to 100 on the report) is low", r.lab === "low", r);
+  check("unknown unit with no range on the report: no status, never judged by the app's own range", r.noRange === "none" && r.noRangeLow === "none" && r.known === "low", r);
+  check("unknown unit: Overview, Your reports and the Summary all count it as needing attention", r.tiles === "1,0,1" && r.sum === "1,0,1" && r.list === "1 needs attention", r);
+  check("unknown unit with no range: the sun habit stays, as if vitamin D wasn't tested", r.sun === true && r.sunNoTest === true, r);
+
   // Hindi and narrow screens
   await p.evaluate(() => I18N.setLang("hi")); await review(); await p.waitForTimeout(200);
   r = await p.evaluate(() => document.getElementById("rvList").innerText);

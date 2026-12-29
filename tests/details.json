@@ -1563,7 +1563,7 @@
    "why": "Seeing reports and visits in date order shows what the doctor saw and what came after.",
    "cases": [
     "CMP-089",
-    "CMP-090",
+    "CMP-094",
     "CMP-091",
     "CMP-092",
     "CMP-093"
@@ -2425,6 +2425,22 @@
    "gaps": [
     "Trends graphs don't use reports, so nothing to check there",
     "A sample report added after your own report is listed but never counted (by design)"
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-RUL-09",
+   "area": "Report reading and plan rules",
+   "title": "A unit the app doesn't know is never judged by a guess",
+   "why": "A wrong unit could make a result look normal or abnormal and change the plan; every screen must agree.",
+   "cases": [
+    "RUL-125",
+    "RUL-126",
+    "RUL-127",
+    "RUL-128"
+   ],
+   "gaps": [
+    "An unknown unit in Compare is still not compared (by design)."
    ],
    "manual": []
   }
@@ -11907,19 +11923,6 @@
     "The removed visit is not shown"
    ]
   },
-  "CMP-090": {
-   "title": "Each report says how many results need attention",
-   "priority": "High",
-   "type": "Positive",
-   "pre": "Reports t1 (100 days ago, LDL 90) and t2 (10 days ago: LDL 130, vitamin D 12, TSH 2, haemoglobin in an unknown unit); doctor visits 50 days ago (Dr Test), in 12 days, and one removed",
-   "steps": [
-    "Open Results → Tests"
-   ],
-   "expected": [
-    "t2: '2 need attention' (LDL 130, vitamin D 12; TSH in range and the unknown unit don't count)",
-    "t1: 'All in range'"
-   ]
-  },
   "CMP-091": {
    "title": "The tick boxes to compare stay on each report",
    "priority": "High",
@@ -18248,6 +18251,48 @@
    "expected": [
     "Under need attention: '1 high · 2 low'"
    ]
+  },
+  "CMP-094": {
+   "title": "Your reports counts a result in an unknown unit like Overview does",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Reports t1 (100 days ago, LDL 90) and t2 (10 days ago: LDL 130, vitamin D 12, TSH 2, haemoglobin in an unknown unit); doctor visits 50 days ago (Dr Test), in 12 days, and one removed",
+   "steps": [
+    "Open Results → Tests"
+   ],
+   "expected": "The newer report says '3 need attention' (LDL 130, vitamin D 12, haemoglobin 2 in 'furlongs' below the lab's range 13 to 17); the older says 'All in range'."
+  },
+  "RUL-125": {
+   "priority": "High",
+   "pre": "One own report; a vitamin D result in a made-up unit \"weird/L\" the app does not know.",
+   "title": "Unknown unit with the lab range is judged by that range",
+   "type": "Edge case",
+   "steps": "Judge vitamin D 12 weird/L with the range 30 to 100 printed on the report.",
+   "expected": "Low."
+  },
+  "RUL-126": {
+   "priority": "High",
+   "pre": "One own report; a vitamin D result in a made-up unit \"weird/L\" the app does not know.",
+   "title": "Unknown unit with no range gets no status",
+   "type": "Negative",
+   "steps": "Judge vitamin D 75 and 12 weird/L with no range on the report; then 12 ng/mL with no range.",
+   "expected": "'none' for both weird/L values (never the app's 30 to 100 ng/mL); 12 ng/mL is low."
+  },
+  "RUL-127": {
+   "priority": "High",
+   "pre": "One own report; a vitamin D result in a made-up unit \"weird/L\" the app does not know.",
+   "title": "Overview, Your reports and Summary agree on an unknown unit",
+   "type": "Positive",
+   "steps": "Report: vitamin D 12 weird/L (range 30 to 100) and haemoglobin 14 g/dL (13 to 17). Open Results, Your reports and the Summary.",
+   "expected": "Overview tiles 1,0,1; Summary 1,0,1; Your reports '1 needs attention'."
+  },
+  "RUL-128": {
+   "priority": "High",
+   "pre": "One own report; a vitamin D result in a made-up unit \"weird/L\" the app does not know.",
+   "title": "An unjudged result never drops a habit",
+   "type": "Edge case",
+   "steps": "Report: vitamin D 75 weird/L with no range. Look at today's habits; compare with a report with no vitamin D.",
+   "expected": "Sun habit is on in both cases."
   }
  },
  "manual": {

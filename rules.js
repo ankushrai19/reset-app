@@ -417,7 +417,8 @@
   // status of one test row: uses the lab's own range when present, else the catalog's
   function status(t) {
     t = std(t);
-    const c = CATALOG[t.key] || {};
+    // 3.53: a unit the app doesn't know is judged only by the lab's range printed beside it, never by the app's own default (a different unit)
+    const c = CATALOG[t.key] && unitState(t.key, t.unit) === "unknown" ? { dir: CATALOG[t.key].dir } : (CATALOG[t.key] || {});
     const lo = t.low ?? c.low, hi = t.high ?? c.high, v = Number(t.value);
     if (!isFinite(v)) return "unknown";
     // 3.39: a test with no checked default range and no range on the report gets no status
@@ -532,10 +533,12 @@
   const activeP = t => !!t && t.phase === "active" && pSide(t, t.status);
   const maintP = t => !!t && t.phase === "maintain" && pSide(t, t.wasStatus);
   const live = t => activeP(t) || maintP(t);
+  // 3.53: a result that couldn't be judged (no range for a unit the app doesn't know) counts as not tested, so it never drops a habit
+  const judged = (L, k) => !!L[k] && L[k].status !== "none";
   function isNeeded(id, L) {
     const need = NEED[id];
     if (!need) return true;
-    const tested = need.filter(k => L[k]);
+    const tested = need.filter(k => judged(L, k));
     if (!tested.length) return true;
     return tested.some(k => live(L[k]));
   }
@@ -543,7 +546,7 @@
   function maintOnly(id, L) {
     const need = NEED[id];
     if (!need) return false;
-    const tested = need.filter(k => L[k]);
+    const tested = need.filter(k => judged(L, k));
     return tested.length > 0 && !tested.some(k => activeP(L[k])) && tested.some(k => maintP(L[k]));
   }
   // maint: kept because a result is back in range but not yet confirmed; lite: a lighter version exists
@@ -642,7 +645,7 @@
     return { list: kept, removed };
   }
   function removedReason(id, L) {
-    const tested = (NEED[id] || []).filter(k => L[k]);
+    const tested = (NEED[id] || []).filter(k => judged(L, k));
     const resolved = tested.filter(k => L[k].phase === "resolved");
     return { names: tested.map(k => CATALOG[k].name).join(", "), resolved: resolved.map(k => CATALOG[k].name) };
   }
