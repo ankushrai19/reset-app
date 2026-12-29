@@ -74,6 +74,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.51 · 29 Dec 2026
+- Each report now keeps the patient's name (read from the report, and you can correct it) and the file's name. Both show under the report's date in Your reports, in its Summary, on Compare, and in the Results header.
+- If a new report names someone other than your earlier reports, the app asks before saving it, because someone else's results would change your plan.
+- Reports saved before keep showing date and lab only.
+
 ## 3.50 · 28 Dec 2026
 - Results → Overview shows only what needs attention: a "Needs attention" list of the high and low results, with "See all … results" to open All results.
 - The counts on Overview match All results, with a note for results that have no range on the report.
