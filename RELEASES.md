@@ -75,6 +75,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.52 · 29 Dec 2026
+- Sample reports no longer count once you have your own report: Results, Today, Plan and Ask use only your own reports. The samples stay listed, marked "Not counted". Days before your own report keep the plan they had.
+- A result that comes from an older report than your newest says so: "From your report of …".
+- Each report's Summary now uses the same boxes as Overview (need attention, back in range, normal), and both show a small line under a box: how many are high and low, and how many are near the limit.
+
 ## 3.51 · 29 Dec 2026
 - Each report now keeps the patient's name (read from the report, and you can correct it) and the file's name. Both show under the report's date in Your reports, in its Summary, on Compare, and in the Results header.
 - If a new report names someone other than your earlier reports, the app asks before saving it, because someone else's results would change your plan.
