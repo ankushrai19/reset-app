@@ -231,6 +231,22 @@
     return "";
   }
 
+  // 3.51: the patient's name as printed ("Patient Name : Mr. A B", "Name: A B Age: 34", "Pt. Name"); "" if not found.
+  // Never "Test Name", "Lab Name", "Ref. by Dr …"; titles (Mr, Mrs, Ms, Miss, Master, Baby) are dropped; letters only.
+  const NAME_LBL = /(?:^|[\s|])(?:patient'?\s?s?\s*name|pt\.?\s*name|name\s+of\s+(?:the\s+)?patient|^\s*name)\s*[:.\-]?\s*(.*)$/i;
+  const NAME_END = /\s*(?:\b(?:age|sex|gender|years?|yrs?|y\/|uhid|mrn|id|lab|ref(?:erred)?|dr|doctor|date|sample\s*(?:type|id|no|collected|drawn|date)|collected|received|reg(?:istration)?|patient\s*id|bill|visit|phone|mobile|barcode|no)\b|[|/(\d:]|\s{3,}).*$/i;
+  function findName(lines) {
+    for (const l of lines.slice(0, 40)) {
+      if (/\b(test|lab|doctor|referr\w*|consultant|hospital|investigation|parameter|father|husband|guardian|mother)\s*'?s?\s*name/i.test(l) && !/patient'?\s?s?\s*name/i.test(l)) continue;
+      if (/\bname\s+of\s+(?!(?:the\s+)?patient)/i.test(l)) continue;
+      const m = NAME_LBL.exec(l); if (!m) continue;
+      let n = m[1].replace(NAME_END, "").replace(/^(?:mr|mrs|ms|miss|master|baby|smt|shri|kumari|km)\b\.?\s*/i, "").replace(/[^A-Za-z .'-]/g, " ").replace(/\s+/g, " ").trim().replace(/[ .'-]+$/, "");
+      if (/^(?:mr|mrs|ms|miss|master|baby|smt|shri)\.?$/i.test(n)) n = "";
+      if (n.replace(/[^A-Za-z]/g, "").length >= 2 && n.length <= 40) return n;
+    }
+    return "";
+  }
+
   // 3.38: the person's age as the report gives it, in whole years (months or days only: 0); null if not found
   function findAge(lines) {
     for (const l of lines.slice(0, 40)) {
@@ -302,7 +318,7 @@
       names.add(k); if (L[n].p) o.page = L[n].p; if (L[n].conf != null && L[n].conf < 70) o.doubt = "unsure";
       other.push(o);
     }
-    return { date: findDate(texts, opts.today), lab: findLab(texts), age: findAge(texts), tests, other, urine, count: tests.length, doubtful };
+    return { date: findDate(texts, opts.today), lab: findLab(texts), name: findName(texts), age: findAge(texts), tests, other, urine, count: tests.length, doubtful };
   }
   // 3.39, safety net: a result the app doesn't track yet ("MPV 10.2 fL 7.5 - 11.5"), kept with the lab's own range so
   // nothing on a report is thrown away. Needs a name, one number, and a unit or a range (so narrative text isn't caught).
@@ -367,7 +383,7 @@
     return { date: d, lab: String(j.lab || "").replace(/[<>]/g, "").slice(0, 60), tests, other, urine, count: tests.length, doubtful: tests.filter(t => t.doubt).length };
   }
 
-  const api = { otherLine, fromRead, parse, parseLine, unsure, MIN, value, range, findDate, findLab, findAge, rangeLine, sexRange };
+  const api = { otherLine, fromRead, parse, parseLine, unsure, MIN, value, range, findDate, findLab, findName, findAge, rangeLine, sexRange };
   if (typeof window !== "undefined") window.ResetParse = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

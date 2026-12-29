@@ -107,6 +107,22 @@
   function openSheet(html) { $("sheetIn").innerHTML = html; $("sheet").hidden = false; document.body.style.overflow = "hidden"; }
   function closeSheet() { $("sheet").hidden = true; $("sheetIn").innerHTML = ""; document.body.style.overflow = ""; draft = null; }
 
+  // 3.51: whose report and which file, under a report's date (Your reports, Summary, Compare); nothing for older or sample reports
+  function who(r) {
+    return r.name || r.file ? `<div class="rwho">${r.name ? `<span class="rname" translate="no">${esc(r.name)}</span>` : ""}${r.file ? `<span class="rfile" translate="no">${esc(r.file)}</span>` : ""}</div>` : "";
+  }
+  // 3.51: the file the report came from, kept in small text so the person can tell reports apart
+  function fileLabel(files) {
+    const pdf = files.find(isPdf), imgs = files.filter(f => f.type.startsWith("image/")).slice(0, MAXPH);
+    const names = (pdf ? [pdf] : imgs).map(f => String(f.name || "").slice(0, 60)).filter(Boolean);
+    return names.length > 1 ? `${names[0]} + ${names.length - 1}` : names[0] || "";
+  }
+  // 3.51: two spellings of one person's name ("ANKUSH RAI", "Ankush Kumar Rai") match; "Ravi" and "Asha" don't
+  function sameName(a, b) {
+    const w = x => String(x || "").toLowerCase().replace(/[^a-z ]/g, " ").split(/\s+/).filter(t => t.length > 1);
+    const A = w(a), B = w(b); if (!A.length || !B.length) return true;
+    return A[0] === B[0] || A.every(t => B.includes(t)) || B.every(t => A.includes(t));
+  }
   async function startUpload(files) {
     files = [...files];
     const many = files.filter(f => f.type.startsWith("image/")).length, extra = !files.some(isPdf) && many > MAXPH;
@@ -129,7 +145,7 @@
       const res = await readOnPhone(payload, step);
       if ($("sheet").hidden) return;
       step("read", "ok", res.count === 1 ? "Found 1 result" : `Found ${res.count} results`);
-      last = { payload, res };
+      last = { payload, res, file: fileLabel(files) };
       setTimeout(() => afterRead(res), 350);
     } catch (e) {
       const msg = e.message === "type" ? "That file type isn't supported. Choose a PDF or a photo (JPG or PNG)."
@@ -211,13 +227,14 @@
     } finally { clearTimeout(timer); }
     if (!res.count && !(res.other || []).length && !(res.urine || []).length) return msgSheet("No results found", "The better read didn't find any test results either. Check that the picture shows the results table.", true);
     res.by = "claude";
+    if (!res.name && last && last.res) res.name = last.res.name;   // 3.51: the better read returns no name; keep the phone's
     review(res);
   }
 
   function statusOf(t) { return num(t.value) == null ? "none" : R.status({ ...t, value: num(t.value) }); }   // no value yet: no status
   // the review screen for what the reader returned: { date, lab, tests:[{ key, name, value, unit, low, high }], test? }
   function review(res) {
-    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date, age: res.age ?? null, other: (res.other || []).map(o => ({ ...o })), urine: (res.urine || []).map(u => ({ ...u })) };
+    draft = { id: rid(), date: res.date || isoToday(), lab: res.lab || "", tests: res.tests, sample: !!res.test, test: !!res.test, by: res.by || "phone", noDate: !res.date, age: res.age ?? null, name: res.test ? "" : res.name || "", file: !res.test && last && last.file || "", other: (res.other || []).map(o => ({ ...o })), urine: (res.urine || []).map(u => ({ ...u })) };
     showReview();
   }
   function showReview() {
@@ -230,7 +247,9 @@
       <div class="fields">
         <label class="f" for="rvDate">Test date<input type="date" id="rvDate" value="${esc(d.date)}" max="${isoToday()}"></label>
         <label class="f" for="rvLab">Lab<input type="text" id="rvLab" value="${esc(d.lab)}" placeholder="e.g. Thyrocare"></label>
+        <label class="f" for="rvName">Patient name<input type="text" id="rvName" value="${esc(d.name || "")}" maxlength="60" autocomplete="off" translate="no"></label>
       </div>
+      ${d.file ? `<p class="note rvfile"><span>File:</span> <span translate="no">${esc(d.file)}</span></p>` : ""}
       <div class="dup" id="dupBox" hidden></div>
       <div class="card" style="padding:4px 14px" id="rvList"></div>
       <p class="note" id="rvCount"></p>
@@ -318,6 +337,7 @@
     if (x.dataset.x === "close") closeSheet();
     if (x.dataset.x === "save") saveDraft();
     if (x.dataset.x === "dupsave") { draft.dupOk = true; saveDraft(); }
+    if (x.dataset.x === "namesave") { draft.nameOk = true; saveDraft(); }
     if (x.dataset.x === "check" && last) review(last.res);
     if (x.dataset.x === "again") { closeSheet(); $("hFile").value = ""; $("hFile").click(); }
     if (x.dataset.x === "better") betterRead();
@@ -346,7 +366,7 @@
     }
   });
   function saveDraft() {
-    const date = $("rvDate").value, lab = $("rvLab").value.trim();
+    const date = $("rvDate").value, lab = $("rvLab").value.trim(), name = ($("rvName") ? $("rvName").value : "").replace(/\s+/g, " ").trim().slice(0, 60);
     if (!date) { app.toast("Add the test date first"); $("rvDate").focus(); return; }
     const urine = window.ResetUrine ? (draft.urine || []).map(ResetUrine.tidy).filter(Boolean).slice(0, 30) : [];
     if (!draft.tests.some(t => t.key) && !(draft.other || []).some(o => num(o.value) != null) && !urine.length) { app.toast("No results to save"); return; }
@@ -369,8 +389,22 @@
         return;
       }
     }
+    // 3.51: a report that names someone else would change this person's plan: ask first
+    if (!draft.nameOk && !draft.sample && name) {
+      const mine = (app.getState().reports || []).filter(r => !r.sample && r.name);
+      const other = mine.length && !mine.some(r => sameName(r.name, name)) ? mine[mine.length - 1].name : null;
+      if (other) {
+        $("dupBox").hidden = false;
+        $("dupBox").innerHTML = `<b>This report seems to be for someone else</b><span><span>Your earlier reports are for</span> <b translate="no">${esc(other)}</b>. <span>This one says</span> <b translate="no">${esc(name)}</b>. <span>The app makes one plan from your own reports, so someone else's results would change it.</span></span>
+          <div class="row"><button class="btn" type="button" data-x="close">Don't save</button><button class="btn primary" type="button" data-x="namesave">Save as mine</button></div>`;
+        $("dupBox").scrollIntoView({ block: "center" });
+        return;
+      }
+    }
     const report = { id: draft.id, date, added: isoToday(), lab, tests: draft.tests.filter(t => t.key).map(t => R.std({ key: t.key, name: t.name, value: num(t.value), unit: t.unit || R.CATALOG[t.key].unit, low: num(t.low), high: num(t.high) })) };
     if (draft.sample) report.sample = true;
+    if (name && !draft.sample) report.name = name;
+    if (draft.file && !draft.sample) report.file = String(draft.file).slice(0, 80);
     // 3.39: the other results (an empty value is left out); the names are kept as read, without < or >
     const other = (draft.other || []).filter(o => num(o.value) != null).slice(0, 60)
       .map(o => ({ name: String(o.name).replace(/[<>]/g, "").slice(0, 60), value: num(o.value), unit: String(o.unit || "").slice(0, 20), low: num(o.low), high: num(o.high) }));
@@ -582,7 +616,7 @@
     const active = S.sortBad(keys.filter(k => L[k].phase === "active").map(k => ({ ...L[k], key: k })));
     const maint = keys.filter(k => L[k].phase === "maintain"), normal = keys.filter(k => L[k].status === "ok" && L[k].phase !== "maintain"), norange = keys.filter(k => L[k].status === "none");
     const last = [...reports].sort((a, b) => a.date < b.date ? 1 : -1)[0];
-    $("hSub").textContent = `${fmtDate(last.date)}${last.lab ? " · " + last.lab : ""}`;
+    $("hSub").textContent = `${fmtDate(last.date)}${last.lab ? " · " + last.lab : ""}${last.name ? " · " + last.name : ""}`;
     const today = isoToday(), rt = R.retest(reports, today);
     const chip = rt && (rt.due || rt.doctor.length) ? `<button type="button" class="ntchip" data-x="nt"><span class="eyebrow">Next test</span><b>${rt.routine ? "Yearly check-up" : rt.due ? esc((n => n.length > 3 ? n.slice(0, 3).join(", ") + " + " + (n.length - 3) + " more" : n.join(", "))(rt.together.map(i => R.CATALOG[i.key].name.replace(/ \(.*\)/, "")))) : "Ask your doctor"}</b><span>${rt.due ? (rt.overdue ? "overdue · " : "around ") + esc(shortDate(rt.due)) : "doctor's schedule"}</span></button>` : "";
     const adds = Object.values(p.adds), lighter = Object.values(p.tags).filter(t => t.maint).length;
@@ -614,7 +648,7 @@
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
       <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2>${canPick ? `<div class="cmpbar" data-cmpbar><button type="button" class="btn" data-cmp></button><span class="note" data-cmphint></span></div>` : window.ResetCompare && reports.length === 1 ? `<p class="note">Upload one more report to compare them.</p>` : ""}<div class="card" style="padding:2px 14px">
-        ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results${(r.urine || []).length ? " · <span>urine test</span>" : ""}</div>${attention(r)}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
+        ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results${(r.urine || []).length ? " · <span>urine test</span>" : ""}</div>${who(r)}${attention(r)}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div></div>`)(e.r)).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
       <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 12 pages. You check every number before it's saved.</span></button>`;
@@ -692,6 +726,6 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
 
   $("hSeg").addEventListener("click", e => { const b = e.target.closest("[data-pane]"); if (b) showPane(b.dataset.pane); });
-  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary, review, openSheet };
+  window.HealthUI = { render, openPanel, bar, rangeText, fmtDate, showPane, showSummary, review, openSheet, who };
   render();
 })();

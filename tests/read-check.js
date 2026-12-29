@@ -38,6 +38,24 @@ t = one("HbAlc 6.2 % 4.0 - 5.6");
 check("'HbAlc' (l for 1) is read as HbA1c", t && t.key === "hba1c" && t.value === 6.2, t);
 t = one("Creatinine 0.9O mg/dL 0.70 - 1.20");
 check("a letter O at the end of a number is read as 0", t && t.value === 0.9, t);
+// 3.51: the name and file stay with the report when two phones merge (sync.js merge, run in node)
+{
+  const src = fs.readFileSync(path.join(__dirname, "../sync.js"), "utf8"), fn = src.match(/function merge\(local, cloud\) \{[\s\S]*?\n\}/);
+  const merge = fn && new Function("return " + fn[0])();
+  const rep = (id, name, file) => ({ id, date: "2026-10-10", added: "2026-10-10", lab: "L", name, file, tests: [{ key: "hb", value: 14 }] });
+  const out = merge && merge({ start: "2026-01-01", days: {}, reports: [rep("a", "Ravi Sample", "ravi.pdf")] }, { start: "2026-01-01", days: {}, reports: [rep("b", "Ravi Sample", "IMG_2041.jpg")] }).reports;
+  check("sync: a report's patient name and file name reach the other phone (reports from both phones keep theirs)", out && out.length === 2 && out.every(r => r.name === "Ravi Sample") && out.map(r => r.file).sort().join() === "IMG_2041.jpg,ravi.pdf", out);
+}
+// 3.51: the patient's name near the top of the report (made-up names)
+const NM = l => P.findName([l]);
+check("patient name: 'Patient Name : Mr. Ravi Kumar Sample' reads as 'Ravi Kumar Sample' (title dropped)", NM("Patient Name : Mr. Ravi Kumar Sample") === "Ravi Kumar Sample", NM("Patient Name : Mr. Ravi Kumar Sample"));
+check("patient name: 'Name: Asha Sample Age: 34 Yrs Sex: F' stops before the age", NM("Name: Asha Sample Age: 34 Yrs Sex: F") === "Asha Sample", NM("Name: Asha Sample Age: 34 Yrs Sex: F"));
+check("patient name: 'Pt. Name : MRS. SUNITA SAMPLE   Age/Sex : 45/F' and 'Patient Name: Rahul Sample | UHID: 12345'", NM("Pt. Name : MRS. SUNITA SAMPLE       Age/Sex : 45/F") === "SUNITA SAMPLE" && NM("Patient Name: Rahul Sample | UHID: 12345") === "Rahul Sample", [NM("Pt. Name : MRS. SUNITA SAMPLE       Age/Sex : 45/F"), NM("Patient Name: Rahul Sample | UHID: 12345")]);
+check("patient name: 'Patient s Name' (a misread apostrophe) and 'Name of the patient - Kiran Sample' are read", NM("Patient s Name: Neha Sample (F)") === "Neha Sample" && NM("Name of the patient - Kiran Sample") === "Kiran Sample", [NM("Patient s Name: Neha Sample (F)"), NM("Name of the patient - Kiran Sample")]);
+check("patient name: never the doctor, the lab, a test heading or an empty label ('Ref. By Dr. A', 'Referring Doctor Name: Dr B', 'Lab Name: X Diagnostics', 'Test Name Result Unit', 'Name of Test', 'Patient Name :', 'Name : Mr.')",
+  ["Ref. By Dr. Anil Sample", "Referring Doctor Name: Dr Paul", "Lab Name: City Diagnostics", "Test Name Result Unit", "Name of Test Result Unit", "Patient Name :", "Name : Mr.", "Haemoglobin 13.2 g/dL"].every(l => NM(l) === ""), ["Ref. By Dr. Anil Sample", "Lab Name: City Diagnostics", "Test Name Result Unit", "Name : Mr."].map(NM));
+check("patient name: a whole report finds the name line among the others", P.parse(["SAMPLE DIAGNOSTICS LABORATORY", "Patient Name : Mr. Ravi Sample   Age : 40 Yrs", "Ref. By : Dr. Self", "Haemoglobin 13.5 g/dL 13.0 - 17.0"], { today: "2026-12-01" }).name === "Ravi Sample", "");
+
 t = one("Vitamin D (25-OH) 112 ng/mL 30 - 100", 92, [{ t: "112", c: 41 }]);
 check("a number the phone wasn't sure of (missed decimal point) is marked to check", t && t.doubt === "unsure", t);
 t = one("HbA1c 6.2 % 40 - 56");
@@ -228,6 +246,47 @@ function pdf(lines) {
     await upload(F_("report.pdf"));
     r = await reviewed();
     check("a text PDF: 8 results read from its own text, the same values" + tag, r.n === 8 && r.date === "2026-11-12" && r.check === 0, r);
+
+    // 3.51: patient name and file name: read, edited, saved, shown; a report naming someone else asks first
+    if (dev === "Pixel 7") {
+      const body = (date, name, glu) => ["SAMPLE DIAGNOSTICS LABORATORY", name, `Sample Collected On: ${date}`, "Test Result Unit Reference Range", "Haemoglobin 13.5 g/dL 13.0 - 17.0", `Glucose Fasting ${glu} mg/dL 70 - 100`, "Total Cholesterol 182 mg/dL < 200", "HDL Cholesterol 48 mg/dL > 40", "Triglycerides 140 mg/dL < 150"];
+      fs.writeFileSync(F_("ravi.pdf"), pdf(body("10/10/2026", "Patient Name : Mr. Ravi Sample   Age : 40 Yrs", 96)));
+      fs.writeFileSync(F_("asha.pdf"), pdf(body("11/10/2026", "Name: Asha Sample Age: 34 Yrs Sex: F", 99)));
+      fs.writeFileSync(F_("ravi2.pdf"), pdf(body("12/10/2026", "Patient Name : RAVI KUMAR SAMPLE", 101)));
+      await p.evaluate(() => { document.querySelector('#sheet [data-x="close"]')?.click(); state.reports = []; persist(); render(); });
+      await upload(F_("ravi.pdf"));
+      let v = await p.evaluate(() => ({ name: document.getElementById("rvName").value, file: (document.querySelector("#sheetIn .rvfile") || {}).textContent }));
+      check("review: the patient name 'Ravi Sample' is filled in from the report and the file 'ravi.pdf' is shown in small text", v.name === "Ravi Sample" && /File:\s*ravi\.pdf/.test(v.file || ""), v);
+      await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(300);
+      v = await p.evaluate(() => { const r = state.reports[0]; HealthUI.showPane("tests"); const tl = document.querySelector('#hBody [data-pane="tests"] .tl .rwho'); return { name: r.name, file: r.file, sub: document.getElementById("hSub").textContent, tl: tl && tl.innerText }; });
+      check("saved: the report keeps name 'Ravi Sample' and file 'ravi.pdf'; Results shows '… · Ravi Sample' and Your reports shows both", v.name === "Ravi Sample" && v.file === "ravi.pdf" && / · Ravi Sample$/.test(v.sub) && /Ravi Sample/.test(v.tl || "") && /ravi\.pdf/.test(v.tl || ""), v);
+      v = await p.evaluate(() => { HealthUI.showSummary(state.reports[0].id); const t = document.querySelector("#sheetIn .shead").innerText; document.querySelector('#sheet [data-x="close"]').click(); return t; });
+      check("the report Summary shows the name and the file under its date", /Ravi Sample/.test(v) && /ravi\.pdf/.test(v), v);
+      await upload(F_("asha.pdf"));
+      await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(300);
+      v = await p.evaluate(() => ({ n: state.reports.length, box: (document.getElementById("dupBox") || {}).innerText || "", hidden: document.getElementById("dupBox").hidden }));
+      check("a report for 'Asha Sample' after reports for 'Ravi Sample' asks 'This report seems to be for someone else' and saves nothing yet", v.n === 1 && !v.hidden && /someone else/.test(v.box) && /Ravi Sample/.test(v.box) && /Asha Sample/.test(v.box), v);
+      await p.click('#sheet [data-x="namesave"]'); await p.waitForTimeout(300);
+      v = await p.evaluate(() => state.reports.map(r => r.name));
+      check("'Save as mine' saves it with the name as read", JSON.stringify(v) === '["Ravi Sample","Asha Sample"]', v);
+      await p.evaluate(() => { state.reports = state.reports.slice(0, 1); persist(); render(); });
+      await upload(F_("ravi2.pdf"));
+      await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(300);
+      v = await p.evaluate(() => ({ n: state.reports.length, names: state.reports.map(r => r.name) }));
+      check("'RAVI KUMAR SAMPLE' counts as the same person as 'Ravi Sample': saved without asking", v.n === 2 && v.names[1] === "RAVI KUMAR SAMPLE", v);
+      v = await p.evaluate(() => { const [a, b] = state.reports; ResetCompare.open(a.id, b.id); const w = document.querySelector("#sheetIn .cmpwho"); const t = w && w.innerText; document.querySelector('#sheet [data-x="close"]').click(); return t; });
+      check("Compare shows each report's date, lab, name and file", /Ravi Sample/.test(v || "") && /RAVI KUMAR SAMPLE/.test(v || "") && /ravi2\.pdf/.test(v || ""), v);
+      await p.evaluate(() => { state.reports = state.reports.slice(0, 1); persist(); render(); });
+      await upload(F_("asha.pdf"));
+      await p.evaluate(() => { const i = document.getElementById("rvName"); i.value = ""; });
+      await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(300);
+      v = await p.evaluate(() => ({ n: state.reports.length, last: state.reports[1] && { name: state.reports[1].name ?? null, file: state.reports[1].file } }));
+      check("a name cleared on the review is not saved and doesn't ask (the file name is still kept)", v.n === 2 && v.last && v.last.name === null && v.last.file === "asha.pdf", v);
+      v = await p.evaluate(() => { HealthUI.loadSample ? 0 : 0; state.reports = [{ id: "old", date: "2026-01-05", added: "2026-01-05", lab: "Old Lab", tests: [{ key: "hb", name: "hb", value: 14, unit: "g/dL", low: 13, high: 17 }] }]; persist(); render(); HealthUI.showPane("tests");
+        return { who: document.querySelectorAll('#hBody [data-pane="tests"] .rwho').length, sub: document.getElementById("hSub").textContent }; });
+      check("a report saved before 3.51 (no name or file) shows date and lab only, with no empty name line", v.who === 0 && /Old Lab$/.test(v.sub), v);
+      await p.evaluate(() => { state.reports = []; persist(); render(); });
+    }
 
     if (dev === "Pixel 7") {
       // 3.38: a page with only one result is still read; a child's report gets a note

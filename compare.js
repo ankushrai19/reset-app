@@ -139,6 +139,7 @@
     if (meds.length) ctx.push(`<p><span>Started between these tests:</span> <span translate="no">${meds.map(m => esc(window.ResetDoctor ? ResetDoctor.medLabel(m) : m.name)).join(", ")}</span>. <span>Ask your doctor how this affects these results.</span></p>`);
     return `${head}${pick}
       <div class="card cmpsum"><p><b>${esc(H.fmtDate(a.date))} → ${esc(H.fmtDate(b.date))}</b> <span class="note">${days === 1 ? "1 day apart" : `${days} days apart`}</span>${many ? ` <span class="note">· <span>${list.length} reports</span></span>` : ""}</p>
+        ${list.some(r => r.name || r.file) ? `<div class="cmpwho">${list.map(r => `<div><b>${esc(H.fmtDate(r.date))}</b>${r.lab ? ` <span class="note" translate="no">${esc(r.lab)}</span>` : ""}${H.who ? H.who(r) : ""}</div>`).join("")}</div>` : ""}
         ${paused_ ? `<p class="note">While you are pregnant or breastfeeding, the app shows the numbers only. Your doctor will explain them.</p>` : sum.length ? `<p class="cmpcount">${sum.map(x => `<span>${x}</span>`).join(", ")}</p>` : ""}
         <p class="note">Small ups and downs between tests are normal. The app names a change only when a result crosses its healthy range.</p>
         ${many ? `<p class="note">What changed compares your first and last report with each result.</p>` : ""}</div>

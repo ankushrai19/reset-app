@@ -2368,6 +2368,37 @@
     "Look it up opening on a real phone"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-RDP-07",
+   "area": "Reading photos and screenshots",
+   "title": "Whose report and which file (3.51): patient name and file name",
+   "why": "A person with several reports, or a family sharing a phone, must be able to tell which report is which, and someone else's results must not quietly change their plan.",
+   "cases": [
+    "RDP-122",
+    "RDP-123",
+    "RDP-124",
+    "RDP-125",
+    "RDP-126",
+    "RDP-127",
+    "RDP-128",
+    "RDP-129",
+    "RDP-130",
+    "RDP-131",
+    "RDP-132",
+    "RDP-133",
+    "RDP-134",
+    "RDP-135",
+    "RDP-136",
+    "RDP-137"
+   ],
+   "gaps": [
+    "A name printed on the line below its label is not read (type it on the review)",
+    "Names printed in Hindi letters are not read",
+    "The better read (not deployed) returns no name; the phone's reading is kept",
+    "Two family members with the same first name count as the same person"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -17789,6 +17820,208 @@
    ],
    "expected": [
     "Label marked selected, name 'Blood, iron and B12' under the picture, Isolate button shown"
+   ]
+  },
+  "RDP-122": {
+   "title": "Name and file reach the other phone",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Phone A has a report (name Ravi Sample, file ravi.pdf); the cloud has another (name Ravi Sample, file IMG_2041.jpg).",
+   "steps": [
+    "Merge the two copies (sync.js merge)"
+   ],
+   "expected": [
+    "Both reports are kept",
+    "Each keeps its name and file name"
+   ]
+  },
+  "RDP-123": {
+   "title": "Patient name with a title",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Line 'Patient Name : Mr. Ravi Kumar Sample'.",
+   "steps": [
+    "Read the line"
+   ],
+   "expected": [
+    "Name is 'Ravi Kumar Sample' (Mr. dropped)"
+   ]
+  },
+  "RDP-124": {
+   "title": "Name followed by age and sex",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Line 'Name: Asha Sample Age: 34 Yrs Sex: F'.",
+   "steps": [
+    "Read the line"
+   ],
+   "expected": [
+    "Name is 'Asha Sample'"
+   ]
+  },
+  "RDP-125": {
+   "title": "Pt. Name in capitals; name followed by UHID",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Lines 'Pt. Name : MRS. SUNITA SAMPLE   Age/Sex : 45/F' and 'Patient Name: Rahul Sample | UHID: 12345'.",
+   "steps": [
+    "Read each line"
+   ],
+   "expected": [
+    "'SUNITA SAMPLE' and 'Rahul Sample'"
+   ]
+  },
+  "RDP-126": {
+   "title": "Misread apostrophe; 'Name of the patient'",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Lines 'Patient s Name: Neha Sample (F)' and 'Name of the patient - Kiran Sample'.",
+   "steps": [
+    "Read each line"
+   ],
+   "expected": [
+    "'Neha Sample' and 'Kiran Sample'"
+   ]
+  },
+  "RDP-127": {
+   "title": "Never the doctor, lab or a heading",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Lines: 'Ref. By Dr. Anil Sample', 'Referring Doctor Name: Dr Paul', 'Lab Name: City Diagnostics', 'Test Name Result Unit', 'Name of Test Result Unit', 'Patient Name :', 'Name : Mr.', 'Haemoglobin 13.2 g/dL'.",
+   "steps": [
+    "Read each line"
+   ],
+   "expected": [
+    "No name from any of them (empty)"
+   ]
+  },
+  "RDP-128": {
+   "title": "Name found in a whole report",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Lines: lab heading, 'Patient Name : Mr. Ravi Sample   Age : 40 Yrs', 'Ref. By : Dr. Self', haemoglobin 13.5.",
+   "steps": [
+    "Read the report"
+   ],
+   "expected": [
+    "Name is 'Ravi Sample'"
+   ]
+  },
+  "RDP-129": {
+   "title": "Review shows the name and the file",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7, light. Made-up text PDF from Sample Diagnostics Laboratory with 5 results. Its second line: 'Patient Name : Mr. Ravi Sample   Age : 40 Yrs'. File ravi.pdf.",
+   "steps": [
+    "Upload ravi.pdf"
+   ],
+   "expected": [
+    "Patient name field: 'Ravi Sample'",
+    "Small line 'File: ravi.pdf'"
+   ]
+  },
+  "RDP-130": {
+   "title": "Saved name and file are shown",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "RDP-129 reviewed.",
+   "steps": [
+    "Tap Save report",
+    "Look at the Results header and Results → Tests → Your reports"
+   ],
+   "expected": [
+    "Report saved with name 'Ravi Sample' and file 'ravi.pdf'",
+    "Header ends '· Ravi Sample'",
+    "Your reports shows the name and, smaller, the file"
+   ]
+  },
+  "RDP-131": {
+   "title": "Summary shows the name and file",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "RDP-130 saved.",
+   "steps": [
+    "Open the report's Summary"
+   ],
+   "expected": [
+    "Under the date and lab: 'Ravi Sample' and 'ravi.pdf'"
+   ]
+  },
+  "RDP-132": {
+   "title": "A report for someone else asks first",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "RDP-130 saved (Ravi Sample). File asha.pdf: 'Name: Asha Sample Age: 34 Yrs Sex: F', test date 11 Oct 2026.",
+   "steps": [
+    "Upload asha.pdf",
+    "Tap Save report"
+   ],
+   "expected": [
+    "Box 'This report seems to be for someone else' naming Ravi Sample and Asha Sample",
+    "Nothing saved yet (still 1 report)"
+   ]
+  },
+  "RDP-133": {
+   "title": "Save as mine",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "RDP-132 box showing.",
+   "steps": [
+    "Tap Save as mine"
+   ],
+   "expected": [
+    "2 reports: Ravi Sample and Asha Sample"
+   ]
+  },
+  "RDP-134": {
+   "title": "Same person in another spelling",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "1 report for 'Ravi Sample'. File ravi2.pdf: 'Patient Name : RAVI KUMAR SAMPLE', test date 12 Oct 2026.",
+   "steps": [
+    "Upload ravi2.pdf and save"
+   ],
+   "expected": [
+    "Saved without asking, name 'RAVI KUMAR SAMPLE'"
+   ]
+  },
+  "RDP-135": {
+   "title": "Compare shows whose reports",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Reports for 'Ravi Sample' (ravi.pdf) and 'RAVI KUMAR SAMPLE' (ravi2.pdf).",
+   "steps": [
+    "Compare the two reports"
+   ],
+   "expected": [
+    "Each report's date, lab, name and file are listed above the table"
+   ]
+  },
+  "RDP-136": {
+   "title": "Name cleared on the review",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "1 report for 'Ravi Sample'. Upload asha.pdf.",
+   "steps": [
+    "Clear the Patient name field",
+    "Tap Save report"
+   ],
+   "expected": [
+    "Saved without a name and without asking",
+    "File 'asha.pdf' kept"
+   ]
+  },
+  "RDP-137": {
+   "title": "Reports saved before 3.51",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "A report saved without name or file (lab 'Old Lab').",
+   "steps": [
+    "Open Results and Your reports"
+   ],
+   "expected": [
+    "Header ends with 'Old Lab'",
+    "No empty name or file line"
    ]
   }
  },
