@@ -85,5 +85,73 @@ const URL = process.env.URL || "http://localhost:8790/";
   ck(q.after === q.before && q.min === q.before && /your current start date/.test(q.note), "a start set earlier before this rule (20 days ago) is kept, but can't be moved further back", q);
   q = await sd(() => { state.start = TODAY; state.reports = []; }, (() => { const d = new Date(); d.setDate(d.getDate() + 3); return d.toISOString().slice(0, 10); })());
   ck(q.after !== q.before && q.after > q.before, "a start date in the future is still allowed", q);
+  // 3.52: Results, Summary and the plan agree; sample reports count only until you have your own report (made-up values)
+  const g = await p.evaluate(() => {
+    const T_ = (key, value, low, high, unit) => ({ key, name: key, value, low, high, unit });
+    const smp = [{ id: "s1", sample: true, date: add(TODAY, -200), added: add(TODAY, -15), lab: "Sample Lab", tests: [T_("vitd", 14, 30, 100, "ng/mL"), T_("b12", 150, 211, 911, "pg/mL"), T_("hba1c", 6.1, null, 5.6, "%")] }];
+    const own = { id: "o1", date: add(TODAY, -40), added: add(TODAY, -5), lab: "Own Lab", tests: [T_("vitd", 45, 30, 100, "ng/mL"), T_("alt", 60, 0, 50, "U/L"), T_("hb", 14.2, 13, 17, "g/dL")] };
+    const ids = d => habits(d).list.map(h => h.id).sort().join();
+    const setR = r => { state = shape({ ...state, start: add(TODAY, -20), reports: r, plan: {} }); persist(); render(); };
+    const out = {};
+    setR([own]); out.ownToday = ids(TODAY); out.ownPast = ids(add(TODAY, -8));
+    setR(smp); out.smpPast = ids(add(TODAY, -8));
+    setR([...smp, own]); out.bothToday = ids(TODAY); out.bothPast = ids(add(TODAY, -8));
+    const wd = parse(TODAY).getDay(), n = dayN(TODAY), ph = phaseOf(n);
+    out.planToday = ResetRules.phasePlan(ph, ResetRules.counted(state.reports)).list.filter(h => (!h.days || h.days.includes(wd)) && (!h.extra || (n >= h.from && (!h.to || n <= h.to)))).map(h => h.id).sort().join();
+    show("health"); const ov = document.querySelector('#hBody [data-pane="ov"]');
+    out.crit = [...ov.querySelectorAll(".crit .rrow")].map(r => r.dataset.m).join();
+    out.note = ov.innerText; out.sub = document.getElementById("hSub").textContent;
+    out.tl = [...document.querySelectorAll('#hBody [data-pane="tests"] .tl')].map(t => t.innerText);
+    out.ask = ResetSearch && ResetSearch.suggest ? 1 : 0;
+    setR(smp); show("health"); out.smpCrit = [...document.querySelectorAll('#hBody [data-pane="ov"] .crit .rrow')].map(r => r.dataset.m).sort().join();
+    // older result: ALT high on March report, June report skips it
+    setR([{ id: "a", date: "2026-03-01", added: "2026-03-02", lab: "L1", tests: [T_("vitd", 12, 30, 100, "ng/mL"), T_("alt", 70, 0, 50, "U/L"), T_("hb", 14, 13, 17, "g/dL")] },
+          { id: "b", date: "2026-06-01", added: "2026-06-02", lab: "L2", tests: [T_("vitd", 40, 30, 100, "ng/mL"), T_("hb", 14.5, 13, 17, "g/dL")] }]); show("health");
+    const rw = k => { const r = document.querySelector(`#hBody [data-pane="all"] .rrow[data-m="${k}"]`); return r ? (r.querySelector(".rfrom") || {}).textContent || "" : null; };
+    out.fromAlt = rw("alt"); out.fromVitd = rw("vitd"); out.fromHb = rw("hb");
+    const tiles = () => [...document.querySelectorAll('#hBody [data-pane="ov"] .glance .gt')].map(x => x.querySelector("b").textContent).join();
+    const sumStats = id => { HealthUI.showSummary(id); const s = [...document.querySelectorAll("#sheetIn .hsum .stat b")].map(x => x.textContent).join(); const t = document.getElementById("sheetIn").innerText; document.querySelector('#sheet [data-x="close"]').click(); return { s, t }; };
+    out.tiles2 = tiles(); out.sumB = sumStats("b"); out.sumA = sumStats("a");
+    // one report with a near-limit result and a result with no range
+    setR([{ id: "c", date: "2026-05-28", added: "2026-06-01", lab: "L", tests: [T_("alt", 60, 0, 50, "U/L"), T_("ggt", 63, 0, 60, "U/L"), T_("ast", 38, 0, 40, "U/L"), T_("alb", 4.6, 3.5, 5.2, "g/dL"), T_("ibili", 0.6, null, null, "mg/dL"), T_("hb", 14.2, 13, 17, "g/dL")] }]); show("health");
+    out.tiles1 = tiles(); out.subOv = [...document.querySelectorAll('#hBody [data-pane="ov"] .glance .gt')].map(x => (x.querySelector(".gsub") || {}).textContent || "").join("|");
+    HealthUI.showSummary("c"); out.subSum = [...document.querySelectorAll("#sheetIn .hsum .stat")].map(x => (x.querySelector(".gsub") || {}).textContent || "").join("|"); document.querySelector('#sheet [data-x="close"]').click();
+    out.sumC = sumStats("c"); out.ovC = document.querySelector('#hBody [data-pane="ov"]').innerText;
+    setR([{ id: "d", date: "2026-05-28", added: "2026-06-01", lab: "L", tests: [T_("hb", 14.2, 13, 17, "g/dL"), T_("vitd", 50, 30, 100, "ng/mL")] }]); show("health");
+    out.subNone = document.querySelectorAll('#hBody [data-pane="ov"] .glance .gsub').length;
+    setR([{ id: "e", date: "2026-05-28", added: "2026-06-01", lab: "L", tests: [T_("hb", 11, 13, 17, "g/dL"), T_("vitd", 12, 30, 100, "ng/mL"), T_("alt", 70, 0, 50, "U/L")] }]); show("health");
+    out.subLow = (document.querySelector('#hBody [data-pane="ov"] .glance .gt .gsub') || {}).textContent;
+    // the Summary of an own report never uses a sample report's values
+    setR([...smp, own]); out.sumOwn = sumStats("o1");
+    return out;
+  });
+  ck(g.bothToday === g.ownToday && !/b12food|sun|meds/.test(g.bothToday), "with your own report, the sample reports add no habits today (no B12 food, sun or supplements from the samples; same habits as with your own report alone)", g);
+  ck(g.planToday === g.bothToday, "Plan and Today still list the same habits when sample reports sit next to your own", { plan: g.planToday, today: g.bothToday });
+  ck(g.bothPast === g.smpPast && g.bothPast !== g.ownToday, "a day before your own report was saved keeps the plan it had from the sample reports", g);
+  ck(g.crit === "alt" && /Sample reports are not counted now that you have your own report/.test(g.note) && / · Own Lab$/.test(g.sub), "Results → Overview lists only your own results, says the samples aren't counted, and the header shows your own report", { crit: g.crit, sub: g.sub });
+  ck(g.tl.some(t => /sample/.test(t) && /Not counted: you have your own report/.test(t)) && g.tl.some(t => /Own Lab/.test(t) && !/Not counted/.test(t)), "Your reports still lists the sample report, marked 'Not counted'", g.tl);
+  ck(g.smpCrit === "b12,hba1c,vitd", "with only the sample reports, their results are shown as before", g.smpCrit);
+  ck(/From your report of Mar 1, 2026/.test(g.fromAlt) && g.fromVitd === "" && g.fromHb === "", "a result from an earlier report (ALT, 1 Mar) says 'From your report of Mar 1, 2026'; results from the newest report don't", { alt: g.fromAlt, vitd: g.fromVitd, hb: g.fromHb });
+  ck(g.tiles1 === "2,0,3" && g.sumC.s === "2,0,3" && /Also 1 result with no range/.test(g.sumC.t) && /Also 1 result with no range/.test(g.ovC), "one report: the Summary's boxes match Overview (2 need attention, 0 back in range, 3 normal), with the no-range note on both", { tiles: g.tiles1, sum: g.sumC.s });
+  ck(g.subOv === "2 high · 0 low||1 near the limit" && g.subSum === g.subOv, "under the tiles, on Overview and the Summary alike: '2 high · 0 low' under need attention, nothing under back in range (0), '1 near the limit' under normal (AST 38, limit 40)", { overview: g.subOv, summary: g.subSum });
+  ck(g.tiles2 === "1,1,1" && g.sumB.s === "0,1,1" && g.sumA.s === "2,0,1", "two reports: Overview counts ALT from the March report (1, 1, 1); June's Summary has only June's tests (0 need attention, vitamin D back in range, 1 normal); March's Summary 2, 0, 1", { ov: g.tiles2, june: g.sumB.s, march: g.sumA.s });
+  ck(g.subNone === 0, "everything comfortably in range: no small lines under the tiles", g.subNone);
+  ck(g.subLow === "1 high · 2 low", "a report with ALT high and haemoglobin and vitamin D low shows '1 high · 2 low'", g.subLow);
+  ck(g.sumOwn.s === "1,0,2" && !/Sample Lab/.test(g.sumOwn.t), "your own report's Summary never counts a sample report's values (vitamin D isn't 'back in range' from the sample's 14)", g.sumOwn.s);
+  const h = await p.evaluate(async () => {
+    const T_ = (key, value, low, high, unit) => ({ key, name: key, value, low, high, unit });
+    state = shape({ ...state, start: add(TODAY, -20), plan: {}, reports: [{ id: "s1", sample: true, date: add(TODAY, -200), added: add(TODAY, -15), lab: "Sample Lab", tests: [T_("vitd", 14, 30, 100, "ng/mL"), T_("b12", 150, 211, 911, "pg/mL")] },
+      { id: "o1", date: add(TODAY, -40), added: add(TODAY, -5), lab: "Own Lab", tests: [T_("vitd", 45, 30, 100, "ng/mL"), T_("alt", 60, 0, 50, "U/L")] }] }); persist(); render();
+    ResetSearch.open(""); await new Promise(r => setTimeout(r, 100)); const chips = document.getElementById("askSuggest").innerText; ResetSearch.close();
+    // first own report saved next to the sample reports: the banner treats it as your first report, not a change from the samples
+    state.reports = state.reports.filter(r => r.sample); persist(); render(); show("health");
+    HealthUI.review({ date: add(TODAY, -3), lab: "Own Lab", tests: [T_("vitd", 45, 30, 100, "ng/mL"), T_("alt", 60, 0, 50, "U/L")], count: 2 });
+    await new Promise(r => setTimeout(r, 200)); document.querySelector('#sheet [data-x="save"]').click(); await new Promise(r => setTimeout(r, 300));
+    document.querySelector("#cele [data-x], #cele button")?.click();
+    const ban = (document.querySelector('#hBody [data-pane="ov"] .banner, #hBody [data-pane="ov"] .wbanner') || document.querySelector('#hBody [data-pane="ov"]')).innerText;
+    return { chips, ban: ban.slice(0, 300) };
+  });
+  ck(/Why is my ALT/i.test(h.chips) && !/Vitamin D|B12/i.test(h.chips.split("\n").filter(x => /^Why is my/.test(x)).join(" ")), "Ask's suggested questions come from your own results, not the sample reports (ALT, not vitamin D or B12)", h.chips);
+  ck(/Your plan is now personalised/.test(h.ban) && !/back in range/.test(h.ban.split("\n").slice(0, 4).join(" ")), "saving your first own report next to the sample reports: 'What changed' treats it as your first report (no 'back in range' from the sample's vitamin D)", h.ban);
   require("./log")(!errs.length, "no page errors", JSON.stringify(errs)); console.log("page errors:", errs.length ? errs : "none"); await b.close(); process.exit(fail || errs.length ? 1 : 0);
 })();

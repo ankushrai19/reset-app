@@ -326,13 +326,13 @@
 
   function run(q) {
     last = q.trim();
-    $("askOut").innerHTML = last ? view(answer(last, app.getState().reports || [])) : "";
+    $("askOut").innerHTML = last ? view(answer(last, R.counted(app.getState().reports || []))) : "";
     $("askClear").hidden = !last;
   }
   const screen = $("askScreen");
   // 3.28: suggestions start from your own results: up to 2 out-of-range tests (most serious first), then the general ones
   function suggest() {
-    const reps = app.getState().reports || [];
+    const reps = R.counted(app.getState().reports || []);
     if (!reps.length) return SUGGEST;
     const L = R.latest(reps), S = window.ReportSummary;
     let bad = Object.entries(L).filter(([k, t]) => t.status === "low" || t.status === "high").map(([k, t]) => ({ ...t, key: k }));
