@@ -412,7 +412,8 @@
     if (urine.length) report.urine = urine;
     const st = app.getState(), before = [...(st.reports || [])];
     st.reports = [...before, report];
-    banner = { date: report.date, id: report.sample ? null : report.id, ...changesSince(before, st.reports) }; pane = "ov";
+    const kind = l => l.filter(r => !!r.sample === !!report.sample);   // 3.52: an own report is never compared with the samples
+    banner = { date: report.date, id: report.sample ? null : report.id, ...changesSince(kind(before), kind(st.reports)) }; pane = "ov";
     app.save({ reports: true }); closeSheet(); app.show("health"); app.render(); window.scrollTo(0, 0);
     // 3.35: the first own report starts the plan: show "Your 12 weeks start today" once (Easy start only)
     if (!report.sample && !before.some(r => !r.sample) && typeof window.checkMilestone === "function") setTimeout(() => window.checkMilestone(true), 1200);
@@ -421,7 +422,7 @@
   function showSummary(id) {
     const all = app.getState().reports || [], r = all.find(x => x.id === id);
     if (!r || !window.ReportSummary) { closeSheet(); return; }
-    openSheet(window.ReportSummary.html(r, all, bar));
+    openSheet(window.ReportSummary.html(r, all.filter(x => !!x.sample === !!r.sample), bar));
     // 3.9: which doctor visit looked at this report, and which visit's tests it answers
     const links = window.ResetDoctor ? ResetDoctor.reportLinksHTML(id) : "", head = $("sheetIn").querySelector(".shead");
     if (links) head ? head.insertAdjacentHTML("afterend", links) : $("sheetIn").insertAdjacentHTML("afterbegin", links);
@@ -535,7 +536,7 @@
   }
   // 3.27: the values of one test over your reports (same kind: your own or the sample ones), oldest first; one per test date
   function points(key) {
-    const reps = (app.getState().reports || []).filter(r => (r.tests || []).some(x => x.key === key));
+    const reps = R.counted(app.getState().reports || []).filter(r => (r.tests || []).some(x => x.key === key));
     if (!reps.length) return [];
     const newest = [...reps].sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (a.added || "") < (b.added || "") ? 1 : -1)[0];
     const byDate = {};
@@ -553,9 +554,11 @@
     const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.value).toFixed(1)}`).join(" ");
     return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${d}"/><circle cx="${x(pts.length - 1).toFixed(1)}" cy="${y(pts.at(-1).value).toFixed(1)}" r="2.6"/></svg>`;
   }
+  // 3.52: the date of the newest counted report; a result from an earlier report says so under its row
+  let newest = "";
   function row(k, t) {
     const c = R.CATALOG[k], maint = t.phase === "maintain", st = maint ? "maint" : t.status, pts = points(k), n = Math.max(pts.length, 1);
-    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status === "none" ? "no range" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(t.status === "none" ? "No healthy range on your report" : `Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span>${(() => { const ni = R.indiaNote({ ...t, key: k }); return ni && ni.flag ? `<span class="rin">${esc(ni.short)}</span>` : ""; })()}</button>`;
+    return `<button type="button" class="rrow st-${st}" data-m="${k}"><span class="rn">${esc(c.name)}</span><span class="rv2"><b>${t.value}</b> <small>${esc(t.unit || c.unit)}</small></span><span class="pill2">${maint ? "back in range" : t.status === "ok" ? "OK" : t.status === "none" ? "no range" : t.status}</span><span class="rb">${bar(t).split('<div class="rlab">')[0]}</span><span class="rr"><span class="rrg">${esc(t.status === "none" ? "No healthy range on your report" : `Healthy ${rangeText(t)}\u00a0${t.unit || c.unit}`)}</span>${spark(t, pts)}<span class="rrn">${n === 1 ? "1 report" : `${n} reports`}</span></span>${(() => { const ni = R.indiaNote({ ...t, key: k }); return ni && ni.flag ? `<span class="rin">${esc(ni.short)}</span>` : ""; })()}${newest && t.date && t.date !== newest ? `<span class="rfrom">${esc(T("From your report of {date}").replace("{date}", fmtDate(t.date)))}</span>` : ""}</button>`;
   }
   // 3.39, safety net: results the app doesn't track yet, newest per name, from reports of the same kind as the newest
   // (own or sample); judged by the lab's range only
@@ -612,12 +615,14 @@
         <p class="note">Want to see how it works first? Tap <b>Try sample reports</b> for two made-up reports.</p></div>`;
       return;
     }
-    const S = window.ReportSummary, p = R.plan(reports), L = p.latest, keys = Object.keys(L);
+    // 3.52: once you have your own report, the sample reports are listed but not counted
+    const use = R.counted(reports), skipped = reports.length - use.length;
+    const S = window.ReportSummary, p = R.plan(use), L = p.latest, keys = Object.keys(L);
     const active = S.sortBad(keys.filter(k => L[k].phase === "active").map(k => ({ ...L[k], key: k })));
     const maint = keys.filter(k => L[k].phase === "maintain"), normal = keys.filter(k => L[k].status === "ok" && L[k].phase !== "maintain"), norange = keys.filter(k => L[k].status === "none");
-    const last = [...reports].sort((a, b) => a.date < b.date ? 1 : -1)[0];
+    const last = [...use].sort((a, b) => a.date < b.date ? 1 : -1)[0]; newest = last.date;
     $("hSub").textContent = `${fmtDate(last.date)}${last.lab ? " · " + last.lab : ""}${last.name ? " · " + last.name : ""}`;
-    const today = isoToday(), rt = R.retest(reports, today);
+    const today = isoToday(), rt = R.retest(use, today);
     const chip = rt && (rt.due || rt.doctor.length) ? `<button type="button" class="ntchip" data-x="nt"><span class="eyebrow">Next test</span><b>${rt.routine ? "Yearly check-up" : rt.due ? esc((n => n.length > 3 ? n.slice(0, 3).join(", ") + " + " + (n.length - 3) + " more" : n.join(", "))(rt.together.map(i => R.CATALOG[i.key].name.replace(/ \(.*\)/, "")))) : "Ask your doctor"}</b><span>${rt.due ? (rt.overdue ? "overdue · " : "around ") + esc(shortDate(rt.due)) : "doctor's schedule"}</span></button>` : "";
     const adds = Object.values(p.adds), lighter = Object.values(p.tags).filter(t => t.maint).length;
     const planLine = adds.length || lighter || active.length ? `<button type="button" class="planline" data-x="plan">Your plan follows these results${adds.length ? `: ${adds.length} habit${adds.length > 1 ? "s" : ""} added` : ""}${lighter ? `${adds.length ? "," : ":"} some lighter for now` : ""}. <b>See Plan</b></button>` : "";
@@ -631,6 +636,7 @@
         <div class="stat gt gok"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><b>${normal.length}</b><span>normal</span></div>
         ${chip}
       </div>
+      ${skipped ? `<p class="note gtnote">${esc(T("Sample reports are not counted now that you have your own report."))}</p>` : ""}
       ${norange.length ? `<p class="note gtnote">${esc((norange.length === 1 ? T("Also 1 result with no range on your report.") : T("Also {n} results with no range on your report.").replace("{n}", norange.length)))}</p>` : ""}
       ${active.length ? `<div class="sect crit"><h2 class="h3">Needs attention</h2><div class="card rlist">${active.map(t => row(t.key, L[t.key])).join("")}</div>
         <button type="button" class="btn crall" data-x="all">${esc(T("See all {n} results").replace("{n}", keys.length))}</button></div>` : ""}
@@ -643,12 +649,12 @@
       ${S.questionsHTML(window.BodyMap ? BodyMap.questionsFor(L) : S.questions(Object.values(L), Object.keys(L)))}
       ${planLine}`;
     const all = `<p class="note">Tap a result for what it means, why it happens and what helps.</p>
-      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}${group("No range on your report", norange, false)}${urineHTML(reports)}${otherHTML(reports)}`;
+      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}${group("No range on your report", norange, false)}${urineHTML(use)}${otherHTML(use)}`;
     const tests = `${window.ResetDoctor ? ResetDoctor.testsHTML() : ""}<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
       <div class="sect"><h2 class="h3">Your reports <span class="note">${reports.length}</span></h2>${canPick ? `<div class="cmpbar" data-cmpbar><button type="button" class="btn" data-cmp></button><span class="note" data-cmphint></span></div>` : window.ResetCompare && reports.length === 1 ? `<p class="note">Upload one more report to compare them.</p>` : ""}<div class="card" style="padding:2px 14px">
-        ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results${(r.urine || []).length ? " · <span>urine test</span>" : ""}</div>${who(r)}${attention(r)}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
+        ${timeline(reports).map(e => e.v ? visitHTML(e.v) : (r => `<div class="tl"><div class="rep">${canPick ? `<label class="pick"><input type="checkbox" data-pick="${r.id}"${picked.includes(r.id) ? " checked" : ""} aria-label="Compare the report from ${esc(fmtDate(r.date))}"></label>` : ""}<div style="flex:1;min-width:0"><b>${esc(fmtDate(r.date))}</b>${r.sample ? '<span class="tag">sample</span>' : ""}<div class="note">${esc(r.lab || "Lab not named")} · ${r.tests.length} results${(r.urine || []).length ? " · <span>urine test</span>" : ""}</div>${who(r)}${attention(r)}${r.sample && skipped ? `<div class="note">${esc(T("Not counted: you have your own report."))}</div>` : ""}${window.ResetDoctor ? ResetDoctor.reportLinksHTML(r.id) : ""}</div>
           <div class="row">${confirmDel === r.id ? `<button class="btn" type="button" data-del-no>Keep</button><button class="btn danger" type="button" data-del-yes="${r.id}">Delete</button>` : `<button class="btn" type="button" data-sum="${r.id}">Summary</button><button class="btn" type="button" data-del="${r.id}" aria-label="Delete report from ${esc(fmtDate(r.date))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`}</div></div></div>`)(e.r)).join("")}
         <p class="note" style="padding:8px 0">Each report's summary shows it as it was on that date.</p></div></div>
       <button type="button" class="upcard" data-x="upload"><b>Upload a new report</b><span class="note">PDF, photo or screenshot. Up to 12 pages. You check every number before it's saved.</span></button>`;
@@ -678,7 +684,7 @@
   panel.innerHTML = `<div class="backdrop" data-x="pclose"></div><div class="panel" role="dialog" aria-modal="true" aria-label="Result details"><div class="grab" aria-hidden="true"></div><button class="btn pclose" type="button" data-x="pclose">Close</button><div id="panelIn"></div></div>`;
   document.body.appendChild(panel);
   function openPanel(k) {
-    const reports = app.getState().reports || [], L = R.latest(reports), t = { ...L[k], key: k };
+    const reports = R.counted(app.getState().reports || []), L = R.latest(reports), t = { ...L[k], key: k };
     $("panelIn").innerHTML = window.ReportSummary.detailHTML(t, bar, trend, history, reports);
     panel.hidden = false; document.body.style.overflow = "hidden";
     panel.querySelector(".panel").scrollTop = 0; panel.querySelector(".pclose").focus();

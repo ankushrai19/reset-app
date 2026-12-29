@@ -833,5 +833,7 @@
     return { routine: false, due: first, overdue: !!(today && first < today), together, later: items.filter(i => i.due > window), doctor, all: items };
   }
 
-  window.ResetRules = { ABS, INDIA, indiaNote, PDIR, otherSide, origin, byOrigin, usTag, BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  // 3.52: the reports that count for results and the plan: your own once you have one; the sample reports only while you have none
+  function counted(reports) { const all = reports || [], own = all.filter(r => !r.sample); return own.length ? own : all; }
+  window.ResetRules = { counted, ABS, INDIA, indiaNote, PDIR, otherSide, origin, byOrigin, usTag, BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();

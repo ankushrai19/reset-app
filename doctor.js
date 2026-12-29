@@ -145,7 +145,7 @@
   // done when a report saved on or after the day it was added has that test (or ticked by hand for other tests)
   function testReport(t) {
     if (!t.key || t.done) return null;
-    return (app.getState().reports || []).filter(r => (r.added || r.date) >= t.added && r.tests.some(x => x.key === t.key))
+    return (app.getState().reports || []).filter(r => !r.sample && (r.added || r.date) >= t.added && r.tests.some(x => x.key === t.key))
       .sort((a, b) => (a.added || a.date) < (b.added || b.date) ? -1 : 1)[0] || null;
   }
   function testDone(t) {

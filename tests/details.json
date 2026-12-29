@@ -2399,6 +2399,31 @@
     "Two family members with the same first name count as the same person"
    ],
    "manual": []
+  },
+  {
+   "id": "SC-PLN-04",
+   "area": "Plan and Today",
+   "title": "Results, Summary and the plan agree; sample reports count only until your own report (3.52)",
+   "why": "Sample reports left next to a real report used to add habits for made-up problems and show made-up results as the person's own; the three result screens also counted the same results differently.",
+   "cases": [
+    "PLN-018",
+    "PLN-019",
+    "PLN-020",
+    "PLN-021",
+    "PLN-022",
+    "PLN-023",
+    "PLN-024",
+    "PLN-025",
+    "PLN-026",
+    "PLN-027",
+    "PLN-028",
+    "PLN-029"
+   ],
+   "gaps": [
+    "Trends graphs don't use reports, so nothing to check there",
+    "A sample report added after your own report is listed but never counted (by design)"
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -18022,6 +18047,164 @@
    "expected": [
     "Header ends with 'Old Lab'",
     "No empty name or file line"
+   ]
+  },
+  "PLN-018": {
+   "title": "Samples add no habits once you have your own report",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Pixel 7. Start 20 days ago. Made-up sample report (vitamin D 14, B12 150, HbA1c 6.1) added 15 days ago; own report (vitamin D 45, ALT 60, haemoglobin 14.2) saved 5 days ago.",
+   "steps": [
+    "Compare today's habits with and without the sample report"
+   ],
+   "expected": [
+    "The same habits; no B12 food, sun or supplements from the samples"
+   ]
+  },
+  "PLN-019": {
+   "title": "Plan and Today agree with samples present",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7. Start 20 days ago. Made-up sample report (vitamin D 14, B12 150, HbA1c 6.1) added 15 days ago; own report (vitamin D 45, ALT 60, haemoglobin 14.2) saved 5 days ago.",
+   "steps": [
+    "Compare Plan's list for today's phase with Today's habits"
+   ],
+   "expected": [
+    "Same habit ids"
+   ]
+  },
+  "PLN-020": {
+   "title": "A day before your own report keeps its plan",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Pixel 7. Start 20 days ago. Made-up sample report (vitamin D 14, B12 150, HbA1c 6.1) added 15 days ago; own report (vitamin D 45, ALT 60, haemoglobin 14.2) saved 5 days ago.",
+   "steps": [
+    "Look at the habits of 8 days ago (after the sample, before your own report)"
+   ],
+   "expected": [
+    "Same as with the sample report alone (B12 food, sun, supplements)",
+    "Different from today"
+   ]
+  },
+  "PLN-021": {
+   "title": "Overview shows only your own results",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Pixel 7. Start 20 days ago. Made-up sample report (vitamin D 14, B12 150, HbA1c 6.1) added 15 days ago; own report (vitamin D 45, ALT 60, haemoglobin 14.2) saved 5 days ago.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "Needs attention: ALT only",
+    "Note 'Sample reports are not counted now that you have your own report.'",
+    "Header ends '· Own Lab'"
+   ]
+  },
+  "PLN-022": {
+   "title": "Sample report listed as not counted",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Pixel 7. Start 20 days ago. Made-up sample report (vitamin D 14, B12 150, HbA1c 6.1) added 15 days ago; own report (vitamin D 45, ALT 60, haemoglobin 14.2) saved 5 days ago.",
+   "steps": [
+    "Open Results → Tests → Your reports"
+   ],
+   "expected": [
+    "The sample report is listed with 'sample' and 'Not counted: you have your own report.'",
+    "Your own report has no such note"
+   ]
+  },
+  "PLN-023": {
+   "title": "Only sample reports: shown as before",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Only the sample report.",
+   "steps": [
+    "Open Results → Overview"
+   ],
+   "expected": [
+    "Needs attention: B12, HbA1c, vitamin D"
+   ]
+  },
+  "PLN-024": {
+   "title": "A result from an earlier report is dated",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Report 1 Mar 2026: vitamin D 12, ALT 70, haemoglobin 14. Report 1 Jun 2026: vitamin D 40, haemoglobin 14.5 (no ALT).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "ALT row: 'From your report of Mar 1, 2026'",
+    "Vitamin D and haemoglobin rows: no such line"
+   ]
+  },
+  "PLN-025": {
+   "title": "Summary boxes match Overview (one report)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "One report: ALT 60 and GGT 63 (high), AST 38 (near its limit 40), albumin 4.6, haemoglobin 14.2, indirect bilirubin 0.6 with no range.",
+   "steps": [
+    "Open Overview",
+    "Open the report's Summary"
+   ],
+   "expected": [
+    "Both: 2 need attention, 0 back in range, 3 normal",
+    "Summary: '1 in range but close to the limit.'",
+    "Both: 'Also 1 result with no range on your report.'"
+   ]
+  },
+  "PLN-026": {
+   "title": "Two reports: each screen counts what it should",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "The two reports of PLN-024.",
+   "steps": [
+    "Open Overview",
+    "Open each report's Summary"
+   ],
+   "expected": [
+    "Overview: 1 need attention (ALT from March), 1 back in range (vitamin D), 1 normal",
+    "June Summary: 0, 1, 1",
+    "March Summary: 2, 0, 1"
+   ]
+  },
+  "PLN-027": {
+   "title": "Your Summary never uses a sample's values",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Pixel 7. Start 20 days ago. Made-up sample report (vitamin D 14, B12 150, HbA1c 6.1) added 15 days ago; own report (vitamin D 45, ALT 60, haemoglobin 14.2) saved 5 days ago.",
+   "steps": [
+    "Open your own report's Summary"
+   ],
+   "expected": [
+    "1 need attention, 0 back in range, 2 normal (vitamin D isn't back in range from the sample's 14)",
+    "'Sample Lab' isn't mentioned"
+   ]
+  },
+  "PLN-028": {
+   "title": "Ask suggests questions from your own results",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Sample report (vitamin D 14, B12 150) and own report (vitamin D 45, ALT 60).",
+   "steps": [
+    "Open Ask"
+   ],
+   "expected": [
+    "'Why is my ALT … high?' is suggested",
+    "No question about vitamin D or B12"
+   ]
+  },
+  "PLN-029": {
+   "title": "First own report next to samples counts as your first",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Only the sample report (vitamin D 14, B12 150).",
+   "steps": [
+    "Save your own report (vitamin D 45, ALT 60)"
+   ],
+   "expected": [
+    "The banner says 'Your plan is now personalised' (first report)",
+    "No 'back in range' from the sample's vitamin D"
    ]
   }
  },

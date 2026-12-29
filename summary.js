@@ -197,8 +197,10 @@
   }
 
   function html(report, all, barFn) {
-    const { bad, close, ok, none } = build(report, all);
+    const { rows, bad, close, ok, none } = build(report, all);
     const above = bad.filter(t => t.status === "high").length, below = bad.filter(t => t.status === "low").length;
+    // 3.52: the same three counts as Results → Overview and All results (back in range = in range after being out of range)
+    const inr = rows.filter(t => t.status === "ok"), back = inr.filter(t => t.phase === "maintain"), normal = inr.filter(t => t.phase !== "maintain");
     const plan = R.plan(all.filter(r => r.date <= report.date));
     const eat = uniq(bad.flatMap(t => infoFor(t).eat || [])).slice(0, 10);
     const avoid = uniq(bad.flatMap(t => infoFor(t).avoid || [])).slice(0, 8);
@@ -220,12 +222,14 @@
     return `
       <div class="shead"><div><span class="eyebrow">Report summary</span><h2 id="sheetTitle">${esc(fmtDate(report.date))}${report.lab ? " · " + esc(report.lab) : ""}</h2>${window.HealthUI && HealthUI.who ? HealthUI.who(report) : ""}</div><button class="btn" type="button" data-x="close">Done</button></div>
       ${report.sample ? `<p class="testmode">This summary is built from sample results.</p>` : ""}
-      <div class="hsum" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-        <div class="stat"><b style="color:var(--bad)">${above}</b><span>above range</span></div>
-        <div class="stat"><b style="color:var(--sky)">${below}</b><span>below range</span></div>
-        <div class="stat"><b style="color:var(--sun)">${close.length}</b><span>near the limit</span></div>
-        <div class="stat"><b style="color:var(--done)">${ok.length}</b><span>normal</span></div>
+      <div class="hsum" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="stat"><b style="color:var(--bad)">${bad.length}</b><span>need attention</span></div>
+        <div class="stat"><b style="color:var(--done)">${back.length}</b><span>back in range</span></div>
+        <div class="stat"><b>${normal.length}</b><span>normal</span></div>
       </div>
+      ${bad.length ? `<p class="note sumsplit">${esc(T(above === 1 ? "1 above range" : "{n} above range").replace("{n}", above))} · ${esc(T(below === 1 ? "1 below range" : "{n} below range").replace("{n}", below))}</p>` : ""}
+      ${close.length ? `<p class="note sumsplit">${esc(T(close.length === 1 ? "1 in range but close to the limit." : "{n} in range but close to the limit.").replace("{n}", close.length))}</p>` : ""}
+      ${none.length ? `<p class="note sumsplit">${esc(T(none.length === 1 ? "Also 1 result with no range on your report." : "Also {n} results with no range on your report.").replace("{n}", none.length))}</p>` : ""}
       ${bad.length ? `<div class="card"><span class="eyebrow">If you read only one thing</span><h3 style="margin:4px 0 8px">What to fix, in order</h3>
         <ol class="prio">${bad.slice(0, 5).map(t => `<li><b>${esc(R.CATALOG[t.key].name)} is ${t.status} (${t.value}, healthy ${esc(rangeText(t))}).</b> ${esc(infoFor(t).act || "")}</li>`).join("")}</ol></div>`
         : (bad.length + close.length + ok.length) ? `<div class="cheer">Everything the app tracks in this report is in range.</div>` : ""}

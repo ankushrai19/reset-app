@@ -207,7 +207,7 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .glance .ggood{background:linear-gradient(160deg,var(--done-soft),color-mix(in srgb,var(--done-soft) 70%,var(--paper)));border-color:color-mix(in srgb,var(--done) 35%,transparent);color:var(--done)}
 .glance .gok{color:var(--acc-fg)}
 .glance .gt{container-type:inline-size}
-.gtnote{margin:8px 2px 0}
+.gtnote{margin:8px 2px 0}.sumsplit{margin:6px 2px 0}
 .rwho{display:flex;flex-direction:column;gap:1px;margin-top:2px;min-width:0}.rwho .rname{font-size:.86rem;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.rwho .rfile{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}.rvfile{margin:4px 2px 0;font-size:.75rem;overflow-wrap:anywhere}.cmpwho{display:flex;flex-direction:column;gap:6px;margin:6px 0}.crit{margin-top:14px}.crit .crall,.bmexp{width:100%;margin-top:10px}
 .glance .gt span{color:var(--ink);font-weight:600;white-space:nowrap;font-size:min(.8rem,12.5cqi)}
 :root[data-lang="hi"] .glance .gt span{font-size:min(.88rem,15cqi)}
@@ -247,7 +247,7 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .rrow .rr{grid-area:r;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);min-width:0}
 .rrow .rrg{flex:1;min-width:0}
 .rrow .rrn{white-space:nowrap}
-.rrow:has(.rin){grid-template-areas:"n v" "b p" "r r" "i i"}
+.rrow:has(.rin){grid-template-areas:"n v" "b p" "r r" "i i"}.rrow .rfrom{grid-area:f;font-size:.75rem;color:var(--muted)}.rrow:has(.rfrom){grid-template-areas:"n v" "b p" "r r" "f f"}.rrow:has(.rin):has(.rfrom){grid-template-areas:"n v" "b p" "r r" "i i" "f f"}
 .rrow .rin{grid-area:i;font-size:.78rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
 .rrow .rin::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun)}
 .notice.col{flex-direction:column;gap:4px}
@@ -1122,7 +1122,7 @@ const PHASES=[
 let MILE={};
 const fmtShort=d=>parse(d).toLocaleDateString(window.I18N&&I18N.loc,{day:"numeric",month:"short"});
 function computeMile(){
-  const m={},R=window.ResetRules,reps=state.reports||[];
+  const m={},R=window.ResetRules,reps=cntd();
   if(!R||!reps.length){m[endDate()]="Repeat your blood tests";return m}
   const rt=R.retest(reps,TODAY);if(!rt)return m;
   const items=rt.routine?[{key:null,due:rt.due}]:rt.all;
@@ -1177,7 +1177,9 @@ function focusIds(list){const rank=h=>(h.pk&&!h.maint?0:GENTLE.includes(h.id)?1:
   const s=[...list].sort((a,b)=>rank(a)-rank(b));let f=s.filter(h=>rank(h)<200).slice(0,5);if(f.length<3)f=s.slice(0,Math.min(3,s.length));
   return new Set(f.map(h=>h.id))}
 // A day uses the reports that were in the app on that day, so a new report never re-scores past days.
-const repsOn=date=>(state.reports||[]).filter(r=>(r.added||r.date)<=date);
+// 3.52: sample reports count only while there is no own report (on that day: days before your first report keep the plan they had)
+const cntd=(list=state.reports||[])=>window.ResetRules?ResetRules.counted(list):list;
+const repsOn=date=>cntd((state.reports||[]).filter(r=>(r.added||r.date)<=date));
 function habits(date){const n=dayN(date),p=phaseOf(n),wd=parse(date).getDay();
   let list=p.habits;
   if(paused())list=list.filter(h=>GENTLE.includes(h.id));
@@ -1279,7 +1281,7 @@ function renderToday(){
 
   // blood test due soon (today only)
   const rc=document.getElementById("retestCard"),R2=window.ResetRules;
-  const rt=isToday&&R2&&state.reports&&state.reports.length?R2.retest(state.reports,TODAY):null;
+  const rt=isToday&&R2&&state.reports&&state.reports.length?R2.retest(cntd(),TODAY):null;
   const soon=rt&&rt.due&&diff(TODAY,rt.due)<=14;
   rc.hidden=!soon;if(!soon)rc.innerHTML="";
   if(soon){const names=(rt.routine?["Yearly check-up"]:rt.together.map(i=>R2.CATALOG[i.key].name.replace(/ \(.*\)/,"")));const dd=diff(TODAY,rt.due);
@@ -1432,7 +1434,7 @@ document.getElementById("agreeShow").addEventListener("click",()=>showConsent(tr
 if(!localStorage.getItem(AGREE))showConsent(false);
 function renderPlan(){
   const cur=phaseOf(dayN(TODAY)).n,f=x=>parse(x).toLocaleDateString(window.I18N&&I18N.loc,{day:"numeric",month:"short"});
-  const reps=state.reports||[], R=window.ResetRules, personal=!!(R&&reps.length)&&!paused();
+  const reps=cntd(), R=window.ResetRules, personal=!!(R&&reps.length)&&!paused();
   const last=personal?[...reps].sort((a,b)=>a.date<b.date?1:-1)[0]:null;
   let intro="";
   if(personal){
@@ -1557,7 +1559,7 @@ document.getElementById("calAdd").onclick=async()=>{const f=new File([icsFile()]
 
 // ---------- safety notes (Today, Plan; pregnancy also on Results) ----------
 // Sugar in the diabetes range: HbA1c 6.5% or more, or fasting glucose 126 or more (ADA, MedlinePlus).
-function sugarHigh(){const R=window.ResetRules;if(!R||!(state.reports||[]).length)return false;const L=R.latest(state.reports);
+function sugarHigh(){const R=window.ResetRules;if(!R||!(state.reports||[]).length)return false;const L=R.latest(cntd());
   return (L.hba1c&&L.hba1c.value>=6.5)||(L.glucose&&L.glucose.value>=126)}
 function safetyHTML(withButtons,pregOnly){const pf=profile(),ack=state.plan.ack||{},out=[];
   const card=(title,body,key)=>`<div class="safe" role="note"><h3>${title}</h3>${body.map(b=>`<p>${b}</p>`).join("")}${withButtons&&key?`<button class="btn" type="button" data-ack="${key}">I've talked to my doctor</button>`:""}</div>`;
