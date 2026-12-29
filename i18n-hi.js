@@ -707,6 +707,7 @@ I18N.load({
   "Whole body": "पूरा शरीर", "Illustration, not a scan of you": "यह चित्र है, आपके शरीर का स्कैन नहीं", "Illustration": "चित्र",
   "Thyroid": "थायरॉइड", "Heart and blood vessels": "दिल और रक्त वाहिकाएँ", "Blood sugar": "ब्लड शुगर", "Kidneys": "किडनी",
   "Blood, iron and B12": "खून, आयरन और B12", "Bones and muscles": "हड्डियाँ और मांसपेशियाँ",
+  "Patient name": "मरीज़ का नाम", "File:": "फ़ाइल:", "This report seems to be for someone else": "यह रिपोर्ट किसी और की लगती है", "Your earlier reports are for": "आपकी पिछली रिपोर्टें इनकी हैं:", "This one says": "इसमें नाम है:", "The app makes one plan from your own reports, so someone else's results would change it.": "ऐप आपकी अपनी रिपोर्टों से एक प्लान बनाता है, इसलिए किसी और के नतीजे उसे बदल देंगे।", "Save as mine": "मेरी रिपोर्ट के रूप में सेव करें",
   "Explain {name}": "{name} के बारे में जानें", "Also 1 result with no range on your report.": "आपकी रिपोर्ट में 1 और नतीजा है जिसकी सामान्य सीमा नहीं दी गई।", "Also {n} results with no range on your report.": "आपकी रिपोर्ट में {n} और नतीजे हैं जिनकी सामान्य सीमा नहीं दी गई।", "See all {n} results": "सभी {n} नतीजे देखें",
   "Not tested yet": "अभी टेस्ट नहीं हुआ", "{n} to look at": "{n} पर ध्यान दें", "All in range": "सब सामान्य सीमा में",
   "None of your reports has these tests: {list}. Ask your doctor whether you need them.": "आपकी किसी रिपोर्ट में ये टेस्ट नहीं हैं: {list}। डॉक्टर से पूछें कि क्या आपको इनकी ज़रूरत है।",

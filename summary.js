@@ -218,7 +218,7 @@
       </div>`;
     };
     return `
-      <div class="shead"><div><span class="eyebrow">Report summary</span><h2 id="sheetTitle">${esc(fmtDate(report.date))}${report.lab ? " · " + esc(report.lab) : ""}</h2></div><button class="btn" type="button" data-x="close">Done</button></div>
+      <div class="shead"><div><span class="eyebrow">Report summary</span><h2 id="sheetTitle">${esc(fmtDate(report.date))}${report.lab ? " · " + esc(report.lab) : ""}</h2>${window.HealthUI && HealthUI.who ? HealthUI.who(report) : ""}</div><button class="btn" type="button" data-x="close">Done</button></div>
       ${report.sample ? `<p class="testmode">This summary is built from sample results.</p>` : ""}
       <div class="hsum" style="grid-template-columns:repeat(4,minmax(0,1fr))">
         <div class="stat"><b style="color:var(--bad)">${above}</b><span>above range</span></div>
