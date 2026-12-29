@@ -114,7 +114,13 @@ const URL = process.env.URL || "http://localhost:8790/";
     out.tiles2 = tiles(); out.sumB = sumStats("b"); out.sumA = sumStats("a");
     // one report with a near-limit result and a result with no range
     setR([{ id: "c", date: "2026-05-28", added: "2026-06-01", lab: "L", tests: [T_("alt", 60, 0, 50, "U/L"), T_("ggt", 63, 0, 60, "U/L"), T_("ast", 38, 0, 40, "U/L"), T_("alb", 4.6, 3.5, 5.2, "g/dL"), T_("ibili", 0.6, null, null, "mg/dL"), T_("hb", 14.2, 13, 17, "g/dL")] }]); show("health");
-    out.tiles1 = tiles(); out.sumC = sumStats("c"); out.ovC = document.querySelector('#hBody [data-pane="ov"]').innerText;
+    out.tiles1 = tiles(); out.subOv = [...document.querySelectorAll('#hBody [data-pane="ov"] .glance .gt')].map(x => (x.querySelector(".gsub") || {}).textContent || "").join("|");
+    HealthUI.showSummary("c"); out.subSum = [...document.querySelectorAll("#sheetIn .hsum .stat")].map(x => (x.querySelector(".gsub") || {}).textContent || "").join("|"); document.querySelector('#sheet [data-x="close"]').click();
+    out.sumC = sumStats("c"); out.ovC = document.querySelector('#hBody [data-pane="ov"]').innerText;
+    setR([{ id: "d", date: "2026-05-28", added: "2026-06-01", lab: "L", tests: [T_("hb", 14.2, 13, 17, "g/dL"), T_("vitd", 50, 30, 100, "ng/mL")] }]); show("health");
+    out.subNone = document.querySelectorAll('#hBody [data-pane="ov"] .glance .gsub').length;
+    setR([{ id: "e", date: "2026-05-28", added: "2026-06-01", lab: "L", tests: [T_("hb", 11, 13, 17, "g/dL"), T_("vitd", 12, 30, 100, "ng/mL"), T_("alt", 70, 0, 50, "U/L")] }]); show("health");
+    out.subLow = (document.querySelector('#hBody [data-pane="ov"] .glance .gt .gsub') || {}).textContent;
     // the Summary of an own report never uses a sample report's values
     setR([...smp, own]); out.sumOwn = sumStats("o1");
     return out;
@@ -126,8 +132,11 @@ const URL = process.env.URL || "http://localhost:8790/";
   ck(g.tl.some(t => /sample/.test(t) && /Not counted: you have your own report/.test(t)) && g.tl.some(t => /Own Lab/.test(t) && !/Not counted/.test(t)), "Your reports still lists the sample report, marked 'Not counted'", g.tl);
   ck(g.smpCrit === "b12,hba1c,vitd", "with only the sample reports, their results are shown as before", g.smpCrit);
   ck(/From your report of Mar 1, 2026/.test(g.fromAlt) && g.fromVitd === "" && g.fromHb === "", "a result from an earlier report (ALT, 1 Mar) says 'From your report of Mar 1, 2026'; results from the newest report don't", { alt: g.fromAlt, vitd: g.fromVitd, hb: g.fromHb });
-  ck(g.tiles1 === "2,0,3" && g.sumC.s === "2,0,3" && /1 in range but close to the limit/.test(g.sumC.t) && /Also 1 result with no range/.test(g.sumC.t) && /Also 1 result with no range/.test(g.ovC), "one report: the Summary's boxes match Overview (2 need attention, 0 back in range, 3 normal), with '1 in range but close to the limit' and the no-range note on both", { tiles: g.tiles1, sum: g.sumC.s });
+  ck(g.tiles1 === "2,0,3" && g.sumC.s === "2,0,3" && /Also 1 result with no range/.test(g.sumC.t) && /Also 1 result with no range/.test(g.ovC), "one report: the Summary's boxes match Overview (2 need attention, 0 back in range, 3 normal), with the no-range note on both", { tiles: g.tiles1, sum: g.sumC.s });
+  ck(g.subOv === "2 high · 0 low||1 near the limit" && g.subSum === g.subOv, "under the tiles, on Overview and the Summary alike: '2 high · 0 low' under need attention, nothing under back in range (0), '1 near the limit' under normal (AST 38, limit 40)", { overview: g.subOv, summary: g.subSum });
   ck(g.tiles2 === "1,1,1" && g.sumB.s === "0,1,1" && g.sumA.s === "2,0,1", "two reports: Overview counts ALT from the March report (1, 1, 1); June's Summary has only June's tests (0 need attention, vitamin D back in range, 1 normal); March's Summary 2, 0, 1", { ov: g.tiles2, june: g.sumB.s, march: g.sumA.s });
+  ck(g.subNone === 0, "everything comfortably in range: no small lines under the tiles", g.subNone);
+  ck(g.subLow === "1 high · 2 low", "a report with ALT high and haemoglobin and vitamin D low shows '1 high · 2 low'", g.subLow);
   ck(g.sumOwn.s === "1,0,2" && !/Sample Lab/.test(g.sumOwn.t), "your own report's Summary never counts a sample report's values (vitamin D isn't 'back in range' from the sample's 14)", g.sumOwn.s);
   const h = await p.evaluate(async () => {
     const T_ = (key, value, low, high, unit) => ({ key, name: key, value, low, high, unit });

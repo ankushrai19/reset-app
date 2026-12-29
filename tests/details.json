@@ -2413,11 +2413,14 @@
     "PLN-022",
     "PLN-023",
     "PLN-024",
-    "PLN-025",
     "PLN-026",
     "PLN-027",
     "PLN-028",
-    "PLN-029"
+    "PLN-029",
+    "PLN-030",
+    "PLN-031",
+    "PLN-032",
+    "PLN-033"
    ],
    "gaps": [
     "Trends graphs don't use reports, so nothing to check there",
@@ -18138,21 +18141,6 @@
     "Vitamin D and haemoglobin rows: no such line"
    ]
   },
-  "PLN-025": {
-   "title": "Summary boxes match Overview (one report)",
-   "priority": "High",
-   "type": "Positive",
-   "pre": "One report: ALT 60 and GGT 63 (high), AST 38 (near its limit 40), albumin 4.6, haemoglobin 14.2, indirect bilirubin 0.6 with no range.",
-   "steps": [
-    "Open Overview",
-    "Open the report's Summary"
-   ],
-   "expected": [
-    "Both: 2 need attention, 0 back in range, 3 normal",
-    "Summary: '1 in range but close to the limit.'",
-    "Both: 'Also 1 result with no range on your report.'"
-   ]
-  },
   "PLN-026": {
    "title": "Two reports: each screen counts what it should",
    "priority": "Medium",
@@ -18205,6 +18193,60 @@
    "expected": [
     "The banner says 'Your plan is now personalised' (first report)",
     "No 'back in range' from the sample's vitamin D"
+   ]
+  },
+  "PLN-030": {
+   "title": "Summary boxes match Overview (one report)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "One report: ALT 60 and GGT 63 (high), AST 38 (near its limit 40), albumin 4.6, haemoglobin 14.2, indirect bilirubin 0.6 with no range.",
+   "steps": [
+    "Open Overview",
+    "Open the report's Summary"
+   ],
+   "expected": [
+    "Both: 2 need attention, 0 back in range, 3 normal",
+    "Both: 'Also 1 result with no range on your report.'"
+   ]
+  },
+  "PLN-031": {
+   "title": "Small lines under the tiles match on Overview and Summary",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "One report: ALT 60 and GGT 63 (high), AST 38 (near its limit 40), albumin 4.6, haemoglobin 14.2, indirect bilirubin 0.6 with no range.",
+   "steps": [
+    "Open Overview",
+    "Open the report's Summary"
+   ],
+   "expected": [
+    "Under need attention: '2 high · 0 low'",
+    "Under back in range: nothing (0)",
+    "Under normal: '1 near the limit'",
+    "The same on both screens"
+   ]
+  },
+  "PLN-032": {
+   "title": "No small lines when there is nothing to say",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "One report: haemoglobin 14.2, vitamin D 50 (both well inside the range).",
+   "steps": [
+    "Open Overview"
+   ],
+   "expected": [
+    "No small line under any tile"
+   ]
+  },
+  "PLN-033": {
+   "title": "High and low counted apart",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "One report: ALT 70 (high), haemoglobin 11 and vitamin D 12 (low).",
+   "steps": [
+    "Open Overview"
+   ],
+   "expected": [
+    "Under need attention: '1 high · 2 low'"
    ]
   }
  },
