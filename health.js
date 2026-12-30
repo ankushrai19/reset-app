@@ -322,7 +322,7 @@
   }
   function rangeText(t, asWritten) {
     t = asWritten ? { ...t, low: num(t.low), high: num(t.high) } : R.std({ ...t, value: num(t.value) ?? 0, low: num(t.low), high: num(t.high) });
-    const c = R.CATALOG[t.key] || {}, lo = t.low ?? c.low, hi = t.high ?? c.high;
+    const c = R.CATALOG[t.key] || {}, lo = t.low ?? c.low ?? R.floorLo(t), hi = t.high ?? c.high;
     if (lo == null && hi == null) return "not given on your report";
     if (hi == null) return `${lo}+`;
     if (c.dir === "high" || !lo) return `under ${hi}`;
@@ -434,7 +434,7 @@
   // ---------- Health tab ----------
   let open = null, confirmDel = null;
   function domain(t) {
-    const c = R.CATALOG[t.key], v = t.value; let lo = t.low ?? c.low, hi = t.high ?? c.high;
+    const c = R.CATALOG[t.key], v = t.value; let lo = t.low ?? c.low ?? R.floorLo(t), hi = t.high ?? c.high;
     // 3.39: a lab-only range can have one end only
     if (lo == null) lo = 0; if (hi == null) hi = Math.max(lo * 2, v * 1.2, 1);
     if (c.dir === "high") return [0, Math.max(hi * 1.6, v * 1.15)];
@@ -443,11 +443,11 @@
   }
   const pct = (x, a, b) => Math.max(0, Math.min(100, (x - a) / (b - a) * 100));
   function bar(t) {
-    const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high, [a, b] = domain(t);
+    const c = R.CATALOG[t.key], lo = t.low ?? c.low ?? R.floorLo(t), hi = t.high ?? c.high, [a, b] = domain(t);
     if (lo == null && hi == null) return `<div class="rlab"><span></span><span>No healthy range on your report</span><span></span></div>`;
-    const bl = c.dir === "high" ? 0 : pct(lo, a, b), br = c.dir === "low" ? 100 : pct(hi, a, b);
+    const bl = c.dir === "high" || lo == null ? 0 : pct(lo, a, b), br = c.dir === "low" || hi == null ? 100 : pct(hi, a, b);
     return `<div class="rbar" aria-hidden="true">${bl > 0 ? `<span class="z zlo" style="width:${bl}%"></span>` : ""}${br < 100 ? `<span class="z zhi" style="left:${br}%"></span>` : ""}<span class="band" style="left:${bl}%;width:${br - bl}%"></span><span class="pin" style="left:${pct(t.value, a, b)}%"></span></div>
-      <div class="rlab"><span>${c.dir === "high" ? "" : "low"}</span><span>healthy ${esc(rangeText(t))}</span><span>${c.dir === "low" ? "" : "high"}</span></div>`;
+      <div class="rlab"><span>${c.dir === "high" || lo == null ? "" : "low"}</span><span>healthy ${esc(rangeText(t))}</span><span>${c.dir === "low" || hi == null ? "" : "high"}</span></div>`;
   }
   function trend(t) {
     if (!t.prev) return "";

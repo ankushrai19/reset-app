@@ -148,7 +148,20 @@ check("other units are converted with the factors on the MedlinePlus pages: test
 check("seconds and a plain INR are known units; Lp(a) in nmol/L is never converted (the app has no checked factor) and is marked as a unit to check",
   R.unitState("pt", "Seconds") === "known" && R.unitState("aptt", "sec") === "known" && R.unitState("inr", "") === "known" && R.unitState("inr", "Ratio") === "known" && R.unitState("lpa", "nmol/L") === "unknown" && s2("lpa", 75, "nmol/L") === 75,
   [R.unitState("pt", "Seconds"), R.unitState("inr", "Ratio"), R.unitState("lpa", "nmol/L")]);
-check("tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the report's range",
+// 3.55: hormone defaults from MedlinePlus, by sex (and age for testosterone)
+const hs = (sex, age, k, v, u) => { R.setSex(sex, age); const s = R.status({ key: k, value: v, unit: u, low: null, high: null }); R.setSex(null); return s; };
+check("testosterone with no range on the report: men 17 to 50 years 249 to 836 ng/dL (200 low, 500 healthy), over 50 193 to 740 (200 healthy); women 17 to 50 8.4 to 48.1 (60 high), over 50 2.9 to 40.1 (45 high)",
+  hs("m", 35, "testo", 200, "ng/dL") === "low" && hs("m", 35, "testo", 500, "ng/dL") === "ok" && hs("m", 60, "testo", 200, "ng/dL") === "ok" && hs("m", 50, "testo", 200, "ng/dL") === "low" && hs("f", 30, "testo", 60, "ng/dL") === "high" && hs("f", 55, "testo", 45, "ng/dL") === "high" && hs("f", 55, "testo", 30, "ng/dL") === "ok" && hs("m", 35, "testo", 6.1, "nmol/L") === "low",
+  [hs("m", 35, "testo", 200, "ng/dL"), hs("m", 60, "testo", 200, "ng/dL"), hs("f", 30, "testo", 60, "ng/dL"), hs("m", 35, "testo", 6.1, "nmol/L")]);
+check("testosterone with no sex or no age in the profile keeps the report's range only (no status)",
+  hs(null, 35, "testo", 500, "ng/dL") === "none" && hs("m", null, "testo", 500, "ng/dL") === "none" && hs("m", "", "testo", 500, "ng/dL") === "none", [hs(null, 35, "testo", 500, "ng/dL"), hs("m", null, "testo", 500, "ng/dL")]);
+check("FSH, LH and estradiol for men with no range on the report: FSH 1.5 to 12.4 (15 high), LH 1.8 to 8.6 (1.2 low), estradiol 10 to 50 pg/mL (70 high, 30 healthy)",
+  hs("m", 40, "fsh", 15, "mIU/mL") === "high" && hs("m", 40, "fsh", 5, "mIU/mL") === "ok" && hs("m", 40, "lh", 1.2, "IU/L") === "low" && hs("m", 40, "e2", 70, "pg/mL") === "high" && hs("m", 40, "e2", 30, "pg/mL") === "ok",
+  [hs("m", 40, "fsh", 15, "mIU/mL"), hs("m", 40, "lh", 1.2, "IU/L"), hs("m", 40, "e2", 70, "pg/mL")]);
+check("FSH, LH and estradiol for women or sex not set keep the report's range only (they depend on the cycle and menopause), and the report's range still works",
+  ["fsh", "lh", "e2"].every(k => hs("f", 30, k, 20, "") === "none" && hs(null, 30, k, 20, "") === "none") && (R.setSex("f", 30), R.status({ key: "fsh", value: 30, unit: "mIU/mL", low: 3.5, high: 12.5 })) === "high", "");
+R.setSex(null);
+check("with no sex in the profile, tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), and homocysteine and CK, are judged only by the report's range",
   ["testo", "fsh", "lh", "e2", "cortisol", "homocys", "ck"].every(k => st(k, 20, "") === "none") && st("testo", 176, "ng/dL", 249, 836) === "low" && st("homocys", 18.6, "µmol/L", 5, 15) === "high", "");
 const d4 = { lpa: st("lpa", 42, "mg/dL"), apob: st("apob", 160, "mg/dL"), ldh: st("ldh", 250, "U/L"), pth: st("pth", 78, "pg/mL"), amylase: st("amylase", 30, "U/L"), lipase: st("lipase", 45, "U/L"),
   pt: st("pt", 14.2, "sec"), inr: st("inr", 1.21, ""), aptt: st("aptt", 31, "sec"), fibrinogen: st("fibrinogen", 310, "mg/dL") };
@@ -214,7 +227,17 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
   check("absolute counts: names are matched (Absolute Neutrophilic Count, AEC, Neutrophils (Absolute)...), the percentages stay apart, reticulocyte counts and ratios are other tests", !absW.length, absW);
   const aec = R.std({ key: "aec", value: 290, unit: "cells/cumm", low: 40, high: 440 });
   check("absolute counts: 290 cells/cumm with range 40 to 440 is 0.29 thousand/µL (0.04 to 0.44), what the report said is kept", aec.value === 0.29 && aec.low === 0.04 && aec.high === 0.44 && aec.orig.value === 290, aec);
-  check("absolute counts: judged only by the lab's range; with none, no status (basophil count 0.05)", R.status({ key: "abc", value: 0.05, unit: "10³/µL" }) === "none" && R.status({ key: "aec", value: 0.62, unit: "10³/µL", low: 0.02, high: 0.5 }) === "high", null);
+  check("absolute counts: the lab's range on the report still wins (eosinophils 0.62 with the report's 0.02 to 0.5 is high)", R.status({ key: "aec", value: 0.62, unit: "10³/µL", low: 0.02, high: 0.5 }) === "high" && R.status({ key: "aec", value: 0.45, unit: "10³/µL", low: 0.02, high: 0.4 }) === "high", null);
+  // 3.55: defaults from the MSD Manual when the report gives no range
+  const sN = (k, v, u) => R.status({ key: k, value: v, unit: u || "10³/µL" });
+  check("absolute counts with no range on the report use the MSD Manual: basophils 0 to 0.3 (0.05 healthy, 0.4 high), eosinophils 0.1 to 0.5 (0.6 high), monocytes 0.2 to 0.6 (0.8 high)",
+    sN("abc", 0.05) === "ok" && sN("abc", 0.4) === "high" && sN("aec", 0.3) === "ok" && sN("aec", 0.6) === "high" && sN("amc", 0.4) === "ok" && sN("amc", 0.8) === "high" && sN("abc", 250, "cells/cumm") === "ok",
+    [sN("abc", 0.05), sN("abc", 0.4), sN("aec", 0.6), sN("amc", 0.8), sN("abc", 250, "cells/cumm")]);
+  check("neutrophils and lymphocytes (absolute) with no range on the report: under 1.5 thousand/µL is low; anything else has no status, because the source gives no upper limit (12.0 is never called healthy)",
+    sN("anc", 1.1) === "low" && sN("alc", 1.2) === "low" && sN("anc", 4) === "none" && sN("anc", 12) === "none" && sN("alc", 2.5) === "none" && sN("anc", 1100, "cells/cumm") === "low",
+    [sN("anc", 1.1), sN("alc", 1.2), sN("anc", 4), sN("anc", 12), sN("anc", 1100, "cells/cumm")]);
+  check("absolute counts: each lists its MSD Manual page as a source, after the MedlinePlus differential",
+    ["anc", "alc", "amc", "aec", "abc"].every(k => R.testRefs(k).some(r => /msdmanuals\.com\/home\/blood-disorders\/white-blood-cell-disorders\//.test(r.url))) && R.testRefs("abc").some(r => r.name === "MSD Manual: Basophilic disorders"), R.testRefs("abc").map(r => r.name));
   const pr = R.promote({ id: "x", date: "2026-05-01", tests: [], other: [{ name: "Absolute Eosinophil Count", value: 0.29, unit: "10³/µL", low: 0.02, high: 0.5 }] });
   check("absolute counts: a count saved under 'Also on your report' before moves into the tracked results when the app opens", (pr.tests || []).some(t => t.key === "aec") && !(pr.other || []).length, pr);
   const pA = P1({ key: "aec", value: 0.62, unit: "10³/µL", low: 0.02, high: 0.5 });
@@ -341,6 +364,31 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
     check("result panel for INR: explains warfarin keeps it between 2 and 3, says not to change a blood thinner on your own, links the MedlinePlus PT/INR pages" + tag,
       (/warfarin/.test(r.t) || /वारफ़रिन/.test(r.t)) && (/between 2 and 3/.test(r.t) || /2 और 3 के बीच/.test(r.t)) && (/Don't change a blood thinner on your own/.test(r.t) || /अपने आप न बदलें/.test(r.t)) && r.links.some(u => /prothrombin-time-test-and-inr/.test(u)) && r.links.some(u => /003652/.test(u)), r);
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/b4-inr-${dev.replace(/ /g, "")}-${scheme}-${lang}.png` });
+    await p.click(".panelwrap .pclose"); await p.waitForTimeout(150);
+    // 3.55: default ranges for the absolute counts and, for a man of 40, the hormones
+    await p.evaluate(() => { document.querySelectorAll(".panelwrap .pclose, #sheet [data-x=close]").forEach(x => x.click());
+      state = shape({ start: add(TODAY, -20), reports: [{ id: "dr", date: add(TODAY, -1), added: add(TODAY, -1), lab: "T", tests: [
+        { key: "anc", name: "Absolute Neutrophil Count", value: 1.1, unit: "10³/µL", low: null, high: null }, { key: "alc", name: "Absolute Lymphocyte Count", value: 3.0, unit: "10³/µL", low: null, high: null },
+        { key: "abc", name: "Absolute Basophil Count", value: 0.05, unit: "10³/µL", low: null, high: null }, { key: "aec", name: "Absolute Eosinophil Count", value: 0.7, unit: "10³/µL", low: null, high: null },
+        { key: "testo", name: "Testosterone Total", value: 200, unit: "ng/dL", low: null, high: null }, { key: "fsh", name: "FSH", value: 5, unit: "mIU/mL", low: null, high: null }] }],
+        profile: { sex: "m", age: 40 }, plan: {} });
+      persist(); render(); show("health"); HealthUI.showPane("all"); });
+    await p.waitForTimeout(300);
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/dr-all-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
+    r = await p.evaluate(() => { const g = [...document.querySelectorAll('#hBody [data-pane="all"] .rgroup')];
+      const grp = t => g.find(x => x.querySelector("summary .eyebrow").textContent.trim() === t);
+      const keys = el => el ? [...el.querySelectorAll("[data-m]")].map(x => x.dataset.m) : [];
+      const row = k => { const el = document.querySelector('#hBody [data-pane="all"] [data-m="' + k + '"]'); return el ? el.innerText : ""; };
+      return { attn: keys(grp(I18N.t("Needs attention"))), normal: keys(grp(I18N.t("Normal"))), norange: keys(grp(I18N.t("No range on your report"))),
+        anc: row("anc"), abc: row("abc"), txt: document.querySelector('#hBody [data-pane="all"]').innerText, ov: document.documentElement.scrollWidth > window.innerWidth };
+    });
+    check("All results with no ranges on the report, a man of 40: neutrophil count 1.1 and eosinophil count 0.7 need attention, testosterone 200 needs attention, basophils 0.05 and FSH 5 are normal, lymphocytes 3.0 has no range" + tag,
+      ["anc", "aec", "testo"].every(k => r.attn.includes(k)) && ["abc", "fsh"].every(k => r.normal.includes(k)) && r.norange.includes("alc") && !r.normal.includes("alc"), r);
+    check("All results: the low neutrophil count shows its lower limit 1.5 and no 'NaN', 'undefined' or 'null'; no sideways scroll" + tag, /1\.5/.test(r.anc) && !/undefined|null|NaN/.test(r.txt) && !r.ov, { anc: r.anc, abc: r.abc });
+    await p.click('#hBody [data-pane="all"] [data-m="anc"]'); await p.waitForTimeout(300);
+    r = await p.evaluate(() => document.getElementById("panelIn").innerText);
+    check("result panel for the low neutrophil count: names the MSD Manual source, no 'NaN', 'undefined' or 'null'" + tag, /MSD Manual/.test(r) && !/undefined|NaN|\bnull\b/.test(r), r.slice(0, 400));
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/dr-panel-${dev.replace(/ /g, "")}-${scheme}-${lang}.png` });
     await p.click(".panelwrap .pclose"); await p.waitForTimeout(150);
     await ctx.close();
   }

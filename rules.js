@@ -3,8 +3,16 @@
 (function () {
   // Sex from the profile ("f" / "m" / null). Only used where a lab report gives no range of its own.
   // Women: HDL low under 50 mg/dL (MSD Manual, metabolic syndrome), haemoglobin low under 12 g/dL (WHO). Men or not set: 40 and 13.
-  let SEX = null;
-  const setSex = s => { SEX = s === "f" || s === "m" ? s : null; };
+  let SEX = null, AGE = null;
+  // 3.55: age from the profile too (testosterone's default range depends on it)
+  const setSex = (s, age) => { SEX = s === "f" || s === "m" ? s : null; const a = Number(age); AGE = age != null && age !== "" && isFinite(a) && a > 0 ? a : null; };
+  // 3.55: testosterone by sex and age (MedlinePlus Medical Encyclopedia, testosterone test): men 17 to 50 years 249 to 836 ng/dL,
+  // over 50 193 to 740; women 17 to 50 years 8.4 to 48.1, over 50 2.9 to 40.1. No sex or no age (or under 17): the report's range only.
+  const testoR = () => { if (!SEX || AGE == null || AGE < 17) return [null, null]; const old = AGE > 50;
+    return SEX === "m" ? (old ? [193, 740] : [249, 836]) : (old ? [2.9, 40.1] : [8.4, 48.1]); };
+  // FSH, LH and estradiol: MedlinePlus gives one adult range for men only (FSH 1.5 to 12.4 mIU/mL, LH 1.8 to 8.6 IU/L, estradiol 10 to 50 pg/mL);
+  // for women it depends on the cycle and menopause, which the app doesn't know, so women and sex not set keep the report's range only.
+  const menR = (lo, hi) => (SEX === "m" ? [lo, hi] : [null, null]);
 
   // dir: which side of the range is a problem. "both" | "low" | "high"
   const CATALOG = {
@@ -85,10 +93,10 @@
     homocys:   { name: "Homocysteine", unit: "µmol/L", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "A substance that vitamins B6, B12 and folic acid break down. It goes up when you are short of one of them." },
     ck:        { name: "Creatine kinase (CK)", unit: "U/L", low: null, high: null, labOnly: true, dir: "high", aka: [], about: "An enzyme found mainly in the muscles, heart and brain. It leaks into the blood when muscle is injured or stressed." },
     ldh:       { name: "Lactate dehydrogenase (LDH)", unit: "U/L", low: null, high: 220, dir: "high", aka: [], about: "A protein found in many tissues. A raised level shows that some tissue in the body is damaged, not which one." },
-    testo:     { name: "Testosterone, total", unit: "ng/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A hormone made by both men and women, mostly by the testicles in men and the ovaries in women. The normal level depends on your age and sex." },
-    fsh:       { name: "FSH (hormone)", unit: "mIU/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A hormone from the pituitary gland. In women it helps manage the menstrual cycle and the ovaries; in men it helps make sperm. The normal level depends on your age, sex and cycle." },
-    lh:        { name: "LH (hormone)", unit: "mIU/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A hormone from the pituitary gland. In women it starts the release of an egg; in men it is checked for fertility. The normal level depends on your age, sex and cycle." },
-    e2:        { name: "Estradiol (hormone)", unit: "pg/mL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "The main form of the hormone estrogen. The normal level depends on your sex, age, menstrual cycle and menopause." },
+    testo:     { name: "Testosterone, total", unit: "ng/dL", get low() { return testoR()[0]; }, get high() { return testoR()[1]; }, get labOnly() { return this.low == null; }, dir: "both", aka: [], about: "A hormone made by both men and women, mostly by the testicles in men and the ovaries in women. The normal level depends on your age and sex." },
+    fsh:       { name: "FSH (hormone)", unit: "mIU/mL", get low() { return menR(1.5, 12.4)[0]; }, get high() { return menR(1.5, 12.4)[1]; }, get labOnly() { return this.low == null; }, dir: "both", aka: [], about: "A hormone from the pituitary gland. In women it helps manage the menstrual cycle and the ovaries; in men it helps make sperm. The normal level depends on your age, sex and cycle." },
+    lh:        { name: "LH (hormone)", unit: "mIU/mL", get low() { return menR(1.8, 8.6)[0]; }, get high() { return menR(1.8, 8.6)[1]; }, get labOnly() { return this.low == null; }, dir: "both", aka: [], about: "A hormone from the pituitary gland. In women it starts the release of an egg; in men it is checked for fertility. The normal level depends on your age, sex and cycle." },
+    e2:        { name: "Estradiol (hormone)", unit: "pg/mL", get low() { return menR(10, 50)[0]; }, get high() { return menR(10, 50)[1]; }, get labOnly() { return this.low == null; }, dir: "both", aka: [], about: "The main form of the hormone estrogen. The normal level depends on your sex, age, menstrual cycle and menopause." },
     prl:       { name: "Prolactin (hormone)", unit: "ng/mL", low: null, get high() { return SEX === "f" ? 25 : 20; }, dir: "high", aka: [], about: "A hormone from the pituitary gland that helps make breast milk. It is checked for irregular periods, fertility, low sex drive and pituitary problems." },
     cortisol:  { name: "Cortisol (hormone)", unit: "µg/dL", low: null, high: null, labOnly: true, dir: "both", aka: [], about: "A stress hormone made by the adrenal glands. Its level changes through the day, so the time the blood was taken matters." },
     pth:       { name: "Parathyroid hormone (PTH)", unit: "pg/mL", low: 10, high: 65, dir: "both", aka: [], about: "A hormone from four small glands in the neck. It controls the calcium, phosphorus and vitamin D in your blood." },
@@ -98,13 +106,16 @@
     inr:       { name: "INR (clotting)", unit: "", low: null, high: 1.1, dir: "high", aka: [], about: "The prothrombin time written in a way that is the same in every lab. If you take warfarin, your doctor keeps it higher on purpose." },
     aptt:      { name: "APTT (clotting)", unit: "sec", low: null, high: 35, dir: "high", aka: [], about: "How many seconds your blood takes to clot, checking a different part of clotting than PT. It is also used with the blood thinner heparin." },
     fibrinogen:{ name: "Fibrinogen (clotting)", unit: "mg/dL", low: 200, high: 400, dir: "both", aka: [], about: "A protein made by the liver that helps blood clots form and stop bleeding." },
-    // 3.46: absolute counts of each kind of white blood cell (the number per microlitre, not the share). MedlinePlus
-    // gives a default only for the percentages, so these are judged by the range on the report (labOnly).
-    anc:       { name: "Neutrophils, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "both", aka: [], cbc: true, about: "The number of neutrophils, the most common white blood cells. They fight infections, mainly from bacteria." },
-    alc:       { name: "Lymphocytes, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "both", aka: [], cbc: true, about: "The number of lymphocytes, white blood cells that fight viruses and make antibodies." },
-    amc:       { name: "Monocytes, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "high", aka: [], cbc: true, about: "The number of monocytes, white blood cells that clear germs and dead cells." },
-    aec:       { name: "Eosinophils, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "high", aka: [], cbc: true, about: "The number of eosinophils, white blood cells that rise with allergies and parasite infections." },
-    abc:       { name: "Basophils, absolute count", unit: "thousand/µL", low: null, high: null, labOnly: true, dir: "high", aka: [], cbc: true, about: "The number of basophils, the rarest white blood cells. They take part in allergic reactions." }
+    // 3.46: absolute counts of each kind of white blood cell (the number per microlitre, not the share).
+    // 3.55: defaults from the MSD Manual (Consumer Version, white blood cell disorders): monocytes 200 to 600 per microlitre,
+    // eosinophils 100 to 500, basophils 0 to 300. Neutrophils and lymphocytes: only a lower limit (about 1,500 per microlitre;
+    // lymphocytes in adults), so with no range on the report a result under it is low (floor) and any other has no status,
+    // since no checked source says where high starts.
+    anc:       { name: "Neutrophils, absolute count", unit: "thousand/µL", low: null, high: null, floor: 1.5, labOnly: true, dir: "both", aka: [], cbc: true, about: "The number of neutrophils, the most common white blood cells. They fight infections, mainly from bacteria." },
+    alc:       { name: "Lymphocytes, absolute count", unit: "thousand/µL", low: null, high: null, floor: 1.5, labOnly: true, dir: "both", aka: [], cbc: true, about: "The number of lymphocytes, white blood cells that fight viruses and make antibodies." },
+    amc:       { name: "Monocytes, absolute count", unit: "thousand/µL", low: 0.2, high: 0.6, dir: "high", aka: [], cbc: true, about: "The number of monocytes, white blood cells that clear germs and dead cells." },
+    aec:       { name: "Eosinophils, absolute count", unit: "thousand/µL", low: 0.1, high: 0.5, dir: "high", aka: [], cbc: true, about: "The number of eosinophils, white blood cells that rise with allergies and parasite infections." },
+    abc:       { name: "Basophils, absolute count", unit: "thousand/µL", low: 0, high: 0.3, dir: "high", aka: [], cbc: true, about: "The number of basophils, the rarest white blood cells. They take part in allergic reactions." }
   };
   // 3.39: tests of batch 1 (shown in the body map, not suggested as tests to ask for)
   const BATCH1 = ["rbc", "wbc", "plt", "hct", "mcv", "mch", "mchc", "rdw", "neut", "lymph", "mono", "eos", "baso", "bili", "dbili", "ibili", "alp", "tprot", "alb", "glob", "agratio", "bun", "urea"];
@@ -422,7 +433,8 @@
     const lo = t.low ?? c.low, hi = t.high ?? c.high, v = Number(t.value);
     if (!isFinite(v)) return "unknown";
     // 3.39: a test with no checked default range and no range on the report gets no status
-    if (lo == null && hi == null) return "none";
+    // 3.55: except under a checked lower limit (neutrophils and lymphocytes, absolute count): low
+    if (lo == null && hi == null) return c.floor != null && v < c.floor ? "low" : "none";
     const dir = c.dir || "both";
     if (lo != null && v < lo && dir !== "high") return "low";
     if (hi != null && v > hi && dir !== "low") return "high";
@@ -430,6 +442,8 @@
     return "ok";
   }
 
+  // 3.55: the lower limit shown for a result judged low only by a floor (neutrophils, lymphocytes; no range on the report)
+  const floorLo = t => { const c = CATALOG[t && t.key]; return c && c.floor != null && t.low == null && t.high == null && status(t) === "low" ? c.floor : null; };
   // latest value per marker (reports sorted by date), the one before it for trends,
   // and where the marker stands over time:
   //   phase "active"   = out of range now
@@ -696,6 +710,11 @@
     icmrckd: { name: "ICMR Standard Treatment Workflow: Chronic kidney disease", short: "ICMR", url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1784807344_chronickidneydisease-updated.pdf", india: true },
     msdgout: { name: "MSD Manual: Gout", short: "MSD Manual", url: "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/gout-and-calcium-pyrophosphate-arthritis/gout" },
     mpalt: { name: "MedlinePlus: Alanine transaminase (ALT) blood test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003473.htm" },
+    msdneut: { name: "MSD Manual: Neutropenia", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/neutropenia" },
+    msdlymph: { name: "MSD Manual: Lymphocytopenia", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/lymphocytopenia" },
+    msdmono: { name: "MSD Manual: Monocyte disorders", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/monocyte-disorders" },
+    msdeos: { name: "MSD Manual: Eosinophilic disorders", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/eosinophilic-disorders" },
+    msdbaso: { name: "MSD Manual: Basophilic disorders", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/basophilic-disorders" },
     mpdiff: { name: "MedlinePlus: Blood differential test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003657.htm" },
     mphb: { name: "MedlinePlus: Hemoglobin", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003645.htm" },
     mpcreat: { name: "MedlinePlus: Creatinine blood test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003475.htm" },
@@ -765,6 +784,8 @@
     if (["creatinine", "egfr"].includes(k)) out.push(REF.icmrckd);
     if (k === "uric") out.push(REF.msdgout);
     if (["anc", "alc", "amc", "aec", "abc"].includes(k)) out.push(REF.mpdiff);
+    const ABSREF = { anc: "msdneut", alc: "msdlymph", amc: "msdmono", aec: "msdeos", abc: "msdbaso" };
+    if (ABSREF[k]) out.push(REF[ABSREF[k]]);
     return byOrigin(out);
   };
 
@@ -838,5 +859,5 @@
 
   // 3.52: the reports that count for results and the plan: your own once you have one; the sample reports only while you have none
   function counted(reports) { const all = reports || [], own = all.filter(r => !r.sample); return own.length ? own : all; }
-  window.ResetRules = { counted, ABS, INDIA, indiaNote, PDIR, otherSide, origin, byOrigin, usTag, BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { floorLo, counted, ABS, INDIA, indiaNote, PDIR, otherSide, origin, byOrigin, usTag, BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();

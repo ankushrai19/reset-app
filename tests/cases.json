@@ -4038,10 +4038,11 @@
    "suite": "labtests-check",
    "name": "tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the report's range",
    "added": "3.42",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-30",
-   "ver": "3.54"
+   "ver": "3.54",
+   "removed": "next"
   },
   {
    "id": "LAB-125",
@@ -4488,10 +4489,11 @@
    "suite": "labtests-check",
    "name": "absolute counts: judged only by the lab's range; with none, no status (basophil count 0.05)",
    "added": "3.46",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-30",
-   "ver": "3.54"
+   "ver": "3.54",
+   "removed": "next"
   },
   {
    "id": "LAB-170",
@@ -4648,6 +4650,186 @@
    "suite": "labtests-check",
    "name": "panel: high ALT food list is backed by ICMR–NIN (alcohol, sugar and maida) and MedlinePlus' ALT page; the unsourced coffee and detox lines are gone (Galaxy S8, dark, Hindi)",
    "added": "3.46",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-186",
+   "suite": "labtests-check",
+   "name": "testosterone with no range on the report: men 17 to 50 years 249 to 836 ng/dL (200 low, 500 healthy), over 50 193 to 740 (200 healthy); women 17 to 50 8.4 to 48.1 (60 high), over 50 2.9 to 40.1 (45 high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-187",
+   "suite": "labtests-check",
+   "name": "testosterone with no sex or no age in the profile keeps the report's range only (no status)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-188",
+   "suite": "labtests-check",
+   "name": "FSH, LH and estradiol for men with no range on the report: FSH 1.5 to 12.4 (15 high), LH 1.8 to 8.6 (1.2 low), estradiol 10 to 50 pg/mL (70 high, 30 healthy)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-189",
+   "suite": "labtests-check",
+   "name": "FSH, LH and estradiol for women or sex not set keep the report's range only (they depend on the cycle and menopause), and the report's range still works",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-190",
+   "suite": "labtests-check",
+   "name": "absolute counts: the lab's range on the report still wins (eosinophils 0.62 with the report's 0.02 to 0.5 is high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-191",
+   "suite": "labtests-check",
+   "name": "absolute counts with no range on the report use the MSD Manual: basophils 0 to 0.3 (0.05 healthy, 0.4 high), eosinophils 0.1 to 0.5 (0.6 high), monocytes 0.2 to 0.6 (0.8 high)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-192",
+   "suite": "labtests-check",
+   "name": "neutrophils and lymphocytes (absolute) with no range on the report: under 1.5 thousand/µL is low; anything else has no status, because the source gives no upper limit (12.0 is never called healthy)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-193",
+   "suite": "labtests-check",
+   "name": "absolute counts: each lists its MSD Manual page as a source, after the MedlinePlus differential",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-194",
+   "suite": "labtests-check",
+   "name": "All results with no ranges on the report, a man of 40: neutrophil count 1.1 and eosinophil count 0.7 need attention, testosterone 200 needs attention, basophils 0.05 and FSH 5 are normal, lymphocytes 3.0 has no range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-195",
+   "suite": "labtests-check",
+   "name": "All results: the low neutrophil count shows its lower limit 1.5 and no 'NaN', 'undefined' or 'null'; no sideways scroll",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-196",
+   "suite": "labtests-check",
+   "name": "result panel for the low neutrophil count: names the MSD Manual source, no 'NaN', 'undefined' or 'null'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-197",
+   "suite": "labtests-check",
+   "name": "All results with no ranges on the report, a man of 40: neutrophil count 1.1 and eosinophil count 0.7 need attention, testosterone 200 needs attention, basophils 0.05 and FSH 5 are normal, lymphocytes 3.0 has no range (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-198",
+   "suite": "labtests-check",
+   "name": "All results: the low neutrophil count shows its lower limit 1.5 and no 'NaN', 'undefined' or 'null'; no sideways scroll (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-199",
+   "suite": "labtests-check",
+   "name": "result panel for the low neutrophil count: names the MSD Manual source, no 'NaN', 'undefined' or 'null' (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-200",
+   "suite": "labtests-check",
+   "name": "All results with no ranges on the report, a man of 40: neutrophil count 1.1 and eosinophil count 0.7 need attention, testosterone 200 needs attention, basophils 0.05 and FSH 5 are normal, lymphocytes 3.0 has no range (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-201",
+   "suite": "labtests-check",
+   "name": "All results: the low neutrophil count shows its lower limit 1.5 and no 'NaN', 'undefined' or 'null'; no sideways scroll (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-202",
+   "suite": "labtests-check",
+   "name": "result panel for the low neutrophil count: names the MSD Manual source, no 'NaN', 'undefined' or 'null' (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-30",
+   "ver": "3.54"
+  },
+  {
+   "id": "LAB-203",
+   "suite": "labtests-check",
+   "name": "with no sex in the profile, tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), and homocysteine and CK, are judged only by the report's range",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-30",

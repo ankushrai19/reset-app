@@ -2248,7 +2248,8 @@
     "LAB-144",
     "LAB-145",
     "LAB-146",
-    "LAB-147"
+    "LAB-147",
+    "LAB-203"
    ],
    "gaps": [
     "Testosterone, FSH, LH, estradiol, cortisol, homocysteine and CK have no checked default range (they depend on age, sex, cycle or time of day): only the report's range decides",
@@ -2457,6 +2458,37 @@
    ],
    "gaps": [
     "Hindi wording is a draft."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-11",
+   "area": "More blood tests",
+   "title": "Default ranges from sources when the report gives none (3.55)",
+   "why": "The owner asked why basophils had no healthy range: when the report prints none, the app should use a checked source, and never guess.",
+   "cases": [
+    "LAB-186",
+    "LAB-187",
+    "LAB-188",
+    "LAB-189",
+    "LAB-190",
+    "LAB-191",
+    "LAB-192",
+    "LAB-193",
+    "LAB-194",
+    "LAB-195",
+    "LAB-196",
+    "LAB-197",
+    "LAB-198",
+    "LAB-199",
+    "LAB-200",
+    "LAB-201",
+    "LAB-202"
+   ],
+   "gaps": [
+    "Women: FSH, LH and estradiol still need the report range (cycle and menopause).",
+    "The other 14 lab-only tests have no checked default yet (ABIM list could not be downloaded).",
+    "Neutrophils and lymphocytes: a high count with no range on the report gets no status."
    ],
    "manual": []
   }
@@ -18341,6 +18373,267 @@
    "pre": "Review of glucose 7.5 mmol/L (3.9 to 5.5), haemoglobin 14.1 g/dL (13 to 17), vitamin D 50 \"xyz\" with no range.",
    "steps": "Open the review screen.",
    "expected": "'3 results the app tracks: 2 with a range, 1 with no range on your report.'"
+  },
+  "LAB-186": {
+   "title": "Testosterone default range by sex and age",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, no range printed on the report unless stated.",
+   "steps": [
+    "Man 35, testosterone 200 ng/dL",
+    "Man 35, 500",
+    "Man 60, 200",
+    "Man 50, 200",
+    "Woman 30, 60",
+    "Woman 55, 45 and 30",
+    "Man 35, 6.1 nmol/L (176 ng/dL)"
+   ],
+   "expected": [
+    "Low (range 249 to 836)",
+    "Healthy",
+    "Healthy (over 50: 193 to 740)",
+    "Low (50 counts as 17 to 50)",
+    "High (8.4 to 48.1)",
+    "High, then healthy (2.9 to 40.1)",
+    "Low"
+   ]
+  },
+  "LAB-187": {
+   "title": "Testosterone without sex or age keeps the report range only",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, no range printed on the report unless stated.",
+   "steps": [
+    "No sex, age 35, testosterone 500",
+    "Man, no age, 500",
+    "Man, age empty, 500"
+   ],
+   "expected": [
+    "No status ('no range')",
+    "No status ('no range')",
+    "No status ('no range')"
+   ]
+  },
+  "LAB-188": {
+   "title": "FSH, LH and estradiol default ranges for men",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, no range printed on the report unless stated.",
+   "steps": [
+    "Man 40: FSH 15, FSH 5",
+    "LH 1.2 IU/L",
+    "Estradiol 70 and 30 pg/mL"
+   ],
+   "expected": [
+    "High (1.5 to 12.4), healthy",
+    "Low (1.8 to 8.6)",
+    "High (10 to 50), healthy"
+   ]
+  },
+  "LAB-189": {
+   "title": "FSH, LH and estradiol for women or no sex keep the report range only",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, no range printed on the report unless stated.",
+   "steps": [
+    "Woman 30 and sex not set: FSH, LH, estradiol 20 with no range",
+    "Woman: FSH 30 with the report range 3.5 to 12.5"
+   ],
+   "expected": [
+    "No status ('no range') for each",
+    "High (the report range is used)"
+   ]
+  },
+  "LAB-190": {
+   "title": "Absolute counts: the report's range still wins",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, no range printed on the report unless stated.",
+   "steps": [
+    "Eosinophil count 0.62 with report range 0.02 to 0.5",
+    "0.45 with report range 0.02 to 0.4"
+   ],
+   "expected": [
+    "High",
+    "High (the report range beats the default 0.5)"
+   ]
+  },
+  "LAB-191": {
+   "title": "Absolute counts use the MSD Manual range when the report gives none",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Rules in node, made-up values, no range printed on the report unless stated.",
+   "steps": [
+    "Basophils 0.05 and 0.4",
+    "Eosinophils 0.3 and 0.6",
+    "Monocytes 0.4 and 0.8",
+    "Basophils 250 cells/cumm"
+   ],
+   "expected": [
+    "Healthy, high (0 to 0.3)",
+    "Healthy, high (0.1 to 0.5)",
+    "Healthy, high (0.2 to 0.6)",
+    "Healthy (0.25 thousand/µL)"
+   ]
+  },
+  "LAB-192": {
+   "title": "Neutrophils and lymphocytes: only a lower limit, so a high count is never called healthy",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Rules in node, made-up values, no range printed on the report unless stated.",
+   "steps": [
+    "Neutrophils 1.1, lymphocytes 1.2",
+    "Neutrophils 4 and 12, lymphocytes 2.5",
+    "Neutrophils 1100 cells/cumm"
+   ],
+   "expected": [
+    "Low (under 1.5)",
+    "No status ('no range'): the source gives no upper limit",
+    "Low"
+   ]
+  },
+  "LAB-193": {
+   "title": "Absolute counts list their MSD Manual source",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Rules in node.",
+   "steps": [
+    "Sources for each absolute count"
+   ],
+   "expected": [
+    "Each has its MSD Manual white blood cell page (basophils: Basophilic disorders), with the MedlinePlus differential"
+   ]
+  },
+  "LAB-194": {
+   "title": "All results groups with default ranges (Pixel 7, light, English)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "App on Pixel 7, light, English; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Report: neutrophils 1.1, lymphocytes 3.0, basophils 0.05, eosinophils 0.7, testosterone 200, FSH 5",
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Needs attention: neutrophils, eosinophils, testosterone",
+    "Normal: basophils, FSH",
+    "No range on your report: lymphocytes"
+   ]
+  },
+  "LAB-195": {
+   "title": "The low neutrophil row shows its lower limit (Pixel 7, light, English)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "App on Pixel 7, light, English; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Look at the neutrophil row and the page"
+   ],
+   "expected": [
+    "'Healthy 1.5+'; no NaN, undefined or null; no sideways scroll"
+   ]
+  },
+  "LAB-196": {
+   "title": "Result panel for the low neutrophil count (Pixel 7, light, English)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "App on Pixel 7, light, English; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Tap the neutrophil row"
+   ],
+   "expected": [
+    "Panel names MSD Manual: Neutropenia; no NaN, undefined or null"
+   ]
+  },
+  "LAB-197": {
+   "title": "All results groups with default ranges (Galaxy S8, dark, English)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "App on Galaxy S8, dark, English; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Report: neutrophils 1.1, lymphocytes 3.0, basophils 0.05, eosinophils 0.7, testosterone 200, FSH 5",
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Needs attention: neutrophils, eosinophils, testosterone",
+    "Normal: basophils, FSH",
+    "No range on your report: lymphocytes"
+   ]
+  },
+  "LAB-198": {
+   "title": "The low neutrophil row shows its lower limit (Galaxy S8, dark, English)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "App on Galaxy S8, dark, English; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Look at the neutrophil row and the page"
+   ],
+   "expected": [
+    "'Healthy 1.5+'; no NaN, undefined or null; no sideways scroll"
+   ]
+  },
+  "LAB-199": {
+   "title": "Result panel for the low neutrophil count (Galaxy S8, dark, English)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "App on Galaxy S8, dark, English; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Tap the neutrophil row"
+   ],
+   "expected": [
+    "Panel names MSD Manual: Neutropenia; no NaN, undefined or null"
+   ]
+  },
+  "LAB-200": {
+   "title": "All results groups with default ranges (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "App on Pixel 7, dark, Hindi; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Report: neutrophils 1.1, lymphocytes 3.0, basophils 0.05, eosinophils 0.7, testosterone 200, FSH 5",
+    "Open Results → All results"
+   ],
+   "expected": [
+    "Needs attention: neutrophils, eosinophils, testosterone",
+    "Normal: basophils, FSH",
+    "No range on your report: lymphocytes"
+   ]
+  },
+  "LAB-201": {
+   "title": "The low neutrophil row shows its lower limit (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "App on Pixel 7, dark, Hindi; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Look at the neutrophil row and the page"
+   ],
+   "expected": [
+    "'Healthy 1.5+'; no NaN, undefined or null; no sideways scroll"
+   ]
+  },
+  "LAB-202": {
+   "title": "Result panel for the low neutrophil count (Pixel 7, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "App on Pixel 7, dark, Hindi; profile man, 40; one report with no ranges printed.",
+   "steps": [
+    "Tap the neutrophil row"
+   ],
+   "expected": [
+    "Panel names MSD Manual: Neutropenia; no NaN, undefined or null"
+   ]
+  },
+  "LAB-203": {
+   "title": "tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), homocysteine and CK are judged only by the report's range (no sex in the profile)",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the app's rules directly, with made-up values.",
+   "steps": [
+    "Judge testosterone, FSH, LH, estradiol, cortisol, homocysteine and CK at 20 with no range",
+    "Judge testosterone 176 with the range 249 to 836 and homocysteine 18.6 with 5 to 15"
+   ],
+   "expected": [
+    "With no range: 'none' (no range on your report), never normal",
+    "With the lab's range: testosterone low, homocysteine high"
+   ]
   }
  },
  "manual": {
