@@ -77,6 +77,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.54 · 30 Dec 2026
+
+- The review now says how its count is made up, e.g. "32 results the app tracks: 31 with a range, 1 with no range on your report", so it matches the boxes on Results.
+- Under the boxes, the note about results with no range names them (e.g. "RDW"); tap the name to open them in All results.
+- Each report's Summary names them too.
+
 ## 3.53 · 29 Dec 2026
 
 - A result in a unit the app doesn't know now counts the same on every screen: Your reports said "All in range" where Overview said "1 needs attention".
