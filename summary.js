@@ -227,7 +227,7 @@
         <div class="stat"><b style="color:var(--done)">${back.length}</b><span>back in range</span></div>
         <div class="stat"><b>${normal.length}</b><span>normal</span>${tileSub("ok", normal.filter(near).length)}</div>
       </div>
-      ${none.length ? `<p class="note sumsplit">${esc(T(none.length === 1 ? "Also 1 result with no range on your report." : "Also {n} results with no range on your report.").replace("{n}", none.length))}</p>` : ""}
+      ${none.length ? `<p class="note sumsplit">${esc(T(none.length === 1 ? "Also 1 result with no range on your report." : "Also {n} results with no range on your report.").replace("{n}", none.length))} <span class="nrnames">${none.map(t => `<span>${esc((R.CATALOG[t.key] || {}).name || t.name || t.key)}</span>`).join(", ")}</span></p>` : ""}
       ${bad.length ? `<div class="card"><span class="eyebrow">If you read only one thing</span><h3 style="margin:4px 0 8px">What to fix, in order</h3>
         <ol class="prio">${bad.slice(0, 5).map(t => `<li><b>${esc(R.CATALOG[t.key].name)} is ${t.status} (${t.value}, healthy ${esc(rangeText(t))}).</b> ${esc(infoFor(t).act || "")}</li>`).join("")}</ol></div>`
         : (bad.length + close.length + ok.length) ? `<div class="cheer">Everything the app tracks in this report is in range.</div>` : ""}

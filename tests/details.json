@@ -2443,6 +2443,22 @@
     "An unknown unit in Compare is still not compared (by design)."
    ],
    "manual": []
+  },
+  {
+   "id": "SC-RUL-10",
+   "area": "Report reading and plan rules",
+   "title": "Counts add up across the review and Results",
+   "why": "The owner saw 32 on the review and 3 + 0 + 28 on Results and could not tell they matched, or which result had no range.",
+   "cases": [
+    "RUL-129",
+    "RUL-130",
+    "RUL-131",
+    "RUL-132"
+   ],
+   "gaps": [
+    "Hindi wording is a draft."
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -18293,6 +18309,38 @@
    "type": "Edge case",
    "steps": "Report: vitamin D 75 weird/L with no range. Look at today's habits; compare with a report with no vitamin D.",
    "expected": "Sun habit is on in both cases."
+  },
+  "RUL-129": {
+   "priority": "Medium",
+   "pre": "One own report: LDL 130 (range under 100), haemoglobin 14 (13 to 17), RDW 13 % with no range on the report.",
+   "title": "Overview names the result with no range",
+   "type": "Positive",
+   "steps": "Open Results → Overview.",
+   "expected": "Tiles 1 + 0 + 1 = 2; under them 'Also 1 result with no range on your report. RDW'."
+  },
+  "RUL-130": {
+   "priority": "Medium",
+   "pre": "One own report: LDL 130 (range under 100), haemoglobin 14 (13 to 17), RDW 13 % with no range on the report.",
+   "title": "Tapping the name opens its group",
+   "type": "Positive",
+   "steps": "Tap RDW in the note under the tiles.",
+   "expected": "All results opens with 'No range on your report' open, 1 row."
+  },
+  "RUL-131": {
+   "priority": "Medium",
+   "pre": "One own report: LDL 130 (range under 100), haemoglobin 14 (13 to 17), RDW 13 % with no range on the report.",
+   "title": "Summary names it too",
+   "type": "Positive",
+   "steps": "Open the report Summary.",
+   "expected": "The note ends with 'RDW'."
+  },
+  "RUL-132": {
+   "priority": "Medium",
+   "type": "Positive",
+   "title": "Review count splits results with and without a range",
+   "pre": "Review of glucose 7.5 mmol/L (3.9 to 5.5), haemoglobin 14.1 g/dL (13 to 17), vitamin D 50 \"xyz\" with no range.",
+   "steps": "Open the review screen.",
+   "expected": "'3 results the app tracks: 2 with a range, 1 with no range on your report.'"
   }
  },
  "manual": {

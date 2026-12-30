@@ -477,6 +477,7 @@ I18N.load({
   "Compare these with your report and fix anything that was read wrongly before saving.": "इन्हें अपनी रिपोर्ट से मिलाएँ और सेव करने से पहले जो ग़लत पढ़ा गया हो, उसे ठीक करें।",
   "Test date": "टेस्ट की तारीख", "Lab": "लैब", "e.g. Thyrocare": "जैसे Thyrocare", "{u} · healthy {r}": "{u} · सामान्य {r}",
   "{name} value": "{name} का नंबर", "Remove {name}": "{name} हटाएँ", "No results left. Cancel and try again.": "कोई नतीजा नहीं बचा। रद्द करके फिर कोशिश करें।",
+  "{n} results the app tracks: {a} with a range, {b} with no range on your report.": "ऐप {n} नतीजे देखता है: {a} की सीमा रिपोर्ट में है, {b} की नहीं।",
   "{n} results the app tracks.": "ऐप {n} नतीजे देखता है।", "{n} result the app tracks.": "ऐप {n} नतीजा देखता है।",
   "{n} results the app tracks. {m} other lines on the report aren't tracked yet.": "ऐप {n} नतीजे देखता है। रिपोर्ट की बाकी {m} लाइनें अभी नहीं देखी जातीं।",
   "{n} results the app tracks. {m} other line on the report aren't tracked yet.": "ऐप {n} नतीजे देखता है। रिपोर्ट की बाकी {m} लाइन अभी नहीं देखी जाती।",

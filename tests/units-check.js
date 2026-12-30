@@ -81,6 +81,28 @@ const T = (key, name, value, unit, low = null, high = null) => ({ key, name, val
   check("unknown unit: Overview, Your reports and the Summary all count it as needing attention", r.tiles === "1,0,1" && r.sum === "1,0,1" && r.list === "1 needs attention", r);
   check("unknown unit with no range: the sun habit stays, as if vitamin D wasn't tested", r.sun === true && r.sunNoTest === true, r);
 
+  // 3.54: the counts add up and the result with no range is named
+  r = await p.evaluate(async () => {
+    const keep = JSON.stringify(state), T_ = (key, value, low, high, unit) => ({ key, name: key, value, low, high, unit });
+    state = shape({ start: add(TODAY, -10), profile: { sex: "m" }, plan: {}, reports: [{ id: "c1", date: add(TODAY, -6), added: add(TODAY, -5), lab: "L", tests: [T_("ldl", 130, null, 100, "mg/dL"), T_("hb", 14, 13, 17, "g/dL"), T_("rdw", 13, null, null, "%")] }] }); persist(); render(); show("health"); HealthUI.showPane("ov");
+    const ov = document.querySelector('#hBody [data-pane="ov"]'), note = [...ov.querySelectorAll(".gtnote")].map(e => e.innerText).join(" | ");
+    const tiles = [...ov.querySelectorAll(".glance .gt b")].map(x => +x.textContent), btn = ov.querySelector('[data-x="norange"]');
+    btn.click(); await new Promise(f => setTimeout(f, 150));
+    const g = document.querySelector('#hBody details[data-g="none"]'), all = document.querySelector('#hBody [data-pane="all"]');
+    const out = { note, sum: tiles.reduce((a, b) => a + b, 0), open: !!g && g.open, shown: !!all && !all.hidden && all.offsetParent !== null, rows: g ? g.querySelectorAll(".rrow").length : 0 };
+    HealthUI.showSummary("c1"); out.sumNote = (document.querySelector("#sheetIn .sumsplit") || {}).innerText || "";
+    document.querySelector('#sheet [data-x="close"]') && document.querySelector('#sheet [data-x="close"]').click();
+    state = JSON.parse(keep); persist(); render();
+    return out;
+  });
+  check("Overview names the result with no range under the tiles ('Also 1 result with no range on your report. RDW'), and the tiles plus it make the total (2 + 1 = 3)", /Also 1 result with no range on your report\. RDW/.test(r.note) && r.sum === 2, r);
+  check("tapping the named result opens All results with the 'No range on your report' group open (1 row)", r.open && r.shown && r.rows === 1, r);
+  check("the report Summary names it too ('… on your report. RDW')", /no range on your report\. RDW/.test(r.sumNote), r);
+  await review(); await p.waitForTimeout(150);
+  r = await p.evaluate(() => document.getElementById("rvCount").innerText);
+  check("review says how many have a range: '3 results the app tracks: 2 with a range, 1 with no range on your report.' (vitamin D in an unknown unit with no range)", /^3 results the app tracks: 2 with a range, 1 with no range on your report\./.test(r), r);
+  await p.evaluate(() => document.querySelector('#sheet [data-x="close"]').click());
+
   // Hindi and narrow screens
   await p.evaluate(() => I18N.setLang("hi")); await review(); await p.waitForTimeout(200);
   r = await p.evaluate(() => document.getElementById("rvList").innerText);
