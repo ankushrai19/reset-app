@@ -272,7 +272,9 @@
     }).join("") || ((draft.other || []).length || (draft.urine || []).length ? `<p class="note" style="padding:10px 0">None of the tests the app tracks were found.</p>` : `<p class="note" style="padding:10px 0">No results left. Cancel and try again.</p>`);
     renderOther(); renderUrine();
     const other = (draft.other || []).length, ur = (draft.urine || []).length, check = known.filter(t => t.doubt).length;
-    $("rvCount").innerHTML = `<span>${esc(`${known.length} result${known.length === 1 ? "" : "s"} the app tracks.`)}</span>` + (ur ? ` <span>${esc(ur === 1 ? "1 urine result is kept below." : `${ur} urine results are kept below.`)}</span>` : "") + (other ? ` <span>${esc(other === 1 ? "1 more result is kept below." : `${other} more results are kept below.`)}</span>` : "") + (check ? ` <span>${esc(check === 1 ? "1 value is marked to check." : `${check} values are marked to check.`)}</span>` : "");
+    // 3.54: say how many have a range, so the count matches Results (need attention + back in range + normal, and no range apart)
+    const nr = known.filter(t => statusOf(t) === "none").length, wr = known.length - nr;
+    $("rvCount").innerHTML = `<span>${esc(nr ? `${known.length} results the app tracks: ${wr} with a range, ${nr} with no range on your report.` : `${known.length} result${known.length === 1 ? "" : "s"} the app tracks.`)}</span>` + (ur ? ` <span>${esc(ur === 1 ? "1 urine result is kept below." : `${ur} urine results are kept below.`)}</span>` : "") + (other ? ` <span>${esc(other === 1 ? "1 more result is kept below." : `${other} more results are kept below.`)}</span>` : "") + (check ? ` <span>${esc(check === 1 ? "1 value is marked to check." : `${check} values are marked to check.`)}</span>` : "");
   }
   // 3.39, safety net: results the app doesn't track yet, kept with the lab's range and shown under "Also on your report"
   function renderOther() {
@@ -627,7 +629,7 @@
     const chip = rt && (rt.due || rt.doctor.length) ? `<button type="button" class="ntchip" data-x="nt"><span class="eyebrow">Next test</span><b>${rt.routine ? "Yearly check-up" : rt.due ? esc((n => n.length > 3 ? n.slice(0, 3).join(", ") + " + " + (n.length - 3) + " more" : n.join(", "))(rt.together.map(i => R.CATALOG[i.key].name.replace(/ \(.*\)/, "")))) : "Ask your doctor"}</b><span>${rt.due ? (rt.overdue ? "overdue · " : "around ") + esc(shortDate(rt.due)) : "doctor's schedule"}</span></button>` : "";
     const adds = Object.values(p.adds), lighter = Object.values(p.tags).filter(t => t.maint).length;
     const planLine = adds.length || lighter || active.length ? `<button type="button" class="planline" data-x="plan">Your plan follows these results${adds.length ? `: ${adds.length} habit${adds.length > 1 ? "s" : ""} added` : ""}${lighter ? `${adds.length ? "," : ":"} some lighter for now` : ""}. <b>See Plan</b></button>` : "";
-    const group = (title, ks, openIt) => ks.length ? `<details class="rgroup"${openIt ? " open" : ""}><summary><span class="eyebrow">${title}</span><span class="note">${ks.length}</span></summary><div class="card rlist">${ks.map(k => row(k, L[k])).join("")}</div></details>` : "";
+    const group = (title, ks, openIt, g) => ks.length ? `<details class="rgroup"${g ? ` data-g="${g}"` : ""}${openIt ? " open" : ""}><summary><span class="eyebrow">${title}</span><span class="note">${ks.length}</span></summary><div class="card rlist">${ks.map(k => row(k, L[k])).join("")}</div></details>` : "";
     const rtFull = window.ReportSummary.retestHTML(rt, today, "");
     const ov = `
       ${bannerHTML()}${compareCardHTML(reports)}${banner && window.ResetDoctor ? ResetDoctor.askHTML(banner.id) : ""}
@@ -638,7 +640,7 @@
         ${chip}
       </div>
       ${skipped ? `<p class="note gtnote">${esc(T("Sample reports are not counted now that you have your own report."))}</p>` : ""}
-      ${norange.length ? `<p class="note gtnote">${esc((norange.length === 1 ? T("Also 1 result with no range on your report.") : T("Also {n} results with no range on your report.").replace("{n}", norange.length)))}</p>` : ""}
+      ${norange.length ? `<p class="note gtnote">${esc((norange.length === 1 ? T("Also 1 result with no range on your report.") : T("Also {n} results with no range on your report.").replace("{n}", norange.length)))} <button type="button" class="nrlink" data-x="norange">${norange.map(k => `<span>${esc(R.CATALOG[k].name)}</span>`).join(", ")}</button></p>` : ""}
       ${active.length ? `<div class="sect crit"><h2 class="h3">Needs attention</h2><div class="card rlist">${active.map(t => row(t.key, L[t.key])).join("")}</div>
         <button type="button" class="btn crall" data-x="all">${esc(T("See all {n} results").replace("{n}", keys.length))}</button></div>` : ""}
       ${window.BodyMap ? window.BodyMap.card(L, row) : ""}
@@ -650,7 +652,7 @@
       ${S.questionsHTML(window.BodyMap ? BodyMap.questionsFor(L) : S.questions(Object.values(L), Object.keys(L)))}
       ${planLine}`;
     const all = `<p class="note">Tap a result for what it means, why it happens and what helps.</p>
-      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}${group("No range on your report", norange, false)}${urineHTML(use)}${otherHTML(use)}`;
+      ${group("Needs attention", active.map(t => t.key), true)}${group("Back in range", maint, true)}${group("Normal", normal, false)}${group("No range on your report", norange, false, "none")}${urineHTML(use)}${otherHTML(use)}`;
     const tests = `${window.ResetDoctor ? ResetDoctor.testsHTML() : ""}<div id="nextTest" class="sect"><h2 class="h3">When to test again</h2>
         ${rt && rt.due ? `<div class="card ntmini"><div class="big">${rt.overdue ? "Overdue since " : "Around "}${esc(fmtDate(rt.due))}</div><p>${rt.routine ? "A yearly check-up is common practice." : esc(rt.together.map(i => R.CATALOG[i.key].name).join(", "))}</p>
           <details><summary class="linkbtn">See all dates and sources</summary>${rtFull}</details></div>` : rtFull}</div>
@@ -700,6 +702,8 @@
     if (x && x.dataset.x === "prio") { showAllPrio = !showAllPrio; render(); return; }
     if (x && x.dataset.x === "nt") { showPane("tests"); return; }
     if (x && x.dataset.x === "all") { showPane("all"); window.scrollTo({ top: 0 }); return; }
+    // 3.54: the named results under the count tiles open their group in All results
+    if (x && x.dataset.x === "norange") { showPane("all"); const g = document.querySelector('#hBody details[data-g="none"]'); if (g) { g.open = true; g.scrollIntoView({ block: "start" }); } return; }
     if (x && x.dataset.x === "upload") { $("hUpload").click(); return; }
     if (x && x.dataset.x === "doctor" && window.ResetDoctor) { ResetDoctor.open(); return; }
     if (x && x.dataset.x === "plan") { app.show("plan"); return; }

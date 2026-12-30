@@ -155,7 +155,7 @@ const URL = process.env.URL || "http://localhost:8790/";
     check("Overview: 'Needs attention' lists only the out-of-range results (triglycerides 210 high, haemoglobin 11 low), with 'See all 9 results'",
       JSON.stringify([...o.crit].sort()) === '["hb","tg"]' && o.btn === "See all 9 results", o);
     check("Overview: the counts match All results (2 need attention, 0 back in range, 6 normal, and 'Also 1 result with no range on your report.')",
-      JSON.stringify(o.tiles) === "[2,0,6]" && o.groups.att === 2 && o.groups.normal === 6 && o.groups.none === 1 && o.note === "Also 1 result with no range on your report.", o);
+      JSON.stringify(o.tiles) === "[2,0,6]" && o.groups.att === 2 && o.groups.normal === 6 && o.groups.none === 1 && o.note === "Also 1 result with no range on your report. Bilirubin, indirect (liver)", o);
     check("Overview: the body map card lists no results and shows no system until one is tapped", o.bmRows === 0 && o.sel === "", o);
     const tap = id => p.evaluate(id => { show("health"); HealthUI.showPane("ov"); document.querySelector(`#bmCard [data-bm="${id}"]`).click(); const c = document.querySelector("#bmCard .bmsel");
       return { h: (c.querySelector("h3") || {}).textContent, rows: c.querySelectorAll(".rrow").length, exp: (c.querySelector('[data-bm="here"]') || {}).textContent || null, text: c.textContent }; }, id);
