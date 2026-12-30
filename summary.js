@@ -108,7 +108,7 @@
 
   // close to the edge of the healthy range (inside it)
   function near(t) {
-    const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high, v = t.value;
+    const c = R.CATALOG[t.key], lo = t.low ?? c.low ?? R.floorLo(t), hi = t.high ?? c.high, v = t.value;
     if (t.status !== "ok") return false;
     const span = (hi ?? lo * 2) - (lo || 0);
     if (c.dir !== "low" && hi != null && v >= hi - span * 0.1) return true;
@@ -119,7 +119,7 @@
   // weights: small changes matter more for some results (HbA1c), less for one-off ones (hs-CRP)
   const WEIGHT = { anc: 0.3, alc: 0.3, amc: 0.3, aec: 0.3, abc: 0.3, ck: 0.5, ldh: 0.5, e2: 0.3, fsh: 0.3, lh: 0.3, fibrinogen: 0.5, inr: 1.5, pt: 1.2, t3: 0.5, t4: 0.5, uibc: 0.3, tsat: 0.5, chloride: 0.5, bicarb: 0.5, insulin: 0.5, cpep: 0.5, sodium: 1.5, potassium: 1.5, ft4: 1.5, neut: 0.3, lymph: 0.3, mono: 0.3, eos: 0.3, baso: 0.3, mcv: 0.3, mch: 0.3, mchc: 0.3, rdw: 0.3, tprot: 0.3, glob: 0.3, agratio: 0.3, ibili: 0.3, plt: 1.5, wbc: 1.2, vitd: 1.5, b12: 1.5, hba1c: 6, glucose: 3, crp: 0.3, esr: 0.3, tsh: 2, egfr: 3, creatinine: 2, hb: 3 };
   function severity(t) {
-    const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high, v = t.value, w = WEIGHT[t.key] || 1;
+    const c = R.CATALOG[t.key], lo = t.low ?? c.low ?? R.floorLo(t), hi = t.high ?? c.high, v = t.value, w = WEIGHT[t.key] || 1;
     if (t.status === "low") return w * (lo - v) / lo;
     if (t.status === "high") return w * (v - hi) / hi;
     return 0;
@@ -181,7 +181,7 @@
   }
 
   function rangeText(t) {
-    const c = R.CATALOG[t.key], lo = t.low ?? c.low, hi = t.high ?? c.high;
+    const c = R.CATALOG[t.key], lo = t.low ?? c.low ?? R.floorLo(t), hi = t.high ?? c.high;
     if (lo == null && hi == null) return "not given on your report";
     if (hi == null) return `${lo}+`;
     if (c.dir === "high" || !lo) return `under ${hi}`;
