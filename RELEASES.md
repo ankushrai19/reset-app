@@ -78,6 +78,13 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.55 · 30 Dec 2026
+
+- When a report prints no normal range, more tests now use a range from a checked source instead of showing "No range on your report".
+- Absolute counts of white cells (MSD Manual): basophils 0 to 0.3, eosinophils 0.1 to 0.5, monocytes 0.2 to 0.6 thousand/µL. Neutrophils and lymphocytes: under 1.5 is low; above it the app doesn't judge, since the source gives no upper limit.
+- Testosterone by your sex and age, and FSH, LH and estradiol for men (MedlinePlus). Women's FSH, LH and estradiol still use the report's range, since they change with the cycle and menopause.
+- The report's own range still wins. No habits change.
+
 ## 3.54 · 30 Dec 2026
 
 - The review now says how its count is made up, e.g. "32 results the app tracks: 31 with a range, 1 with no range on your report", so it matches the boxes on Results.
