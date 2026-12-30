@@ -10,6 +10,7 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 | Version | Saved point (commit) | Date |
 |---|---|---|
+| 3.54 | `3ff198f` | 30 Dec 2026 |
 | 3.53 | `5f9ad3b` | 29 Dec 2026 |
 | 3.52 | `0e210bd` | 29 Dec 2026 |
 | 3.51 | `f09b15a` | 29 Dec 2026 |
