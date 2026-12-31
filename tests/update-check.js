@@ -107,6 +107,33 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     check("after Erase everything: settings such as the dark theme are gone", before.theme === "dark" && after.theme === null, [before.theme, after.theme]);
     check("Start fresh leaves the preview copy's data and cache alone and drops the app's old cache", after.keep === "{\"keep\":1}" && after.caches.includes("reset-preview-v1") && !after.caches.includes("reset-vold"), after);
     await ctx2.close();
+
+    // the whole app starts with no internet (a phone in Airplane mode), after it was opened once online
+    const ctx3 = await b.newContext({ ...devices["Galaxy S8"] }), offErr = [];
+    await ctx3.addInitScript(() => { localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84cele", "[\"start\",\"phase2\",\"phase3\",\"phase4\"]"); localStorage.setItem("reset84welcome", "1"); });
+    const o = await ctx3.newPage(); o.on("pageerror", e => offErr.push(e.message));
+    await o.goto(URL);
+    await o.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 });
+    await o.evaluate(() => { state.start = add(TODAY, -10); persist(); });
+    await o.waitForTimeout(1500);                         // let the service worker finish keeping every file
+    await o.close();
+    await ctx3.setOffline(true);
+    const n = await ctx3.newPage(); n.on("pageerror", e => offErr.push(e.message));
+    const opened = await n.goto(URL).then(r => !!r, () => false);
+    await n.waitForTimeout(1200);
+    const today = await n.evaluate(() => ({ online: navigator.onLine, items: document.querySelectorAll("#list .item").length, ver: APP_VERSION })).catch(e => ({ err: String(e) }));
+    check("with no internet the app opens from the phone's copy and shows today's habits", opened && today.online === false && today.items > 0, today);
+    const first = await n.evaluate(() => { const li = document.querySelector("#list .item"); const id = li.dataset.id; li.click(); return { id, on: (state.days[TODAY] || []).includes(id) }; });
+    await n.reload(); await n.waitForTimeout(1000);
+    const kept = await n.evaluate(id => (state.days[TODAY] || []).includes(id), first.id);
+    check("with no internet a habit can be ticked, and the tick is still there after reopening", first.on && kept, [first, kept]);
+    const tabs = await n.evaluate(() => { const r = {}; for (const v of ["health", "plan", "progress", "today"]) { show(v); const el = document.getElementById("v-" + v); r[v] = !!el && !el.hidden && el.innerText.trim().length > 20; } return r; });
+    check("with no internet Results, Plan and Progress open too", Object.values(tabs).every(Boolean), tabs);
+    await n.evaluate(() => localStorage.setItem("reset84lang", "hi")); await n.reload(); await n.waitForTimeout(1200);
+    const hi = await n.evaluate(() => /[\u0900-\u097F]/.test(document.body.innerText) && document.fonts.status === "loaded");
+    check("with no internet the app shows Hindi, with its own fonts", hi, hi);
+    await ctx3.setOffline(false); await ctx3.close();
+    check("no page errors while offline", offErr.length === 0, offErr);
     check("no page errors", errs.length === 0, errs);
   } finally {
     await b.close(); server.kill(); fs.rmSync(dir, { recursive: true, force: true });

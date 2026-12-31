@@ -11020,6 +11020,56 @@
    "ver": "3.57"
   },
   {
+   "id": "UPD-017",
+   "suite": "update-check",
+   "name": "with no internet the app opens from the phone's copy and shows today's habits",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.57"
+  },
+  {
+   "id": "UPD-018",
+   "suite": "update-check",
+   "name": "with no internet a habit can be ticked, and the tick is still there after reopening",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.57"
+  },
+  {
+   "id": "UPD-019",
+   "suite": "update-check",
+   "name": "with no internet Results, Plan and Progress open too",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.57"
+  },
+  {
+   "id": "UPD-020",
+   "suite": "update-check",
+   "name": "with no internet the app shows Hindi, with its own fonts",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.57"
+  },
+  {
+   "id": "UPD-021",
+   "suite": "update-check",
+   "name": "no page errors while offline",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.57"
+  },
+  {
    "id": "URI-001",
    "suite": "urine-check",
    "name": "inside a urine section, 25 names are read as urine tests (pus cells, WBC, RBC's, sugar, albumin, reaction (pH) and more)",

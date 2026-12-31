@@ -861,7 +861,6 @@
    "gaps": [],
    "manual": [
     "MAN-04",
-    "MAN-05",
     "MAN-10"
    ]
   },
@@ -2552,6 +2551,26 @@
     "No checked default range for MPV: a report without a range shows \"No range on your report\"."
    ],
    "manual": []
+  },
+  {
+   "id": "SC-UPD-03",
+   "area": "App updates",
+   "title": "The app works with no internet",
+   "why": "Phones often lose signal; the app must open, save ticks and show every screen from the copy kept on the phone.",
+   "cases": [
+    "UPD-017",
+    "UPD-018",
+    "UPD-019",
+    "UPD-020",
+    "UPD-021"
+   ],
+   "gaps": [
+    "The tick reaching your account once back online needs a real Google sign-in (MAN-05 on a real phone).",
+    "The 3D body and the photo reader are kept on first use, not at install, so they work offline only after being opened once online (the reader's offline use is RDP checked)."
+   ],
+   "manual": [
+    "MAN-05"
+   ]
   }
  ],
  "cases": {
@@ -19134,6 +19153,71 @@
    "expected": [
     "Same, in Hindi"
    ]
+  },
+  "UPD-017": {
+   "title": "The app opens with no internet",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app opened once online on a Galaxy S8 (so the phone keeps its copy), plan started 10 days ago, then the phone goes offline (like Airplane mode).",
+   "steps": [
+    "Open the app's address again with no internet"
+   ],
+   "expected": [
+    "The page loads from the phone's copy",
+    "navigator.onLine is false and Today lists the day's habits (more than 0)"
+   ]
+  },
+  "UPD-018": {
+   "title": "A tick with no internet is kept",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The app opened once online on a Galaxy S8 (so the phone keeps its copy), plan started 10 days ago, then the phone goes offline (like Airplane mode).",
+   "steps": [
+    "Tick the first habit on Today",
+    "Reload the app, still offline"
+   ],
+   "expected": [
+    "The habit is ticked",
+    "After reopening it is still in today's ticks"
+   ]
+  },
+  "UPD-019": {
+   "title": "Results, Plan and Progress open with no internet",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app opened once online on a Galaxy S8 (so the phone keeps its copy), plan started 10 days ago, then the phone goes offline (like Airplane mode).",
+   "steps": [
+    "Open Results, Plan, Progress, then Today"
+   ],
+   "expected": [
+    "Each screen shows and has text on it"
+   ]
+  },
+  "UPD-020": {
+   "title": "Hindi works with no internet",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "The app opened once online on a Galaxy S8 (so the phone keeps its copy), plan started 10 days ago, then the phone goes offline (like Airplane mode).",
+   "steps": [
+    "Switch the language to Hindi",
+    "Reload, still offline"
+   ],
+   "expected": [
+    "Hindi (Devanagari) text shows",
+    "All fonts have loaded (document.fonts.status is 'loaded')"
+   ]
+  },
+  "UPD-021": {
+   "title": "No page errors while offline",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app opened once online on a Galaxy S8 (so the phone keeps its copy), plan started 10 days ago, then the phone goes offline (like Airplane mode).",
+   "steps": [
+    "Do all the steps above"
+   ],
+   "expected": [
+    "No page errors (Google sign-in can't load and is skipped quietly)"
+   ]
   }
  },
  "manual": {
@@ -19201,10 +19285,10 @@
    "runs": []
   },
   "MAN-05": {
-   "title": "The app works offline",
+   "title": "A tick made offline reaches your account when back online",
    "priority": "Medium",
    "type": "Manual",
-   "pre": "Airplane mode on.",
+   "pre": "Signed in on your phone. Opening the app and ticking with no internet is checked automatically (SC-UPD-03).",
    "steps": [
     "Open the app",
     "Tick a habit",
@@ -19212,7 +19296,7 @@
    ],
    "expected": [
     "The app opens and the tick is saved",
-    "The tick syncs when back online"
+    "The tick shows on another device (or after signing in again) once back online"
    ],
    "runs": []
   },
