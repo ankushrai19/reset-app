@@ -2491,6 +2491,26 @@
     "Neutrophils and lymphocytes: a high count with no range on the report gets no status."
    ],
    "manual": []
+  },
+  {
+   "id": "SC-RDP-12",
+   "area": "Reading photos and screenshots",
+   "title": "Reading fixes from a 2017 full body report (3.56)",
+   "why": "The owner uploaded a 2017 report: two tests could be read as haemoglobin, a range by age was ignored, a broken decimal and an extra word in the name.",
+   "cases": [
+    "RDP-138",
+    "RDP-139",
+    "RDP-140",
+    "RDP-141",
+    "RDP-142",
+    "RDP-143",
+    "RDP-144"
+   ],
+   "gaps": [
+    "Male and female columns in an age table (ALP) are still not read; the app uses its own range.",
+    "The lab name printed only in a logo cannot be read."
+   ],
+   "manual": []
   }
  ],
  "cases": {
@@ -18633,6 +18653,100 @@
    "expected": [
     "With no range: 'none' (no range on your report), never normal",
     "With the lab's range: testosterone low, homocysteine high"
+   ]
+  },
+  "RDP-138": {
+   "title": "Range by age band uses the age on the report",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Reader in node, made-up lines in the layout of a 2017 \"full body\" report.",
+   "steps": [
+    "Urea 17.5 with \"<50 year:19-44\" and \">50 year:18-55\", age 36",
+    "Same with age 62"
+   ],
+   "expected": [
+    "19 to 44 (so 17.5 is low)",
+    "18 to 55"
+   ]
+  },
+  "RDP-139": {
+   "title": "Age bands: profile age, no age, age in no band",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "Reader in node, made-up lines in the layout of a 2017 \"full body\" report.",
+   "steps": [
+    "No age on the report, profile age 55",
+    "No age anywhere",
+    "Age exactly 50"
+   ],
+   "expected": [
+    "18 to 55",
+    "No range",
+    "No range (50 is in neither band)"
+   ]
+  },
+  "RDP-140": {
+   "title": "Age bands: two columns or an adult outside the bands",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Reader in node, made-up lines in the layout of a 2017 \"full body\" report.",
+   "steps": [
+    "ALP, age 17, \"16 - 18 years : 52 - 171 U/I 47 - 119 U/I\"",
+    "Phosphorus, age 33, \"Adult : 2.6 - 4.5\" and \"16 - 18 years : 2.7 - 4.9\""
+   ],
+   "expected": [
+    "No range (male and female columns are unclear)",
+    "2.6 to 4.5"
+   ]
+  },
+  "RDP-141": {
+   "title": "Age bands for newborns, infants, children, days or months are never used",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Reader in node, made-up lines in the layout of a 2017 \"full body\" report.",
+   "steps": [
+    "\"1 - 30 Days\", \"Neonate\", \"Child (1-12 years)\", \"1 Month - 1 year\" lines"
+   ],
+   "expected": [
+    "None is used as a range"
+   ]
+  },
+  "RDP-142": {
+   "title": "Look-alikes of haemoglobin are never read as haemoglobin",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Reader in node, made-up lines in the layout of a 2017 \"full body\" report.",
+   "steps": [
+    "HDW 2.61, Corpuscular Haemoglobin 28.9, CHCM 31.0 printed before Haemoglobin 13.9 and MCH 30.1"
+   ],
+   "expected": [
+    "Haemoglobin 13.9, MCH 30.1; the three look-alikes under \"Also on your report\""
+   ]
+  },
+  "RDP-143": {
+   "title": "A decimal point printed with a space",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Reader in node, made-up lines in the layout of a 2017 \"full body\" report.",
+   "steps": [
+    "Range \"2.2 - 3 .2\""
+   ],
+   "expected": [
+    "2.2 to 3.2"
+   ]
+  },
+  "RDP-144": {
+   "title": "Patient name stops at the next column",
+   "priority": "Medium",
+   "type": "Negative",
+   "pre": "Reader in node, made-up lines in the layout of a 2017 \"full body\" report.",
+   "steps": [
+    "\"Name Mr. Ravi  Sample Order ID 1234567C\"",
+    "\"Patient Name : Ms. Asha Kumari Profile Full body\""
+   ],
+   "expected": [
+    "Ravi Sample",
+    "Asha Kumari"
    ]
   }
  },

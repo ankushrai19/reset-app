@@ -185,6 +185,7 @@
   // 3.39: names of the batch 1 tests, checked before the older ones ("Mean Corpuscular Haemoglobin" is MCH, not haemoglobin).
   // Absolute counts ("Absolute Neutrophil Count", "AEC") and RDW-SD are different tests: left out.
   const HB = "(haemoglobin|hemoglobin|hb)";
+  const HBLIKE = new RegExp("\\b(hdw|chcm|chr|ret ?he)\\b|\\b" + HB + " distribution width\\b|\\breticulocyte " + HB + "\\b");
   const FIRST = [
     ["mchc", new RegExp("\\bmchc\\b|\\bmean (corpuscular|cell) " + HB + " concentration\\b")],
     ["mch", new RegExp("\\bmch\\b|\\bmean (corpuscular|cell) " + HB + "\\b")],
@@ -302,6 +303,9 @@
     // "S.G.P.T" and "S.G.O.T." are SGPT and SGOT: join single letters written with dots
     const raw = String(name || "").replace(METHOD, " ").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1").replace(/\b([A-Za-z])\.(?=[A-Za-z]\b)/g, "$1"), n = clean(raw);
     if (!n) return null;
+    // 3.56: look-alikes of haemoglobin on some blood count machines: "Hemoglobin Distribution Width (HDW)",
+    // "Corpuscular Haemoglobin" (CH, without "Mean"), CHCM and reticulocyte haemoglobin (CHr) are other tests
+    if (HBLIKE.test(n) || (/\bcorpuscular\b/.test(n) && !/\bmean\b/.test(n))) return null;
     // an RBC or WBC line in a urine test ("RBC 0-2 /hpf") is not a blood count
     const f = /\bhpf\b/.test(n) ? null : first(n);
     if (f === false) return null;
