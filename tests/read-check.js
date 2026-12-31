@@ -27,7 +27,7 @@ check("'<0.5' keeps the number 0.5 and is marked to check", t && t.key === "crp"
 t = one("Haemoglobin 13.5H g/dL 13.0 - 17.0");
 check("a flag stuck to the number ('13.5H') is split off", t && t.value === 13.5 && t.low === 13 && t.high === 17, t);
 check("S.G.P.T, SGPT and ALT are the same test", ["S.G.P.T 40 U/L", "SGPT 40 U/L", "ALT 40 U/L"].every(l => (one(l) || {}).key === "alt"), ["S.G.P.T 40 U/L", "SGPT 40 U/L", "ALT 40 U/L"].map(l => (one(l) || {}).key));
-check("look-alike tests are ignored: MPV, VLDL, the cholesterol ratio, eAG", ["MPV 10.2 fL 7.5 - 11.5", "VLDL Cholesterol 32 mg/dL", "Total Cholesterol / HDL Ratio 5.6", "eAG (Estimated Average Glucose) 126 mg/dL"].every(l => !one(l)), ["MPV 10.2", "VLDL 32", "ratio", "eAG"].map((x, i) => one(["MPV 10.2 fL 7.5 - 11.5", "VLDL Cholesterol 32 mg/dL", "Total Cholesterol / HDL Ratio 5.6", "eAG (Estimated Average Glucose) 126 mg/dL"][i])));
+check("look-alike tests are ignored: PLCR, VLDL, the cholesterol ratio, eAG", ["PLCR 10.2 fL 7.5 - 11.5", "VLDL Cholesterol 32 mg/dL", "Total Cholesterol / HDL Ratio 5.6", "eAG (Estimated Average Glucose) 126 mg/dL"].every(l => !one(l)), ["PLCR 10.2", "VLDL 32", "ratio", "eAG"].map((x, i) => one(["PLCR 10.2 fL 7.5 - 11.5", "VLDL Cholesterol 32 mg/dL", "Total Cholesterol / HDL Ratio 5.6", "eAG (Estimated Average Glucose) 126 mg/dL"][i])));
 t = one("Haemoglobin 13.5 g/dL 13.0 - 17.0 Platelet Count 2.5 lakh/cumm");
 check("two columns on one line: the first test keeps only its own unit and range", t && t.key === "hb" && t.value === 13.5 && t.unit === "g/dL" && t.low === 13 && t.high === 17, t);
 t = one("Vitamin D (25-OH) 30 - 100 ng/mL");
@@ -149,8 +149,8 @@ const ages = [["Age/ Sex: 4 Years 11 Months / Male", 4], ["DOB/Age/Gender : 7 Y/
 check("the age on the report is read in several layouts (4 years 11 months is 4; 8 months is 0)", ages.every(a => a.got === a.want), ages.filter(a => a.got !== a.want));
 
 // what the better read returned is checked again on the phone
-const fr = P.fromRead({ date: "2026-11-12", lab: "Lab <script>", tests: [{ name: "HbA1c", value: 6.2, unit: "%", low: 4, high: 5.6 }, { name: "MPV", value: 10.2, unit: "fL" }, { name: "HbA1c", value: 9.9 }, { name: "Vitamin D", value: "abc" }, { name: "TSH", value: 2300, unit: "µIU/mL", low: 0.5, high: 5 }] }, "2026-12-25");
-check("better read: only tracked tests, the first of each, numbers only", fr.count === 3 && fr.tests[0].value === 6.2 && !fr.tests.find(x => x.name === "MPV") && fr.tests.find(x => x.key === "vitd").value == null, fr.tests);
+const fr = P.fromRead({ date: "2026-11-12", lab: "Lab <script>", tests: [{ name: "HbA1c", value: 6.2, unit: "%", low: 4, high: 5.6 }, { name: "PLCR", value: 10.2, unit: "fL" }, { name: "HbA1c", value: 9.9 }, { name: "Vitamin D", value: "abc" }, { name: "TSH", value: 2300, unit: "µIU/mL", low: 0.5, high: 5 }] }, "2026-12-25");
+check("better read: only tracked tests, the first of each, numbers only", fr.count === 3 && fr.tests[0].value === 6.2 && !fr.tests.find(x => x.name === "PLCR") && fr.tests.find(x => x.key === "vitd").value == null, fr.tests);
 check("better read: a value that can't be right (TSH 2300) is still marked to check", (fr.tests.find(x => x.key === "tsh") || {}).doubt === "range", fr.tests.find(x => x.key === "tsh"));
 check("better read: no HTML gets through in the lab's name", !/[<>]/.test(fr.lab), fr.lab);
 check("better read: a date in the future or not a date is dropped", P.fromRead({ date: "2031-01-01", tests: [] }, "2026-12-25").date === "" && P.fromRead({ date: "12/11/2026", tests: [] }).date === "", "");
@@ -383,7 +383,7 @@ function pdf(lines) {
     if (shots) await p.screenshot({ path: path.join(shots, `read-none-${dev.replace(/ /g, "")}-${scheme}.png`) });
 
     // ---- Get a better read, with a stand-in for the Cloud Function ----
-    let calls = 0, reply = { status: 200, body: { date: "2026-11-12", lab: "Sample Diagnostics", tests: [{ name: "Haemoglobin", value: 13.5, unit: "g/dL", low: 13, high: 17 }, { name: "HbA1c", value: 6.2, unit: "%", low: 4, high: 5.6 }, { name: "MPV", value: 10.2, unit: "fL" }, { name: "Vitamin D (25-OH)", value: 11.2, unit: "ng/mL", low: 30, high: 100 }, { name: "TSH", value: "2.3x" }] } };
+    let calls = 0, reply = { status: 200, body: { date: "2026-11-12", lab: "Sample Diagnostics", tests: [{ name: "Haemoglobin", value: 13.5, unit: "g/dL", low: 13, high: 17 }, { name: "HbA1c", value: 6.2, unit: "%", low: 4, high: 5.6 }, { name: "PLCR", value: 10.2, unit: "fL" }, { name: "Vitamin D (25-OH)", value: 11.2, unit: "ng/mL", low: 30, high: 100 }, { name: "TSH", value: "2.3x" }] } };
     await p.route("**/readReport", route => { calls++; route.fulfill({ status: reply.status, contentType: "application/json", body: JSON.stringify(reply.body) }); });
     await upload(F_("rough.jpg"));
     await p.click('#sheet [data-x="better"]'); await p.waitForTimeout(150);
@@ -405,7 +405,7 @@ function pdf(lines) {
     r = await reviewed();
     const sent = calls;
     check("after you agree, the better read's results open in the same review screen" + tag, sent === 1 && r.n === 4 && r.date === "2026-11-12", { sent, r });
-    check("better read: tests the app doesn't track (MPV) are left out of the list, a value that isn't a number must be typed" + tag, !Object.keys(r.vals).some(k => /MPV/.test(k)) && (Object.entries(r.vals).find(([k]) => /^TSH/.test(k)) || [])[1] === "", r.vals);
+    check("better read: tests the app doesn't track (PLCR) are left out of the list, a value that isn't a number must be typed" + tag, !Object.keys(r.vals).some(k => /PLCR/.test(k)) && (Object.entries(r.vals).find(([k]) => /^TSH/.test(k)) || [])[1] === "", r.vals);
     await upload(F_("rough.jpg")); await p.click('#sheet [data-x="better"]'); await p.waitForTimeout(400);
     check("the notice is shown only once" + tag, !/Before a better read/.test(await sheet()) && calls === 2, calls);
     await p.waitForSelector("#rvList", { timeout: 15000 });

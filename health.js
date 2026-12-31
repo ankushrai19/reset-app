@@ -579,10 +579,10 @@
   function otherHTML(reports) {
     const list = others(reports); if (!list.length) return "";
     return `<details class="rgroup rother"${list.some(o => o.st === "low" || o.st === "high") ? " open" : ""}><summary><span class="eyebrow">Also on your report</span><span class="note">${list.length}</span></summary>
-      <p class="note">The app doesn't explain these tests yet. They are judged only by the range printed on your report. Ask your doctor what they mean for you.</p>
+      <p class="note">The app doesn't track these tests yet. They are judged only by the range printed on your report. Where a checked source says what a test measures, a short line says so. Ask your doctor what they mean for you.</p>
       <p class="note" style="margin-top:6px">"Look it up" searches the MSD Manual for the test's name. Only the name is sent, and only when you tap it.</p>
       <div class="card rlist">${list.map(o => `<div class="rrow orow st-${o.st === "unknown" ? "none" : o.st}"><span class="rn" translate="no">${esc(o.name)}</span><span class="rv2"><b>${esc(o.value)}</b> <small translate="no">${esc(o.unit || "")}</small></span><span class="pill2">${o.st === "ok" ? "OK" : /^(low|high)$/.test(o.st) ? o.st : "no range"}</span>
-        <span class="rr"><span class="rrg">${o.low != null || o.high != null ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</span><span class="rrn">${esc(shortDate(o.date))}</span></span><a class="lookup" href="https://www.msdmanuals.com/home/searchresults?query=${encodeURIComponent(o.name)}" target="_blank" rel="noopener">Look it up</a></div>`).join("")}</div></details>`;
+        <span class="rr"><span class="rrg">${o.low != null || o.high != null ? `<span>Lab range</span> <span translate="no">${esc(labRange(o))}</span>` : `<span>No range on your report</span>`}</span><span class="rrn">${esc(shortDate(o.date))}</span></span>${(() => { const a = R.otherAbout(o.name); return a ? `<span class="oabout">${esc(a.text)} <a href="${a.src.url}" target="_blank" rel="noopener">${esc(a.src.short)}</a></span>` : ""; })()}<a class="lookup" href="https://www.msdmanuals.com/home/searchresults?query=${encodeURIComponent(o.name)}" target="_blank" rel="noopener">Look it up</a></div>`).join("")}</div></details>`;
   }
   // batch 3: the newest urine test (same kind as the newest report: own or sample)
   function urineHTML(reports) {

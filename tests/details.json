@@ -1399,7 +1399,8 @@
     "RDP-024",
     "RDP-025",
     "RDP-026",
-    "RDP-115"
+    "RDP-115",
+    "RDP-145"
    ],
    "gaps": [
     "Real lab report layouts from many Indian labs (only made-up layouts are tested)",
@@ -1448,7 +1449,9 @@
     "RDP-080",
     "RDP-081",
     "RDP-116",
-    "RDP-117"
+    "RDP-117",
+    "RDP-146",
+    "RDP-147"
    ],
    "gaps": [
     "A real call to Claude (needs the API key; tested with a stand-in)",
@@ -1923,7 +1926,8 @@
     "LAB-018",
     "LAB-024",
     "LAB-025",
-    "LAB-148"
+    "LAB-148",
+    "LAB-204"
    ],
    "gaps": [
     "Ranges for RDW, globulin, A/G ratio, indirect bilirubin and urea come only from the lab (no checked default found).",
@@ -1946,7 +1950,10 @@
     "LAB-022",
     "LAB-023",
     "LAB-114",
-    "LAB-149"
+    "LAB-149",
+    "LAB-205",
+    "LAB-206",
+    "LAB-207"
    ],
    "gaps": [
     "Text results (Negative, Pale yellow, Absent), such as urine tests, are not kept yet.",
@@ -2030,7 +2037,16 @@
     "LAB-111",
     "LAB-115",
     "LAB-116",
-    "LAB-117"
+    "LAB-117",
+    "LAB-215",
+    "LAB-216",
+    "LAB-217",
+    "LAB-218",
+    "LAB-219",
+    "LAB-220",
+    "LAB-221",
+    "LAB-222",
+    "LAB-223"
    ],
    "gaps": [
     "Hindi health text for the new tests is a draft and needs a native speaker's review."
@@ -2153,7 +2169,8 @@
     "URI-082",
     "URI-083",
     "URI-084",
-    "URI-085"
+    "URI-085",
+    "URI-091"
    ],
    "gaps": [
     "Sync of report.urine between two phones is not tested on real phones (it is inside the report, so the usual report sync carries it)."
@@ -2509,6 +2526,30 @@
    "gaps": [
     "Male and female columns in an age table (ALP) are still not read; the app uses its own range.",
     "The lab name printed only in a logo cannot be read."
+   ],
+   "manual": []
+  },
+  {
+   "id": "SC-LAB-12",
+   "area": "More blood tests",
+   "title": "MPV and what other results measure (3.57)",
+   "why": "The owner asked the app to learn the 13 results it kept under \"Also on your report\" from his 2017 report.",
+   "cases": [
+    "LAB-208",
+    "LAB-209",
+    "LAB-210",
+    "LAB-211",
+    "LAB-212",
+    "LAB-213",
+    "LAB-214",
+    "LAB-224",
+    "LAB-225",
+    "LAB-226",
+    "LAB-227"
+   ],
+   "gaps": [
+    "LUC, HDW, CH, CHCM, PDW and PCT have no checked source, so they get no line.",
+    "No checked default range for MPV: a report without a range shows \"No range on your report\"."
    ],
    "manual": []
   }
@@ -18747,6 +18788,351 @@
    "expected": [
     "Ravi Sample",
     "Asha Kumari"
+   ]
+  },
+  "LAB-204": {
+   "title": "Look-alike tests stay apart (absolute reticulocyte and immature granulocyte counts now in the list)",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Rules in node, made-up values, man unless stated.",
+   "steps": [
+    "Match RDW-SD, PLCR, PDW, Absolute Reticulocyte Count, Immature Granulocytes Absolute, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, RBC /hpf"
+   ],
+   "expected": [
+    "None of them is matched to a tracked test"
+   ]
+  },
+  "LAB-205": {
+   "title": "Untracked results are kept apart; the absolute neutrophil count is now tracked",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A made-up blood count page read in node",
+   "steps": [
+    "Read the page"
+   ],
+   "expected": [
+    "RDW - SD, PLCR and Copper are under 'Also on your report'",
+    "Absolute Neutrophil Count is a tracked test (anc), not under 'Also on your report'"
+   ]
+  },
+  "LAB-206": {
+   "title": "a kept result has its value, unit and the lab's range (PLCR 10.2 fL, 7.5 to 11.5)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "Look at the kept PLCR"
+   ],
+   "expected": [
+    "PLCR 10.2 fL, range 7.5 to 11.5"
+   ]
+  },
+  "LAB-207": {
+   "title": "a saved result moves into the tracked tests once the app knows the test (MCV), the rest stays kept (PLCR), a test already there isn't added twice",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "None: checks the app's rules and reader directly, with made-up values.",
+   "steps": [
+    "A report saved earlier keeps MCV 90, PLCR 10 and Haemoglobin 9 under other results, and has haemoglobin 13 as a tracked test",
+    "The app opens"
+   ],
+   "expected": [
+    "MCV moves into the tracked tests with its range 83 to 101; PLCR stays kept; haemoglobin isn't added twice (13 counts)"
+   ]
+  },
+  "LAB-215": {
+   "title": "All results: 'Also on your report' lists the kept results, newest per name (PLCR 12.6, not 10), high first, open when one is out of range",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, PLCR 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results PLCR 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "'Also on your report' has 3 rows, PLCR 12.6 (the newer value, high) first; the group is open because one is out of range"
+   ]
+  },
+  "LAB-216": {
+   "title": "review: a kept result can be removed (×) and corrected; its status follows the new value (PLCR 11 is OK)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen.",
+   "steps": [
+    "Remove PDW (×)",
+    "Change PLCR to 11"
+   ],
+   "expected": [
+    "2 rows left; PLCR turns OK"
+   ]
+  },
+  "LAB-217": {
+   "title": "save: the report keeps the tracked tests and the kept results (PLCR 11, copper), not the removed one (PDW)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: PLCR 11 and copper; PDW isn't saved"
+   ]
+  },
+  "LAB-218": {
+   "title": "All results: 'Also on your report' lists the kept results, newest per name (PLCR 12.6, not 10), high first, open when one is out of range (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, PLCR 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results PLCR 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "'Also on your report' has 3 rows, PLCR 12.6 (the newer value, high) first; the group is open because one is out of range"
+   ]
+  },
+  "LAB-219": {
+   "title": "review: a kept result can be removed (×) and corrected; its status follows the new value (PLCR 11 is OK) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen.",
+   "steps": [
+    "Remove PDW (×)",
+    "Change PLCR to 11"
+   ],
+   "expected": [
+    "2 rows left; PLCR turns OK"
+   ]
+  },
+  "LAB-220": {
+   "title": "save: the report keeps the tracked tests and the kept results (PLCR 11, copper), not the removed one (PDW) (Galaxy S8, dark)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: PLCR 11 and copper; PDW isn't saved"
+   ]
+  },
+  "LAB-221": {
+   "title": "All results: 'Also on your report' lists the kept results, newest per name (PLCR 12.6, not 10), high first, open when one is out of range (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "A phone with made-up reports: one from 60 days ago (haemoglobin, platelets 220, PLCR 10) and one from 2 days ago (platelets 120 with range 150 to 410, WBC 6.2, urea 30 with no range, albumin 4.4, bilirubin 0.8, and kept results PLCR 12.6, specific gravity 1.015, Free T3 3.1 with no range, MCV 70).",
+   "steps": [
+    "Open Results → All results"
+   ],
+   "expected": [
+    "'Also on your report' has 3 rows, PLCR 12.6 (the newer value, high) first; the group is open because one is out of range"
+   ]
+  },
+  "LAB-222": {
+   "title": "review: a kept result can be removed (×) and corrected; its status follows the new value (PLCR 11 is OK) (Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen.",
+   "steps": [
+    "Remove PDW (×)",
+    "Change PLCR to 11"
+   ],
+   "expected": [
+    "2 rows left; PLCR turns OK"
+   ]
+  },
+  "LAB-223": {
+   "title": "save: the report keeps the tracked tests and the kept results (PLCR 11, copper), not the removed one (PDW) (Pixel 7, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "The same review screen after the changes.",
+   "steps": [
+    "Save the report"
+   ],
+   "expected": [
+    "It has the tracked tests and 2 kept results: PLCR 11 and copper; PDW isn't saved"
+   ]
+  },
+  "RDP-145": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The app has a line of text read from a report (made-up values).",
+   "steps": [
+    "Read lines for PLCR, VLDL cholesterol, total cholesterol/HDL ratio and eAG"
+   ],
+   "expected": [
+    "None of them is taken as a tracked test (not haemoglobin, cholesterol or glucose)"
+   ],
+   "title": "Look-alike tests are ignored: PLCR, VLDL, the cholesterol ratio, eAG"
+  },
+  "RDP-146": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "The stand-in returns PLCR and TSH \"2.3x\".",
+   "steps": [
+    "Look at the review"
+   ],
+   "expected": [
+    "No PLCR row",
+    "TSH empty, to be typed"
+   ],
+   "title": "Better read: tests the app doesn't track (PLCR) are left out, a value that isn't a number must be typed"
+  },
+  "RDP-147": {
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Galaxy S8 (narrow), dark mode. The stand-in returns PLCR and TSH \"2.3x\".",
+   "steps": [
+    "Look at the review"
+   ],
+   "expected": [
+    "No PLCR row",
+    "TSH empty, to be typed"
+   ],
+   "title": "Better read: tests the app doesn't track (PLCR) are left out, a value that isn't a number must be typed (Galaxy S8, dark)"
+  },
+  "URI-091": {
+   "title": "a report saved before (pH, specific gravity, pus cells kept as other results) shows them as urine results; PLCR stays",
+   "priority": "High",
+   "type": "Edge case",
+   "pre": "None: checks the urine reader and rules directly, with made-up values.",
+   "steps": [
+    "Run the reader or the rule on the made-up lines or values in the title"
+   ],
+   "expected": [
+    "A report saved before (pH, specific gravity, pus cells kept as other results) shows them as urine results; PLCR stays"
+   ]
+  },
+  "LAB-208": {
+   "title": "MPV names are read, look-alikes are not",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Node or app with made-up results.",
+   "steps": [
+    "Names \"Mean Platelet Volume (MPV)\", \"MPV\", \"MPV/PLT ratio\", \"Platelet Distribution Width (PDW)\", \"PCT\", \"Platelet count\""
+   ],
+   "expected": [
+    "The first two are MPV; the ratio, PDW and PCT are not tracked; platelet count stays platelets"
+   ]
+  },
+  "LAB-209": {
+   "title": "MPV judged by the lab range on both sides",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Node or app with made-up results.",
+   "steps": [
+    "MPV 12.4 and 6.8 with lab range 7.2 to 11.1",
+    "MPV 9 with no range"
+   ],
+   "expected": [
+    "High; low",
+    "No status (no checked default range)"
+   ]
+  },
+  "LAB-210": {
+   "title": "A platelet section is read correctly",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Node or app with made-up results.",
+   "steps": [
+    "Platelets 210, MPV 12.4 fL 7.2 - 11.1, PDW 60, PCT 0.25"
+   ],
+   "expected": [
+    "MPV tracked with its range; platelets 210; PDW and PCT under \"Also on your report\""
+   ]
+  },
+  "LAB-211": {
+   "title": "MPV saved earlier moves into tracked results",
+   "priority": "Medium",
+   "type": "Edge case",
+   "pre": "Node or app with made-up results.",
+   "steps": [
+    "A report saved before with MPV 10.2 under other results; open the app"
+   ],
+   "expected": [
+    "MPV 10.2 is a tracked result; nothing left under other"
+   ]
+  },
+  "LAB-212": {
+   "title": "MPV source, no habits, Ask",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Node or app with made-up results.",
+   "steps": [
+    "Check sources, the plan and Ask \"what is mpv\""
+   ],
+   "expected": [
+    "MedlinePlus MPV Blood Test link; no habit added; Ask answers"
+   ]
+  },
+  "LAB-213": {
+   "title": "Lines on what 5 other results measure",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Node or app with made-up results.",
+   "steps": [
+    "% Microcytes, % Macrocytes, % Hypochromic, Micro/Hypo ratio, NRBC"
+   ],
+   "expected": [
+    "Each has a line, with an MSD Manual link"
+   ]
+  },
+  "LAB-214": {
+   "title": "No line without a checked source",
+   "priority": "High",
+   "type": "Negative",
+   "pre": "Node or app with made-up results.",
+   "steps": [
+    "LUC, HDW, CH, CHCM, PDW, PCT, Copper"
+   ],
+   "expected": [
+    "No line for any of them"
+   ]
+  },
+  "LAB-224": {
+   "title": "Results show MPV and the other-result line (Pixel 7, light, English)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Results → All results, made-up report with MPV 12.4 (7.2 to 11.1), platelets 210, % Microcytes and LUC under other.",
+   "steps": [
+    "Open All results"
+   ],
+   "expected": [
+    "MPV under Needs attention; % Microcytes has its line and MSD link; LUC has none; no sideways scroll"
+   ]
+  },
+  "LAB-226": {
+   "title": "Results show MPV and the other-result line (Galaxy S8, dark, Hindi)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Results → All results, made-up report with MPV 12.4 (7.2 to 11.1), platelets 210, % Microcytes and LUC under other.",
+   "steps": [
+    "Same in Hindi on a narrow phone"
+   ],
+   "expected": [
+    "Same, in Hindi"
+   ]
+  },
+  "LAB-225": {
+   "title": "MPV panel text (Pixel 7, English)",
+   "priority": "High",
+   "type": "Positive",
+   "pre": "Results → All results, made-up report with MPV 12.4 (7.2 to 11.1), platelets 210, % Microcytes and LUC under other.",
+   "steps": [
+    "Tap MPV"
+   ],
+   "expected": [
+    "Says platelets are larger than usual, MPV alone can't diagnose, ask the doctor with the platelet count"
+   ]
+  },
+  "LAB-227": {
+   "title": "MPV panel text (Galaxy S8, dark, Hindi)",
+   "priority": "Medium",
+   "type": "Positive",
+   "pre": "Results → All results, made-up report with MPV 12.4 (7.2 to 11.1), platelets 210, % Microcytes and LUC under other.",
+   "steps": [
+    "Tap MPV in Hindi"
+   ],
+   "expected": [
+    "Same, in Hindi"
    ]
   }
  },

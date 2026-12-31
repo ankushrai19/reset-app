@@ -2981,10 +2981,11 @@
    "suite": "labtests-check",
    "name": "a kept result has its value, unit and the lab's range (MPV 10.2 fL, 7.5 to 11.5)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-020",
@@ -3011,10 +3012,11 @@
    "suite": "labtests-check",
    "name": "a saved result moves into the tracked tests once the app knows the test (MCV), the rest stays kept (MPV), a test already there isn't added twice",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-023",
@@ -3081,10 +3083,11 @@
    "suite": "labtests-check",
    "name": "All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-030",
@@ -3212,10 +3215,11 @@
    "suite": "labtests-check",
    "name": "review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-043",
@@ -3283,10 +3287,11 @@
    "suite": "labtests-check",
    "name": "All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range (Galaxy S8, dark)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-050",
@@ -3414,10 +3419,11 @@
    "suite": "labtests-check",
    "name": "review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK) (Galaxy S8, dark)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-063",
@@ -3485,10 +3491,11 @@
    "suite": "labtests-check",
    "name": "All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range (Pixel 7, dark, Hindi)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-070",
@@ -3616,10 +3623,11 @@
    "suite": "labtests-check",
    "name": "review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK) (Pixel 7, dark, Hindi)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-083",
@@ -3948,30 +3956,33 @@
    "suite": "labtests-check",
    "name": "save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW)",
    "added": "3.41",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-116",
    "suite": "labtests-check",
    "name": "save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW) (Galaxy S8, dark)",
    "added": "3.41",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-117",
    "suite": "labtests-check",
    "name": "save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW) (Pixel 7, dark, Hindi)",
    "added": "3.41",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-118",
@@ -4279,20 +4290,22 @@
    "suite": "labtests-check",
    "name": "look-alike tests stay apart: RDW-SD, MPV, PDW, absolute reticulocyte and immature granulocyte counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC",
    "added": "3.46",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-149",
    "suite": "labtests-check",
    "name": "results the app doesn't track are kept apart: RDW-SD, MPV, the urea/creatinine ratio, copper; the absolute neutrophil count is now a tracked test",
    "added": "3.46",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "LAB-150",
@@ -4830,6 +4843,246 @@
    "suite": "labtests-check",
    "name": "with no sex in the profile, tests whose range depends on age, sex, time of day or cycle (testosterone, FSH, LH, estradiol, cortisol), and homocysteine and CK, are judged only by the report's range",
    "added": "3.55",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-204",
+   "suite": "labtests-check",
+   "name": "look-alike tests stay apart: RDW-SD, PLCR, PDW, absolute reticulocyte and immature granulocyte counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-205",
+   "suite": "labtests-check",
+   "name": "results the app doesn't track are kept apart: RDW-SD, PLCR, the urea/creatinine ratio, copper; the absolute neutrophil count is now a tracked test",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-206",
+   "suite": "labtests-check",
+   "name": "a kept result has its value, unit and the lab's range (PLCR 10.2 fL, 7.5 to 11.5)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-207",
+   "suite": "labtests-check",
+   "name": "a saved result moves into the tracked tests once the app knows the test (MCV), the rest stays kept (PLCR), a test already there isn't added twice",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-208",
+   "suite": "labtests-check",
+   "name": "MPV: 'Mean Platelet Volume (MPV)' and 'MPV' are read as MPV; an MPV ratio, PDW, PCT and the platelet count are not",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-209",
+   "suite": "labtests-check",
+   "name": "MPV is judged by the lab's range on both sides (12.4 with 7.2 to 11.1 is high, 6.8 is low); with no range on the report it has no status",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-210",
+   "suite": "labtests-check",
+   "name": "a made-up platelet section: MPV 12.4 fL (7.2 to 11.1) is tracked, platelets stay 210, PDW and PCT stay under 'Also on your report'",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-211",
+   "suite": "labtests-check",
+   "name": "MPV saved under 'Also on your report' before moves into the tracked results when the app opens",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-212",
+   "suite": "labtests-check",
+   "name": "MPV links to MedlinePlus' MPV Blood Test page, adds no habit, and has a body map place (blood) and an Ask answer",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-213",
+   "suite": "labtests-check",
+   "name": "'Also on your report': % Microcytes, % Macrocytes, % Hypochromic, the micro/hypo ratio and NRBC each get a line on what they measure, from the MSD Manual",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-214",
+   "suite": "labtests-check",
+   "name": "tests with no checked source for what they measure (LUC, HDW, CH, CHCM, PDW, PCT, copper) get no line",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-215",
+   "suite": "labtests-check",
+   "name": "All results: 'Also on your report' lists the kept results, newest per name (PLCR 12.6, not 10), high first, open when one is out of range",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-216",
+   "suite": "labtests-check",
+   "name": "review: a kept result can be removed (×) and corrected; its status follows the new value (PLCR 11 is OK)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-217",
+   "suite": "labtests-check",
+   "name": "save: the report keeps the tracked tests and the kept results (PLCR 11, copper), not the removed one (PDW)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-218",
+   "suite": "labtests-check",
+   "name": "All results: 'Also on your report' lists the kept results, newest per name (PLCR 12.6, not 10), high first, open when one is out of range (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-219",
+   "suite": "labtests-check",
+   "name": "review: a kept result can be removed (×) and corrected; its status follows the new value (PLCR 11 is OK) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-220",
+   "suite": "labtests-check",
+   "name": "save: the report keeps the tracked tests and the kept results (PLCR 11, copper), not the removed one (PDW) (Galaxy S8, dark)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-221",
+   "suite": "labtests-check",
+   "name": "All results: 'Also on your report' lists the kept results, newest per name (PLCR 12.6, not 10), high first, open when one is out of range (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-222",
+   "suite": "labtests-check",
+   "name": "review: a kept result can be removed (×) and corrected; its status follows the new value (PLCR 11 is OK) (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-223",
+   "suite": "labtests-check",
+   "name": "save: the report keeps the tracked tests and the kept results (PLCR 11, copper), not the removed one (PDW) (Pixel 7, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-224",
+   "suite": "labtests-check",
+   "name": "Results: MPV 12.4 (lab 7.2 to 11.1) is under Needs attention; under 'Also on your report' % Microcytes has its line with an MSD Manual link and LUC has none",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-225",
+   "suite": "labtests-check",
+   "name": "panel: a high MPV says platelets are larger than usual, that MPV alone can't diagnose a condition, and to ask the doctor with the platelet count",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-226",
+   "suite": "labtests-check",
+   "name": "Results: MPV 12.4 (lab 7.2 to 11.1) is under Needs attention; under 'Also on your report' % Microcytes has its line with an MSD Manual link and LUC has none (Galaxy S8, dark, Hindi)",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "LAB-227",
+   "suite": "labtests-check",
+   "name": "panel: a high MPV says platelets are larger than usual, that MPV alone can't diagnose a condition, and to ask the doctor with the platelet count (Galaxy S8, dark, Hindi)",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-31",
@@ -7787,30 +8040,33 @@
    "suite": "read-check",
    "name": "look-alike tests are ignored: MPV, VLDL, the cholesterol ratio, eAG",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "RDP-116",
    "suite": "read-check",
    "name": "better read: tests the app doesn't track (MPV) are left out of the list, a value that isn't a number must be typed",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "RDP-117",
    "suite": "read-check",
    "name": "better read: tests the app doesn't track (MPV) are left out of the list, a value that isn't a number must be typed (Galaxy S8, dark)",
    "added": "3.39",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "RDP-118",
@@ -8077,6 +8333,36 @@
    "suite": "read-check",
    "name": "patient name: a word from the next column ('Order ID', 'Profile') is not part of the name",
    "added": "3.56",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "RDP-145",
+   "suite": "read-check",
+   "name": "look-alike tests are ignored: PLCR, VLDL, the cholesterol ratio, eAG",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "RDP-146",
+   "suite": "read-check",
+   "name": "better read: tests the app doesn't track (PLCR) are left out of the list, a value that isn't a number must be typed",
+   "added": "next",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "RDP-147",
+   "suite": "read-check",
+   "name": "better read: tests the app doesn't track (PLCR) are left out of the list, a value that isn't a number must be typed (Galaxy S8, dark)",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-31",
@@ -11088,10 +11374,11 @@
    "suite": "urine-check",
    "name": "a report saved before (pH, specific gravity, pus cells kept as other results) shows them as urine results; MPV stays",
    "added": "3.41",
-   "status": "Pass",
+   "status": "Removed",
    "info": "",
    "last": "2026-12-31",
-   "ver": "3.56"
+   "ver": "3.56",
+   "removed": "next"
   },
   {
    "id": "URI-037",
@@ -11628,6 +11915,16 @@
    "suite": "urine-check",
    "name": "no page errors",
    "added": "3.41",
+   "status": "Pass",
+   "info": "",
+   "last": "2026-12-31",
+   "ver": "3.56"
+  },
+  {
+   "id": "URI-091",
+   "suite": "urine-check",
+   "name": "a report saved before (pH, specific gravity, pus cells kept as other results) shows them as urine results; PLCR stays",
+   "added": "next",
    "status": "Pass",
    "info": "",
    "last": "2026-12-31",

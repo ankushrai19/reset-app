@@ -44,6 +44,8 @@
     // the lab's own range decides (no range on the report: no status).
     rbc:       { name: "Red blood cells (RBC)", unit: "million/µL", get low() { return SEX === "f" ? 3.8 : 4.2; }, get high() { return SEX === "f" ? 5.1 : 5.7; }, dir: "both", aka: [], cbc: true, about: "How many red blood cells carry oxygen around your body." },
     wbc:       { name: "White blood cells (WBC)", unit: "thousand/µL", low: 4.5, high: 11, dir: "both", aka: [], cbc: true, about: "Cells that fight infection. The count rises with most infections and inflammation." },
+    // 3.57: MedlinePlus "MPV Blood Test" (no default range given, so only the lab's range judges it)
+    mpv:       { name: "MPV (platelet size)", unit: "fL", low: null, high: null, labOnly: true, dir: "both", aka: [], cbc: true, about: "The average size of your platelets. Newly made platelets are larger than older ones." },
     plt:       { name: "Platelets", unit: "thousand/µL", low: 150, high: 400, dir: "both", aka: [], cbc: true, about: "Small cells that help your blood clot." },
     hct:       { name: "Haematocrit (PCV)", unit: "%", get low() { return SEX === "f" ? 34 : 37; }, get high() { return SEX === "f" ? 43 : 48; }, dir: "both", aka: [], cbc: true, about: "How much of your blood is made up of red blood cells." },
     mcv:       { name: "MCV (red cell size)", unit: "fL", low: 79, high: 95, dir: "both", aka: [], cbc: true, about: "The average size of your red blood cells. It helps tell different kinds of anaemia apart." },
@@ -123,7 +125,8 @@
   const BATCH2 = ["ft4", "ft3", "t3", "t4", "antitpo", "tibc", "tsat", "uibc", "sodium", "potassium", "chloride", "bicarb", "mg", "ppbs", "rbs", "insulin", "cpep", "folate"];
   const BATCH4 = ["lpa", "apob", "homocys", "ck", "ldh", "testo", "fsh", "lh", "e2", "prl", "cortisol", "pth", "amylase", "lipase", "pt", "inr", "aptt", "fibrinogen"];
   const ABS = ["anc", "alc", "amc", "aec", "abc"];
-  const NEWT = [...BATCH1, ...BATCH2, ...BATCH4, ...ABS];
+  const BATCH5 = ["mpv"];
+  const NEWT = [...BATCH1, ...BATCH2, ...BATCH4, ...ABS, ...BATCH5];
 
   // Habits a result can add (beyond the base 12-week plan). from/to are day numbers.
   const EXTRA = {
@@ -287,6 +290,8 @@
   function first(n) {
     const sa = absolute(n);
     if (sa) return sa;
+    // 3.57: mean platelet volume; an MPV ratio ("MPV/PLT") is another number
+    if (/\bmpv\b|\bmean platelet volume\b/.test(n)) return /\bratio\b|\bpdw\b|\bpct\b/.test(n) ? false : "mpv";
     const s3 = third(n);
     if (s3 === false) return false;
     if (s3) return s3;
@@ -361,7 +366,7 @@
     // albumin 3.4 to 5.4 g/dL = 34 to 54 g/L, total protein 6.5 to 8.1 g/dL = 65 to 81 g/L, MCHC 32 to 36 g/dL = 320 to 360 g/L,
     // WBC 4,500 to 11,000 per microlitre = 4.5 to 11.0 × 10⁹/L, platelets 150,000 to 400,000 per microlitre = 150 to 400 × 10⁹/L)
     rbc: { "10^6/ul": same, "10^12/l": same }, wbc: { ...COUNT }, plt: { ...COUNT, "lakh/ul": by(100) },
-    hct: { "%": same }, mcv: { "fl": same }, mch: { "pg": same }, mchc: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, rdw: { "%": same },
+    hct: { "%": same }, mcv: { "fl": same }, mch: { "pg": same }, mchc: { "g/dl": same, "g%": same, "gm%": same, "g/l": x => x / 10 }, rdw: { "%": same }, mpv: { "fl": same },
     neut: { "%": same }, lymph: { "%": same }, mono: { "%": same }, eos: { "%": same }, baso: { "%": same },
     anc: { ...COUNT }, alc: { ...COUNT }, amc: { ...COUNT }, aec: { ...COUNT }, abc: { ...COUNT },
     bili: { "mg/dl": same, "umol/l": x => x / 17.1 }, dbili: { "mg/dl": same, "umol/l": x => x / 17.1 }, ibili: { "mg/dl": same, "umol/l": x => x / 17.1 },
@@ -683,6 +688,20 @@
   };
   // ---------- Sources for habits, healthy ranges and test explanations ----------
   // Each link was opened and checked on 23 Dec 2026 against the wording in the app. Titles stay in English.
+  // 3.57: what some results kept under "Also on your report" measure (only where a checked source says it; never
+  // what a high or low value means). The first pattern that fits the name wins.
+  const ABOUT_OTHER = [
+    [/\bmicro\b.*\bhypo\b|\bm ?\/ ?h ratio\b/, "Compares the share of small red blood cells with the share of red blood cells low in haemoglobin.", "msdanemia"],
+    [/\bmicrocyt/, "The share of red blood cells that are smaller than usual.", "msdanemia"],
+    [/\bmacrocyt/, "The share of red blood cells that are larger than usual.", "msdanemia"],
+    [/\bhypochrom/, "The share of red blood cells with less haemoglobin inside than usual.", "msdanemia"],
+    [/\bnrbcs?\b|\bnucleated (rbcs?|red)/, "Red blood cells that still have a nucleus. Doctors may want to look into them when a blood test finds them.", "msdplt"]
+  ];
+  function otherAbout(name) {
+    const n = String(name || "").toLowerCase().replace(/[%()]/g, " ").replace(/\s+/g, " ");
+    const hit = ABOUT_OTHER.find(([re]) => re.test(n));
+    return hit ? { text: hit[1], src: REF[hit[2]] } : null;
+  }
   const REF = {
     nin: { name: "ICMR–NIN Dietary Guidelines for Indians, 2024", short: "ICMR–NIN", url: "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf" },
     whopa: { name: "WHO: Physical activity (fact sheet)", short: "WHO", url: "https://www.who.int/news-room/fact-sheets/detail/physical-activity" },
@@ -718,6 +737,8 @@
     msdlymph: { name: "MSD Manual: Lymphocytopenia", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/lymphocytopenia" },
     msdmono: { name: "MSD Manual: Monocyte disorders", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/monocyte-disorders" },
     msdeos: { name: "MSD Manual: Eosinophilic disorders", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/eosinophilic-disorders" },
+    msdanemia: { name: "MSD Manual: Evaluation of anemia", short: "MSD Manual", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia" },
+    msdplt: { name: "MSD Manual: Overview of platelet disorders", short: "MSD Manual", url: "https://www.msdmanuals.com/professional/hematology-and-oncology/thrombocytopenia-and-platelet-dysfunction/overview-of-platelet-disorders" },
     msdbaso: { name: "MSD Manual: Basophilic disorders", short: "MSD Manual", url: "https://www.msdmanuals.com/home/blood-disorders/white-blood-cell-disorders/basophilic-disorders" },
     mpdiff: { name: "MedlinePlus: Blood differential test", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003657.htm" },
     mphb: { name: "MedlinePlus: Hemoglobin", short: "MedlinePlus", url: "https://medlineplus.gov/ency/article/003645.htm" },
@@ -749,7 +770,7 @@
     tsh: "tsh-thyroid-stimulating-hormone-test", creatinine: "creatinine-test", egfr: "estimated-glomerular-filtration-rate-egfr-and-gfr-tests",
     uric: "uric-acid-test", hb: "hemoglobin-test", iron: "iron-tests", ferritin: "ferritin-blood-test",
     rbc: "red-blood-cell-rbc-count", wbc: "white-blood-count-wbc", plt: "platelet-tests", hct: "hematocrit-test",
-    mcv: "complete-blood-count-cbc", mch: "complete-blood-count-cbc", mchc: "complete-blood-count-cbc", rdw: "rdw-red-cell-distribution-width",
+    mcv: "complete-blood-count-cbc", mch: "complete-blood-count-cbc", mchc: "complete-blood-count-cbc", rdw: "rdw-red-cell-distribution-width", mpv: "mpv-blood-test",
     neut: "blood-differential", lymph: "blood-differential", mono: "blood-differential", eos: "blood-differential", baso: "blood-differential",
     bili: "bilirubin-blood-test", dbili: "bilirubin-blood-test", ibili: "bilirubin-blood-test", alp: "alkaline-phosphatase",
     tprot: "total-protein-and-albumin-globulin-a-g-ratio", alb: "albumin-blood-test", glob: "globulin-test", agratio: "total-protein-and-albumin-globulin-a-g-ratio",
@@ -772,7 +793,7 @@
     lpa: "007262", apob: "003502", ck: "003503", ldh: "003471", testo: "003707", fsh: "003710", lh: "003708", e2: "003711", prl: "003718",
     cortisol: "003693", pth: "003690", amylase: "003464", lipase: "003465", pt: "003652", inr: "003652", aptt: "003653", fibrinogen: "003650" };
   // batch 2: tests shown on a MedlinePlus page with a wider name
-  const LABNAME = { ppbs: "Blood glucose", rbs: "Blood glucose", tibc: "Iron", tsat: "Iron", uibc: "Iron", antitpo: "Thyroid antibody", bicarb: "Carbon dioxide (CO2)", t3: "T3", ft3: "T3", t4: "T4", ft4: "T4", insulin: "Insulin", folate: "Folic acid",
+  const LABNAME = { mpv: "MPV blood", ppbs: "Blood glucose", rbs: "Blood glucose", tibc: "Iron", tsat: "Iron", uibc: "Iron", antitpo: "Thyroid antibody", bicarb: "Carbon dioxide (CO2)", t3: "T3", ft3: "T3", t4: "T4", ft4: "T4", insulin: "Insulin", folate: "Folic acid",
     lpa: "Lipoprotein (a)", ck: "Creatine kinase", ldh: "Lactate dehydrogenase (LDH)", testo: "Testosterone levels", fsh: "Follicle-stimulating hormone (FSH) levels",
     lh: "Luteinizing hormone (LH) levels", e2: "Estrogen levels", prl: "Prolactin levels", pth: "Parathyroid hormone (PTH)", amylase: "Amylase", lipase: "Lipase",
     pt: "Prothrombin time (PT/INR)", inr: "Prothrombin time (PT/INR)", aptt: "Partial thromboplastin time (PTT)", cortisol: "Cortisol", homocys: "Homocysteine" };
@@ -863,5 +884,5 @@
 
   // 3.52: the reports that count for results and the plan: your own once you have one; the sample reports only while you have none
   function counted(reports) { const all = reports || [], own = all.filter(r => !r.sample); return own.length ? own : all; }
-  window.ResetRules = { floorLo, counted, ABS, INDIA, indiaNote, PDIR, otherSide, origin, byOrigin, usTag, BATCH1, BATCH2, BATCH4, NEWT, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
+  window.ResetRules = { floorLo, counted, ABS, INDIA, indiaNote, PDIR, otherSide, origin, byOrigin, usTag, BATCH1, BATCH2, BATCH4, BATCH5, NEWT, otherAbout, promote, labStatus, setSex, std, stdReport, unitState, verdict, SOON, trend, daysApart, starts, EASE_IDS, REF, HABIT_REF, refsFor, testRefs, CATALOG, EXTRA, RULES, NEED, MAINT, RETEST, SRC, keyFor, status, latest, plan, apply, effects, phasePlan, removedReason, retest, addDaysIso };
 })();
