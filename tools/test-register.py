@@ -350,6 +350,17 @@ if os.path.exists(fp):
     irow = "".join(f'<div class="idea" id="idea-{x["id"]}"><div class="ih"><b><span class="num">Idea {x["id"]}</span>{e(x["name"])}</b><span class="chip{" wait" if x["status"] == "Waiting on you" else ""}">{e(x["status"])}</span></div><p>{e(x["note"])}</p><p class="mut">Cost: {e(x["cost"])} · added {e(x["added"])}</p></div>' for x in ideas)
     drow = "".join(f'<div class="idea done" id="idea-{x["id"]}"><div class="ih"><b><span class="num">Idea {x["id"]}</span>{e(x["name"])}</b><span class="chip ok">Done{(" · " + e(x["done"])) if x.get("done") else ""}</span></div><p>{e(x["note"])}</p><p class="mut">Raised {e(x["added"])}</p></div>' for x in done_ideas)
     paid = [f for f in F["features"] if not free(f["cost"])]
+    # limitations: what the app can't do yet, each with a fixed number (L1, L2…), never removed
+    lims = F.get("limits", [])
+    lopen = [x for x in lims if x.get("state") != "Fixed"]
+    lfixed = [x for x in lims if x.get("state") == "Fixed"]
+    lareas = []
+    for x in lopen:
+        if x["area"] not in lareas: lareas.append(x["area"])
+    def lrow(x, done=False):
+        chip = f'<span class="chip ok">Fixed{(" · " + e(x["fixed"])) if x.get("fixed") else ""}</span>' if done else f'<span class="chip{" wait" if x["needs"] in ("You", "Your setup", "Your reports", "Your browser") else ""}">Needs: {e(x["needs"])}</span>'
+        return f'<div class="idea{" done" if done else ""}" id="lim-{x["id"]}"><div class="ih"><b><span class="num">L{x["id"]} · {e(x["area"])}</span>{e(x["what"])}</b>{chip}</div><p><span class="mut">What would fix it:</span> {e(x["fix"])}</p><p class="mut">Found: {e(x["found"])} · added {e(x["added"])}</p></div>'
+    lblock = "".join(f'<h3>{e(a)} ({sum(1 for x in lopen if x["area"] == a)})</h3><div class="ideas">' + "".join(lrow(x) for x in lopen if x["area"] == a) + '</div>' for a in lareas)
     extra = f"""<section id="features"><h2>Features</h2>
 <p class="sub">{len(F["features"])} features in the app, {len(paid)} with a cost per use. As of {e(F["asOf"])}. Each feature links to its tests above.</p>
 <div class="tw"><table><thead><tr><th>Feature</th><th>Version</th><th>Runs on</th><th>Outside service</th><th>Cost per use</th><th>Leaves the phone</th><th>Upkeep</th><th>Tests</th></tr></thead><tbody>{rows}</tbody></table></div>
@@ -359,11 +370,15 @@ if os.path.exists(fp):
 <p class="sub">Everything you raised: pending (waiting on you first) and done. Nothing is removed; a built idea moves to Done. Each idea keeps its number for good: tell Claude "idea 7".</p>
 <h3>Pending ({len(ideas)})</h3><div class="ideas">{irow}</div>
 <h3>Done ({len(done_ideas)})</h3><div class="ideas">{drow or '<p class="mut">None yet.</p>'}</div></section>
+<section id="limits"><h2>Limitations</h2>
+<p class="sub">What the app can't do yet, so nothing is forgotten: {len(lopen)} open, {len(lfixed)} fixed. Each keeps its number for good: tell Claude "L12". Nothing is removed; a fixed one moves to Fixed with its version. "Needs" says what would unblock it: a checked source, code, a reviewer, or you.</p>
+{lblock or '<p class="mut">None open.</p>'}
+<h3>Fixed ({len(lfixed)})</h3><div class="ideas">{"".join(lrow(x, True) for x in lfixed) or '<p class="mut">None yet.</p>'}</div></section>
 <section id="costs"><h2>Running costs</h2>
 <p class="sub">Every outside service. Free allowances are approximate: check the Firebase and Claude pricing pages. Keep a Google Cloud budget alert at ₹200 a month.</p>
 <div class="tw"><table><thead><tr><th>Service</th><th>Used for</th><th>Free allowance</th><th>You pay now</th><th>Starts costing when</th></tr></thead><tbody>{srow}</tbody></table></div></section>
 """
-    nav = ('<div class="bar jump"><a href="#tests">Tests</a><a href="#features">Features</a><a href="#ideas">Open ideas</a><a href="#costs">Running costs</a></div>'
+    nav = ('<div class="bar jump"><a href="#tests">Tests</a><a href="#features">Features</a><a href="#ideas">Open ideas</a><a href="#limits">Limitations</a><a href="#costs">Running costs</a></div>'
            f'<p class="sub">Private page: only you can open it. Paid features: {len(paid)} of {len(F["features"])}.</p>')
     full = (page.replace("<title>12-Week Reset · Test register</title>", "<title>12-Week Reset · Tests, features and costs</title><meta name=\"claude:search\" content=\"A register page for a habit app: every automated and manual test case grouped by area and scenario, then a table of the app's features with where each runs and what it costs, a list of open ideas and to-dos, and a table of running costs per outside service. Search and filter the tests; tables scroll sideways on a phone. Also called a test register, QA dashboard or cost sheet.\">")
                 .replace("<h1>Test register</h1>", '<h1 id="tests">Tests, features and costs</h1>')
@@ -372,7 +387,7 @@ if os.path.exists(fp):
                 .replace('<a href="tests/register.xlsx" download>Download Excel</a>', '')
                 .replace("</style>", ".tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}.tw table{border:0;min-width:760px}td small{display:block;color:var(--am)}"
                          "td{vertical-align:top;font-size:.9rem}.okc{color:var(--ok);font-weight:600}.amc{color:var(--am);font-weight:600}td a{color:inherit}td a.bad{color:var(--bad)}"
-                         "h3{font-size:1rem;margin:18px 0 8px}#features h2,#costs h2{font-size:1.15rem;margin:26px 0 6px}.jump a{font-weight:600}.ideas{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.idea p{margin:6px 0 0}.ih{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.chip{flex:none;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--ink)}.chip.wait{background:var(--ambg);color:var(--am)}.num{display:block;font-size:.78rem;font-weight:700;color:var(--mut)}.chip.ok{background:var(--okbg);color:var(--ok)}</style>", 1))
+                         "h3{font-size:1rem;margin:18px 0 8px}#features h2,#costs h2,#limits h2,#ideas h2{font-size:1.15rem;margin:26px 0 6px}.jump a{font-weight:600}.ideas{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.idea p{margin:6px 0 0}.ih{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.chip{flex:none;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--ink)}.chip.wait{background:var(--ambg);color:var(--am)}.num{display:block;font-size:.78rem;font-weight:700;color:var(--mut)}.chip.ok{background:var(--okbg);color:var(--ok)}</style>", 1))
     open(P("tests", "register-full.html"), "w", encoding="utf8").write(full)
-    print(f"Private page: tests/register-full.html ({len(F['features'])} features, {len(F['planned'])} planned, {len(ideas)} pending and {len(done_ideas)} done ideas, {len(F['services'])} services)")
+    print(f"Private page: tests/register-full.html ({len(F['features'])} features, {len(F['planned'])} planned, {len(ideas)} pending and {len(done_ideas)} done ideas, {len(lopen)} open limitations, {len(F['services'])} services)")
 print(f"Test register: {len(SCN)} scenarios, {len(live)} automated cases ({npass} pass, {nfail} fail), {nman} manual ({nman_run} run), {ngaps} gaps" + (f" (recorded for {ver})" if RELEASE else ""))
