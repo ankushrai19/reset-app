@@ -227,6 +227,7 @@ nav.tabs .addbtn{justify-self:center;width:52px;height:52px;min-height:52px;padd
 .rlist{padding:0 14px}
 .rrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n v" "b p";gap:6px 10px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 .rrow.orow{cursor:default;grid-template-areas:"n v" "r p" "l l"}
+.rrow.orow:has(.oabout){grid-template-areas:"n v" "r p" "a a" "l l"}.rrow .oabout{grid-area:a;font-size:.8rem;line-height:1.4;color:var(--muted)}.rrow .oabout a{color:var(--acc-fg)}
 .rrow .lookup{grid-area:l;justify-self:start;font-size:.8rem;color:var(--acc-fg);text-decoration:underline;text-underline-offset:2px;padding:4px 0}
 .rrow.urow{grid-template-areas:"n v" "r p" "m m"}
 .rrow .umean{grid-area:m;margin:0;font-size:13px;color:var(--muted);line-height:1.4}

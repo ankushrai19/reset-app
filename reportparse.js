@@ -14,7 +14,7 @@
   const UNIT = /^(?:mg\/dl|g\/dl|gm\/dl|gms\/dl|gm%|g%|mg%|ng\/ml|pg\/ml|ng\/dl|pg\/dl|meq\/l|iu\/ml|u\/ml|[µuμ]g\/dl|[µuμ]gm\/dl|mcg\/dl|units?\/l|mmol\/l|mmol\/mol|[µuμ]mol\/l|nmol\/l|pmol\/l|mg\/l|ng\/l|[µuμ]g\/l|u\/l|iu\/l|[µuμp]iu\/ml|[µuμp]u\/ml|miu\/l|mu\/l|mm\/hr|mm\/h|mm\/1st ?hr|mm\/1hr|miu\/ml|fl|pg|cells?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|\/(?:cumm|[µuμ]l|cmm|mm3|cu\.?mm)|(?:x ?)?10(?:\^|\*|e)?(?:3|6|9|12|³|⁶|⁹|¹²)\/(?:[µuμ]l|l|cumm|mm3|cmm)|mill?(?:ions?)?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|thou(?:sands?)?\/(?:cumm|[µuμ]l|mm3)|lakhs?\/(?:cumm|[µuμ]l|cu\.?mm|cmm|mm3)|sec|secs|seconds|ml\/min(?:\/1\.73 ?(?:sq\.? ?)?m(?:2|²|\^2)?)?|%)$/i;
   const FLAG = /^(?:h|l|high|low|\*|\*h|\*l|\(h\)|\(l\)|↑|↓)$/i;
   // how far a result can plausibly be, in the app's units: outside this the number was most likely misread
-  const SANE = { vitd: [2, 200], b12: [50, 4000], hba1c: [3, 20], glucose: [20, 700], chol: [40, 700], hdl: [5, 150], ldl: [5, 500], tg: [10, 5000],
+  const SANE = { mpv: [3, 25], vitd: [2, 200], b12: [50, 4000], hba1c: [3, 20], glucose: [20, 700], chol: [40, 700], hdl: [5, 150], ldl: [5, 500], tg: [10, 5000],
     alt: [1, 3000], ast: [1, 3000], ggt: [1, 3000], crp: [0, 400], esr: [0, 160], calcium: [3, 18], phosphorus: [0.5, 15], tsh: [0.001, 200],
     creatinine: [0.1, 25], egfr: [2, 200], uric: [0.5, 25], hb: [3, 25], iron: [5, 600], ferritin: [1, 10000],
     // 3.39, in the app's units (counts in thousand/µL)

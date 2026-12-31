@@ -20,10 +20,10 @@ const names = {
 };
 const got = Object.entries(names).map(([n, k]) => [n, R.keyFor(n), k]).filter(x => x[1] !== x[2]);
 check("blood count, liver and kidney names on Indian lab reports are matched to the new tests (25 names)", !got.length, got);
-const nots = ["RDW-SD", "Mean Platelet Volume (MPV)", "Platelet Distribution Width", "Absolute Reticulocyte Count", "Immature Granulocytes Absolute", "Nucleated RBC (NRBC)",
+const nots = ["RDW-SD", "Platelet Large Cell Ratio", "Platelet Distribution Width", "Absolute Reticulocyte Count", "Immature Granulocytes Absolute", "Nucleated RBC (NRBC)",
   "Urea / Creatinine Ratio", "BUN/Creatinine Ratio", "Urine Albumin", "Microalbumin", "Thyroxine Binding Globulin", "Immunoglobulin E", "RBC /hpf"];
 const wrong = nots.map(n => [n, R.keyFor(n)]).filter(x => x[1]);
-check("look-alike tests stay apart: RDW-SD, MPV, PDW, absolute reticulocyte and immature granulocyte counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC", !wrong.length, wrong);
+check("look-alike tests stay apart: RDW-SD, PLCR, PDW, absolute reticulocyte and immature granulocyte counts, NRBC, urea or BUN ratios, urine albumin, binding globulin, IgE, urine RBC", !wrong.length, wrong);
 const old = { "Haemoglobin": "hb", "Erythrocyte Sedimentation Rate": "esr", "Glycated Haemoglobin (HbA1c)": "hba1c", "SGPT": "alt", "Creatinine": "creatinine", "Ferritin": "ferritin" };
 const oldWrong = Object.entries(old).map(([n, k]) => [n, R.keyFor(n), k]).filter(x => x[1] !== x[2]);
 check("the 22 older tests still match as before (haemoglobin, ESR, HbA1c, SGPT, creatinine, ferritin)", !oldWrong.length, oldWrong);
@@ -48,7 +48,7 @@ check("an out-of-range new test has no made-up retest interval: 'Ask your doctor
 // reading
 const lines = ["Hemoglobin 13.1 g/dL 13.0 - 17.0", "Total Leucocyte Count (TLC) 4.94 10e3 /ul 5.2 - 12.4", "Neutrophils 58 % 40 - 80", "RBC Count 4.80 mill/cumm 4.5 - 5.5",
   "MCV 87.5 fL 83 - 101", "MCH 27.3 pg 27 - 32", "MCHC 31.2 gm% 31.5 - 34.5", "RDW-CV 13.6 % 11.6 - 14.0", "RDW-SD 44.1 fL 39 - 46", "Platelet Count 2.10 lakhs/cumm 1.5 - 4.1",
-  "MPV 10.2 fL 7.5 - 11.5", "Absolute Neutrophil Count 4.29 10^3/uL 2 - 7", "Bilirubin Total 0.86 mg/dL 0.3 - 1.2", "Alkaline Phosphatase 88 U/L 30 - 120",
+  "PLCR 10.2 fL 7.5 - 11.5", "Absolute Neutrophil Count 4.29 10^3/uL 2 - 7", "Bilirubin Total 0.86 mg/dL 0.3 - 1.2", "Alkaline Phosphatase 88 U/L 30 - 120",
   "Albumin 4.4 g/dL 3.5 - 5.2", "A/G Ratio 1.57 1.0 - 2.1", "BLOOD UREA 26 mg /dl 17 - 43", "Urea / Creatinine Ratio 30.2", "Copper 95 µg/dL 70 - 140",
   "Male : Upto 45 U/L", "Borderline High 200 - 239 mg/dL", "Before meal 70 - 100 mg/dL", "Patient ID 12345 Age 45 Years", "Collected on 12/03/2026 10:30 AM"];
 const res = P.parse(lines, {});
@@ -57,21 +57,21 @@ check("a made-up blood count, liver and kidney page is read: WBC, neutrophils, R
 check("units split by spaces are joined: '10e3 /ul' and 'mg /dl' (WBC 4.94 10e3/µL, urea 26 mg/dL with range 17 to 43)", by.wbc && by.wbc.value === 4.94 && /10e3\/µL/.test(by.wbc.unit) && by.urea && by.urea.unit === "mg/dL" && by.urea.low === 17, [by.wbc, by.urea]);
 check("platelets in lakhs keep the report's unit and range (2.1 lakhs/cumm, 1.5 to 4.1)", by.plt && by.plt.value === 2.1 && by.plt.low === 1.5 && by.plt.high === 4.1, by.plt);
 const on = (res.other || []).map(o => o.name);
-check("results the app doesn't track are kept apart: RDW-SD, MPV, the urea/creatinine ratio, copper; the absolute neutrophil count is now a tracked test", ["RDW - SD", "MPV", "Copper"].every(n => on.includes(n)) && !on.includes("Absolute Neutrophil Count") && !!by.anc && on.some(n => /Urea \/ Creatinine Ratio/.test(n)) === false, on);
+check("results the app doesn't track are kept apart: RDW-SD, PLCR, the urea/creatinine ratio, copper; the absolute neutrophil count is now a tracked test", ["RDW - SD", "PLCR", "Copper"].every(n => on.includes(n)) && !on.includes("Absolute Neutrophil Count") && !!by.anc && on.some(n => /Urea \/ Creatinine Ratio/.test(n)) === false, on);
 check("range labels, IDs and dates are not taken as results (Male : Upto, Borderline High, Before meal, Patient ID, Collected on)", !on.some(n => /Male|Borderline|Before|Patient|Collected/i.test(n)), on);
-const mpv = (res.other || []).find(o => o.name === "MPV");
-check("a kept result has its value, unit and the lab's range (MPV 10.2 fL, 7.5 to 11.5)", mpv && mpv.value === 10.2 && mpv.unit === "fL" && mpv.low === 7.5 && mpv.high === 11.5, mpv);
+const plcr = (res.other || []).find(o => o.name === "PLCR");
+check("a kept result has its value, unit and the lab's range (PLCR 10.2 fL, 7.5 to 11.5)", plcr && plcr.value === 10.2 && plcr.unit === "fL" && plcr.low === 7.5 && plcr.high === 11.5, plcr);
 check("a kept result is judged by the lab's range only: 12 above 11 is high, 9 is OK, no range is no status", R.labStatus({ value: 12, low: 7, high: 11 }) === "high" && R.labStatus({ value: 9, low: 7, high: 11 }) === "ok" && R.labStatus({ value: 9 }) === "none", "");
-const fr = P.fromRead({ date: "2026-11-12", tests: [{ name: "Haemoglobin", value: 13 }, { name: "MPV", value: 10.2, unit: "fL", low: 7.5, high: 11.5 }, { name: "Zinc <b>", value: 80, unit: "µg/dL" }, { name: "Urine colour", value: "Pale yellow" }] });
+const fr = P.fromRead({ date: "2026-11-12", tests: [{ name: "Haemoglobin", value: 13 }, { name: "PLCR", value: 10.2, unit: "fL", low: 7.5, high: 11.5 }, { name: "Zinc <b>", value: 80, unit: "µg/dL" }, { name: "Urine colour", value: "Pale yellow" }] });
 check("the better read keeps untracked tests apart too, numbers only, without < or > in the name", fr.count === 1 && fr.other.length === 2 && fr.other[1].name === "Zinc b" && !fr.other.some(o => /Urine/.test(o.name)), fr.other);
-const pr = R.stdReport({ id: "x", date: "2026-01-01", tests: [{ key: "hb", value: 13, unit: "g/dL" }], other: [{ name: "MCV", value: 90, unit: "fL", low: 83, high: 101 }, { name: "MPV", value: 10, unit: "fL" }, { name: "Haemoglobin", value: 9 }] });
-check("a saved result moves into the tracked tests once the app knows the test (MCV), the rest stays kept (MPV), a test already there isn't added twice", pr.tests.length === 2 && pr.tests[1].key === "mcv" && pr.tests[1].low === 83 && pr.other.length === 1 && pr.other[0].name === "MPV", pr);
+const pr = R.stdReport({ id: "x", date: "2026-01-01", tests: [{ key: "hb", value: 13, unit: "g/dL" }], other: [{ name: "MCV", value: 90, unit: "fL", low: 83, high: 101 }, { name: "PLCR", value: 10, unit: "fL" }, { name: "Haemoglobin", value: 9 }] });
+check("a saved result moves into the tracked tests once the app knows the test (MCV), the rest stays kept (PLCR), a test already there isn't added twice", pr.tests.length === 2 && pr.tests[1].key === "mcv" && pr.tests[1].low === 83 && pr.other.length === 1 && pr.other[0].name === "PLCR", pr);
 const L = R.latest([{ id: "x", date: "2026-01-01", tests: [], other: [{ name: "Platelet Count", value: 90, unit: "10^3/µL", low: 150, high: 410 }] }]);
 check("a moved result gets the full treatment: status and history (platelets 90 with range 150 to 410 is low, active)", L.plt && L.plt.status === "low" && L.plt.phase === "active", L.plt);
 const pl = R.plan([{ id: "x", date: "2026-01-01", added: "2026-01-01", tests: [{ key: "plt", value: 90, unit: "thousand/µL", low: 150, high: 400 }, { key: "wbc", value: 15, unit: "thousand/µL", low: 4, high: 11 }, { key: "alb", value: 3, unit: "g/dL", low: 3.4, high: 5.4 }] }]);
 check("the new tests add no habits and change no habit (no checked source for a habit yet)", !Object.keys(pl.adds).length && !Object.keys(pl.tags).length, pl);
 
-const dts = [P.findDate(["MPV 12.6 fL 7.5 - 11.5"]), P.findDate(["Collected: 12/03/2026"]), P.findDate(["12-Mar-2026"]), P.findDate(["Collected on 12 / 03 / 2026"]), P.findDate(["Sep 16, 2023"])];
+const dts = [P.findDate(["PLCR 12.6 fL 7.5 - 11.5"]), P.findDate(["Collected: 12/03/2026"]), P.findDate(["12-Mar-2026"]), P.findDate(["Collected on 12 / 03 / 2026"]), P.findDate(["Sep 16, 2023"])];
 check("a range like '7.5 - 11.5' is not read as a test date (7 May 2011); real dates still are (12/03/2026, 12-Mar-2026, 12 / 03 / 2026, Sep 16, 2023)", dts.join() === ",2026-03-12,2026-03-12,2026-03-12,2023-09-16", dts);
 
 // Ask
@@ -242,6 +242,25 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
   check("absolute counts: a count saved under 'Also on your report' before moves into the tracked results when the app opens", (pr.tests || []).some(t => t.key === "aec") && !(pr.other || []).length, pr);
   const pA = P1({ key: "aec", value: 0.62, unit: "10³/µL", low: 0.02, high: 0.5 });
   check("absolute counts: add no habit and change no habit", !Object.keys(pA.adds).length && !Object.keys(pA.tags).length, pA);
+  // 3.57: MPV and what some other results measure
+  check("MPV: 'Mean Platelet Volume (MPV)' and 'MPV' are read as MPV; an MPV ratio, PDW, PCT and the platelet count are not",
+    R.keyFor("Mean Platelet Volume (MPV)") === "mpv" && R.keyFor("MPV") === "mpv" && R.keyFor("MPV/PLT ratio") == null && R.keyFor("Platelet Distribution Width (PDW)") == null && R.keyFor("PCT") == null && R.keyFor("Platelet count") === "plt", "");
+  check("MPV is judged by the lab's range on both sides (12.4 with 7.2 to 11.1 is high, 6.8 is low); with no range on the report it has no status",
+    st("mpv", 12.4, "fL", 7.2, 11.1) === "high" && st("mpv", 6.8, "fL", 7.2, 11.1) === "low" && st("mpv", 9, "fL", null, null) === "none", "");
+  const mp = P.parse(["Platelet Count 210 10^3/uL 150 - 410", "Mean Platelet Volume (MPV) 12.4 fL 7.2 - 11.1", "Platelet Distribution Width(PDW) 60 % 25 - 65", "PCT 0.25 % 0.12 - 0.36"], {});
+  const mpt = mp.tests.find(t => t.key === "mpv");
+  check("a made-up platelet section: MPV 12.4 fL (7.2 to 11.1) is tracked, platelets stay 210, PDW and PCT stay under 'Also on your report'",
+    mpt && mpt.value === 12.4 && mpt.low === 7.2 && mp.tests.find(t => t.key === "plt").value === 210 && mp.other.map(o => o.name).join("|") === "Platelet Distribution Width(PDW)|PCT", { t: mp.tests, o: mp.other });
+  const mpr = R.promote({ id: "x", date: "2026-05-01", tests: [], other: [{ name: "Mean Platelet Volume (MPV)", value: 10.2, unit: "fL", low: 7.2, high: 11.1 }] });
+  check("MPV saved under 'Also on your report' before moves into the tracked results when the app opens", (mpr.tests || []).some(t => t.key === "mpv" && t.value === 10.2) && !(mpr.other || []).length, mpr);
+  check("MPV links to MedlinePlus' MPV Blood Test page, adds no habit, and has a body map place (blood) and an Ask answer",
+    R.testRefs("mpv").some(r => r.url === "https://medlineplus.gov/lab-tests/mpv-blood-test/") && R.NEWT.includes("mpv") && !Object.keys(P1({ key: "mpv", value: 12.4, unit: "fL", low: 7.2, high: 11.1 }).adds).length
+      && S.answer("what is mpv", [{ id: "b", date: "2026-12-01", tests: [{ key: "mpv", value: 12.4, unit: "fL", low: 7.2, high: 11.1 }] }]).kind !== "unknown", "");
+  const ab = n => (R.otherAbout(n) || {});
+  check("'Also on your report': % Microcytes, % Macrocytes, % Hypochromic, the micro/hypo ratio and NRBC each get a line on what they measure, from the MSD Manual",
+    /smaller than usual/.test(ab("% Microcytes").text) && /larger than usual/.test(ab("% Macrocytes").text) && /less haemoglobin/.test(ab("% Hypochromic").text) && /Compares/.test(ab("MICRO / HYPO RATIO %").text) && /nucleus/.test(ab("Nucleated RBC(NRBC)").text)
+      && ["% Microcytes", "Nucleated RBC(NRBC)"].every(n => /msdmanuals\.com\/professional\//.test(ab(n).src.url)), "");
+  check("tests with no checked source for what they measure (LUC, HDW, CH, CHCM, PDW, PCT, copper) get no line", ["Large Unstained Cells (LUC)", "LUC", "Hemoglobin Distribution Width (HDW)", "Corpuscular Haemoglobin", "CHCM", "Platelet Distribution Width(PDW)", "PCT", "Copper"].every(n => !R.otherAbout(n)), "");
 }
 // ---------- screens ----------
 (async () => {
@@ -255,9 +274,9 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
     await p.goto(URL); await p.waitForTimeout(500);
     await p.evaluate(tests => {
       state = shape({ start: add(TODAY, -20), reports: [
-        { id: "r1", date: add(TODAY, -60), added: add(TODAY, -60), lab: "T", tests: [tests.hb, tests.plt1], other: [{ name: "MPV", value: 10, unit: "fL", low: 7.5, high: 11.5 }] },
+        { id: "r1", date: add(TODAY, -60), added: add(TODAY, -60), lab: "T", tests: [tests.hb, tests.plt1], other: [{ name: "PLCR", value: 10, unit: "fL", low: 7.5, high: 11.5 }] },
         { id: "r2", date: add(TODAY, -2), added: add(TODAY, -2), lab: "T", tests: [tests.hb, tests.plt2, tests.wbc, tests.urea, tests.alb, tests.bili, tests.ft4, tests.folate, tests.insulin],
-          other: [{ name: "MPV", value: 12.6, unit: "fL", low: 7.5, high: 11.5 }, { name: "Copper", value: 95, unit: "µg/dL", low: 70, high: 140 }, { name: "Zinc", value: 90, unit: "µg/dL", low: null, high: null }, { name: "MCV", value: 70, unit: "fL", low: 83, high: 101 }] }],
+          other: [{ name: "PLCR", value: 12.6, unit: "fL", low: 7.5, high: 11.5 }, { name: "Copper", value: 95, unit: "µg/dL", low: 70, high: 140 }, { name: "Zinc", value: 90, unit: "µg/dL", low: null, high: null }, { name: "MCV", value: 70, unit: "fL", low: 83, high: 101 }] }],
         profile: {}, plan: {} });
       persist(); render(); show("health");
     }, { hb: T("hb", 13.5, 13, 17, "g/dL"), plt1: T("plt", 220, 150, 410, "10^3/µL"), plt2: T("plt", 120, 150, 410, "10^3/µL"), wbc: T("wbc", 6.2, 4, 10, "10^3/µL"), urea: T("urea", 30, null, null, "mg/dL"), alb: T("alb", 4.4, 3.5, 5.2, "g/dL"), bili: T("bili", 0.8, 0.3, 1.2, "mg/dL"), ft4: T("ft4", 1.2, 0.93, 1.7, "ng/dL"), folate: T("folate", 2.1, 3.1, 20.5, "ng/mL"), insulin: T("insulin", 9.2, null, null, "µIU/mL") });
@@ -273,7 +292,7 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
     check("All results: a new test out of range is under Needs attention (platelets 120 with range 150 to 410)" + tag, r.attn.includes("plt"), r);
     check("All results: new tests in range are Normal (WBC, albumin, bilirubin)" + tag, ["wbc", "alb", "bili"].every(k => r.normal.includes(k)), r);
     check("All results: a test with no range anywhere is in its own group, never called normal (urea)" + tag, r.norange.includes("urea") && !r.normal.includes("urea"), r);
-    check("All results: 'Also on your report' lists the kept results, newest per name (MPV 12.6, not 10), high first, open when one is out of range" + tag, r.other.length === 3 && /MPV/.test(r.other[0]) && /12\.6/.test(r.other[0]) && r.otherOpen === true, r.other);
+    check("All results: 'Also on your report' lists the kept results, newest per name (PLCR 12.6, not 10), high first, open when one is out of range" + tag, r.other.length === 3 && /PLCR/.test(r.other[0]) && /12\.6/.test(r.other[0]) && r.otherOpen === true, r.other);
     check("All results: a kept result the app now knows moved into the tracked list (MCV 70 is low), not under 'Also on your report'" + tag, r.attn.includes("mcv") && !r.other.some(x => /^MCV/.test(x)), r);
     check("All results: a kept result with no range says so (Zinc)" + tag, r.other.some(x => /Zinc/.test(x) && (/No range on your report/.test(x) || /सीमा नहीं/.test(x))), r.other);
     check("All results: batch 2 tests take their places: folate 2.1 low under Needs attention, free T4 Normal, insulin with no range in its own group" + tag, r.attn.includes("folate") && r.normal.includes("ft4") && r.norange.includes("insulin"), r);
@@ -302,7 +321,7 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
     await p.evaluate(() => HealthUI.showPane("tests")); await p.waitForTimeout(150);
     await p.click('#hBody [data-sum="r2"]'); await p.waitForTimeout(300);
     r = await p.evaluate(() => document.getElementById("sheetIn").innerText);
-    check("report summary: 'Also on this report' lists the kept results and 'No healthy range on the report' lists urea" + tag, /(Also on this report|इस रिपोर्ट में और भी)/.test(r) && /MPV/.test(r) && /(No healthy range on the report|रिपोर्ट पर सामान्य सीमा नहीं)/.test(r), r.slice(0, 300));
+    check("report summary: 'Also on this report' lists the kept results and 'No healthy range on the report' lists urea" + tag, /(Also on this report|इस रिपोर्ट में और भी)/.test(r) && /PLCR/.test(r) && /(No healthy range on the report|रिपोर्ट पर सामान्य सीमा नहीं)/.test(r), r.slice(0, 300));
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/lt-sum-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
     await p.click('#sheet [data-x="close"]'); await p.waitForTimeout(150);
     // compare the two reports
@@ -313,21 +332,21 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
     const ov = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     check("Results has no sideways scroll with the new rows" + tag, !ov, "");
     // review screen: a read report with kept results, remove one, edit one, save
-    await p.evaluate(() => { const res = ResetParse.parse(["Haemoglobin 12.1 g/dL 13 - 17", "Platelet Count 1.2 lakhs/cumm 1.5 - 4.1", "Total Leucocyte Count 7.4 10e3 /ul 4 - 10", "Neutrophils 60 % 40 - 80", "Albumin 4.1 g/dL 3.5 - 5.2", "MPV 12.6 fL 7.5 - 11.5", "PDW 18 fL 9 - 17", "Copper 95 µg/dL 70 - 140"], {});
+    await p.evaluate(() => { const res = ResetParse.parse(["Haemoglobin 12.1 g/dL 13 - 17", "Platelet Count 1.2 lakhs/cumm 1.5 - 4.1", "Total Leucocyte Count 7.4 10e3 /ul 4 - 10", "Neutrophils 60 % 40 - 80", "Albumin 4.1 g/dL 3.5 - 5.2", "PLCR 12.6 fL 7.5 - 11.5", "PDW 18 fL 9 - 17", "Copper 95 µg/dL 70 - 140"], {});
       window.__res = res; });
     await p.evaluate(() => HealthUI.review(window.__res));
     const hasReview = await p.evaluate(() => !!document.getElementById("rvOther"));
     if (hasReview) {
       r = await p.evaluate(() => ({ rows: [...document.querySelectorAll("#rvOtherList .rv")].map(x => x.innerText.replace(/\s+/g, " ")), count: document.getElementById("rvCount").innerText }));
-      check("review: 'Also on your report' shows the kept results with the lab's range, and the count line says they are kept below" + tag, r.rows.length === 3 && /MPV/.test(r.rows[0]) && /(more results are kept below|और नतीजे नीचे रखे गए हैं)/.test(r.count), r);
+      check("review: 'Also on your report' shows the kept results with the lab's range, and the count line says they are kept below" + tag, r.rows.length === 3 && /PLCR/.test(r.rows[0]) && /(more results are kept below|और नतीजे नीचे रखे गए हैं)/.test(r.count), r);
       if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/lt-review-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
       await p.click('#rvOtherList [data-orm="1"]'); await p.waitForTimeout(100);
       await p.fill('#rvOtherList [data-oi="0"]', "11"); await p.waitForTimeout(100);
       r = await p.evaluate(() => ({ n: document.querySelectorAll("#rvOtherList .rv").length, cls: document.querySelector("#rvOtherList .rv").className }));
-      check("review: a kept result can be removed (×) and corrected; its status follows the new value (MPV 11 is OK)" + tag, r.n === 2 && /st-ok/.test(r.cls), r);
+      check("review: a kept result can be removed (×) and corrected; its status follows the new value (PLCR 11 is OK)" + tag, r.n === 2 && /st-ok/.test(r.cls), r);
       await p.click('#sheet [data-x="save"]'); await p.waitForTimeout(400);
       r = await p.evaluate(() => { const rep = state.reports[state.reports.length - 1]; return { other: rep.other, keys: rep.tests.map(t => t.key) }; });
-      check("save: the report keeps the tracked tests and the kept results (MPV 11, copper), not the removed one (PDW)" + tag, r.keys.includes("plt") && r.keys.includes("wbc") && r.other && r.other.length === 2 && r.other[0].name === "MPV" && r.other[0].value === 11 && !r.other.some(o => o.name === "PDW"), r);
+      check("save: the report keeps the tracked tests and the kept results (PLCR 11, copper), not the removed one (PDW)" + tag, r.keys.includes("plt") && r.keys.includes("wbc") && r.other && r.other.length === 2 && r.other[0].name === "PLCR" && r.other[0].value === 11 && !r.other.some(o => o.name === "PDW"), r);
     } else check("review: the review screen opens for a read report" + tag, false, "HealthUI.review missing");
     // a page with no tracked tests but other results can still be checked and saved
     await p.evaluate(() => HealthUI.review({ date: TODAY, lab: "", tests: [], other: [{ name: "Zinc", value: 90, unit: "µg/dL", low: 70, high: 120 }], count: 0, doubtful: 0 }));
@@ -433,6 +452,34 @@ check("Ask: testosterone is no longer a test the app doesn't track: it names the
     check("panel: high ALT food list is backed by ICMR–NIN (alcohol, sugar and maida) and MedlinePlus' ALT page; the unsourced coffee and detox lines are gone" + tag,
       r.links.some(u => /DGI_2024/.test(u)) && r.links.some(u => /003473/.test(u)) && !/Coffee/.test(r.t) && !/detox/i.test(r.t) && !/डिटॉक्स/.test(r.t), r.links);
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/in-all-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
+    await ctx.close();
+  }
+  // 3.57 screens: MPV row and the lines under "Also on your report"
+  for (const [dev, scheme, lang] of [["Pixel 7", "light", "en"], ["Galaxy S8", "dark", "hi"]]) {
+    const tag = dev === "Pixel 7" ? "" : ` (${dev}, ${scheme}, Hindi)`;
+    const ctx = await b.newContext({ ...devices[dev], colorScheme: scheme });
+    await ctx.addInitScript(lang => { localStorage.setItem("reset84cele", "[\"start\",\"phase2\",\"phase3\",\"phase4\"]"); localStorage.setItem("reset84agree", "{\"v\":1}"); localStorage.setItem("reset84welcome", "1"); localStorage.setItem("reset84lang", lang); }, lang);
+    const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
+    await p.goto(URL); await p.waitForTimeout(500);
+    await p.evaluate(() => {
+      state = shape({ start: add(TODAY, -20), reports: [{ id: "r1", date: add(TODAY, -2), added: add(TODAY, -2), lab: "T", tests: [
+        { key: "mpv", name: "MPV", value: 12.4, unit: "fL", low: 7.2, high: 11.1 }, { key: "plt", name: "Platelets", value: 210, unit: "thousand/µL", low: 150, high: 410 }],
+        other: [{ name: "% Microcytes", value: 0.4, unit: "%", low: null, high: null }, { name: "LUC", value: 0.2, unit: "10³/µL", low: 0, high: 0.4 }] }], profile: { sex: "m" }, plan: {} });
+      persist(); render(); show("health"); HealthUI.showPane("all");
+      document.querySelectorAll("#hBody details").forEach(d => { d.open = true; });
+    });
+    await p.waitForTimeout(300);
+    const r = await p.evaluate(() => ({ attn: [...document.querySelectorAll('#hBody [data-pane="all"] .rrow.st-high')].map(x => x.dataset.m),
+      about: Object.fromEntries([...document.querySelectorAll('#hBody .orow')].map(x => [x.querySelector(".rn").textContent, (x.querySelector(".oabout") || {}).textContent || ""])), wide: document.documentElement.scrollWidth > innerWidth }));
+    check("Results: MPV 12.4 (lab 7.2 to 11.1) is under Needs attention; under 'Also on your report' % Microcytes has its line with an MSD Manual link and LUC has none" + tag,
+      r.attn.includes("mpv") && Object.keys(r.about).length === 2 && /MSD/.test(r.about["% Microcytes"]) && r.about["% Microcytes"].length > 20 && r.about.LUC === "" && !r.wide, r);
+    await p.click('#hBody [data-pane="all"] [data-m="mpv"]'); await p.waitForTimeout(300);
+    const t = await p.evaluate(() => document.getElementById("panelIn").innerText);
+    check("panel: a high MPV says platelets are larger than usual, that MPV alone can't diagnose a condition, and to ask the doctor with the platelet count" + tag,
+      (/larger than usual/.test(t) && /can't diagnose/.test(t)) || (/सामान्य से बड़े/.test(t) && /पता नहीं चलता/.test(t)), t.slice(0, 600));
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/mpv-${dev.replace(/ /g, "")}-${scheme}-${lang}.png` });
+    await p.click(".panelwrap .pclose"); await p.waitForTimeout(150);
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/other-${dev.replace(/ /g, "")}-${scheme}-${lang}.png`, fullPage: true });
     await ctx.close();
   }
   check("no page errors", !errs.length, errs);
