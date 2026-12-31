@@ -79,6 +79,12 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.56 · 31 Dec 2026
+
+- Tests that look like haemoglobin on some blood count machines (HDW, "Corpuscular Haemoglobin", CHCM) are no longer read as haemoglobin; they are kept under "Also on your report".
+- A range given by age ("<50 year: 19-44", ">50 year: 18-55") is now used for your age (from the report, else your profile). Ranges for children, newborns or pregnancy are still never used.
+- A decimal printed with a space ("3 .2") is read as 3.2, and the patient's name no longer picks up a word from the next column ("Order").
+
 ## 3.55 · 30 Dec 2026
 
 - When a report prints no normal range, more tests now use a range from a checked source instead of showing "No range on your report".
