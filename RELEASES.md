@@ -80,6 +80,11 @@ Every version below is one saved point in the code history. To go back, ask Clau
 
 </details>
 
+## 3.57 · 31 Dec 2026
+
+- MPV (platelet size) is now a tracked test: judged by the lab's range on both sides, with what a high or low result may mean (MedlinePlus) and "ask your doctor". No habits change.
+- Under "Also on your report", % microcytes, % macrocytes, % hypochromic, the micro/hypo ratio and NRBC now have a short line on what they measure, with an MSD Manual link. Results with no checked source (LUC, HDW, CH, CHCM, PDW, PCT) stay as before.
+
 ## 3.56 · 31 Dec 2026
 
 - Tests that look like haemoglobin on some blood count machines (HDW, "Corpuscular Haemoglobin", CHCM) are no longer read as haemoglobin; they are kept under "Also on your report".
