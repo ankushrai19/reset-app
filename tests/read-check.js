@@ -116,6 +116,23 @@ t = get(["INORGANIC PHOSPHORUS  3.4  mg/dl", "Adult : 2.6 - 4.5 mg/dl", "Calcium
 const ph = get(["INORGANIC PHOSPHORUS  3.4  mg/dl", "Adult : 2.6 - 4.5 mg/dl", "Calcium  9.1  mg/dl"], "phosphorus");
 check("a range line belongs to the result above it, never to the next test (phosphorus 2.6 to 4.5, calcium none)", ph && ph.low === 2.6 && ph.high === 4.5 && t && t.low == null && t.high == null, { ph, t });
 check("a range for children or for pregnancy is never used ('Children : 4.0 - 7.0', 'Pregnancy …')", P.rangeLine("Children (1-12 years) : 4.0 - 7.0") === null && P.rangeLine("Pregnancy 1st trimester : 0.1 - 2.5") === null, "");
+// 3.56: from a 2017 "full body" report layout (made-up values)
+const ab = ["Age 36 Yrs.", "BLOOD UREA 17.5 mg /dl", "<50 year:19-44 mg/dl", ">50 year:18-55 mg/dl", "SERUM CREATININE 0.9 mg/dl 0.7 - 1.3"];
+const ab1 = get(ab, "urea"), ab2 = get(ab.map(l => l.replace("Age 36", "Age 62")), "urea"), ab3 = get(ab.slice(1), "urea"), ab4 = get(ab.slice(1), "urea", { age: 55 }), ab5 = get(ab.map(l => l.replace("Age 36", "Age 50")), "urea");
+check("a range by age band ('<50 year:19-44', '>50 year:18-55') uses the band of the age on the report: 36 gets 19 to 44, 62 gets 18 to 55",
+  ab1 && ab1.low === 19 && ab1.high === 44 && ab2 && ab2.low === 18 && ab2.high === 55, { ab1, ab2 });
+check("age bands: with no age on the report the profile's age is used (55 gets 18 to 55); with no age at all, or an age in no band (exactly 50), no range is used",
+  ab4 && ab4.low === 18 && ab4.high === 55 && ab3 && ab3.low == null && ab3.high == null && ab5 && ab5.low == null && ab5.high == null, { ab3, ab4, ab5 });
+const ab6 = get(["Age 17 Yrs", "ALKALINE PHOSPHATASE 110 U/L", "16 - 18 years : 52 - 171 U/I 47 - 119 U/I"], "alp"), ab7 = get(["Age 33 Yrs", "INORGANIC PHOSPHORUS 3.4 mg/dl", "Adult : 2.6 - 4.5 mg/dl", "16 - 18 years :2.7 - 4.9 mg/dl"], "phosphorus");
+check("age bands: a band with two ranges (male and female columns) is never used; an adult outside every band keeps the 'Adult' range (phosphorus 2.6 to 4.5)",
+  ab6 && ab6.low == null && ab7 && ab7.low === 2.6 && ab7.high === 4.5, { ab6, ab7 });
+check("age bands for newborns, infants, children, days or months are never used", P.rangeLine("1 - 30 Days : 3.9 - 7.7 mg/dl") === null && P.rangeLine("Neonate:0.30-1.0") === null && P.rangeLine("Child (1-12 years) : 0.3 - 0.7") === null && P.rangeLine("1 Month - 1 year :3.5 - 6.6 mg/dl") === null, "");
+const hl = P.parse(["Hemoglobin Distribution Width (HDW) 2.61 gm/dL 2.2 - 3 .2", "Corpuscular Haemoglobin 28.9 pg 24.0 - 35.0", "CHCM 31.0 gm/dl 33.0 - 37.0", "Haemoglobin (Hb) 13.9 gm/dl 14.0 - 18.0", "Mean Corpuscular Hb (MCH) 30.1 Pg. 27.0 - 31.0"], {});
+const hb1 = hl.tests.find(x => x.key === "hb"), hdw = hl.other.find(o => /HDW/.test(o.name));
+check("look-alikes of haemoglobin printed before it (HDW 2.61, Corpuscular Haemoglobin 28.9, CHCM) are never read as haemoglobin: haemoglobin is 13.9, MCH 30.1, and the three are kept under 'Also on your report'",
+  hb1 && hb1.value === 13.9 && hl.tests.find(x => x.key === "mch").value === 30.1 && hl.other.length === 3 && !hl.tests.some(x => x.value === 2.61 || x.value === 28.9), { tests: hl.tests.map(x => x.key + "=" + x.value), other: hl.other.map(o => o.name) });
+check("a decimal point printed with a space ('2.2 - 3 .2') is read as 3.2", hdw && hdw.low === 2.2 && hdw.high === 3.2, hdw);
+check("patient name: a word from the next column ('Order ID', 'Profile') is not part of the name", NM("Name Mr. Ravi  Sample Order ID 1234567C") === "Ravi Sample" && NM("Patient Name : Ms. Asha Kumari Profile Full body") === "Asha Kumari", [NM("Name Mr. Ravi  Sample Order ID 1234567C"), NM("Patient Name : Ms. Asha Kumari Profile Full body")]);
 check("plain CRP is not hs-CRP: 'CRP (C-Reactive Protein) <5.0 mg/l' is not saved as hs-CRP", !get(["CRP (C-Reactive Protein ) <5.0 mg/l <5.0 Negative >5.0 Positive"], "crp"), "");
 t = one("hs-CRP  2.1  mg/L  0 - 3");
 check("hs-CRP is still read: 2.1 mg/L", t && t.key === "crp" && t.value === 2.1, t);

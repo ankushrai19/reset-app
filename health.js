@@ -77,7 +77,7 @@
     throw new Error("type");
   }
   async function readOnPhone(payload, onStep) {
-    const opts = { today: isoToday(), sex: ((app.getState().profile || {}).sex) || "" };
+    const opts = { today: isoToday(), sex: ((app.getState().profile || {}).sex) || "", age: ((app.getState().profile || {}).age) || null };
     if (payload.kind === "pdf") return ResetParse.parse(payload.lines, opts);
     onStep("read", "run", "Getting the reader ready (the first time only, about 7 MB)");
     const prog = (pg, of, f) => onStep("read", "run", of > 1 ? `Reading page ${pg} of ${of}: ${Math.round(f * 100)}%` : `Reading your results: ${Math.round(f * 100)}%`);

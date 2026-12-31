@@ -54,7 +54,8 @@
       .replace(/^mm\/hr$/i, "mm/hr").replace(/^ml\/min/i, "mL/min").replace(/^fl$/i, "fL").replace(/^pg$/i, "pg").replace(/\/[µuμ]l$/i, "/µL");
   }
   function norm(s) {
-    return String(s || "").replace(/[\[\]]/g, " ").replace(/[–—−]/g, "-").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/\s*-\s*/g, " - ")
+    // 3.56: a decimal point printed with a space before it ("2.2 - 3 .2", "0 .8") is one number
+    return String(s || "").replace(/(\d) \.(\d)/g, "$1.$2").replace(/[\[\]]/g, " ").replace(/[–—−]/g, "-").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/\s*-\s*/g, " - ")
       .replace(/([<>]=?)\s+(?=\d)/g, "$1")
       // 3.39: units written with spaces: "10e3 /ul", "10e6 / uL", "mg /dl", "x 10^3/µL"
       .replace(/(^|\s)(10(?:e|\^)?\d{1,2}|10[³⁶⁹]|10¹²|mg|gm?s?|mill?|million|cells|lakhs?|thou)\s*\/\s*(?=[a-zµμ])/gi, "$1$2/")
@@ -167,13 +168,34 @@
   // { sexed, f, low, high } or null. Lines for an age group or for pregnancy are not used.
   function rangeLine(text) {
     const s = norm(text);
-    if (!/\d/.test(s) || s.length > 90 || /\b(years?|yrs?|days?|months?|neonates?|infants?|child(ren)?|trimester|pregnan\w*|interpretation)\b/i.test(s)) return null;
+    if (!/\d/.test(s) || s.length > 90) return null;
+    // 3.56: a range for an age band in years ("<50 year : 19-44 mg/dl", "20 - 40 years : …") is kept with its band;
+    // parse() uses it only when the age (on the report, else in the profile) is inside the band
+    if (!/\b(days?|months?|weeks?|neonates?|newborns?|infants?|child(ren)?|trimester|pregnan\w*|interpretation)\b/i.test(s)) { const a = ageBand(s); if (a) return [a]; }
+    if (/\b(years?|yrs?|days?|months?|neonates?|infants?|child(ren)?|trimester|pregnan\w*|interpretation)\b/i.test(s)) return null;
     if (BAND.test(s.slice(0, Math.max(0, s.search(/\d/))))) return null;
     const segs = sexSegs(s);
     if (segs.length) return segs.map(x => ({ sexed: true, f: x.f, ...range(x.r) }));
     const lab = /^(adults?|desir\w*|normal|ref\w*(?: range)?|reference(?: range| interval)?|optimal|healthy)\b\s*[:\-]?\s*(.*)$/i.exec(s);
     if (lab) { const r = range(lab[2]); return r.low != null || r.high != null ? [{ sexed: false, ...r }] : null; }
     return null;
+  }
+  // 3.56: "<50 year:19 - 44", ">50 years : 18 - 55", "20 - 40 yrs: 10 - 30", "above 60 years: …" → { aged, amin, amax, low, high }
+  // (amin and amax inclusive). Two ranges on the line (male and female columns) are left out: which is which is unclear.
+  function ageBand(s) {
+    const m = /^\s*(?:(<=?|>=?|below|under|less than|up ?to|upto|above|over|more than)\s*(\d{1,3})|(\d{1,3})\s*-\s*(\d{1,3}))\s*(?:years?|yrs?|y)\b\.?\s*(?:old)?\s*[:\-]?\s*(.*)$/i.exec(s);
+    if (!m) return null;
+    const rest = m[5] || "";
+    if ((rest.match(/\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?/g) || []).length > 1) return null;
+    const r = range(rest); if (r.low == null && r.high == null) return null;
+    let amin, amax;
+    if (m[3] != null) { amin = +m[3]; amax = +m[4]; if (amin > amax) return null; }
+    else { const op = m[1].toLowerCase().replace(/\s+/g, " "), n = +m[2];
+      if (op === "<" || op === "below" || op === "under" || op === "less than") { amin = 0; amax = n - 1; }
+      else if (op === "<=" || /^up ?to$|^upto$/.test(op)) { amin = 0; amax = n; }
+      else if (op === ">" || op === "above" || op === "over" || op === "more than") { amin = n + 1; amax = 150; }
+      else { amin = n; amax = 150; } }
+    return { aged: true, amin, amax, ...r };
   }
   // a lab range more than 8 times off the usual range for the test (in the same unit) was misread
   function oddRange(t) {
@@ -234,7 +256,7 @@
   // 3.51: the patient's name as printed ("Patient Name : Mr. A B", "Name: A B Age: 34", "Pt. Name"); "" if not found.
   // Never "Test Name", "Lab Name", "Ref. by Dr …"; titles (Mr, Mrs, Ms, Miss, Master, Baby) are dropped; letters only.
   const NAME_LBL = /(?:^|[\s|])(?:patient'?\s?s?\s*name|pt\.?\s*name|name\s+of\s+(?:the\s+)?patient|^\s*name)\s*[:.\-]?\s*(.*)$/i;
-  const NAME_END = /\s*(?:\b(?:age|sex|gender|years?|yrs?|y\/|uhid|mrn|id|lab|ref(?:erred)?|dr|doctor|date|sample\s*(?:type|id|no|collected|drawn|date)|collected|received|reg(?:istration)?|patient\s*id|bill|visit|phone|mobile|barcode|no)\b|[|/(\d:]|\s{3,}).*$/i;
+  const NAME_END = /\s*(?:\b(?:age|sex|gender|years?|yrs?|y\/|uhid|mrn|id|lab|ref(?:erred)?|dr|doctor|date|sample\s*(?:type|id|no|collected|drawn|date)|collected|received|reg(?:istration)?|patient\s*id|bill|visit|phone|mobile|barcode|no|order|profile|package|panel|accession|specimen|case|client|cent(?:re|er)|branch|location|report(?:ed)?|invoice|receipt|srf|token)\b|[|/(\d:]|\s{3,}).*$/i;
   function findName(lines) {
     for (const l of lines.slice(0, 40)) {
       if (/\b(test|lab|doctor|referr\w*|consultant|hospital|investigation|parameter|father|husband|guardian|mother)\s*'?s?\s*name/i.test(l) && !/patient'?\s?s?\s*name/i.test(l)) continue;
@@ -262,6 +284,8 @@
     opts = opts || {};
     const L = (lines || []).map(l => (typeof l === "string" ? { text: l } : l)).filter(l => l && l.text && l.text.trim());
     const tests = [], seen = new Map(), isRes = new Array(L.length).fill(false);
+    // 3.56: the age for age-band ranges: on the report, else in the profile (whole years; under 1 year: none)
+    const a0 = findAge(L.map(l => l.text)), ap = Number(opts.age), age = a0 != null ? (a0 > 0 ? a0 : null) : (isFinite(ap) && ap > 0 ? ap : null);
     // batch 3: urine results (words and counts), inside a urine section or with a name that can only be urine
     const U = typeof window !== "undefined" && window.ResetUrine ? window.ResetUrine : (typeof require === "function" ? require("./urine.js") : null);
     const inUrine = U ? U.sections(L.map(l => l.text)) : [], urine = [], ukeys = new Set();
@@ -297,7 +321,7 @@
             const r = rangeLine(L[k].text); if (r) up.push(...r); else if (L[k].text.trim()) break;
           }
           near.push(...up);
-          const pick = near.find(x => x.sexed && x.f === (opts.sex === "f")) || near.find(x => !x.sexed);
+          const pick = near.find(x => x.sexed && x.f === (opts.sex === "f")) || near.find(x => x.aged && age != null && age >= x.amin && age <= x.amax) || near.find(x => !x.sexed && !x.aged);
           if (pick) { t.low = pick.low; t.high = pick.high; if (oddRange(t)) { t.low = null; t.high = null; } }
         }
         // if a report lists a test twice, the first value counts (as for reports read before);
